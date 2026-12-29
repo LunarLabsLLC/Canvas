@@ -8,5 +8,5 @@
 			"@lunarlabs/canvas-themes": ["../../packages/themes/src/index.ts"]
 		}
 	},
-	"include": ["src"]
+	"include": ["src", "tests"]
 }
