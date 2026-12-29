@@ -43,4 +43,45 @@ for (const colorScheme of ["light", "dark"] as const)
 				await expect(opener, name).toBeFocused();
 			}
 		});
+
+		test("charts read point by point and as a table from the keyboard", async ({
+			page,
+		}) => {
+			const charts = page.locator("#charts figure:has([role=group])");
+			const count = await charts.count();
+			expect(count).toBeGreaterThan(0);
+			for (let index = 0; index < count; index++) {
+				const chart = charts.nth(index);
+				const toggle = chart.getByRole("button", { name: "Show as table" });
+				const points = chart.getByRole("group").getByRole("img");
+				const tip = chart.locator(".cv-chart-tip-title");
+				await toggle.focus();
+				await page.keyboard.press("Tab");
+				await page.keyboard.press("Home");
+				await page.keyboard.press("ArrowRight");
+				await expect(points.nth(1)).toBeFocused();
+				const name = await points.nth(1).getAttribute("aria-label");
+				expect(name).toContain(await tip.textContent());
+				await page.keyboard.press("End");
+				await expect(points.last()).toBeFocused();
+				await expect(tip).toBeInViewport({ ratio: 1 });
+				await page.keyboard.press("Escape");
+				await expect(tip).toHaveCount(0);
+				await expect(points.last()).toBeFocused();
+				await page.keyboard.press("ArrowLeft");
+				await expect(tip).toBeVisible();
+			}
+			expect(await violations(page, "#charts")).toEqual([]);
+			const section = page.locator("#charts");
+			const first = section.locator("figure").first();
+			const height = async () => (await first.boundingBox())?.height ?? 0;
+			const drawn = await height();
+			const toggles = section.getByRole("button", { name: "Show as table" });
+			for (const toggle of await toggles.all()) await toggle.press("Enter");
+			await expect(section.getByRole("table")).toHaveCount(
+				await toggles.count(),
+			);
+			expect(await height()).toBeCloseTo(drawn, 0);
+			expect(await violations(page, "#charts")).toEqual([]);
+		});
 	});

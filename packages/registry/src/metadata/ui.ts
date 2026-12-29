@@ -25,6 +25,16 @@ export const uiMetadata: Record<string, Metadata> = {
 			"State the status in text. The tone colour alone is not announced.",
 		],
 	},
+	"bar-chart": {
+		title: "Bar Chart",
+		description:
+			"Compares amounts by category, with grouped series, values below zero and a table view.",
+		accessibility: [
+			"The chart is a group named by its title and described by its lowest and highest values. It is one tab stop.",
+			"Arrow keys, Home and End move between categories. Each one is named with its values, and Escape hides the tip.",
+			"A pressed button swaps the chart for a table with the same numbers.",
+		],
+	},
 	breadcrumbs: {
 		title: "Breadcrumbs",
 		description: "The path from the top level to the current page.",
@@ -356,11 +366,29 @@ export const uiMetadata: Record<string, Metadata> = {
 			"Name each thumb of a range with thumbLabels.",
 		],
 	},
+	sparkline: {
+		title: "Sparkline",
+		description: "A small line that shows the shape of recent values.",
+		accessibility: [
+			"Reads as one image named with its label and its lowest, highest and latest values.",
+			"It has no tab stop, so write the latest value beside it as text.",
+		],
+	},
 	spinner: {
 		title: "Spinner",
 		description: "Shows that work is in progress.",
 		accessibility: [
 			"Uses the status role with the label Loading. Pass aria-label to describe the task.",
+		],
+	},
+	"status-strip": {
+		title: "Status Strip",
+		description:
+			"The state of a service period by period, with a legend and a table view.",
+		accessibility: [
+			"The strip is a group named by its title and described by the number of periods in each state. It is one tab stop.",
+			"Arrow keys, Home and End move between periods. Each one is named with its label, state and details.",
+			"Every state has its own shape, so color is never the only signal.",
 		],
 	},
 	stepper: {
@@ -467,6 +495,17 @@ export const uiMetadata: Record<string, Metadata> = {
 			"Renders ordered lists that read status, title, time and description in that order. Each day is a list named by its heading.",
 			"Status markers have a name, so color is never the only signal. Set labels to translate them.",
 			"Times are machine readable. Days and times follow the page language and the reader's time zone unless you set them.",
+		],
+	},
+	"trend-chart": {
+		title: "Trend Chart",
+		description:
+			"Lines or areas over time, with a limit, a legend, gaps for missing values and a table view.",
+		accessibility: [
+			"The chart is a group named by its title and described by its lowest, highest and latest values. It is one tab stop.",
+			"Arrow keys, Home and End move between points. Each one is named with the values of every series, and Escape hides the tip.",
+			"A pressed button swaps the chart for a table with the same numbers.",
+			"In forced colors the lines differ by dash as well as by color.",
 		],
 	},
 	"tree-view": {

@@ -5,6 +5,7 @@ import {
 	AlertDialogTrigger,
 	Avatar,
 	Badge,
+	BarChart,
 	Breadcrumb,
 	Breadcrumbs,
 	Button,
@@ -76,8 +77,10 @@ import {
 	SidebarTrigger,
 	Skeleton,
 	Slider,
+	Sparkline,
 	Spinner,
 	Stack,
+	StatusStrip,
 	Stepper,
 	Surface,
 	Switch,
@@ -94,6 +97,7 @@ import {
 	Toaster,
 	Tooltip,
 	TreeView,
+	TrendChart,
 } from "../../src/index";
 
 export const Everything = () => (
@@ -247,6 +251,29 @@ export const Everything = () => (
 						title: "Live",
 						status: "success",
 					},
+				]}
+			/>
+			<TrendChart
+				title="Latency"
+				categories={["09:00", "09:05", "09:10"]}
+				series={[{ id: "p95", label: "p95", values: [18, null, 31] }]}
+				limit={{ value: 40, label: "Target" }}
+				area
+			/>
+			<BarChart
+				title="Deployments"
+				categories={["Mon", "Tue"]}
+				series={[
+					{ id: "live", label: "Live", values: [4, 7] },
+					{ id: "failed", label: "Failed", values: [1, 0] },
+				]}
+			/>
+			<Sparkline label="Requests" values={[4, 9, 7]} />
+			<StatusStrip
+				title="edge-router"
+				items={[
+					{ id: "1", label: "28 Dec", status: "success" },
+					{ id: "2", label: "29 Dec", status: "error", detail: "12 min" },
 				]}
 			/>
 			<TreeView

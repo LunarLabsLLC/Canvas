@@ -1,3 +1,7 @@
+export * from "./charts/bar-chart.js";
+export * from "./charts/sparkline.js";
+export * from "./charts/status-strip.js";
+export * from "./charts/trend-chart.js";
 export * from "./data/code-block.js";
 export * from "./data/data-grid.js";
 export * from "./data/table.js";

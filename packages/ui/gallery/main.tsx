@@ -78,6 +78,7 @@ import {
 	toast,
 } from "../src/index.js";
 import { Section } from "./section.js";
+import { Charts } from "./sections/charts.js";
 import { Colour } from "./sections/colour.js";
 import { Commands } from "./sections/command-palette.js";
 import { Files } from "./sections/context-menu.js";
@@ -645,6 +646,10 @@ function Gallery() {
 					</Tabs>
 					<Pagination page={page} onPageChange={setPage} pageCount={20} />
 				</Stack>
+			</Section>
+
+			<Section name="Charts">
+				<Charts />
 			</Section>
 
 			<DataSection />

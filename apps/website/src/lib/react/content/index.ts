@@ -1,3 +1,4 @@
+import { charts } from "./charts";
 import { data } from "./data";
 import { dates } from "./dates";
 import type { Docs } from "./entry";
@@ -13,4 +14,5 @@ export const docs: Record<string, Docs> = {
 	...navigation,
 	...overlays,
 	...data,
+	...charts,
 };
