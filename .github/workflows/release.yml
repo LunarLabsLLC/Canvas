@@ -21,8 +21,35 @@ env:
   SEMANTIC_RELEASE_PACKAGES: semantic-release@26.0.1 @semantic-release/exec@7.1.0 @semantic-release/git@11.0.1 @semantic-release/github@12.0.11 conventional-changelog-conventionalcommits@10.4.1 git-cliff@2.14.2
 
 jobs:
-  build:
+  version:
     if: github.ref_protected
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      next: ${{ steps.semantic.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: lts/*
+      - name: Find the next version
+        id: semantic
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          pkgs=""
+          for p in $SEMANTIC_RELEASE_PACKAGES; do pkgs="$pkgs -p $p"; done
+          npx --yes $pkgs semantic-release --dry-run
+
+  build:
+    needs: version
+    if: needs.version.outputs.next != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
@@ -35,15 +62,31 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
+      - name: Check launch edits
+        if: vars.NPM_PUBLISH == 'true'
+        run: |
+          if grep -n 'http://localhost' origins.json; then
+            echo '::error::origins.json still has local addresses'
+            exit 1
+          fi
+          if git grep -nE '(on|to) npm yet|yet published to npm' -- README.md packages apps/website/src; then
+            echo '::error::these lines say the packages are not on npm'
+            exit 1
+          fi
       - name: Install dependencies
         run: |
           bun install --frozen-lockfile
       - name: Test
         run: |
           bun run test
-      - name: Build
+      - name: Build and pack
+        env:
+          VERSION: ${{ needs.version.outputs.next }}
         run: |
-          bun run build
+          bun scripts/release/pack.ts "$VERSION"
+      - name: Test packed packages
+        run: |
+          bun run test:packages
       - name: Install trivy and syft
         run: |
           set -eu
@@ -63,7 +106,6 @@ jobs:
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
       - name: Generate SBOM
         run: |
-          mkdir -p dist
           syft scan dir:. -c .syft.yaml
           mv sbom.cdx.json sbom.spdx.json dist/
       - name: Scan artifacts
@@ -115,6 +157,8 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write
+    outputs:
+      version: ${{ steps.semantic.outputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -128,6 +172,7 @@ jobs:
           name: dist-signed
           path: dist
       - name: Publish release
+        id: semantic
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -135,3 +180,46 @@ jobs:
           pkgs=""
           for p in $SEMANTIC_RELEASE_PACKAGES; do pkgs="$pkgs -p $p"; done
           npx --yes $pkgs semantic-release
+
+  npm:
+    needs:
+      - version
+      - release
+    if: vars.NPM_PUBLISH == 'true' && needs.release.outputs.version == needs.version.outputs.next
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: npm
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: lts/*
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist-signed
+          path: dist
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+        with:
+          cosign-release: v${{ env.COSIGN_VERSION }}
+      - name: Verify tarballs
+        working-directory: dist
+        run: |
+          cosign verify-blob --bundle SHA256SUMS.sigstore.json --certificate-identity "${GITHUB_SERVER_URL}/${GITHUB_WORKFLOW_REF}" --certificate-oidc-issuer https://token.actions.githubusercontent.com SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - name: Publish packages
+        working-directory: dist
+        env:
+          VERSION: ${{ needs.version.outputs.next }}
+        run: |
+          set -eu
+          tag=latest
+          case "$VERSION" in *-*) tag="${VERSION#*-}"; tag="${tag%%.*}" ;; esac
+          for tarball in $(printf '%s\n' lunarlabs-canvas-{tokens,css,ui}-"$VERSION".tgz lunarlabs-*.tgz | awk '!seen[$0]++'); do
+            name="$(tar -xOf "$tarball" package/package.json | jq -r .name)"
+            if [ "$(npm view "$name@$VERSION" version 2>/dev/null)" = "$VERSION" ]; then
+              echo "$name@$VERSION is already on npm"
+            else
+              npm publish "./$tarball" --tag "$tag"
+            fi
+          done

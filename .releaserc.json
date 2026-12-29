@@ -31,6 +31,7 @@
 		[
 			"@semantic-release/exec",
 			{
+				"verifyReleaseCmd": "echo \"version=${nextRelease.version}\" >> \"$GITHUB_OUTPUT\"",
 				"generateNotesCmd": "git-cliff --config cliff.toml --unreleased --tag ${nextRelease.gitTag} --strip all",
 				"prepareCmd": "git-cliff --config cliff.toml --tag ${nextRelease.gitTag} --output CHANGELOG.md"
 			}
