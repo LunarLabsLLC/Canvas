@@ -5,7 +5,11 @@
 	.stage :global(.cv-divider) {margin-block:12px;}
 	.stage > :global(:is(.cv-affix, .cv-field, .cv-progress:not(.cv-progress--circular), .cv-slider, .cv-stack, .cv-tabs)),
 	.stage :global(astro-island > :is(.cv-affix, .cv-field, .cv-input, .cv-progress:not(.cv-progress--circular), .cv-slider, .cv-stack, .cv-tabs)) {width:min(100%,320px);}
-	.stage :global(astro-island > .cv-grid) {width:100%;}
+	.stage > :global(:is(.cv-timeline, .cv-tree)),
+	.stage :global(astro-island > :is(.cv-timeline, .cv-tree)) {width:min(100%,400px);}
+	.stage > :global(:is(.cv-code, .cv-scroll-edges)),
+	.stage :global(astro-island > :is(.cv-code, .cv-grid, .cv-table-frame)) {width:100%;}
+	.stage :global(astro-island > .cv-stack:has(.cv-table-frame)) {width:100%;}
 	.stage :global(astro-island > .cv-choice) {align-self:center;}
 	.stage :global(astro-island .cv-divider) {margin-block:0;}
 	@media(max-width:800px) {

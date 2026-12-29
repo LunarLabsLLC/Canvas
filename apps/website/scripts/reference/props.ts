@@ -38,9 +38,11 @@ const elements: Record<string, string> = {
 	HTMLHeadingElement: "h2",
 	HTMLHRElement: "hr",
 	HTMLInputElement: "input",
+	HTMLOListElement: "ol",
 	HTMLParagraphElement: "p",
 	HTMLSpanElement: "span",
 	HTMLTextAreaElement: "textarea",
+	HTMLUListElement: "ul",
 };
 
 const forwarded =

@@ -1,3 +1,4 @@
+import { data } from "./data";
 import type { Docs } from "./entry";
 import { forms } from "./forms";
 import { foundations } from "./foundations";
@@ -9,4 +10,5 @@ export const docs: Record<string, Docs> = {
 	...forms,
 	...navigation,
 	...overlays,
+	...data,
 };
