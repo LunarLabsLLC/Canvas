@@ -233,4 +233,9 @@ export const motionMetadata = {
 		description: "Layer slow curtains of light behind a heading.",
 		accessibility: backgroundAccessibility,
 	},
+	"motion/mesh-gradient": {
+		title: "Mesh gradient",
+		description: "Blend three drifting pools of colour across a surface.",
+		accessibility: backgroundAccessibility,
+	},
 } satisfies Record<string, Metadata>;

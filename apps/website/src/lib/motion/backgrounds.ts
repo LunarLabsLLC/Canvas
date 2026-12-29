@@ -6,4 +6,11 @@ export const backgrounds = {
 		chromium: [0.291, 0.216, 0.218],
 		firefox: [0.507, 0.734, 1.065],
 	},
+	"mesh-gradient": {
+		name: "meshGradient",
+		usage:
+			"The gradient follows the primary ramp. Change the preview theme to see the colour stops move together.",
+		chromium: [0.237, 0.226, 0.203],
+		firefox: [0.392, 0.646, 0.985],
+	},
 } as const;

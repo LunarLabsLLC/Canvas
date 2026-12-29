@@ -35,7 +35,8 @@
 		"./page-transition": "./dist/motion/src/interactive/page-transition.js",
 		"./notifications": "./dist/motion/src/interactive/notifications.js",
 		"./cursor": "./dist/motion/src/interactive/cursor.js",
-		"./aurora": "./dist/motion/src/backgrounds/aurora.js"
+		"./aurora": "./dist/motion/src/backgrounds/aurora.js",
+		"./mesh-gradient": "./dist/motion/src/backgrounds/mesh-gradient.js"
 	},
 	"scripts": {
 		"build": "tsc -p tsconfig.build.json && cp ../../LICENSE dist/LICENSE",

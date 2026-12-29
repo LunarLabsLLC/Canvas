@@ -1,8 +1,8 @@
-import { aurora } from "@lunarlabs/canvas-motion";
+import { aurora, meshGradient } from "@lunarlabs/canvas-motion";
 import { useLayoutEffect, useRef } from "react";
 import type { Effect } from "../../lib/motion";
 
-const renderers = { aurora };
+const renderers = { aurora, meshGradient };
 
 interface Props {
 	name: NonNullable<Effect["background"]>;
