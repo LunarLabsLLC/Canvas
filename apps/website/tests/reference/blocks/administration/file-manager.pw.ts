@@ -19,6 +19,7 @@ test("select across views, rename, delete, switch folder and upload", async ({
 		.getByRole("button", { name: "Delete" })
 		.press("Enter");
 	await expect(page.getByText("Book.pdf")).toHaveCount(0);
+	await expect(page.getByRole("alertdialog")).toHaveCount(0);
 	await page.getByRole("treeitem", { name: "Archive" }).press("Enter");
 	await expect(page.getByText("No files in this folder.")).toBeVisible();
 	await page.locator('input[type="file"]').setInputFiles({
