@@ -3,7 +3,7 @@
 import { Badge } from "@lunarlabs/canvas-ui/badge";
 import { DataGrid } from "@lunarlabs/canvas-ui/data-grid";
 import { SearchInput } from "@lunarlabs/canvas-ui/search-input";
-import { Table } from "@lunarlabs/canvas-ui/table";
+import { TrendChart } from "@lunarlabs/canvas-ui/trend-chart";
 import { useState } from "react";
 import { type FeedProps, Operations, useNarrow } from "../operations";
 
@@ -43,80 +43,6 @@ const sample = {
 	],
 	threshold: 90,
 };
-
-function CapacityTrend({
-	values,
-	times,
-	threshold,
-}: {
-	values: number[];
-	times: string[];
-	threshold: number;
-}) {
-	const last = values.at(-1);
-	if (last === undefined) return <p>No readings for this region.</p>;
-	const points = values
-		.map(
-			(value, i) =>
-				`${(i * 480) / Math.max(1, values.length - 1)},${100 - value}`,
-		)
-		.join(" ");
-	const rows = values.map((value, index) => ({
-		time: times[index] ?? String(index),
-		usage: `${value}%`,
-	}));
-	return (
-		<figure>
-			<figcaption>
-				<strong>{last}%</strong> busy <span>Threshold {threshold}%</span>
-			</figcaption>
-			<svg
-				viewBox="0 0 480 100"
-				preserveAspectRatio="none"
-				role="img"
-				aria-label={`Worker usage from ${values[0]}% to ${last}%, peaking at ${Math.max(...values)}%.`}
-			>
-				<path
-					d="M0 0H480M0 50H480M0 100H480"
-					stroke="var(--cb-line)"
-					fill="none"
-				/>
-				<line
-					x1="0"
-					x2="480"
-					y1={100 - threshold}
-					y2={100 - threshold}
-					stroke="var(--cv-color-warning-fg)"
-					strokeDasharray="6 4"
-				/>
-				<polyline
-					points={points}
-					stroke="var(--cb-accent)"
-					strokeWidth="3"
-					vectorEffect="non-scaling-stroke"
-					strokeLinejoin="round"
-					fill="none"
-				/>
-			</svg>
-			<div>
-				<span>{times[0]}</span>
-				<span>{times.at(-1)}</span>
-			</div>
-			<details>
-				<summary>All readings</summary>
-				<Table
-					aria-label="Worker usage"
-					rows={rows}
-					getRowId={(row) => row.time}
-					columns={[
-						{ id: "time", header: "Time (UTC)" },
-						{ id: "usage", header: "Busy", align: "end" },
-					]}
-				/>
-			</details>
-		</figure>
-	);
-}
 
 export default function ServiceMonitor({
 	data = sample,
@@ -200,10 +126,16 @@ export default function ServiceMonitor({
 						)}
 					</div>
 					{pool ? (
-						<CapacityTrend
-							values={pool.values}
-							times={data.times}
-							threshold={data.threshold}
+						<TrendChart
+							title="Workers busy"
+							categories={data.times}
+							series={[{ id: "busy", label: "Busy", values: pool.values }]}
+							format={(value) => `${value}%`}
+							min={0}
+							max={100}
+							limit={{ value: data.threshold, label: "Threshold" }}
+							labels={{ category: "Time (UTC)" }}
+							empty="No readings for this region."
 						/>
 					) : (
 						<p>No capacity readings.</p>

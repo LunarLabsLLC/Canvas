@@ -9,6 +9,7 @@
 			"@lunarlabs/canvas-tokens/color": ["../tokens/src/color/math.ts"],
 			"@lunarlabs/canvas-themes": ["../themes/src/index.ts"],
 			"@lunarlabs/canvas-ui/*": [
+				"../ui/src/charts/*.tsx",
 				"../ui/src/foundations/*.tsx",
 				"../ui/src/data/*.tsx",
 				"../ui/src/forms/*.tsx",

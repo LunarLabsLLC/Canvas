@@ -51,7 +51,7 @@ test("inspect capacity and filter the service grid on a phone", async ({
 	await expect(grid.getByRole("rowheader")).toHaveCount(2);
 	await page.getByLabel("Capacity region").selectOption("Paris");
 	await expect(page.getByText("61%", { exact: true }).first()).toBeVisible();
-	await page.getByText("All readings").press("Enter");
+	await page.getByRole("button", { name: "Show as table" }).press("Enter");
 	await expect(page.getByRole("table").getByRole("rowheader")).toHaveCount(12);
 });
 

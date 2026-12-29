@@ -13,39 +13,6 @@
 	padding: 8px;
 	cursor: pointer;
 }
-.cb-monitor figcaption {
-	display: flex;
-	align-items: baseline;
-	gap: 8px;
-	color: var(--cb-quiet);
-}
-.cb-monitor figcaption strong {
-	color: var(--cb-ink);
-	font: 800 var(--cv-text-3xl) / 1.2 var(--cv-font-heading);
-	letter-spacing: -0.04em;
-}
-.cb-monitor figcaption span {
-	margin-left: auto;
-	font-size: var(--cv-text-xs);
-}
-.cb-monitor figure svg {
-	width: 100%;
-	height: 144px;
-	margin-block: 24px 8px;
-	overflow: visible;
-}
-.cb-monitor figure > div {
-	display: flex;
-	justify-content: space-between;
-	font-size: var(--cv-text-xs);
-	color: var(--cb-quiet);
-}
-.cb-monitor details {
-	margin-top: 20px;
-}
-.cb-monitor summary {
-	padding-block: 12px;
-}
 @media (max-width: 1000px) {
 	.cb-monitor {
 		grid-template-columns: minmax(0, 1fr);

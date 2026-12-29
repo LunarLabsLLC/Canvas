@@ -4,6 +4,6 @@
 	"description": "Isolate a degraded service and compare regional worker load against a capacity threshold.",
 	"html": false,
 	"accessibility": [
-		"Navigate the grid with the arrow keys. Expand the readings below the chart for the full time series."
+		"Move through the grid and the capacity chart with the arrow keys. A button turns the chart into a table of every reading."
 	]
 }
