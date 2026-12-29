@@ -18,7 +18,7 @@
 		scale var(--cv-spring-snappy-duration) var(--cv-spring-snappy);
 }
 
-.cv-tooltip::before {
+.cv-tooltip[popover]::before {
 	content: "";
 	position: absolute;
 	inset: -6px;
