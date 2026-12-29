@@ -1,0 +1,9 @@
+{
+	"title": "Instrument features",
+	"description": "A hands-on guide to keyboard controls with native examples in each row.",
+	"section": "features",
+	"html": true,
+	"accessibility": [
+		"Use Tab to move between examples. Space toggles the checkbox and Enter opens the disclosure."
+	]
+}

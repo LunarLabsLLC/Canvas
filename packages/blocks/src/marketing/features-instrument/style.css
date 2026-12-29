@@ -1,0 +1,60 @@
+.cb-features-instrument h2 {
+	font-size: var(--cv-text-3xl);
+	margin-bottom: 24px;
+}
+.cb-features-instrument li {
+	display: grid;
+	grid-template-columns: 80px 1fr 32%;
+	align-items: center;
+	gap: 16px;
+	padding: 20px;
+	border-block-start: 1px solid var(--cb-line);
+}
+.cb-features-instrument li:last-child {
+	border-bottom: 1px solid var(--cb-line);
+}
+.cb-features-instrument kbd {
+	justify-self: start;
+}
+.cb-features-instrument h3 {
+	font-size: var(--cv-text-base);
+	letter-spacing: -0.02em;
+}
+.cb-features-instrument p {
+	font-size: var(--cv-text-sm);
+	margin-top: 4px;
+}
+.cb-features-instrument label,
+.cb-features-instrument a,
+.cb-features-instrument details {
+	font-size: var(--cv-text-sm);
+	justify-self: start;
+}
+.cb-features-instrument label {
+	padding-block: 8px;
+	cursor: pointer;
+}
+.cb-features-instrument input {
+	accent-color: var(--cb-accent);
+	vertical-align: middle;
+	width: 16px;
+	height: 16px;
+	margin-right: 4px;
+}
+.cb-features-instrument details {
+	border: none;
+}
+.cb-features-instrument summary {
+	padding-block: 8px;
+}
+@media (max-width: 680px) {
+	.cb-features-instrument li {
+		grid-template-columns: 64px 1fr;
+		padding: 16px 0;
+		align-items: start;
+		gap: 8px 16px;
+	}
+	.cb-features-instrument li > :last-child {
+		grid-column: 2;
+	}
+}
