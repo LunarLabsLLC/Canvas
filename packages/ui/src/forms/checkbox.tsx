@@ -1,16 +1,16 @@
-import * as Base from "@ui-sdk/react/checkbox";
-import { cx, type PartProps } from "../lib/props.js";
-import { type ChoiceProps, choice } from "./choice.js";
+"use client";
 
-export type CheckboxProps = Omit<
-	PartProps<typeof Base.Checkbox>,
-	"children" | "parent"
-> &
-	ChoiceProps;
+import { Toggle, type ToggleProps } from "../internal/form/toggle.js";
+import { cx } from "../lib/props.js";
 
-export function Checkbox({ className, children, ...props }: CheckboxProps) {
-	return choice(
-		<Base.Checkbox className={cx("cv-checkbox", className)} {...props} />,
-		children,
+export type CheckboxProps = ToggleProps<boolean | "indeterminate">;
+
+export function Checkbox({ className, ...props }: CheckboxProps) {
+	return (
+		<Toggle
+			role="checkbox"
+			className={cx("cv-checkbox", className)}
+			{...props}
+		/>
 	);
 }

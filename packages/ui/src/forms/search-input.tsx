@@ -1,6 +1,11 @@
-import * as Base from "@ui-sdk/react/input";
+"use client";
+
+import { useRef, useState } from "react";
+import { useFormEvent } from "../internal/form/events.js";
+import { writeText } from "../internal/form/text.js";
+import { mergeRefs } from "../internal/render/render-element.js";
 import { cx } from "../lib/props.js";
-import type { InputProps } from "./input.js";
+import { Input, type InputProps } from "./input.js";
 
 export interface SearchInputProps extends Omit<InputProps, "type"> {
 	clearLabel?: string;
@@ -8,19 +13,43 @@ export interface SearchInputProps extends Omit<InputProps, "type"> {
 
 export function SearchInput({
 	clearLabel = "Clear search",
+	value,
+	defaultValue = "",
+	onValueChange,
 	className,
+	ref,
 	...props
 }: SearchInputProps) {
+	const input = useRef<HTMLInputElement>(null);
+	const [typed, setTyped] = useState(defaultValue);
+	useFormEvent("reset", input, () => setTyped(defaultValue));
 	return (
-		<Base.InputGroup className={cx("cv-affix", className)}>
+		<div className={cx("cv-affix", className)}>
 			<span className="cv-glyph cv-glyph--search" aria-hidden="true" />
-			<Base.Input type="search" className="cv-input" {...props} />
-			<Base.InputClear
-				aria-label={clearLabel}
-				className="cv-button cv-button--ghost cv-button--icon"
-			>
-				<span className="cv-glyph cv-glyph--close" aria-hidden="true" />
-			</Base.InputClear>
-		</Base.InputGroup>
+			<Input
+				type="search"
+				ref={mergeRefs(input, ref)}
+				{...(value === undefined ? { defaultValue } : { value })}
+				onValueChange={(next, details) => {
+					setTyped(next);
+					onValueChange?.(next, details);
+				}}
+				{...props}
+			/>
+			{(value ?? typed) !== "" && !props.disabled && !props.readOnly && (
+				<button
+					type="button"
+					aria-label={clearLabel}
+					className="cv-button cv-button--ghost cv-button--icon"
+					onClick={() => {
+						if (!input.current) return;
+						writeText(input.current, "");
+						input.current.focus();
+					}}
+				>
+					<span className="cv-glyph cv-glyph--close" aria-hidden="true" />
+				</button>
+			)}
+		</div>
 	);
 }

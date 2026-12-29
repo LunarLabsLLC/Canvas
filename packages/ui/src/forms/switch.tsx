@@ -1,13 +1,12 @@
-import * as Base from "@ui-sdk/react/switch";
-import { cx, type PartProps } from "../lib/props.js";
-import { type ChoiceProps, choice } from "./choice.js";
+"use client";
 
-export type SwitchProps = Omit<PartProps<typeof Base.Switch>, "children"> &
-	ChoiceProps;
+import { Toggle, type ToggleProps } from "../internal/form/toggle.js";
+import { cx } from "../lib/props.js";
 
-export function Switch({ className, children, ...props }: SwitchProps) {
-	return choice(
-		<Base.Switch className={cx("cv-switch", className)} {...props} />,
-		children,
+export type SwitchProps = ToggleProps<boolean>;
+
+export function Switch({ className, ...props }: SwitchProps) {
+	return (
+		<Toggle role="switch" className={cx("cv-switch", className)} {...props} />
 	);
 }

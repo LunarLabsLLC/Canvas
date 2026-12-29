@@ -1,8 +1,12 @@
-import * as Base from "@ui-sdk/react/textarea";
-import { cx, type PartProps } from "../lib/props.js";
+"use client";
 
-export type TextareaProps = PartProps<typeof Base.Textarea>;
+import { type TextOptions, useTextControl } from "../internal/form/text.js";
+import { renderElement } from "../internal/render/render-element.js";
+import type { PartProps } from "../lib/props.js";
 
-export function Textarea({ className, ...props }: TextareaProps) {
-	return <Base.Textarea className={cx("cv-input", className)} {...props} />;
+export type TextareaProps = Omit<PartProps<"textarea">, keyof TextOptions> &
+	TextOptions;
+
+export function Textarea({ render, ...props }: TextareaProps) {
+	return renderElement("textarea", useTextControl(props), render);
 }

@@ -1,8 +1,12 @@
-import * as Base from "@ui-sdk/react/input";
-import { cx, type PartProps } from "../lib/props.js";
+"use client";
 
-export type InputProps = PartProps<typeof Base.Input>;
+import { type TextOptions, useTextControl } from "../internal/form/text.js";
+import { renderElement } from "../internal/render/render-element.js";
+import type { PartProps } from "../lib/props.js";
 
-export function Input({ className, ...props }: InputProps) {
-	return <Base.Input className={cx("cv-input", className)} {...props} />;
+export type InputProps = Omit<PartProps<"input">, keyof TextOptions> &
+	TextOptions;
+
+export function Input({ render, ...props }: InputProps) {
+	return renderElement("input", useTextControl(props), render);
 }
