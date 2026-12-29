@@ -205,11 +205,11 @@ export function Calendar<Mode extends CalendarMode = "single">({
 		setHovered(undefined);
 	};
 	const onKeyDown = (event: KeyboardEvent) => {
-		const { key, shiftKey, nativeEvent } = event;
+		const { key, shiftKey } = event;
 		if (event.altKey || event.ctrlKey || event.metaKey) return;
 		if (key === "Enter" || key === " ") {
 			event.preventDefault();
-			return press(cursor, nativeEvent);
+			return (event.target as HTMLElement).click();
 		}
 		const forward = isRtl(event.currentTarget) ? -1 : 1;
 		const column = (weekdayOf(cursor) - weekdayOf(headings[0] ?? "") + 7) % 7;

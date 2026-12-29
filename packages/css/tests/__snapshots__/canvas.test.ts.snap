@@ -75,7 +75,7 @@ exports[`ships every component, variant and size 1`] = `
   "cv-gap-5",
   "cv-gap-6",
   "cv-gap-8",
-  "cv-glyph back check close copy down error forward hide info search show sidebar success warning wrap",
+  "cv-glyph back calendar check close copy down error forward hide info search show sidebar success warning wrap",
   "cv-grid 1 2 3 4 5 6",
   "cv-heading",
   "cv-inline nowrap",

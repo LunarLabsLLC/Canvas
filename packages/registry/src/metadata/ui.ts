@@ -113,6 +113,16 @@ export const uiMetadata: Record<string, Metadata> = {
 			"Loading, empty and failed states are announced. loadingText, emptyText and errorText translate them.",
 		],
 	},
+	"date-picker": {
+		title: "Date Picker",
+		description:
+			"Takes a typed date in the reader's format, or one picked from a calendar.",
+		accessibility: [
+			"The button or Alt+Down opens a dialog with the calendar and focuses the chosen day.",
+			"Picking a day or pressing Escape closes it and returns focus to the button.",
+			"A date that cannot be used stays in the field, sets aria-invalid and shows its message in FieldError.",
+		],
+	},
 	dialog: {
 		title: "Dialog",
 		description: "A modal window for a focused task.",

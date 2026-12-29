@@ -24,7 +24,8 @@ export function timeOf(date: string) {
 }
 
 export function isoDate(year: number, month: number, day: number) {
-	const date = isoAt(stamp(year, month - 1, day));
+	const time = stamp(year, month - 1, day);
+	const date = isoAt(Number.isNaN(time) ? 0 : time);
 	return partsOf(date).join() === [year, month, day].join() ? date : undefined;
 }
 

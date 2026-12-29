@@ -1,4 +1,15 @@
-import { Calendar, Inline, Stack, Text } from "../../src/index.js";
+import {
+	Calendar,
+	DatePicker,
+	Field,
+	FieldDescription,
+	FieldError,
+	FieldLabel,
+	Grid,
+	Inline,
+	Stack,
+	Text,
+} from "../../src/index.js";
 
 const weekend = (date: string) =>
 	[0, 6].includes(new Date(`${date}T00:00Z`).getUTCDay());
@@ -39,5 +50,22 @@ export const Dates = () => (
 				/>
 			</Stack>
 		</Inline>
+		<Grid columns={2} gap={6}>
+			<Field>
+				<FieldLabel>Renewal date</FieldLabel>
+				<DatePicker
+					defaultValue="2026-12-17"
+					min="2026-12-03"
+					isDateDisabled={weekend}
+				/>
+				<FieldError />
+				<FieldDescription>Weekdays from 3 December.</FieldDescription>
+			</Field>
+			<Field>
+				<FieldLabel>Invoice date</FieldLabel>
+				<DatePicker locale="de-DE" />
+				<FieldError />
+			</Field>
+		</Grid>
 	</Stack>
 );
