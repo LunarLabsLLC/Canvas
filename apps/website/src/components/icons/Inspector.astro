@@ -6,6 +6,7 @@ import Icon from "../shell/Icon.astro";
 	<section id="inspector" aria-labelledby="icon-title">
 		<div class="heading">
 			<h2 id="icon-title" tabindex="-1">Preview</h2>
+			<button type="button" id="select-icon" class="icon-button" aria-label="Select icon" title="Select icon" aria-pressed="false" hidden><Icon name="plus" /><Icon name="check" /></button>
 			<button type="button" id="close-detail" class="icon-button" aria-label="Close details" hidden><Icon name="close" /></button>
 		</div>
 		<div class="samples">
@@ -60,7 +61,9 @@ import Icon from "../shell/Icon.astro";
 	#inspector {font-size:var(--cv-text-sm);}
 	.heading {display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:48px; margin-bottom:8px;}
 	h2 {font-size:var(--cv-text-lg); letter-spacing:-.02em;}
-	#close-detail[hidden] {display:none;}
+	#select-icon {margin-inline-start:auto;}
+	#select-icon[aria-pressed=true] {color:var(--accent); background:var(--cv-color-selected);}
+	#select-icon[aria-pressed=true] :global(svg:first-child), #select-icon[aria-pressed=false] :global(svg:last-child), .heading button[hidden] {display:none;}
 	.samples {display:grid; grid-template-columns:1fr 1fr; overflow:hidden; border-radius:var(--cv-radius-lg);}
 	.samples div {display:grid; justify-items:center; align-items:center; grid-template-rows:1fr auto; height:144px; padding:12px; background:var(--wash);}
 	.samples small {color:var(--muted); font-size:var(--cv-text-xs); text-transform:capitalize;}

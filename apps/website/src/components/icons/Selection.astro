@@ -1,0 +1,77 @@
+---
+import { styles } from "@lunarlabs/canvas-icons";
+import Icon from "../shell/Icon.astro";
+---
+<section id="selection" aria-label="Selection" hidden>
+	<output id="selected-count" aria-live="polite"></output>
+	<div id="selected-icons"></div>
+	<button type="button" class="cv-button cv-button--ghost" id="clear-selection">Clear</button>
+	<button type="button" class="cv-button cv-button--secondary" id="export-selection" aria-haspopup="dialog"><Icon name="download" /> Export</button>
+</section>
+<dialog id="export-dialog" aria-labelledby="export-title">
+	<div class="heading">
+		<h2 id="export-title">Export icons</h2>
+		<button type="button" class="icon-button" aria-label="Close export"><Icon name="close" /></button>
+	</div>
+	<fieldset>
+		<legend>Styles</legend>
+		{styles.map(style => (
+			<label>
+				<input type="checkbox" class="cv-checkbox" value={style} />
+				<Icon name="layers" variant={style} />{style}
+			</label>
+		))}
+	</fieldset>
+	<label for="format">Format</label>
+	<select id="format" class="cv-input">
+		<option value="svg">SVG files</option>
+		<option value="png">PNG files · 1×</option>
+		<option value="png2">PNG files · 2×</option>
+		<option value="sprite">SVG sprite</option>
+	</select>
+	<div class="save">
+		<output aria-live="polite" id="export-status"></output>
+		<button type="button" id="save-selection" class="cv-button cv-button--secondary">
+			<Icon name="download" /><span>Download ZIP</span>
+		</button>
+	</div>
+</dialog>
+<style>
+	#selection:not([hidden]) {
+		position:fixed; z-index:var(--cv-z-index-sticky); inset:auto 0 max(16px,env(safe-area-inset-bottom)); width:min(720px,100% - 32px);
+		background:var(--cv-color-background); margin:auto; border:1px solid var(--line); border-radius:var(--cv-radius-lg);
+		box-shadow:var(--cv-shadow-lg); display:flex; align-items:center; gap:8px; padding:12px 12px 12px 20px;
+	}
+	#clear-selection[hidden], #selected-icons:empty {display:none;}
+	#selected-count {font-weight:600; white-space:nowrap;}
+	#selected-icons {flex:1; display:flex; overflow:auto; scrollbar-width:thin; padding:4px;}
+	#selected-icons :global(button) {flex:none;}
+	#selected-icons :global(svg) {width:20px; height:20px;}
+	#selected-icons :global(button:hover svg) {display:none;}
+	#selected-icons :global(button:hover)::after {content:""; background:currentColor; width:16px; height:16px; mask:var(--cv-glyph-close) center / contain no-repeat;}
+	#export-dialog {width:min(432px,100% - 32px); padding:20px 24px 24px; margin:auto; max-height:90dvh;}
+	.heading, .save, fieldset label {display:flex; align-items:center; gap:12px;}
+	.heading,.save {justify-content:space-between;}
+	h2 {font-size:var(--cv-text-xl);}
+	fieldset {padding:0; border:none; display:grid; grid-template-columns:1fr 1fr; margin-block:16px;}
+	legend, #export-dialog > label {font-weight:600;}
+	legend, #format {margin-block:8px;}
+	fieldset label {min-height:44px; cursor:pointer; text-transform:capitalize;}
+	#format, #save-selection, #export-selection {min-height:40px;}
+	.save {margin-top:16px;}
+	#export-status {color:var(--muted);}
+	#save-selection {flex-shrink:0;}
+	@media(max-width:600px) {
+		#selection:not([hidden]) {display:grid; grid-template-columns:1fr auto auto; gap:4px; padding:8px 12px;}
+		#selected-icons {grid-area:1/1/2/-1;}
+	}
+	@media(max-width:360px) {
+		#export-dialog {padding:16px;}
+		fieldset label {gap:8px;}
+		.save {align-items:stretch; flex-direction:column;}
+	}
+	@media(prefers-reduced-motion:no-preference) {
+		#selection:not([hidden]) {animation:rise var(--cv-spring-snappy-duration) var(--cv-spring-snappy);}
+		@keyframes rise {from {translate:0 16px; opacity:0;}}
+	}
+</style>

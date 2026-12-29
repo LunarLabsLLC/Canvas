@@ -5,6 +5,13 @@ import {
 	styles,
 } from "@lunarlabs/canvas-icons";
 import { element } from "../element";
+import {
+	renderTray,
+	selected,
+	selecting,
+	selectionMode,
+	setupSelection,
+} from "./export/selection";
 import { dismiss, inspect, preview, setStyle, style } from "./inspector";
 import { search, suggestions } from "./search";
 
@@ -25,12 +32,14 @@ const buttons = new Map(
 		(button) => [button.value as IconName, button] as const,
 	),
 );
+const toggleSelection = setupSelection(buttons, sync);
 let current = grid.querySelector("button");
 
 function sync() {
 	const url = new URL(location.href);
 	for (const [key, value] of Object.entries({
 		q: field.value,
+		selected: [...selected].join(","),
 		category: category.value,
 		style: style === styles[0] ? "" : style,
 	})) {
@@ -80,6 +89,7 @@ function changeCategory(value: string) {
 function changeStyle(variant: IconVariant) {
 	if (style === variant) return;
 	setStyle(variant);
+	renderTray();
 	for (const [name, button] of buttons) {
 		const drawing = button.querySelector("svg");
 		if (drawing) drawing.outerHTML = icons[name][variant];
@@ -111,11 +121,22 @@ for (const [name, button] of buttons) {
 		focusable(button);
 		preview(name);
 	};
-	button.onclick = () => inspect(button);
+	button.onclick = (event) => {
+		if (selecting || event.ctrlKey || event.metaKey || event.shiftKey)
+			toggleSelection(name);
+		else inspect(button);
+	};
 }
 
 grid.onkeydown = (event) => {
 	if (!(event.target instanceof HTMLButtonElement)) return;
+	if (event.key === " " || event.key === "Enter") {
+		event.preventDefault();
+		if (event.repeat) return;
+		if (event.key === " ") toggleSelection(event.target.value as IconName);
+		else inspect(event.target);
+		return;
+	}
 	const columns = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
 	const index = Array.prototype.indexOf.call(grid.children, event.target);
 	const last = grid.childElementCount - 1;
@@ -155,7 +176,8 @@ document.addEventListener("keydown", (event) => {
 			field.value = "";
 			filter();
 			field.focus();
-		} else if (category.value) {
+		} else if (selecting) selectionMode(false);
+		else if (category.value) {
 			changeCategory("");
 			field.focus();
 		}

@@ -11,6 +11,7 @@ const panel = element("#inspector");
 const sheet = element<HTMLDialogElement>("#mobile-inspector");
 const mobile = matchMedia("(max-width: 800px)");
 const heading = element("#icon-title");
+const add = element("#select-icon");
 const close = element("#close-detail");
 const details = element("#details");
 const size = element<HTMLInputElement>("#icon-size");
@@ -93,7 +94,7 @@ export function dismiss(restore = true) {
 		document.body.append(feedback);
 	}
 	heading.textContent = "Preview";
-	details.hidden = close.hidden = true;
+	details.hidden = add.hidden = close.hidden = true;
 	if (restore) active.focus();
 	active = undefined;
 	return true;
@@ -104,12 +105,17 @@ export function inspect(button: HTMLButtonElement) {
 	active = button;
 	active.setAttribute("aria-expanded", "true");
 	sample = button.value as IconName;
+	add.dataset.name = sample;
+	add.setAttribute(
+		"aria-pressed",
+		button.getAttribute("aria-pressed") ?? "false",
+	);
 	const entry = manifest.find(({ name }) => name === sample);
 	heading.textContent = sample;
 	element("#tags").textContent = entry?.tags.join(", ") || "None";
 	element("#aliases").textContent = entry?.aliases.join(", ") || "None";
 	error.textContent = "";
-	details.hidden = close.hidden = false;
+	details.hidden = add.hidden = close.hidden = false;
 	render();
 	if (mobile.matches) {
 		sheet.append(panel, feedback);
