@@ -1,0 +1,50 @@
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="brand/logo/dark.svg">
+	<img src="brand/logo/light.svg" alt="Canvas" width="240">
+</picture>
+
+# Canvas
+
+Everything you need to build something beautiful.
+
+Canvas is the LunarLabs design and component ecosystem. This repository holds its design tokens, framework-free CSS, icon set, React components and themes, released under the LunarLabs Open Source License.
+
+Motion, Blocks and Studio are part of the planned ecosystem and have no code in this repository yet.
+
+## Packages
+
+| Package                                                 | Path              | What it is                                                                                             | Status      |
+| ------------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------ | ----------- |
+| [`@lunarlabs/canvas-tokens`](packages/tokens/README.md) | `packages/tokens` | Colour, type, space, radius, shadow and motion tokens as CSS variables, JSON, TypeScript and Tailwind. | Unpublished |
+| [`@lunarlabs/canvas-css`](packages/css/README.md)       | `packages/css`    | Framework-free CSS components built on the tokens.                                                     | Unpublished |
+| [`@lunarlabs/canvas-icons`](packages/icons/README.md)   | `packages/icons`  | Original SVG icons with React and web component bindings.                                              | Unpublished |
+| [`@lunarlabs/canvas-ui`](packages/ui/README.md)         | `packages/ui`     | Accessible React components built on `@ui-sdk`.                                                        | Unpublished |
+| [`@lunarlabs/canvas-themes`](packages/themes/README.md) | `packages/themes` | Contrast-checked themes and a builder for custom ones.                                                 | Unpublished |
+
+None of the packages is on npm yet. All are at version `0.0.0`.
+
+## Local development
+
+Canvas uses Bun. The version is pinned in `package.json` under `packageManager`: Bun 1.4.4.
+
+```sh
+bun install --frozen-lockfile --ignore-scripts
+bun run build
+bun run test
+bun run lint
+```
+
+`bun run build` builds every package and the website in `apps/website`. `bun run lint` runs Biome across the repository.
+
+## Repository layout
+
+The directory layout and the rules for each area are in the layout table of [AGENTS.md](AGENTS.md#layout).
+
+## Contributing and security
+
+- [Contributing guide](CONTRIBUTING.md): setup, branches, commit format and pull requests.
+- [Security policy](SECURITY.md): how to report a vulnerability.
+
+## License
+
+Canvas is licensed under the [LunarLabs Open Source License](LICENSE).
