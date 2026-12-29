@@ -14,7 +14,9 @@ export function Mention() {
 		<Inline gap={1}>
 			<Text size="sm">Last deployed by</Text>
 			<HoverCard>
-				<HoverCardTrigger render={<Link href="#mira" />}>
+				<HoverCardTrigger
+					render={<Link className="cv-text--sm" href="#mira" />}
+				>
 					Mira Okafor
 				</HoverCardTrigger>
 				<HoverCardContent align="start">
