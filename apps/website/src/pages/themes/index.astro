@@ -1,0 +1,18 @@
+---
+import Editor from "../../components/themes/Editor";
+import Site from "../../layouts/Site.astro";
+import { themeEditor } from "../../lib/catalog";
+import "../../styles/themes.css";
+---
+<Site title={themeEditor.title} description={themeEditor.description}>
+	<header class="intro">
+		<h1>{themeEditor.title}</h1>
+		<a class="cv-link" href="/docs/themes/">Theme guide</a>
+	</header>
+	<Editor client:load />
+</Site>
+<style>
+	.intro {display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px 24px; padding-block:40px 24px;}
+	.intro h1 {font-size:var(--cv-text-4xl); line-height:48px;}
+	@media(max-width:600px) {.intro {padding-block:24px 16px;}}
+</style>

@@ -66,6 +66,13 @@ export const guides = [
 	},
 ] as const;
 
+export const themeEditor = {
+	title: "Theme editor",
+	href: "/themes/",
+	description:
+		"Set the accent, neutrals, radius, density and fonts, check contrast and export the theme.",
+};
+
 export const contributing = [
 	{
 		title: "Architecture",
@@ -121,7 +128,7 @@ export const contributing = [
 
 export const navigation = [
 	...sections.slice(0, 3),
-	guides[2],
+	{ ...themeEditor, title: "Themes" },
 	...sections.slice(3),
 	{ title: "Docs", href: "/docs/" },
 ];
@@ -140,6 +147,7 @@ export const searchIndex = [
 		href,
 	})),
 	...pages,
+	themeEditor,
 	...sections.filter((section) => section.slug !== "motion"),
 ];
 export const install =
