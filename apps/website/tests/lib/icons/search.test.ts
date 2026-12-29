@@ -7,6 +7,8 @@ test("search ranks names and combines aliases, tags and categories", () => {
 	expect(search("cloud", "")[0]).toBe("cloud");
 	expect(search("ArRoW_left", "")[0]).toBe("arrow-left");
 	expect(search("srch", "")).toContain("search");
+	expect(search("serach", "")).toContain("search");
+	expect(search("hearrt", "")).toContain("heart");
 	expect(search("PULSE real", "charts")).toContain("activity");
 	expect(search("PULSE real", "actions")).not.toContain("activity");
 });

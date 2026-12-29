@@ -17,6 +17,21 @@ function match(field: string, word: string) {
 	if (field.startsWith(word)) return 2;
 	if (field.includes(word)) return 4;
 	if (word.length < 3) return Infinity;
+	if (word.length >= 4 && Math.abs(field.length - word.length) <= 1) {
+		let i = 0;
+		while (field[i] === word[i]) i++;
+		if (field.length < word.length && field.slice(i) === word.slice(i + 1))
+			return 6;
+		if (field.length === word.length) {
+			if (field.slice(i + 1) === word.slice(i + 1)) return 6;
+			if (
+				field[i] === word[i + 1] &&
+				field[i + 1] === word[i] &&
+				field.slice(i + 2) === word.slice(i + 2)
+			)
+				return 6;
+		}
+	}
 	let position = 0;
 	for (const letter of word) {
 		const next = field.indexOf(letter, position);
@@ -27,7 +42,7 @@ function match(field: string, word: string) {
 }
 
 export function search(query: string, category: string) {
-	const words = query.trim().toLowerCase().split(/\s+/).map(normalize);
+	const words = query.trim().split(/\s+/).map(normalize);
 	const candidates = category
 		? index.filter((entry) => entry.category === category)
 		: index;
