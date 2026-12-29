@@ -72,6 +72,14 @@ export const cssMetadata: Record<string, Metadata> = {
 			"Use ins, del and mark for changed and marked lines, and put the sign in data-gutter.",
 		],
 	},
+	color: {
+		title: "Color picker styles",
+		description:
+			"A saturation and brightness area, hue and opacity tracks, and swatches.",
+		accessibility: [
+			"Styles only. Dragging and arrow keys need script or the ColorPicker component.",
+		],
+	},
 	"command-palette": {
 		title: "Command palette styles",
 		description: "A search row above a scrolling list of commands.",
@@ -85,14 +93,6 @@ export const cssMetadata: Record<string, Metadata> = {
 			"Grid rows with pinned cells, column resizers, filters and cell editors.",
 		accessibility: [
 			"Styles only. Grid roles, cell focus and editing need script or the Data Grid component.",
-		],
-	},
-	color: {
-		title: "Color picker styles",
-		description:
-			"A saturation and brightness area, hue and opacity tracks, and swatches.",
-		accessibility: [
-			"Styles only. Dragging and arrow keys need script or the ColorPicker component.",
 		],
 	},
 	dialog: {
@@ -217,6 +217,13 @@ export const cssMetadata: Record<string, Metadata> = {
 			"Styles a button with aria-expanded. The list needs script or the Select component.",
 		],
 	},
+	shell: {
+		title: "Input shell styles",
+		description: "One input border around tags, several inputs or a button.",
+		accessibility: [
+			"The border shows focus, invalid and disabled states of the input inside. Name each input on its own.",
+		],
+	},
 	sidebar: {
 		title: "Sidebar styles",
 		description:
@@ -224,13 +231,6 @@ export const cssMetadata: Record<string, Metadata> = {
 		accessibility: [
 			"Styles only. Collapsing, sections and the drawer on small screens need script or the Sidebar component.",
 			'Set aria-current="page" on the link to the current page.',
-		],
-	},
-	shell: {
-		title: "Input shell styles",
-		description: "One input border around tags, several inputs or a button.",
-		accessibility: [
-			"The border shows focus, invalid and disabled states of the input inside. Name each input on its own.",
 		],
 	},
 	skeleton: {

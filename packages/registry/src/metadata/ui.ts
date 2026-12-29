@@ -71,6 +71,26 @@ export const uiMetadata: Record<string, Metadata> = {
 			"Line numbers are not selected, copied or read out.",
 		],
 	},
+	"color-picker": {
+		title: "Color Picker",
+		description:
+			"Picks a colour from an area, sliders, swatches, the screen or a typed code.",
+		accessibility: [
+			"The area is one tab stop with two sliders. Left and Right set saturation, Up and Down set brightness.",
+			"Hue and opacity are sliders, swatches are radio buttons, and each has a name.",
+			"A code that cannot be read stays in the field, sets aria-invalid and shows its message in FieldError.",
+		],
+	},
+	combobox: {
+		title: "Combobox",
+		description:
+			"A text field that filters a list, fixed or loaded while typing, and can accept values outside it.",
+		accessibility: [
+			"Follows the ARIA combobox pattern with a listbox popup. Focus stays in the field while arrows move through the options.",
+			"Alt and Down opens the list, Alt and Up or Escape closes it, Enter picks the highlighted option.",
+			"Loading, empty and failed states are announced. loadingText, emptyText and errorText translate them.",
+		],
+	},
 	"command-palette": {
 		title: "Command Palette",
 		description:
@@ -101,26 +121,6 @@ export const uiMetadata: Record<string, Metadata> = {
 			"On a column header, Alt with an arrow key resizes and Shift with an arrow key moves the column. Both are announced.",
 			"Shift+Space selects the current row and Control+A every row. Give controls inside cells tabIndex -1, then Enter reaches the first one.",
 			"Only rows near the view are in the page, so the browser's find cannot see the rest. Offer filters for long lists.",
-		],
-	},
-	"color-picker": {
-		title: "Color Picker",
-		description:
-			"Picks a colour from an area, sliders, swatches, the screen or a typed code.",
-		accessibility: [
-			"The area is one tab stop with two sliders. Left and Right set saturation, Up and Down set brightness.",
-			"Hue and opacity are sliders, swatches are radio buttons, and each has a name.",
-			"A code that cannot be read stays in the field, sets aria-invalid and shows its message in FieldError.",
-		],
-	},
-	combobox: {
-		title: "Combobox",
-		description:
-			"A text field that filters a list, fixed or loaded while typing, and can accept values outside it.",
-		accessibility: [
-			"Follows the ARIA combobox pattern with a listbox popup. Focus stays in the field while arrows move through the options.",
-			"Alt and Down opens the list, Alt and Up or Escape closes it, Enter picks the highlighted option.",
-			"Loading, empty and failed states are announced. loadingText, emptyText and errorText translate them.",
 		],
 	},
 	"date-picker": {
@@ -186,15 +186,6 @@ export const uiMetadata: Record<string, Metadata> = {
 			"An invalid field sets aria-invalid on its control.",
 		],
 	},
-	"hover-card": {
-		title: "Hover Card",
-		description: "A preview of what a link leads to, shown on hover or focus.",
-		accessibility: [
-			"Opens on hover and on keyboard focus, and describes its link while open. It never opens on touch, so keep essential content on the page.",
-			"It stays open while the pointer moves towards it or rests on it, and while focus is inside it.",
-			"Escape closes it without moving the pointer or focus.",
-		],
-	},
 	"file-upload": {
 		title: "File Upload",
 		description:
@@ -203,6 +194,15 @@ export const uiMetadata: Record<string, Metadata> = {
 			"A native file input, so Enter or Space opens the dialog and the form submits the files.",
 			"Refused files are named in an alert with the reason. Added, removed and finished files are announced.",
 			"Each remove button is named after its file. Focus moves to the next one after a removal.",
+		],
+	},
+	"hover-card": {
+		title: "Hover Card",
+		description: "A preview of what a link leads to, shown on hover or focus.",
+		accessibility: [
+			"Opens on hover and on keyboard focus, and describes its link while open. It never opens on touch, so keep essential content on the page.",
+			"It stays open while the pointer moves towards it or rests on it, and while focus is inside it.",
+			"Escape closes it without moving the pointer or focus.",
 		],
 	},
 	"icon-button": {
