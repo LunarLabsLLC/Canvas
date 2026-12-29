@@ -57,8 +57,6 @@ export type TreeViewProps = Omit<PartProps<"ul">, "children" | "role"> & {
 	labels?: Partial<typeof words>;
 };
 
-const none: TreeIds = new Set();
-
 const without = (ids: TreeIds, id: string): TreeIds => {
 	const next = new Set(ids);
 	next.delete(id);
@@ -68,11 +66,11 @@ const without = (ids: TreeIds, id: string): TreeIds => {
 export function TreeView({
 	items,
 	expanded: controlledExpanded,
-	defaultExpanded = none,
+	defaultExpanded = new Set(),
 	onExpandedChange,
 	selectionMode = "single",
 	selection: controlledSelection,
-	defaultSelection = none,
+	defaultSelection = new Set(),
 	onSelectionChange,
 	onAction,
 	loadChildren,

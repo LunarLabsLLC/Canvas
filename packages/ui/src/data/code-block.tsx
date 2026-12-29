@@ -60,7 +60,7 @@ export function CodeBlock({
 	highlightLines,
 	tokens,
 	file: controlledFile,
-	defaultFile = files?.[0]?.filename ?? "",
+	defaultFile = "",
 	onFileChange,
 	highlight,
 	lineNumbers = false,

@@ -38,12 +38,6 @@ export type TimelineProps = Omit<PartProps<"ol">, "children"> & {
 };
 
 const listed = { role: "list" };
-const fullDay: TimelineFormat = {
-	weekday: "long",
-	day: "numeric",
-	month: "long",
-	year: "numeric",
-};
 
 const usePageTimeZone = () =>
 	useSyncExternalStore(
@@ -56,10 +50,8 @@ export function Timeline({
 	items,
 	groupByDay = true,
 	headingLevel = 3,
-	dayFormat = fullDay,
-	timeFormat = groupByDay
-		? { timeStyle: "short" }
-		: { dateStyle: "medium", timeStyle: "short" },
+	dayFormat = { dateStyle: "full" },
+	timeFormat,
 	locale,
 	timeZone,
 	labels,
@@ -76,7 +68,12 @@ export function Timeline({
 					timeZone: timeZone ?? pageTimeZone,
 					...format,
 				}).format;
-	const timeOf = formatter(timeFormat);
+	const timeOf = formatter(
+		timeFormat ?? {
+			dateStyle: groupByDay ? undefined : "medium",
+			timeStyle: "short",
+		},
+	);
 	const names = { ...words, ...labels };
 
 	const row = (item: TimelineItem) => {

@@ -14,7 +14,6 @@ import {
 import { TableFrame } from "../internal/table/frame.js";
 import {
 	allSelected,
-	nothing,
 	type Selection,
 	withSelected,
 } from "../internal/table/selection.js";
@@ -78,7 +77,7 @@ export function Table<Row>({
 	onSortChange,
 	selectable = false,
 	selection: controlledSelection,
-	defaultSelection = nothing,
+	defaultSelection = new Set(),
 	onSelectionChange,
 	loading = false,
 	empty = "No rows",

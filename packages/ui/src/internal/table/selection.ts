@@ -1,7 +1,5 @@
 export type Selection = ReadonlySet<string>;
 
-export const nothing: Selection = new Set();
-
 export function allSelected(
 	ids: readonly string[],
 	selection: Selection,

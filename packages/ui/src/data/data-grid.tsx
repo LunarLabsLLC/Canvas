@@ -45,7 +45,6 @@ import { nextSort, type Sort } from "../internal/table/columns.js";
 import { TableFrame } from "../internal/table/frame.js";
 import {
 	allSelected,
-	nothing,
 	type Selection,
 	withSelected,
 } from "../internal/table/selection.js";
@@ -120,8 +119,6 @@ interface Active {
 const nudge = 16;
 const edge = 24;
 const boxes = "";
-const unordered: readonly string[] = [];
-const unset = {};
 const placeholders = [0, 1, 2, 3, 4];
 
 export function DataGrid<Row>({
@@ -133,17 +130,17 @@ export function DataGrid<Row>({
 	defaultSort = null,
 	onSortChange,
 	filters: controlledFilters,
-	defaultFilters = unset,
+	defaultFilters = {},
 	onFiltersChange,
 	selectable = false,
 	selection: controlledSelection,
-	defaultSelection = nothing,
+	defaultSelection = new Set(),
 	onSelectionChange,
 	columnOrder,
-	defaultColumnOrder = unordered,
+	defaultColumnOrder = [],
 	onColumnOrderChange,
 	columnWidths,
-	defaultColumnWidths = unset,
+	defaultColumnWidths = {},
 	onColumnWidthsChange,
 	onCellEdit,
 	loading = false,
