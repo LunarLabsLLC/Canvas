@@ -1,6 +1,7 @@
 import { Badge, Stack, Table, type TableColumn } from "../src/index.js";
 import { Requests } from "./requests.js";
 import { Section } from "./section.js";
+import { Trees } from "./trees.js";
 
 interface Deployment {
 	id: string;
@@ -118,6 +119,9 @@ export const DataSection = () => (
 		</Section>
 		<Section name="Data grid">
 			<Requests />
+		</Section>
+		<Section name="Tree view">
+			<Trees />
 		</Section>
 	</>
 );

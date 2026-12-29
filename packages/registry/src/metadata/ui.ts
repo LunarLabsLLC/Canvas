@@ -344,4 +344,15 @@ export const uiMetadata: Record<string, Metadata> = {
 			"Opens on keyboard focus, describes its control with aria-describedby and closes on Escape.",
 		],
 	},
+	"tree-view": {
+		title: "Tree View",
+		description:
+			"Nested items that open in place, with single, multiple or checkbox selection and children that load on demand.",
+		accessibility: [
+			"Follows the ARIA tree pattern with one tab stop. Up and Down move, Right opens or enters, Left closes or returns to the parent.",
+			"Home, End and typed letters jump, and * opens every branch beside the current one.",
+			"With multiple selection, Space toggles, Shift extends and Control+A selects all. A checkbox branch is mixed while its children differ.",
+			"A branch is busy while its children load. Loading and failure are announced.",
+		],
+	},
 };

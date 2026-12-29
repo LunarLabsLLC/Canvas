@@ -81,6 +81,7 @@ import {
 	Textarea,
 	Toaster,
 	Tooltip,
+	TreeView,
 } from "../../src/index";
 
 export const Everything = () => (
@@ -207,6 +208,13 @@ export const Everything = () => (
 				getRowId={({ name }) => name}
 				defaultSelection={new Set(["fra-2"])}
 				selectable
+			/>
+			<TreeView
+				aria-label="Files"
+				items={[
+					{ id: "src", label: "src", children: [{ id: "a", label: "a" }] },
+				]}
+				defaultExpanded={new Set(["src"])}
 			/>
 			<Table
 				caption="Regions"

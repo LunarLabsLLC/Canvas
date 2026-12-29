@@ -138,5 +138,12 @@ exports[`ships every component, variant and size 1`] = `
   "cv-toast-title",
   "cv-toasts",
   "cv-tooltip",
+  "cv-tree",
+  "cv-tree-detail",
+  "cv-tree-error",
+  "cv-tree-icon",
+  "cv-tree-item",
+  "cv-tree-label",
+  "cv-tree-toggle",
 ]
 `;

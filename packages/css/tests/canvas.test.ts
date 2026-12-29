@@ -43,6 +43,7 @@ const setWhileRunning = [
 	"--grid-columns",
 	"--grid-width",
 	"--keyboard-inset",
+	"--level",
 	"--pinned-end",
 	"--pinned-start",
 	"--progress",

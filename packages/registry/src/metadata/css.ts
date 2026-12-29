@@ -262,4 +262,12 @@ export const cssMetadata: Record<string, Metadata> = {
 			"Styles only. Link it to its control with aria-describedby and show it on focus.",
 		],
 	},
+	tree: {
+		title: "Tree styles",
+		description:
+			"Indented rows with guides, chevrons, icons, details and load errors.",
+		accessibility: [
+			"Styles only. Tree roles, arrow keys and typeahead need script or the Tree View component.",
+		],
+	},
 };

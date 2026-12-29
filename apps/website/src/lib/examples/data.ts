@@ -84,4 +84,36 @@ export const data: Entry[] = [
 		access:
 			"A grid role promises arrow keys between cells and a single tab stop. Use a table when people only read the data.",
 	},
+	{
+		title: "Tree",
+		classes: [
+			"cv-tree",
+			"cv-tree-item",
+			"cv-tree-toggle",
+			"cv-tree-icon",
+			"cv-tree-label",
+			"cv-tree-detail",
+			"cv-tree-error",
+		],
+		description: "Show nested items such as files or folders.",
+		code: `<ul class="cv-tree" role="tree" aria-label="Files">
+  <li class="cv-tree-item" role="treeitem" aria-level="1" aria-expanded="true" aria-selected="false" tabindex="0" style="--level: 1">
+    <span class="cv-tree-toggle" aria-hidden="true"><span class="cv-glyph cv-glyph--forward"></span></span>
+    <span class="cv-tree-label">src</span>
+    <span class="cv-tree-detail">2 files</span>
+  </li>
+  <li class="cv-tree-item" role="treeitem" aria-level="2" aria-selected="true" tabindex="-1" style="--level: 2">
+    <span class="cv-tree-toggle" aria-hidden="true"></span>
+    <span class="cv-tree-label">index.ts</span>
+  </li>
+  <li class="cv-tree-item" role="treeitem" aria-level="2" aria-selected="false" tabindex="-1" style="--level: 2">
+    <span class="cv-tree-toggle" aria-hidden="true"></span>
+    <span class="cv-tree-label">server.ts</span>
+  </li>
+</ul>`,
+		usage:
+			"The list is flat. Set --level on each row for its indent and guides, and aria-level to the same number. Put an icon in cv-tree-icon and a failed load in cv-tree-error.",
+		access:
+			"Keep one row in the tab order and move with the arrow keys. Right opens a branch and Left closes it.",
+	},
 ];
