@@ -1,5 +1,12 @@
 .cv-calendar {
-	--cell: calc(var(--cv-density-control-md) + var(--cv-space-1));
+	--cell-fit: calc(
+		(100vi - var(--cv-space-8) - var(--cv-density-inset) * 2 - 2px) /
+		7
+	);
+	--cell: min(
+		calc(var(--cv-density-control-md) + var(--cv-space-1)),
+		var(--cell-fit)
+	);
 
 	inline-size: fit-content;
 	min-inline-size: calc(var(--cell) * 7);
@@ -13,6 +20,10 @@
 	font-family: var(--cv-font-body);
 	font-size: var(--cv-text-sm);
 	line-height: var(--cv-text-sm-line-height);
+}
+
+[popover]:has(> .cv-calendar) {
+	max-inline-size: calc(100vi - var(--cv-space-8));
 }
 
 .cv-calendar-header {
