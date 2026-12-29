@@ -1,0 +1,10 @@
+.cv-divider {
+	align-self: stretch;
+	border: 0 solid var(--cv-color-border);
+	border-block-start-width: 1px;
+}
+
+.cv-divider--vertical {
+	border-block-start-width: 0;
+	border-inline-start-width: 1px;
+}

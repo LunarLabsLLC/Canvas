@@ -1,0 +1,12 @@
+.cv-card {
+	padding: var(--cv-density-inset);
+	border: 1px solid var(--cv-color-border);
+	border-radius: var(--cv-radius-lg);
+	background-color: var(--cv-color-surface);
+	color: var(--cv-color-text-primary);
+}
+
+.cv-card--elevated {
+	background-color: var(--cv-color-surface-elevated);
+	box-shadow: var(--cv-shadow-md);
+}

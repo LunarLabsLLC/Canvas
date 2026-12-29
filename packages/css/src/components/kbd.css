@@ -1,0 +1,17 @@
+.cv-kbd {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-inline-size: var(--cv-space-6);
+	min-block-size: var(--cv-space-6);
+	padding-inline: var(--cv-space-1);
+	border: 1px solid var(--cv-color-border);
+	border-block-end-width: 2px;
+	border-radius: var(--cv-radius-sm);
+	background-color: var(--cv-color-surface);
+	color: var(--cv-color-text-secondary);
+	font-family: var(--cv-font-body);
+	font-size: var(--cv-text-xs);
+	font-weight: var(--cv-font-weight-medium);
+	line-height: 1;
+}

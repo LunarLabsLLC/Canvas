@@ -1,0 +1,44 @@
+.cv-badge {
+	--badge-ground: var(--cv-color-action-secondary);
+	--badge-label: var(--cv-color-text-primary);
+
+	display: inline-flex;
+	align-items: center;
+	gap: var(--cv-space-1);
+	padding-block: 2px;
+	padding-inline: var(--cv-space-2);
+	border: 1px solid transparent;
+	border-radius: var(--cv-radius-sm);
+	background-color: var(--badge-ground);
+	color: var(--badge-label);
+	font-size: var(--cv-text-xs);
+	font-weight: var(--cv-font-weight-semibold);
+	line-height: var(--cv-text-xs-line-height);
+	letter-spacing: var(--cv-text-xs-letter-spacing);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.cv-badge--success {
+	--badge-ground: var(--cv-color-success-bg);
+	--badge-label: var(--cv-color-success-fg);
+	border-color: var(--cv-color-success-border);
+}
+
+.cv-badge--warning {
+	--badge-ground: var(--cv-color-warning-bg);
+	--badge-label: var(--cv-color-warning-fg);
+	border-color: var(--cv-color-warning-border);
+}
+
+.cv-badge--error {
+	--badge-ground: var(--cv-color-error-bg);
+	--badge-label: var(--cv-color-error-fg);
+	border-color: var(--cv-color-error-border);
+}
+
+.cv-badge--info {
+	--badge-ground: var(--cv-color-info-bg);
+	--badge-label: var(--cv-color-info-fg);
+	border-color: var(--cv-color-info-border);
+}

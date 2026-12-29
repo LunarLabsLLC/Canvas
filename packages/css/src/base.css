@@ -1,0 +1,77 @@
+body,
+[data-theme] {
+	background-color: var(--cv-color-background);
+	color: var(--cv-color-text-primary);
+}
+
+body {
+	font-family: var(--cv-text-base-font-family);
+	font-size: var(--cv-text-base);
+	font-weight: var(--cv-text-base-font-weight);
+	line-height: var(--cv-text-base-line-height);
+	letter-spacing: var(--cv-text-base-letter-spacing);
+	-webkit-font-smoothing: antialiased;
+}
+
+:is(h1, h2, h3, h4, h5, h6) {
+	font-family: var(--cv-font-heading);
+	text-wrap: balance;
+}
+
+h1 {
+	font-size: var(--cv-text-4xl);
+	font-weight: var(--cv-text-4xl-font-weight);
+	line-height: var(--cv-text-4xl-line-height);
+	letter-spacing: var(--cv-text-4xl-letter-spacing);
+}
+
+h2 {
+	font-size: var(--cv-text-3xl);
+	font-weight: var(--cv-text-3xl-font-weight);
+	line-height: var(--cv-text-3xl-line-height);
+	letter-spacing: var(--cv-text-3xl-letter-spacing);
+}
+
+h3 {
+	font-size: var(--cv-text-2xl);
+	font-weight: var(--cv-text-2xl-font-weight);
+	line-height: var(--cv-text-2xl-line-height);
+	letter-spacing: var(--cv-text-2xl-letter-spacing);
+}
+
+h4 {
+	font-size: var(--cv-text-xl);
+	font-weight: var(--cv-text-xl-font-weight);
+	line-height: var(--cv-text-xl-line-height);
+	letter-spacing: var(--cv-text-xl-letter-spacing);
+}
+
+:is(h5, h6) {
+	font-size: var(--cv-text-base);
+	font-weight: var(--cv-font-weight-bold);
+	line-height: var(--cv-text-base-line-height);
+}
+
+p {
+	text-wrap: pretty;
+}
+
+small {
+	font-size: var(--cv-text-sm);
+	line-height: var(--cv-text-sm-line-height);
+}
+
+:is(code, kbd, samp, pre) {
+	font-family: var(--cv-font-mono);
+	font-size: 0.875em;
+}
+
+::selection {
+	background-color: var(--cv-color-selected);
+	color: var(--cv-color-text-primary);
+}
+
+:focus-visible {
+	outline: 2px solid var(--cv-color-focus-ring);
+	outline-offset: 2px;
+}

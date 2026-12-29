@@ -1,0 +1,25 @@
+.cv-skeleton {
+	display: block;
+	min-block-size: 1em;
+	border-radius: var(--cv-radius-sm);
+	background-color: var(--cv-color-action-secondary-hover);
+	animation: cv-pulse 2s ease-in-out infinite;
+}
+
+@keyframes cv-pulse {
+	50% {
+		opacity: 0.5;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cv-skeleton {
+		animation: none;
+	}
+}
+
+@media (forced-colors: active) {
+	.cv-skeleton {
+		border: 1px solid GrayText;
+	}
+}

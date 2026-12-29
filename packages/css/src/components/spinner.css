@@ -1,0 +1,28 @@
+.cv-spinner {
+	display: inline-block;
+	flex: none;
+	inline-size: 1.25em;
+	block-size: 1.25em;
+	border: 2px solid;
+	border-inline-end-color: transparent;
+	border-radius: 50%;
+	animation: cv-spin 800ms linear infinite;
+}
+
+@keyframes cv-spin {
+	to {
+		rotate: 1turn;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cv-spinner {
+		animation: cv-pulse 2s ease-in-out infinite;
+	}
+}
+
+@media (forced-colors: active) {
+	.cv-spinner {
+		border-inline-end-color: Canvas;
+	}
+}

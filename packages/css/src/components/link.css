@@ -1,0 +1,14 @@
+.cv-link {
+	border-radius: var(--cv-radius-xs);
+	color: var(--cv-color-text-accent);
+	font-weight: var(--cv-font-weight-medium);
+	text-decoration-line: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}
+
+@media (hover: hover) {
+	.cv-link:hover {
+		text-decoration-thickness: 2px;
+	}
+}
