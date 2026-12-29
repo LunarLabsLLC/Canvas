@@ -50,7 +50,11 @@ test("the pointer and keyboard focus hold the timer", async () => {
 	await userEvent.hover(toast);
 	await wait(400);
 	expect(titles()).toEqual(["Saved"]);
-	act(() => screen.getByRole("button", { name: "Dismiss" }).focus());
+	await userEvent.tab();
+	await userEvent.tab();
+	expect(document.activeElement).toBe(
+		screen.getByRole("button", { name: "Dismiss" }),
+	);
 	await userEvent.unhover(toast);
 	await wait(400);
 	expect(titles()).toEqual(["Saved"]);
