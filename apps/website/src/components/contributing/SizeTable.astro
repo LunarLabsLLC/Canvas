@@ -1,0 +1,19 @@
+---
+interface Props {
+	label: string;
+	column: string;
+	rows: { name: string; gzip: number; budget: number }[];
+}
+const { label, column, rows } = Astro.props;
+---
+<table class="sizes" aria-label={label}>
+	<thead><tr><th scope="col">{column}</th><th scope="col">Size</th><th scope="col">Budget</th></tr></thead>
+	<tbody>
+		{rows.map(({ name, gzip, budget }) => (
+			<tr><th scope="row"><code>{name.split("/").map((part, index) => <>{index > 0 && <>/<wbr /></>}{part}</>)}</code></th><td>{(gzip / 1024).toFixed(1)} KiB</td><td>{budget} KiB</td></tr>
+		))}
+	</tbody>
+</table>
+<style>
+	.sizes :is(th, td):not(:first-child) {width:5.75rem; text-align:right; font-variant-numeric:tabular-nums;}
+</style>

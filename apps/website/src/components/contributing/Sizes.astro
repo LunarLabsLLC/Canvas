@@ -1,0 +1,37 @@
+---
+import type { Size } from "../../../../../scripts/size/budget";
+import data from "../../generated/sizes.json";
+import { rules, short } from "../../lib/contributing/architecture";
+import Code from "../examples/Code.astro";
+import Prose from "./Prose.astro";
+import SizeTable from "./SizeTable.astro";
+
+const sizes = data as (Size & { budget: number })[];
+const order = Object.keys(rules).map((name) => sizes.filter((size) => short(size.package) === name));
+const packages = order.filter(([size]) => size).map(([packed, ...entries]) => ({ ...packed, name: packed.package, entries }));
+---
+<Prose>
+	<h2 id="packages">Packages</h2>
+	<p>What npm downloads when you install a package. Sizes are gzip, from the packages this website was built with.</p>
+	<SizeTable label="Packages" column="Package" rows={packages} />
+
+	<h2 id="entries">Entries</h2>
+	<p>What your users load when you import an entry.</p>
+	<ul>
+		<li>A script is bundled with everything it imports except React, then minified. Code that it loads later isn’t counted.</li>
+		<li>Entries share helpers, so two together are smaller than their sum.</li>
+		<li>Stylesheets, data files and commands count as they ship.</li>
+		<li>A path with a star counts its largest file.</li>
+	</ul>
+	{packages.map(({ name, entries }) => (
+		<>
+			<h3>{name}</h3>
+			<SizeTable label={name} column="Entry" rows={entries.map((size) => ({ ...size, name: size.entry }))} />
+		</>
+	))}
+
+	<h2 id="budgets">Budgets</h2>
+	<p>A build stops when an entry is over its budget, when a new entry has none, and when a removed entry still has one. CI builds every pull request. To see every size:</p>
+	<Code code={"bun run --filter './packages/*' build\nbun run size"} />
+	<p>If the growth is worth it, <code>bun run size --update</code> sets every budget to the current size plus 10 percent. Explain the change in the pull request.</p>
+</Prose>

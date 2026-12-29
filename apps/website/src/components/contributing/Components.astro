@@ -98,8 +98,7 @@ apps/website/src/components/react/demos/<category>/<name>.tsx`;
 	</ul>
 
 	<h2 id="size">Size</h2>
-	<p>Report the minified and gzipped size of each entry and of the stylesheet with the command below, and put the change in the pull request. No size limit is set or enforced.</p>
-	<Code code={"bun run --filter './packages/*' build\nbun run --filter @lunarlabs/canvas-ui size"} />
+	<p>Every entry has a budget, and the build stops when one is over it. A new component needs a budget too. <a class="cv-link" href="/docs/contributing/sizes/#budgets">Package sizes</a> lists them and explains how to change one.</p>
 
 	<h2 id="definition-of-done">Definition of done</h2>
 	<ol>

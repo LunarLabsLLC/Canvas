@@ -146,6 +146,13 @@ export const contributing = [
 			"CDN setup",
 		],
 	},
+	{
+		title: "Package sizes",
+		href: "/docs/contributing/sizes/",
+		description:
+			"The gzip size of every package and entry, and the budget that keeps it small.",
+		headings: ["Packages", "Entries", "Budgets"],
+	},
 ];
 
 export const navigation = [
