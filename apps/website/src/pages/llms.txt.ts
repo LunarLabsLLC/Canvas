@@ -1,45 +1,86 @@
 import type { APIRoute } from "astro";
 import origins from "../../../../origins.json";
-import { components, contributing, guides, repository } from "../lib/catalog";
+import blocks from "../generated/blocks.json";
+import {
+	components,
+	contributing,
+	guides,
+	repository,
+	sections,
+	themeEditor,
+} from "../lib/catalog";
 import { examples } from "../lib/examples";
+import { list } from "../lib/markdown/format";
+import { markdownPath } from "../lib/markdown/path";
 import { effects } from "../lib/motion";
 
+interface Manifest {
+	name: string;
+	description?: string;
+}
+
+const manifests = Object.entries(
+	import.meta.glob<Manifest>("../../../../packages/*/package.json", {
+		import: "default",
+		eager: true,
+	}),
+);
+
+const documented = {
+	Documentation: guides,
+	"React components": components,
+	"CSS components": examples,
+	Motion: effects,
+	Blocks: blocks,
+	Contributing: contributing,
+};
+
+const link = (title: string, url: string | URL, description?: string) =>
+	`[${title}](${url})${description ? `: ${description}` : ""}`;
+
 export const GET: APIRoute = ({ site }) => {
-	const packages = ["tokens", "themes", "css", "ui", "icons", "motion"];
-	const sections = {
-		Documentation: guides,
-		Motion: effects,
-		"React components": components,
-		"CSS components": examples,
-		Contributing: contributing,
-	};
+	const packages = manifests.map(([path, { name, description }]) =>
+		link(
+			name,
+			`${repository}/tree/main/packages/${path.split("/").at(-2)}`,
+			description,
+		),
+	);
+	const pages = [
+		link(
+			"Full text",
+			new URL("/llms-full.txt", site),
+			"Every docs page and block in one file.",
+		),
+		...[...sections, themeEditor].map(({ title, href, description }) =>
+			link(title, new URL(href, site), description),
+		),
+	];
 	return new Response(
 		[
 			"# Canvas by LunarLabs",
-			"",
-			"> Local workspace packages. Build and link from source before use.",
-			"",
-			"## Packages",
-			...packages.map(
-				(name) =>
-					`- [@lunarlabs/canvas-${name}](${repository}/tree/main/packages/${name})`,
-			),
-			"",
-			...Object.entries(sections).flatMap(([heading, pages]) => [
+			"> Design tokens, themes, CSS and React components, icons, motion and page blocks. The packages aren’t on npm yet. Build them from the repository first.",
+			...Object.entries(documented).flatMap(([heading, entries]) => [
 				`## ${heading}`,
-				...pages.map(
-					(page) =>
-						`- [${page.title}](${new URL(page.href, site)}): ${page.description}`,
+				list(
+					entries.map(({ title, href, description }) =>
+						link(title, new URL(markdownPath(href), site), description),
+					),
 				),
-				"",
 			]),
-			"## Icons",
-			`- [Icons](${new URL("/icons/", site)})`,
-			"",
 			"## Registry",
-			`- [Item index](${origins.registry}/index.json): Every component, style, icon set, theme and block.`,
-			"",
-		].join("\n"),
+			list([
+				link(
+					"Item index",
+					`${origins.registry}/index.json`,
+					"Every component, style, icon set, theme and block.",
+				),
+			]),
+			"## Packages",
+			list(packages),
+			"## Optional",
+			`${list(pages)}\n`,
+		].join("\n\n"),
 		{ headers: { "Content-Type": "text/plain; charset=utf-8" } },
 	);
 };

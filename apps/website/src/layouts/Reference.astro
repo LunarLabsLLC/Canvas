@@ -7,6 +7,7 @@ import {
 	pages,
 } from "../lib/catalog";
 import { examples } from "../lib/examples";
+import { markdownPath } from "../lib/markdown/path";
 import {effects} from "../lib/motion";
 import Site from "./Site.astro";
 
@@ -27,7 +28,7 @@ const groups = [
 	{ title: "Contributing", items: contributing },
 ];
 ---
-<Site title={title ?? page.title} description={page.description}>
+<Site title={title ?? page.title} description={page.description} markdown={markdownPath(page.href)}>
 	<div class="reference">
 		<nav class="side" aria-label="Documentation">
 			<button type="button" aria-expanded="false" aria-controls="guides"><Icon name="menu" size={16} /> Documentation</button>

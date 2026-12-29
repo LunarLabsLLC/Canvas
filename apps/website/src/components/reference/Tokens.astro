@@ -79,7 +79,7 @@ const groups = [
 	<section>
 		<h2 id={title.toLowerCase()}>{title}</h2>
 		<p>{intro}</p>
-		{title === "Colours" && <div class="ramps">
+		{title === "Colours" && <div class="ramps" data-live>
 			{ramps.map(ramp => <div class="ramp">
 				<strong>{ramp}</strong>
 				{steps.map(step => {

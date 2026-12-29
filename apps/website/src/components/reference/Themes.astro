@@ -50,14 +50,14 @@ const formats = [
 <h2 id="presets">Presets</h2>
 <p>Import the full theme sheet after Canvas CSS to include the OLED and high-contrast presets. Only <code>oled-true-black</code> has a pure black background.</p>
 <Code lang="css" code={'@import "@lunarlabs/canvas-css/canvas.css";\n@import "@lunarlabs/canvas-themes/themes.css";'} />
-<div class="presets">
+<ul class="presets">
 	{Object.keys(themes).map(name => (
-		<div data-theme={name}>
+		<li data-theme={name}>
 			<code>{name}</code>
-			<span class="cv-badge cv-badge--success">Published</span>
-		</div>
+			<span class="cv-badge cv-badge--success" data-live>Published</span>
+		</li>
 	))}
-</div>
+</ul>
 <h2 id="custom-theme">Custom theme</h2>
 <p>Try the options in the <a class="cv-link" href="/themes/">theme editor</a>, or generate a stylesheet from a built-in base. Choose a lowercase name and use an opaque hex or OKLCH accent. A radius scale of 0.5 halves the standard corner radii.</p>
 <Code lang="ts" code={custom} />
@@ -72,11 +72,11 @@ const formats = [
 	{formats.map(([name, description]) => <div><dt><code>{name}</code></dt><dd>{description}</dd></div>)}
 </dl>
 <style>
-	.presets {margin-top:20px; border:1px solid var(--line); border-radius:var(--cv-radius-lg); overflow:hidden;}
-	.presets div {display:flex; align-items:center; justify-content:space-between; padding:20px; gap:8px; flex-wrap:wrap;}
+	.presets {margin-top:20px; padding:0; list-style:none; border:1px solid var(--line); border-radius:var(--cv-radius-lg); overflow:hidden;}
+	.presets li {display:flex; align-items:center; justify-content:space-between; padding:20px; gap:8px; flex-wrap:wrap;}
 	.formats {margin-top:20px;}
 	.formats div {display:grid; grid-template-columns:160px minmax(0,1fr); gap:4px 16px; padding-block:12px; border-bottom:1px solid var(--line);}
 	.formats dd {margin:0;}
 	@media(max-width:600px) {.formats div {grid-template-columns:minmax(0,1fr);}}
-	@media(max-width:420px) {.presets div {padding:16px 12px;}}
+	@media(max-width:420px) {.presets li {padding:16px 12px;}}
 </style>
