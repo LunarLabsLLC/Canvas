@@ -131,7 +131,12 @@ export default function Viewport({
 					</IconButton>
 				</div>
 			</div>
-			<div className="workspace" ref={host}>
+			<section
+				className="workspace"
+				ref={host}
+				aria-label="Preview canvas"
+				tabIndex={width * scale > size.width ? 0 : undefined}
+			>
 				<div
 					className="sheet"
 					style={{ width: width * scale, height: height * scale }}
@@ -151,7 +156,7 @@ export default function Viewport({
 				{status === "error" && (
 					<p role="alert">Preview unavailable. Reload Studio to retry.</p>
 				)}
-			</div>
+			</section>
 			<div className="measurements">
 				<span>
 					{width} × {height} px
