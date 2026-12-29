@@ -5,7 +5,10 @@ import {
 } from "@lunarlabs/canvas-themes";
 import { palette } from "@lunarlabs/canvas-tokens";
 import { recipe, type Tool, tools } from "./catalog";
+import { encode, limit } from "./encode";
 import { defaults, type Field, type Value, type Values } from "./fields";
+
+export { encode, limit };
 
 export const frames = { Desktop: 1280, Tablet: 768, Phone: 390 };
 export type Frame = keyof typeof frames;
@@ -38,7 +41,6 @@ export function select(tool: Tool, name: string, config?: Config): Config {
 	};
 }
 
-export const limit = 8192;
 function record(object: unknown): asserts object is Record<string, unknown> {
 	if (!object || typeof object !== "object" || Array.isArray(object))
 		throw new Error("Invalid configuration");
@@ -96,12 +98,6 @@ export function parse(data: unknown): Config {
 		theme: parseThemeSettings(theme),
 		values: valid,
 	};
-}
-
-export function encode(config: Config) {
-	const encoded = encodeURIComponent(JSON.stringify(config));
-	if (encoded.length > limit) throw new Error("Studio link is too long");
-	return encoded;
 }
 
 export function decode(encoded: string) {
