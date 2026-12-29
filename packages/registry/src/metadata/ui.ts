@@ -238,7 +238,8 @@ export const uiMetadata: Record<string, Metadata> = {
 		description: "Short messages that appear over the page and leave on time.",
 		accessibility: [
 			"Messages are announced politely and errors at once.",
-			"Pointer hover and keyboard focus hold the timer. closeLabel names the close button.",
+			"Pointer hover and focus hold the timer. F6 moves to the newest toast and back.",
+			"closeLabel names the close button.",
 		],
 	},
 	tooltip: {
