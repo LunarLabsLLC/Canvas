@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, type Page, test } from "@playwright/test";
+import { catalog } from "../../../playground/src/config/catalog";
 import { violations } from "../accessibility/axe";
 
 const button = (page: Page, name: string) =>
@@ -42,6 +43,42 @@ test("edits, resizes and restores the saved preview", async ({ page }) => {
 	await page.keyboard.press("Escape");
 	await button(page, "Reset properties").click();
 	await expect(frame(page).getByText("Publish")).toBeVisible();
+});
+
+test("the first preview matches the live component", async ({ page }) => {
+	await open(page);
+	const preview = frame(page).locator("main");
+	const first = await preview.innerHTML();
+	await expect(frame(page).locator(".bounds")).toBeVisible();
+	await page.getByLabel("Label", { exact: true }).fill("Save release");
+	await expect(preview).toHaveText("Save release");
+	await button(page, "Reset properties").click();
+	await expect(preview).toHaveText("Publish");
+	expect(await preview.innerHTML()).toBe(first);
+	await expect(frame(page).locator(".bounds")).toHaveCount(1);
+});
+
+test("every component loads its own preview", async ({ page }) => {
+	const errors: string[] = [];
+	page.on("pageerror", (error) => errors.push(error.message));
+	await open(page);
+	const replies = await page.evaluateHandle(() => {
+		const received: string[] = [];
+		window.addEventListener("message", ({ data }) => received.push(data));
+		return received;
+	});
+	const library = page.getByRole("complementary", { name: "Library" });
+	let expected = 0;
+	for (const { name, title } of catalog.Components) {
+		if (name === "button") continue;
+		await library.getByRole("button", { name: title, exact: true }).click();
+		expected++;
+		await expect
+			.poll(async () => (await replies.jsonValue()).length, { message: name })
+			.toBe(expected);
+	}
+	expect(new Set(await replies.jsonValue())).toEqual(new Set(["studio:ready"]));
+	expect(errors).toEqual([]);
 });
 
 test("commands and exports work from the keyboard", async ({ page }) => {

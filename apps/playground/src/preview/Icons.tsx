@@ -5,7 +5,7 @@ import {
 	icons,
 } from "@lunarlabs/canvas-icons";
 import { svg } from "../../../website/src/lib/icons/drawing";
-import { mount } from "./render";
+import { mount } from "./frame/render";
 
 mount(({ name, values }) => {
 	const source = svg(icons[name as IconName][values.style as IconVariant], {

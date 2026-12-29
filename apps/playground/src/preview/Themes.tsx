@@ -1,5 +1,5 @@
 import { Settings } from "../../../website/src/components/themes/preview/Sample";
-import { mount } from "./render";
+import { mount } from "./frame/render";
 
 mount(() => {
 	return (

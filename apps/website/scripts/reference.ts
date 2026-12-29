@@ -45,20 +45,13 @@ await Bun.write(
 );
 console.log(`${reference.length} component pages`);
 
-for (const [key, directory, names] of [
-	[
-		"motion",
-		"../components/motion/demos",
-		effects.filter((e) => !e.background).map((e) => e.effect),
-	],
-	["component", "./studio", reference.map((item) => item.name)],
-] as const) {
-	const imports = names.map(
-		(name, index) => `import Demo${index} from "${directory}/${name}";`,
-	);
-	const items = names.map((name, index) => `"${name}":Demo${index}`);
-	await Bun.write(
-		new URL(`../src/generated/${key}-demos.ts`, import.meta.url),
-		`${imports.join("\n")}\nexport const ${key}Demos={${items.join(",")}};\n`,
-	);
-}
+const demos = effects.filter((e) => !e.background).map((e) => e.effect);
+const imports = demos.map(
+	(name, index) =>
+		`import Demo${index} from "../components/motion/demos/${name}";`,
+);
+const items = demos.map((name, index) => `"${name}":Demo${index}`);
+await Bun.write(
+	new URL("../src/generated/motion-demos.ts", import.meta.url),
+	`${imports.join("\n")}\nexport const motionDemos={${items.join(",")}};\n`,
+);

@@ -1,7 +1,7 @@
 import "../config/motion";
 import { Scene } from "../../../website/src/components/motion/Demo";
 import { effects } from "../../../website/src/lib/motion";
-import { mount } from "./render";
+import { mount } from "./frame/render";
 
 mount(({ name, values }) => {
 	const effect = effects.find((entry) => entry.effect === name);
