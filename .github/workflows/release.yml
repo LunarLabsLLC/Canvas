@@ -69,7 +69,7 @@ jobs:
             echo '::error::origins.json still has local addresses'
             exit 1
           fi
-          if git grep -nE '(on|to) npm yet|yet published to npm' -- README.md packages apps/website/src; then
+          if git grep -nE '(on|to) npm yet|yet published to npm' -- README.md packages skills apps/website/src; then
             echo '::error::these lines say the packages are not on npm'
             exit 1
           fi

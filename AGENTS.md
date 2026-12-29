@@ -43,6 +43,7 @@ Canvas is the LunarLabs design and component ecosystem: Canvas UI, Icons, Motion
 | `packages/mcp`      | Read-only MCP server for the registry, icons, themes and docs data. Bundles the website's reference data at build time.      |
 | `apps/website`      | Public site and docs (Astro).                                                                                                |
 | `apps/playground`   | Canvas Studio.                                                                                                               |
+| `skills/canvas`     | Agent skill for building with Canvas. `packages/mcp/tests/skill.test.ts` checks every name in it.                            |
 | `brand/`            | Logo, mark, wordmark, palette, brand guidelines.                                                                             |
 
 Runtime: Bun workspaces (needs the npm ecosystem, Vite, Biome, `tsc`). TypeScript is the native 7.x compiler.
