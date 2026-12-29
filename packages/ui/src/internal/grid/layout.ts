@@ -1,11 +1,13 @@
 import type { CSSProperties } from "react";
 import type { Column } from "../table/columns.js";
 
+export type Pinned = "start" | "end";
+
 export interface GridColumn<Row> extends Column<Row> {
 	width?: number;
 	minWidth?: number;
 	maxWidth?: number;
-	pinned?: "start" | "end";
+	pinned?: Pinned;
 	sortable?: boolean;
 	filterable?: boolean;
 	editable?: boolean | ((row: Row) => boolean);
@@ -13,6 +15,7 @@ export interface GridColumn<Row> extends Column<Row> {
 }
 
 export type ColumnWidths = Readonly<Record<string, number>>;
+export type ColumnPins = Readonly<Record<string, Pinned | null>>;
 
 const usual = 160;
 const least = 64;
@@ -29,13 +32,23 @@ export const rowAt = (index: number) => ({
 export function arrange<Row>(
 	columns: readonly GridColumn<Row>[],
 	order: readonly string[],
+	pins: ColumnPins = {},
+	hidden: readonly string[] = [],
 ) {
 	const place = ({ id }: GridColumn<Row>) => {
 		const index = order.indexOf(id);
 		return index < 0 ? order.length : index;
 	};
-	const ordered = [...columns].sort((one, two) => place(one) - place(two));
-	const group = (pinned?: "start" | "end") =>
+	const ordered = columns
+		.filter(({ id }) => !hidden.includes(id))
+		.map((column) => {
+			const pinned = pins[column.id];
+			return pinned === undefined
+				? column
+				: { ...column, pinned: pinned ?? undefined };
+		})
+		.sort((one, two) => place(one) - place(two));
+	const group = (pinned?: Pinned) =>
 		ordered.filter((column) => column.pinned === pinned);
 	return [...group("start"), ...group(), ...group("end")];
 }
@@ -58,7 +71,7 @@ export const clampWidth = <Row>(
 ) => Math.round(Math.max(minWidth, Math.min(width, maxWidth)));
 
 export const pinStyle = (
-	pinned: "start" | "end" | undefined,
+	pinned: Pinned | undefined,
 	index: number,
 ): CSSProperties | undefined => {
 	if (!pinned) return;
@@ -82,7 +95,7 @@ export function measureColumns<Row>(
 			fixed: width !== undefined || column.pinned !== undefined,
 		};
 	});
-	const pin = (pinned: "start" | "end", from: number) =>
+	const pin = (pinned: Pinned, from: number) =>
 		(pinned === "start"
 			? [...arranged.keys()]
 			: [...arranged.keys()].reverse()

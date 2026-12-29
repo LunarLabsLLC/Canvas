@@ -50,6 +50,7 @@ exports[`ships every component, variant and size 1`] = `
   "cv-data-grid-cell",
   "cv-data-grid-head",
   "cv-data-grid-input",
+  "cv-data-grid-menu",
   "cv-data-grid-resizer",
   "cv-data-grid-row",
   "cv-data-grid-scroll",

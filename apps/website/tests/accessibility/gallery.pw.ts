@@ -25,7 +25,13 @@ for (const colorScheme of ["light", "dark"] as const)
 				const trigger = triggers.nth(index);
 				const name = `popup ${index}: ${await trigger.evaluate((element) => element.outerHTML)}`;
 				const combobox = (await trigger.getAttribute("role")) === "combobox";
-				await trigger.press(combobox ? "ArrowDown" : "Enter");
+				const header = trigger.locator(
+					"xpath=ancestor::*[@role='columnheader']/descendant-or-self::*[@aria-keyshortcuts]",
+				);
+				const inHeader = (await header.count()) > 0;
+				const opener = inHeader ? header : trigger;
+				const key = combobox ? "ArrowDown" : "Enter";
+				await opener.press(inHeader ? "Alt+ArrowDown" : key);
 				await expect(trigger, name).toHaveAttribute("aria-expanded", "true");
 				const popup = `#${await trigger.getAttribute("aria-controls")}`;
 				await expect(page.locator(popup), name).toBeVisible();
@@ -34,7 +40,7 @@ for (const colorScheme of ["light", "dark"] as const)
 					.toEqual([]);
 				await page.keyboard.press("Escape");
 				await expect(trigger, name).toHaveAttribute("aria-expanded", "false");
-				await expect(trigger, name).toBeFocused();
+				await expect(opener, name).toBeFocused();
 			}
 		});
 	});

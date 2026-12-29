@@ -9,6 +9,7 @@ import {
 	type DataGridProps,
 } from "../../src/data/data-grid";
 import { expectAccessible } from "../support/axe";
+import { gone } from "../support/gone";
 
 interface Node {
 	name: string;
@@ -373,4 +374,164 @@ test("says when it is empty and when it is loading", async () => {
 		screen.getByRole("progressbar", { name: "Loading rows" }),
 	).toBeTruthy();
 	await expectAccessible();
+});
+
+const openMenu = (header: string) =>
+	userEvent.click(
+		screen.getByRole("button", { name: `${header} column menu` }),
+	);
+const choose = async (role: string, name: string) =>
+	userEvent.click(await screen.findByRole(role, { name }));
+
+test("the column menu sorts, moves and pins, and gives focus back", async () => {
+	const sorts = mock();
+	const orders = mock();
+	const pins = mock();
+	render(
+		<Nodes
+			columnMenu
+			onSortChange={(sort, { reason }) => sorts(sort, reason)}
+			onColumnOrderChange={(order, { reason }) => orders(order, reason)}
+			onColumnPinsChange={(next, { reason }) => pins(next, reason)}
+		/>,
+	);
+	const spoken = () => document.querySelector("[aria-live]")?.textContent;
+	const focused = () => document.activeElement?.textContent;
+	await openMenu("Load");
+	const menu = await screen.findByRole("menu", { name: "Load column menu" });
+	expect(menu.contains(document.activeElement)).toBeTrue();
+	await expectAccessible();
+	await choose("menuitemcheckbox", "Sort descending");
+	await gone("menu");
+	expect(sorts).toHaveBeenLastCalledWith(
+		{ column: "load", direction: "descending" },
+		"item-press",
+	);
+	expect(focused()).toBe("Load");
+	await openMenu("Load");
+	const descending = await screen.findByRole("menuitemcheckbox", {
+		name: "Sort descending",
+	});
+	expect(descending.getAttribute("aria-checked")).toBe("true");
+	await userEvent.click(descending);
+	expect(sorts).toHaveBeenLastCalledWith(null, "item-press");
+	await gone("menu");
+
+	await openMenu("Load");
+	await choose("menuitem", "Move left");
+	await gone("menu");
+	expect(headers()).toEqual(["Node", "Load", "Zone", "Note"]);
+	expect(orders).toHaveBeenLastCalledWith(
+		["name", "load", "zone", "note"],
+		"item-press",
+	);
+	expect(spoken()).toBe("Load, column 2 of 4");
+	expect(focused()).toBe("Load");
+
+	await openMenu("Load");
+	expect(
+		(await screen.findByRole("menuitem", { name: "Move left" })).getAttribute(
+			"aria-disabled",
+		),
+	).toBe("true");
+	await choose("menuitemcheckbox", "Pin right");
+	await gone("menu");
+	expect(headers()).toEqual(["Node", "Zone", "Note", "Load"]);
+	expect(pins).toHaveBeenLastCalledWith({ load: "end" }, "item-press");
+	expect(spoken()).toBe("Load, pinned right");
+	expect(here()).toEqual([0, 3]);
+	await openMenu("Load");
+	await choose("menuitemcheckbox", "Pin right");
+	await gone("menu");
+	expect(pins).toHaveBeenLastCalledWith({ load: null }, "item-press");
+	expect(spoken()).toBe("Load, not pinned");
+});
+
+test("the column menu hides columns, keeps the row header and brings all back", async () => {
+	render(<Nodes columnMenu />);
+	const focused = () => document.activeElement?.textContent;
+	await openMenu("Note");
+	await choose("menuitem", "Hide column");
+	await gone("menu");
+	expect(headers()).toEqual(["Node", "Zone", "Load"]);
+	expect(focused()).toBe("Load");
+	await openMenu("Zone");
+	await choose("menuitem", "Hide column");
+	await gone("menu");
+	expect(headers()).toEqual(["Node", "Load"]);
+	expect(focused()).toBe("Load");
+	await openMenu("Node");
+	const hide = await screen.findByRole("menuitem", { name: "Hide column" });
+	expect(hide.getAttribute("aria-disabled")).toBe("true");
+	await choose("menuitem", "Show all columns");
+	await gone("menu");
+	expect(headers()).toEqual(["Node", "Zone", "Load", "Note"]);
+	await openMenu("Node");
+	await screen.findByRole("menu");
+	expect(
+		screen.queryByRole("menuitem", { name: "Show all columns" }),
+	).toBeNull();
+});
+
+test("the column menu opens from the keyboard inside one tab stop", async () => {
+	render(<Nodes columnMenu />);
+	const items = () =>
+		document.activeElement?.querySelector(".cv-menu-item-text")?.textContent;
+	await userEvent.tab();
+	expect(here()).toEqual([0, 0]);
+	expect(document.activeElement?.getAttribute("aria-keyshortcuts")).toContain(
+		"Alt+ArrowDown",
+	);
+	await press("{Enter}");
+	await screen.findByRole("menu", { name: "Node column menu" });
+	expect(items()).toBe("Pin left");
+	await press("{Escape}");
+	await gone("menu");
+	expect(here()).toEqual([0, 0]);
+	await press("{ArrowRight}{ArrowRight}{Alt>}{ArrowDown}{/Alt}");
+	await screen.findByRole("menu", { name: "Load column menu" });
+	expect(items()).toBe("Sort ascending");
+	await press("{ArrowDown}{ArrowDown}{Escape}");
+	await gone("menu");
+	expect(here()).toEqual([0, 2]);
+	await userEvent.tab();
+	expect(document.activeElement).toBe(document.body);
+});
+
+test("left and right in the column menu follow the page in right to left", async () => {
+	const pins = mock();
+	render(
+		<div style={{ direction: "rtl" }}>
+			<Nodes columnMenu onColumnPinsChange={(next) => pins(next)} />
+		</div>,
+	);
+	await openMenu("Zone");
+	await choose("menuitem", "Move left");
+	await gone("menu");
+	expect(headers()).toEqual(["Node", "Load", "Zone", "Note"]);
+	await openMenu("Zone");
+	await choose("menuitemcheckbox", "Pin right");
+	await gone("menu");
+	expect(pins).toHaveBeenLastCalledWith({ zone: "start" });
+	expect(document.querySelector("[aria-live]")?.textContent).toBe(
+		"Zone, pinned right",
+	);
+});
+
+test("pins and hidden columns can be controlled and refused", async () => {
+	render(
+		<Nodes
+			columnMenu
+			columnPins={{ name: null, note: "start" }}
+			hiddenColumns={["zone"]}
+			onColumnPinsChange={(_, details) => details.cancel()}
+		/>,
+	);
+	expect(headers()).toEqual(["Note", "Node", "Load"]);
+	await openMenu("Load");
+	await choose("menuitemcheckbox", "Pin left");
+	await gone("menu");
+	expect(headers()).toEqual(["Note", "Node", "Load"]);
+	expect(document.querySelector("[aria-live]")?.textContent).toBe("");
+	expect(here()).toEqual([0, 2]);
 });

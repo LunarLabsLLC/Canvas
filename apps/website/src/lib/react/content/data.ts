@@ -61,6 +61,10 @@ export const data: Record<string, Docs> = {
 			["Ctrl+A", "Selects every row."],
 			["Shift+ArrowLeft, Shift+ArrowRight", "On a header, moves the column."],
 			["Alt+ArrowLeft, Alt+ArrowRight", "On a header, resizes the column."],
+			[
+				"Alt+ArrowDown",
+				"On a header, opens the column menu. Enter does too when the column has no sort button.",
+			],
 		],
 		parts: {
 			DataGrid: {
@@ -77,13 +81,25 @@ export const data: Record<string, Docs> = {
 				columnWidths: "Controlled widths in pixels by column id.",
 				defaultColumnWidths: "Starting widths when uncontrolled.",
 				onColumnWidthsChange: "Called before a column changes width.",
+				columnMenu:
+					"Adds a menu to every header to sort, pin, move and hide its column. It is the way to move a column on touch.",
+				columnPins:
+					"Controlled pins by column id, as start, end or null for not pinned. They win over pinned on the column.",
+				defaultColumnPins: "Starting pins when uncontrolled.",
+				onColumnPinsChange: "Called before a column is pinned or unpinned.",
+				hiddenColumns: "Controlled ids of hidden columns.",
+				defaultHiddenColumns: "Starting hidden columns when uncontrolled.",
+				onHiddenColumnsChange:
+					"Called before a column is hidden or all of them are shown.",
 				onCellEdit:
 					"Called with the new text when an edit is saved. Update your rows here, or call details.cancel() to refuse the value and keep the editor open.",
-				labels: "Text for loading, checkboxes, filters and announcements.",
+				labels:
+					"Text for loading, checkboxes, filters, the column menu and announcements.",
 			},
 		},
+		variants: { menu: "Column menu" },
 		usage:
-			"The grid draws only the rows near the view, and you keep the rows. Give it a height with maxBlockSize in style. A column takes the same fields as a table column plus width, minWidth, maxWidth, pinned, filterable and editable. Add getValue when the text to edit differs from row[id].",
+			"The grid draws only the rows near the view, and you keep the rows. Give it a height with maxBlockSize in style. A column takes the same fields as a table column plus width, minWidth, maxWidth, pinned, filterable and editable. Add getValue when the text to edit differs from row[id]. The column named by rowHeader cannot be hidden, because it names the rows. Once a column is hidden, every column menu offers to show all columns.",
 	},
 	"tree-view": {
 		html: "tree",

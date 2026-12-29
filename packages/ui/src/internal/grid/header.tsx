@@ -1,4 +1,4 @@
-import { type PointerEvent, useRef } from "react";
+import { type MouseEvent, type PointerEvent, useRef } from "react";
 import { isRtl } from "../focus/roving.js";
 import type { Sort } from "../table/columns.js";
 import { type GridColumn, pinStyle } from "./layout.js";
@@ -14,6 +14,7 @@ export function HeaderCell<Row>({
 	sort,
 	drop,
 	dragged,
+	menu,
 	onSort,
 	onResize,
 	onDrag,
@@ -25,6 +26,12 @@ export function HeaderCell<Row>({
 	sort?: Sort["direction"];
 	drop?: "before" | "after";
 	dragged: boolean;
+	menu?: {
+		label: string;
+		open: boolean;
+		controls?: string;
+		onToggle(event: MouseEvent<HTMLButtonElement>): void;
+	};
 	onSort(event: Event): void;
 	onResize(width: number, event: Event): void;
 	onDrag(x: number): void;
@@ -65,12 +72,13 @@ export function HeaderCell<Row>({
 
 	const stop = {
 		tabIndex: active ? 0 : -1,
-		"aria-keyshortcuts": shortcuts,
+		"aria-keyshortcuts": menu ? `${shortcuts} Alt+ArrowDown` : shortcuts,
 	};
 	const own = {
 		role: "columnheader",
 		className: "cv-data-grid-cell",
 		style: pinStyle(pinned, index),
+		"aria-label": menu && header,
 		"aria-sort": sort,
 		"data-align": align,
 		"data-pinned": pinned,
@@ -96,6 +104,20 @@ export function HeaderCell<Row>({
 				</button>
 			) : (
 				header
+			)}
+			{menu && (
+				<button
+					type="button"
+					className="cv-button cv-button--ghost cv-button--icon cv-button--sm cv-data-grid-menu"
+					tabIndex={-1}
+					aria-label={menu.label}
+					aria-haspopup="menu"
+					aria-expanded={menu.open}
+					aria-controls={menu.controls}
+					onClick={menu.onToggle}
+				>
+					<span className="cv-glyph cv-glyph--down" aria-hidden="true" />
+				</button>
 			)}
 			<span className="cv-data-grid-resizer" aria-hidden="true" />
 		</div>

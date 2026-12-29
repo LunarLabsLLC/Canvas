@@ -137,6 +137,7 @@ export function Requests() {
 				filters={filters}
 				onFiltersChange={setFilters}
 				selectable
+				columnMenu
 				onCellEdit={({ row, value }, details) => {
 					if (value.length > 40) details.cancel();
 					else

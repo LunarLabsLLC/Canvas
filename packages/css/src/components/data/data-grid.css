@@ -153,6 +153,46 @@
 	inset-inline: 0 auto;
 }
 
+.cv-data-grid-cell:has(> .cv-data-grid-menu) {
+	--menu-room: calc(
+		var(--cv-density-padding-sm) +
+		var(--cv-density-control-sm)
+	);
+
+	padding-inline-end: var(--menu-room);
+}
+
+.cv-data-grid-cell[data-align="end"]:has(> .cv-data-grid-menu) {
+	padding-inline: var(--menu-room) var(--cv-density-padding-sm);
+}
+
+.cv-data-grid-menu {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-end: var(--cv-density-padding-sm);
+	margin-block: auto;
+}
+
+.cv-data-grid-cell > .cv-data-grid-menu {
+	block-size: var(--button-size);
+	color: inherit;
+}
+
+.cv-data-grid-cell[data-align="end"] > .cv-data-grid-menu {
+	inset-inline: var(--cv-density-padding-sm) auto;
+}
+
+.cv-data-grid-cell > .cv-data-grid-menu:focus-visible {
+	outline-offset: -2px;
+}
+
+@media (hover: hover) {
+	.cv-data-grid-cell:not(:hover, :focus-within)
+		> .cv-data-grid-menu:not([aria-expanded="true"]) {
+		opacity: 0;
+	}
+}
+
 .cv-data-grid-cell:has(> .cv-data-grid-input) {
 	padding: 0;
 }

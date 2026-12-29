@@ -233,6 +233,7 @@ export const Everything = () => (
 				getRowId={({ name }) => name}
 				defaultSelection={new Set(["fra-2"])}
 				selectable
+				columnMenu
 			/>
 			<CodeBlock filename="index.ts" code="let a = 1" lineNumbers />
 			<Timeline

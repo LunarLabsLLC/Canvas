@@ -53,6 +53,7 @@ export const data: Entry[] = [
 			"cv-data-grid-cell",
 			"cv-data-grid-resizer",
 			"cv-data-grid-input",
+			"cv-data-grid-menu",
 			"cv-data-grid-status",
 		],
 		description: "Move through dense records cell by cell.",
@@ -80,7 +81,7 @@ export const data: Entry[] = [
   </div>
 </div>`,
 		usage:
-			"Set --grid-columns to the column tracks and --grid-width to their total. Rows sit at their own block offset, so a script can keep only the visible ones in the page. Add cv-data-grid-resizer to a header, cv-data-grid-input to a cell being edited or filtered, and cv-data-grid-status below an empty body.",
+			"Set --grid-columns to the column tracks and --grid-width to their total. Rows sit at their own block offset, so a script can keep only the visible ones in the page. Add cv-data-grid-resizer to a header, cv-data-grid-menu to a small icon button in a header, cv-data-grid-input to a cell being edited or filtered, and cv-data-grid-status below an empty body.",
 		access:
 			"A grid role promises arrow keys between cells and a single tab stop. Use a table when people only read the data.",
 	},
