@@ -1,0 +1,31 @@
+.cb-operations .cb-guide {
+	gap: 32px;
+	padding-block: 28px;
+}
+.cb-guide[data-orientation="vertical"] > .cv-tabs-list {
+	min-width: 200px;
+}
+.cb-guide article {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 16px;
+	max-width: 680px;
+}
+.cb-guide article h2 {
+	font-size: var(--cv-text-2xl);
+}
+.cb-guide article p {
+	font-size: var(--cv-text-base);
+	line-height: 1.6;
+	max-width: 64ch;
+	margin-bottom: 8px;
+}
+@media (max-width: 580px) {
+	.cb-operations .cb-guide {
+		padding-block: 16px;
+		gap: 20px;
+	}
+	.cb-guide .cv-tabs-tab {
+		padding-inline: 8px;
+	}
+}

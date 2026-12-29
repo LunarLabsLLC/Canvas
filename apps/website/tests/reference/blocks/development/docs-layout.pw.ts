@@ -1,0 +1,18 @@
+import { expect, test } from "@playwright/test";
+
+test("read the next documentation topic on desktop and phone", async ({
+	page,
+}) => {
+	await page.goto("/blocks/preview/docs-layout/");
+	await page.getByRole("tab", { name: "List projects" }).press("ArrowDown");
+	await expect(
+		page.getByRole("heading", { name: "Get project" }),
+	).toBeVisible();
+	await page.setViewportSize({ width: 390, height: 844 });
+	await expect(page.getByRole("tablist")).toHaveAttribute(
+		"aria-orientation",
+		"horizontal",
+	);
+	await page.getByRole("tab", { name: "Get project" }).press("ArrowRight");
+	await expect(page.getByRole("tabpanel")).toContainText("POST /v1/projects");
+});

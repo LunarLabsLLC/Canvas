@@ -1,0 +1,9 @@
+{
+	"title": "Documentation layout",
+	"section": "development",
+	"description": "Organize a developer guide into keyboard-navigable topics with copyable code and a related example.",
+	"html": false,
+	"accessibility": [
+		"Move between topics with the arrow keys. The topic list shifts above the article on phones."
+	]
+}
