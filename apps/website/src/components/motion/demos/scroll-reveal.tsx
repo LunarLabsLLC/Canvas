@@ -1,6 +1,9 @@
 import { scrollReveal } from "@lunarlabs/canvas-motion";
 import { useMotion } from "@lunarlabs/canvas-motion/react";
 import { useRef } from "react";
+
+const region = { tabIndex: 0, "aria-label": "Lines to reveal" };
+
 export default function Demo({ value: distance = 16 }) {
 	const ref = useRef<HTMLDivElement>(null);
 	useMotion(ref, (element) => {
@@ -12,7 +15,7 @@ export default function Demo({ value: distance = 16 }) {
 		};
 	});
 	return (
-		<section className="motion-scroll" aria-label="Lines to reveal" ref={ref}>
+		<section className="motion-scroll" ref={ref} {...region}>
 			{["Everything", "you need", "to build", "something", "beautiful."].map(
 				(line) => (
 					<div key={line}>{line}</div>
