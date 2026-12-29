@@ -6,13 +6,13 @@ import {
 	writeFileSync,
 } from "node:fs";
 import { dirname, join } from "node:path";
-import type { Change } from "../files/plan";
+import { type Change, readCurrent } from "../files/plan";
 import { entryCss, entryPath } from "../files/stylesheet";
 import type { Project } from "../project/config";
 import { hash, writeLock } from "../project/lock";
 import { projectPath } from "../project/path";
 import { ask, interactive, patch, print } from "../terminal";
-import { type Plan, showConflicts } from "./plan";
+import { type Plan, planStylesheet, showConflicts } from "./plan";
 import { installPackages } from "./requirements";
 
 type Choice = "keep" | "replace" | "beside";
@@ -51,9 +51,15 @@ async function settle(plan: Plan): Promise<Map<Change, Choice>> {
 
 export async function applyPlan(project: Project, plan: Plan) {
 	const { root, config } = project;
-	const { items, changes, packages, stylesheet, index, lock } = plan;
+	const { items, changes, packages, index, lock } = plan;
 	const choices = await settle(plan);
 	if (packages.length > 0) installPackages(project, packages);
+	for (const { path, current } of changes)
+		if ((readCurrent(root, path) ?? "") !== current)
+			throw new Error(
+				`${path} changed while this command was running. No Canvas files were written. Run it again.`,
+			);
+	const stylesheet = planStylesheet(project);
 
 	const write = (path: string, content: string) => {
 		const file = projectPath(root, path);

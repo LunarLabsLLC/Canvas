@@ -25,6 +25,11 @@ export interface Change {
 	installed: string | undefined;
 }
 
+export function readCurrent(root: string, path: string) {
+	const file = join(root, path);
+	return existsSync(file) ? readFileSync(file, "utf8") : undefined;
+}
+
 function compare(
 	current: string | undefined,
 	incoming: string,
@@ -41,20 +46,21 @@ export function planFiles(
 	lock: Lock,
 	items: RegistryItem[],
 ): Change[] {
-	const read = (path: string) => {
-		const file = join(project.root, path);
-		return existsSync(file) ? readFileSync(file, "utf8") : undefined;
-	};
 	const tracked = new Map(
 		Object.values(lock.items).flatMap(({ files }) => Object.entries(files)),
 	);
-	const written = new Set<string>();
+	const wanted = new Set(items.map(({ name }) => name));
+	const kept = new Set(
+		Object.entries(lock.items).flatMap(([name, { files }]) =>
+			wanted.has(name) ? [] : Object.keys(files),
+		),
+	);
 	const changes = items.flatMap((item) =>
 		item.files.map((file): Change => {
 			const { path, content: incoming } = renderFile(project, file);
-			const current = read(path);
+			const current = readCurrent(project.root, path);
 			const installed = tracked.get(path);
-			written.add(path);
+			kept.add(path);
 			return {
 				item: item.name,
 				path,
@@ -68,8 +74,8 @@ export function planFiles(
 	const leftovers = items.flatMap(({ name }) =>
 		Object.entries(lock.items[name]?.files ?? {}).flatMap(
 			([path, installed]): Change[] => {
-				if (written.has(path) || !inProject(project.root, path)) return [];
-				const current = read(path);
+				if (kept.has(path) || !inProject(project.root, path)) return [];
+				const current = readCurrent(project.root, path);
 				if (current === undefined) return [];
 				const state = hash(current) === installed ? "remove" : "orphan";
 				return [{ item: name, path, state, current, incoming: "", installed }];

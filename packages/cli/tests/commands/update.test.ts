@@ -1,6 +1,9 @@
 import { beforeEach, expect, test } from "bun:test";
 import { existsSync, rmSync } from "node:fs";
 import type { RegistryItem } from "../../../registry/src/item";
+import { applyPlan } from "../../src/install/apply";
+import { planInstall } from "../../src/install/plan";
+import { loadProject } from "../../src/project/config";
 import { hash } from "../../src/project/lock";
 import { vite } from "../support/fixtures";
 import {
@@ -166,6 +169,35 @@ test("a file that moves to another item updates without a conflict", async () =>
 	expect(Object.keys((await lock()).files)).toEqual([
 		"src/components/canvas/panel.jsx",
 	]);
+});
+
+test("a file that moved to an item updated earlier is not removed", async () => {
+	const [, , ...rest] = card(v1);
+	publish(
+		item("card", { "@components/canvas/panel.tsx": v2 }),
+		item("tone", { "@components/canvas/card.tsx": v1 }),
+		...rest,
+	);
+	expect((await canvas(root, "update", "tone")).code).toBe(0);
+	expect((await canvas(root, "update", "card")).code).toBe(0);
+	expect(await read(root, path)).toBe(v1);
+});
+
+test("edits made while the command waits are never replaced", async () => {
+	const loaded = loadProject(root);
+	const sheet = "src/index.css";
+	const plan = await planInstall(loaded, ["card"]);
+	writeFiles(root, { [path]: mine });
+	await expect(applyPlan(loaded, plan)).rejects.toThrow(
+		`${path} changed while this command was running`,
+	);
+	expect(await read(root, path)).toBe(mine);
+
+	writeFiles(root, { [path]: v1, [sheet]: "a {\n}\n" });
+	const linking = await planInstall(loaded, ["card"]);
+	writeFiles(root, { [sheet]: "b {\n}\n" });
+	await applyPlan(loaded, linking);
+	expect(await read(root, sheet)).toEndWith("b {\n}\n");
 });
 
 test("a lockfile cannot remove files outside the project", async () => {

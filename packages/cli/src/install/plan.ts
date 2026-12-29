@@ -24,7 +24,7 @@ export interface Plan {
 	lock: Lock;
 }
 
-function planStylesheet({ root, config }: Project): Plan["stylesheet"] {
+export function planStylesheet({ root, config }: Project): Plan["stylesheet"] {
 	const path = config.stylesheet;
 	if (path === null) return undefined;
 	const file = projectPath(root, path);
