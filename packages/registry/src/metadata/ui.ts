@@ -113,6 +113,15 @@ export const uiMetadata: Record<string, Metadata> = {
 			"An invalid field sets aria-invalid on its control.",
 		],
 	},
+	"hover-card": {
+		title: "Hover Card",
+		description: "A preview of what a link leads to, shown on hover or focus.",
+		accessibility: [
+			"Opens on hover and on keyboard focus, and describes its link while open. It never opens on touch, so keep essential content on the page.",
+			"It stays open while the pointer moves towards it or rests on it, and while focus is inside it.",
+			"Escape closes it without moving the pointer or focus.",
+		],
+	},
 	"icon-button": {
 		title: "Icon Button",
 		description: "A square button that holds a single icon.",

@@ -35,6 +35,9 @@ import {
 	FieldLabel,
 	Grid,
 	Heading,
+	HoverCard,
+	HoverCardContent,
+	HoverCardTrigger,
 	IconButton,
 	Inline,
 	Input,
@@ -162,6 +165,10 @@ export const Everything = () => (
 				</TabsList>
 				<TabsPanel value="overview">Three regions</TabsPanel>
 			</Tabs>
+			<HoverCard>
+				<HoverCardTrigger href="#lagoon">lagoon-web</HoverCardTrigger>
+				<HoverCardContent>Deployed</HoverCardContent>
+			</HoverCard>
 			<NavigationMenu>
 				<NavigationMenuItem>
 					<NavigationMenuTrigger>Platform</NavigationMenuTrigger>

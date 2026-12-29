@@ -76,6 +76,7 @@ import {
 import { Commands } from "./sections/command-palette.js";
 import { Files } from "./sections/context-menu.js";
 import { Drawers } from "./sections/drawer.js";
+import { Mention } from "./sections/hover-card.js";
 import { SiteNavigation } from "./sections/navigation-menu.js";
 
 const portrait = `data:image/svg+xml,${encodeURIComponent(
@@ -528,6 +529,10 @@ function Gallery() {
 
 			<Section name="Drawer">
 				<Drawers />
+			</Section>
+
+			<Section name="Hover card">
+				<Mention />
 			</Section>
 
 			<Section name="Navigation menu">
