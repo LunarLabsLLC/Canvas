@@ -1,0 +1,35 @@
+{
+	"name": "@lunarlabs/canvas",
+	"version": "0.0.0",
+	"description": "Adds Canvas components, styles, icons and themes to a project as source.",
+	"license": "SEE LICENSE IN dist/LICENSE",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/LunarLabsLLC/Canvas.git",
+		"directory": "packages/cli"
+	},
+	"type": "module",
+	"files": [
+		"dist",
+		"schema"
+	],
+	"exports": {
+		"./schema/canvas.json": "./schema/canvas.json",
+		"./package.json": "./package.json"
+	},
+	"engines": {
+		"node": ">=22.13"
+	},
+	"scripts": {
+		"typecheck": "tsc -p tsconfig.json",
+		"test": "bun test"
+	},
+	"devDependencies": {
+		"@lunarlabs/canvas-registry": "workspace:*",
+		"@types/bun": "1.5.0",
+		"@types/node": "22.19.3",
+		"ajv": "8.21.0",
+		"diff": "10.0.1",
+		"sucrase": "3.35.1"
+	}
+}

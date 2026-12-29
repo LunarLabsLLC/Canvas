@@ -1,0 +1,60 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"title": "Canvas project configuration",
+	"type": "object",
+	"additionalProperties": false,
+	"required": [
+		"version",
+		"framework",
+		"typescript",
+		"tailwind",
+		"packageManager",
+		"stylesheet",
+		"directories",
+		"aliases"
+	],
+	"properties": {
+		"$schema": { "type": "string" },
+		"version": { "const": 1 },
+		"registry": {
+			"description": "A local path, file: URL or https: URL. Leave it out to use the registry shipped with the CLI.",
+			"type": "string",
+			"minLength": 1
+		},
+		"framework": { "enum": ["next", "astro", "vite-react", "html"] },
+		"typescript": {
+			"description": "Set to false to install components as JavaScript.",
+			"type": "boolean"
+		},
+		"tailwind": {
+			"description": "Major version of Tailwind CSS, or null without it.",
+			"enum": [3, 4, null]
+		},
+		"packageManager": { "enum": ["bun", "pnpm", "yarn", "npm"] },
+		"stylesheet": {
+			"description": "Global stylesheet that imports the Canvas styles, or null to import them by hand.",
+			"type": ["string", "null"],
+			"minLength": 1
+		},
+		"directories": {
+			"description": "Where files go, relative to this file. Canvas adds its own canvas folder to each.",
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["components", "lib"],
+			"properties": {
+				"components": { "type": "string", "minLength": 1 },
+				"lib": { "type": "string", "minLength": 1 }
+			}
+		},
+		"aliases": {
+			"description": "Import prefixes for the two directories, or null for relative imports.",
+			"type": ["object", "null"],
+			"additionalProperties": false,
+			"required": ["components", "lib"],
+			"properties": {
+				"components": { "type": "string", "minLength": 1 },
+				"lib": { "type": "string", "minLength": 1 }
+			}
+		}
+	}
+}
