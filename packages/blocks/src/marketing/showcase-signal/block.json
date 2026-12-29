@@ -1,0 +1,9 @@
+{
+	"title": "Signal showcase",
+	"description": "A full-width palette specimen with folded swatches and their Canvas token values.",
+	"section": "showcase",
+	"html": true,
+	"accessibility": [
+		"Every swatch includes both its numeric step and a hex value."
+	]
+}
