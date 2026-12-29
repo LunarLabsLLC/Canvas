@@ -69,6 +69,7 @@ import {
 	Slider,
 	Spinner,
 	Stack,
+	Stepper,
 	Switch,
 	Tabs,
 	TabsList,
@@ -194,6 +195,7 @@ export const Everything = () => (
 				</Sidebar>
 			</SidebarProvider>
 			<Pagination pageCount={3} />
+			<Stepper steps={[{ label: "Account" }, { label: "Review" }]} />
 		</Stack>
 		<Toaster />
 	</Container>

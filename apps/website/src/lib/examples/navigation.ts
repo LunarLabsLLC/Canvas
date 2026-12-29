@@ -129,4 +129,43 @@ export const navigation: Entry[] = [
 		access:
 			"Label the navigation, mark the current page with aria-current and give numbered links a fuller name.",
 	},
+	{
+		title: "Stepper",
+		classes: [
+			"cv-stepper",
+			"cv-stepper-description",
+			"cv-stepper-label",
+			"cv-stepper-marker",
+			"cv-stepper-step",
+		],
+		description: "Show progress through ordered steps.",
+		code: `<nav aria-label="Checkout">
+  <ol class="cv-stepper">
+    <li data-state="complete">
+      <a class="cv-stepper-step" href="#preview">
+        <span class="cv-stepper-marker" aria-hidden="true"><span class="cv-glyph cv-glyph--check"></span></span>
+        <span class="cv-stepper-label">Account</span>
+      </a>
+      <div class="cv-stepper-description">Completed</div>
+    </li>
+    <li>
+      <span class="cv-stepper-step" aria-current="step">
+        <span class="cv-stepper-marker" aria-hidden="true">2</span>
+        <span class="cv-stepper-label">Plan</span>
+      </span>
+      <div class="cv-stepper-description">Monthly or yearly</div>
+    </li>
+    <li>
+      <span class="cv-stepper-step">
+        <span class="cv-stepper-marker" aria-hidden="true">3</span>
+        <span class="cv-stepper-label">Payment</span>
+      </span>
+    </li>
+  </ol>
+</nav>`,
+		usage:
+			'Set data-state on the list item to complete or error. Add data-orientation="vertical" to the list to stack the steps. In containers narrower than 40rem only the current label and description show.',
+		access:
+			'Name the nav, set aria-current="step" on the current step, and say in text that a step is completed or has an error. A hidden description is not read, so put that text in the step when it must always be available.',
+	},
 ];

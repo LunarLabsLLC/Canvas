@@ -203,6 +203,15 @@ export const cssMetadata: Record<string, Metadata> = {
 		description: "A turning ring that pulses with reduced motion.",
 		accessibility: ["Announce the task in text and hide the ring."],
 	},
+	stepper: {
+		title: "Stepper styles",
+		description:
+			"Numbered steps joined by a line that fills with progress, across or down.",
+		accessibility: [
+			'Use an ordered list in a labelled nav and set aria-current="step" on the current step.',
+			"Say in text that a step is completed or has an error.",
+		],
+	},
 	switch: {
 		title: "Switch styles",
 		description: "On, off, invalid and disabled switch states.",

@@ -128,6 +128,30 @@ export const navigation: Record<string, Docs> = {
 		usage:
 			"Canvas does not store the collapsed state. Save it in onCollapsedChange, and pass it back as defaultCollapsed or collapsed. Put a SidebarTrigger outside the sidebar too, because the sidebar is a closed drawer below 768 pixels.",
 	},
+	stepper: {
+		html: "stepper",
+		keyboard: [
+			["Tab, Shift+Tab", "Moves through the steps that can open."],
+			["Enter, Space", "Opens the focused step."],
+		],
+		parts: {
+			Stepper: {
+				steps:
+					"The steps in order. Each has a label and can have a description and the flags complete, error and disabled.",
+				step: "Controlled current step, starting at 1. Without onStepChange the steps are plain text.",
+				defaultStep: "Starting step when uncontrolled.",
+				onStepChange: "Called before the current step changes.",
+				linear:
+					"Opens a step only once every step before it is complete. Turn it off to allow any order.",
+				orientation: "Direction of the steps.",
+				completeLabel: "Hidden text that marks a completed step.",
+				errorLabel: "Hidden text that marks a step with an error.",
+			},
+		},
+		variants: { free: "Any order", vertical: "Vertical" },
+		usage:
+			"In a linear stepper the steps before the current one count as complete unless you set complete yourself. Without linear, set complete on each finished step. Set step to one more than the number of steps to show that everything is done.",
+	},
 	tabs: {
 		html: "tabs",
 		pattern: apg("Tabs", "tabs"),

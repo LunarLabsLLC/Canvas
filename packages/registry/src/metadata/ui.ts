@@ -265,6 +265,17 @@ export const uiMetadata: Record<string, Metadata> = {
 			"Uses the status role with the label Loading. Pass aria-label to describe the task.",
 		],
 	},
+	stepper: {
+		title: "Stepper",
+		description:
+			"Shows progress through ordered steps, in order or in any order, across or down.",
+		accessibility: [
+			'A labelled nav with an ordered list. The current step carries aria-current="step".',
+			"Steps that can open are buttons. Steps still out of reach are plain text, and disabled steps are disabled buttons.",
+			"Completed and failed steps say so in hidden text. completeLabel and errorLabel translate it.",
+			"In narrow containers only the current label shows. The others stay readable for assistive technology.",
+		],
+	},
 	switch: {
 		title: "Switch",
 		description: "Turns a setting on or off at once.",
