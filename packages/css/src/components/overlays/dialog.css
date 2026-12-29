@@ -1,0 +1,101 @@
+.cv-dialog {
+	--dialog-size: 28rem;
+
+	position: fixed;
+	inset: 0 0 var(--keyboard-inset, 0px);
+	inline-size: min(var(--dialog-size), 100vi - var(--cv-space-8));
+	block-size: fit-content;
+	max-block-size: calc(100dvb - var(--keyboard-inset, 0px) - var(--cv-space-8));
+	margin: auto;
+	overflow: auto;
+	overscroll-behavior: contain;
+	padding: var(--cv-space-5);
+	border: 1px solid var(--cv-color-border);
+	border-radius: var(--cv-radius-lg);
+	background-color: var(--cv-color-surface-elevated);
+	box-shadow: var(--cv-shadow-xl);
+	color: var(--cv-color-text-primary);
+	transition:
+		opacity var(--cv-duration-fast) var(--cv-ease-standard),
+		scale var(--cv-spring-snappy-duration) var(--cv-spring-snappy),
+		translate var(--cv-spring-snappy-duration) var(--cv-spring-snappy);
+}
+
+.cv-dialog--sm {
+	--dialog-size: 22rem;
+}
+
+.cv-dialog--lg {
+	--dialog-size: 40rem;
+}
+
+.cv-dialog:is([data-starting-style], [data-ending-style]) {
+	opacity: 0;
+	scale: 0.97;
+	translate: 0 var(--cv-space-2);
+}
+
+.cv-dialog[data-ending-style] {
+	transition-duration: var(--cv-duration-fast);
+	transition-timing-function: var(--cv-ease-standard);
+}
+
+.cv-dialog-title {
+	font-size: var(--cv-text-lg);
+	font-weight: var(--cv-font-weight-bold);
+	line-height: var(--cv-text-lg-line-height);
+	letter-spacing: -0.02em;
+}
+
+.cv-dialog-description {
+	margin-block-start: var(--cv-space-1);
+	color: var(--cv-color-text-secondary);
+	font-size: var(--cv-text-sm);
+	line-height: var(--cv-text-sm-line-height);
+}
+
+.cv-dialog-body {
+	margin-block-start: var(--cv-space-4);
+}
+
+.cv-dialog-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: var(--cv-space-2);
+	margin-block-start: var(--cv-space-5);
+}
+
+.cv-dialog::backdrop,
+.cv-backdrop {
+	background-color: color-mix(
+		in srgb,
+		var(--cv-color-neutral-950) 56%,
+		transparent
+	);
+}
+
+.cv-backdrop {
+	position: fixed;
+	inset: 0;
+	inline-size: auto;
+	block-size: auto;
+	padding: 0;
+	border: 0;
+	transition: opacity var(--cv-duration-base) var(--cv-ease-standard);
+}
+
+.cv-backdrop:is([data-starting-style], [data-ending-style]) {
+	opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cv-dialog {
+		transition-property: opacity;
+	}
+
+	.cv-dialog:is([data-starting-style], [data-ending-style]) {
+		scale: none;
+		translate: none;
+	}
+}

@@ -1,0 +1,42 @@
+.cv-pagination {
+	display: flex;
+	gap: var(--cv-space-1);
+	padding: 0;
+	font-variant-numeric: tabular-nums;
+	list-style: none;
+}
+
+.cv-pagination > li {
+	flex: 0 1 var(--cv-density-control-md);
+	min-inline-size: var(--cv-space-6);
+}
+
+.cv-pagination .cv-button {
+	inline-size: 100%;
+	min-inline-size: min-content;
+	padding-inline: 2px;
+	font-weight: var(--cv-font-weight-medium);
+}
+
+.cv-pagination [aria-current="page"] {
+	--button-fill: var(--cv-color-selected);
+	--button-fill-hover: var(--cv-color-selected);
+	--button-fill-active: var(--cv-color-selected);
+	--button-label: var(--cv-color-text-accent);
+
+	font-weight: var(--cv-font-weight-semibold);
+}
+
+.cv-pagination-gap {
+	display: grid;
+	place-items: center;
+	min-block-size: var(--cv-density-control-md);
+	color: var(--cv-color-text-tertiary);
+	user-select: none;
+}
+
+@media (forced-colors: active) {
+	.cv-pagination [aria-current="page"] {
+		border-color: Highlight;
+	}
+}

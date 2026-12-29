@@ -1,0 +1,42 @@
+.cv-tooltip {
+	max-inline-size: 16rem;
+	padding-block: var(--cv-space-1);
+	padding-inline: var(--cv-space-2);
+	border: 1px solid transparent;
+	border-radius: var(--cv-radius-sm);
+	background-color: var(--cv-color-text-primary);
+	box-shadow: var(--cv-shadow-md);
+	color: var(--cv-color-background);
+	font-size: var(--cv-text-xs);
+	font-weight: var(--cv-font-weight-medium);
+	line-height: var(--cv-text-xs-line-height);
+	text-wrap: balance;
+	transform-origin: var(--transform-origin, center);
+	transition:
+		opacity var(--cv-duration-fast) var(--cv-ease-standard),
+		scale var(--cv-spring-snappy-duration) var(--cv-spring-snappy);
+}
+
+.cv-tooltip:is([data-starting-style], [data-ending-style]) {
+	opacity: 0;
+	scale: 0.96;
+}
+
+.cv-tooltip[data-ending-style] {
+	transition-duration: var(--cv-duration-instant);
+	transition-timing-function: var(--cv-ease-standard);
+}
+
+.cv-tooltip[data-instant] {
+	transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cv-tooltip {
+		transition-property: opacity;
+	}
+
+	.cv-tooltip:is([data-starting-style], [data-ending-style]) {
+		scale: none;
+	}
+}
