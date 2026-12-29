@@ -1,0 +1,23 @@
+{
+	"name": "@lunarlabs/canvas-website",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "astro dev",
+		"build": "astro build",
+		"preview": "astro preview",
+		"typecheck": "tsc -p tsconfig.json"
+	},
+	"dependencies": {
+		"@astrojs/sitemap": "3.7.8",
+		"@fontsource/ibm-plex-mono": "6.0.1",
+		"@fontsource/inter": "6.0.1",
+		"@fontsource/manrope": "6.0.0",
+		"@lunarlabs/canvas-css": "workspace:*",
+		"@lunarlabs/canvas-icons": "workspace:*",
+		"@lunarlabs/canvas-themes": "workspace:*",
+		"@lunarlabs/canvas-tokens": "workspace:*",
+		"astro": "7.5.4",
+		"sharp": "0.35.6"
+	}
+}

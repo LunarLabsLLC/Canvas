@@ -1,0 +1,12 @@
+---
+import Icon from "../components/shell/Icon.astro";
+import Site from "../layouts/Site.astro";
+---
+<Site title="Page not found" description="This page couldn’t be found. Return to Canvas or browse the docs." missing>
+	<section class="message">
+		<h1>Page not found</h1>
+		<p>404 · This address doesn’t match a page on Canvas.</p>
+		<a class="cv-button" href="/"><Icon name="arrow-left" /> Back to Canvas</a>
+		<a class="cv-link" href="/docs/">Read the docs</a>
+	</section>
+</Site>

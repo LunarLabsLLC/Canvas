@@ -1,0 +1,64 @@
+---
+import dark from "../../../../../brand/logo/dark.svg?url";
+import light from "../../../../../brand/logo/light.svg?url";
+import { navigation, repository } from "../../lib/catalog";
+import Icon from "./Icon.astro";
+import Search from "./Search.astro";
+
+const path = Astro.url.pathname;
+---
+<header class="mast">
+	<div class="wrap mast-inner">
+		<a class="logo" href="/" aria-label="Canvas home">
+			<img class="day" src={light} width="144" height="30" alt="Canvas" />
+			<img class="night" src={dark} width="144" height="30" alt="Canvas" />
+		</a>
+		<nav id="primary" aria-label="Main">
+			{navigation.map(({href, title}) => (
+				<a href={href} aria-current={path === href ? "page" : undefined}>{title}</a>
+			))}
+			<a href={repository}>GitHub <Icon name="external" size={16} /></a>
+		</nav>
+		<Search />
+		<label class="appearance icon-button">
+			<Icon name="monitor" /><Icon name="sun" /><Icon name="moon" />
+			<select aria-label="Site theme">
+				<option value="system">System</option>
+				<option value="light">Light</option>
+				<option value="dark">Dark</option>
+			</select>
+		</label>
+		<button type="button" class="icon-button menu" aria-controls="primary" aria-expanded="false" aria-label="Navigation">
+			<Icon name="menu" /><Icon name="close" />
+		</button>
+	</div>
+</header>
+<script>
+	const theme = document.querySelector<HTMLSelectElement>(".appearance select")!;
+	const root = document.documentElement;
+	theme.value = root.dataset.theme ?? "system";
+	theme.onchange = () => {
+		if (theme.value === "system") delete root.dataset.theme;
+		else root.dataset.theme = theme.value;
+		try { localStorage.setItem("canvas-theme",theme.value) } catch {}
+	};
+	const menu = document.querySelector<HTMLButtonElement>(".menu")!;
+	const header = menu.closest("header")!;
+	const close = () => menu.setAttribute("aria-expanded","false");
+	menu.onclick = () => {
+		if (menu.getAttribute("aria-expanded") === "true") close();
+		else {
+			menu.setAttribute("aria-expanded", "true");
+			header.querySelector<HTMLAnchorElement>("nav a")?.focus();
+		}
+	};
+	document.addEventListener("keydown", e => {
+		if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+			close();
+			menu.focus();
+		}
+	});
+	for (const event of ["click", "focusin"]) document.addEventListener(event, e => {
+		if (e.target instanceof Element && !e.target.closest("#primary, .menu")) close();
+	});
+</script>

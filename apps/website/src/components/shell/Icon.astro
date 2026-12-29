@@ -1,0 +1,15 @@
+---
+import {
+	type IconName,
+	type IconVariant,
+	icons,
+} from "@lunarlabs/canvas-icons";
+
+interface Props {
+	name: IconName;
+	size?: number;
+	variant?: IconVariant;
+}
+const { name, size = 20, variant = "rounded" } = Astro.props;
+---
+<Fragment set:html={icons[name][variant].replace("<svg ", `<svg width="${size}" height="${size}" `)} />

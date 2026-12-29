@@ -1,0 +1,42 @@
+---
+import { type IconName, icons, styles } from "@lunarlabs/canvas-icons";
+import manifest from "@lunarlabs/canvas-icons/manifest.json";
+import Icon from "../components/shell/Icon.astro";
+import Site from "../layouts/Site.astro";
+import { repository } from "../lib/catalog";
+
+const categories = [...new Set(manifest.map((icon) => icon.category))];
+---
+<Site title="Icons" description="Browse the Canvas SVG icon set by category and compare the five drawing styles.">
+	<div class="catalogue">
+		<h1>Icons</h1>
+		<p>{Object.keys(icons).length} icons on a 24px grid. Each comes in {styles.length} styles. <a class="cv-link" href={`${repository}/tree/main/packages/icons`}>View source</a></p>
+		<ul class="variants">
+			{styles.map(variant => <li><Icon name="layers" size={36} variant={variant} />{variant}</li>)}
+		</ul>
+		{categories.map(category => (
+			<section>
+				<h2>{category}</h2>
+				<ul>
+					{manifest.filter(icon => icon.category === category).map(({name}) => (
+						<li><Icon name={name as IconName} size={28} />{name}</li>
+					))}
+				</ul>
+			</section>
+		))}
+	</div>
+</Site>
+<style>
+	.catalogue { padding-block: 64px; }
+	p { margin-top: 12px; color: var(--muted); }
+	ul { display: grid; padding: 0; grid-template-columns: repeat(auto-fill,minmax(128px,1fr)); row-gap: 12px; }
+	li { display: grid; justify-items: center; gap: 12px; padding-block: 16px; font-size: var(--cv-text-sm); }
+	.variants { display: flex; flex-wrap: wrap; gap: 16px 48px; color: var(--accent); margin-top: 24px; }
+	h2 { text-transform: capitalize; margin: 40px 0 16px; border-bottom: 1px solid var(--line); padding-bottom: 16px; font-size: var(--cv-text-2xl); }
+	@media (max-width: 600px) {
+		.catalogue { padding-block: 32px; }
+		ul { grid-template-columns: repeat(3,minmax(0,1fr)); }
+		li { font-size: var(--cv-text-xs); }
+		.variants { justify-content: space-between; gap: 4px; }
+	}
+</style>

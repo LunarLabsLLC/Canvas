@@ -1,0 +1,12 @@
+{
+	"extends": "../../tsconfig.base.json",
+	"compilerOptions": {
+		"noEmit": true,
+		"types": ["astro/client", "bun"],
+		"paths": {
+			"@lunarlabs/canvas-tokens": ["../../packages/tokens/src/index.ts"],
+			"@lunarlabs/canvas-themes": ["../../packages/themes/src/index.ts"]
+		}
+	},
+	"include": ["src"]
+}
