@@ -1,9 +1,9 @@
-import { Badge, Stack, Table, type TableColumn } from "../src/index.js";
-import { History } from "./history.js";
-import { Requests } from "./requests.js";
-import { Section } from "./section.js";
-import { Snippets } from "./snippets.js";
-import { Trees } from "./trees.js";
+import { Badge, Stack, Table, type TableColumn } from "../../src/index.js";
+import { Section } from "../section.js";
+import { Snippets } from "./code-block.js";
+import { Requests } from "./data-grid.js";
+import { History } from "./timeline.js";
+import { Trees } from "./tree-view.js";
 
 interface Deployment {
 	id: string;

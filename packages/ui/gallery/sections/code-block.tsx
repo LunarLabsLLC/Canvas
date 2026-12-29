@@ -4,10 +4,10 @@ import {
 	Grid,
 	type NamedCodeFile,
 	Stack,
-} from "../src/index.js";
+} from "../../src/index.js";
 
 const highlight: CodeHighlighter = (code, language) =>
-	import("./highlight.js").then((module) => module.highlight(code, language));
+	import("../highlight.js").then((module) => module.highlight(code, language));
 
 const server = `import { serve } from "bun";
 import { cache } from "./lib/cache";

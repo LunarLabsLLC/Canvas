@@ -6,7 +6,7 @@ import {
 	type DataGridFilters,
 	type DataGridSort,
 	Text,
-} from "../src/index.js";
+} from "../../src/index.js";
 
 interface Request {
 	id: string;

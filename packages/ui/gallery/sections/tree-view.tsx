@@ -6,7 +6,7 @@ import {
 	Text,
 	type TreeItem,
 	TreeView,
-} from "../src/index.js";
+} from "../../src/index.js";
 
 const Folder = () => (
 	<svg viewBox="0 0 16 16" fill="none" aria-hidden="true">

@@ -73,10 +73,10 @@ import {
 	Tooltip,
 	toast,
 } from "../src/index.js";
-import { DataSection } from "./data.js";
 import { Section } from "./section.js";
 import { Commands } from "./sections/command-palette.js";
 import { Files } from "./sections/context-menu.js";
+import { DataSection } from "./sections/data.js";
 import { Drawers } from "./sections/drawer.js";
 import { Mention } from "./sections/hover-card.js";
 import { SiteNavigation } from "./sections/navigation-menu.js";

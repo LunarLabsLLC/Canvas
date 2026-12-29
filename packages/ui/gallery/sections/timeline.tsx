@@ -5,7 +5,7 @@ import {
 	Text,
 	Timeline,
 	type TimelineItem,
-} from "../src/index.js";
+} from "../../src/index.js";
 
 const Commit = ({ children }: { children: string }) => (
 	<Link href="#timeline">{children}</Link>
