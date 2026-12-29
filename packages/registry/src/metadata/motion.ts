@@ -244,4 +244,9 @@ export const motionMetadata = {
 			"Send a ripple of colour across the intersections of a fixed grid.",
 		accessibility: backgroundAccessibility,
 	},
+	"motion/particle-field": {
+		title: "Particle field",
+		description: "Scatter a current of small dots across three moving layers.",
+		accessibility: backgroundAccessibility,
+	},
 } satisfies Record<string, Metadata>;

@@ -20,4 +20,11 @@ export const backgrounds = {
 		chromium: [0.15, 0.124, 0.138],
 		firefox: [0.315, 0.463, 0.781],
 	},
+	"particle-field": {
+		name: "particleField",
+		usage:
+			"Choose a particle count or let quality set the density. Particles drift independently of pointer movement.",
+		chromium: [0.163, 0.184, 0.246],
+		firefox: [0.399, 0.56, 0.894],
+	},
 } as const;
