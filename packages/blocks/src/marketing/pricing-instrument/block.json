@@ -1,0 +1,9 @@
+{
+	"title": "Instrument pricing",
+	"description": "A monthly and annual plan comparison with a native billing switch.",
+	"section": "pricing",
+	"html": true,
+	"accessibility": [
+		"The billing checkbox changes the price and its unit together. Table headers identify each plan."
+	]
+}

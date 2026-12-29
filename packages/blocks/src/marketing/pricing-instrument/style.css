@@ -1,0 +1,65 @@
+.cb-pricing-instrument {
+	padding-inline: max(24px, (100% - 880px) / 2);
+}
+.cb-pricing-instrument h2 {
+	font-size: var(--cv-text-3xl);
+	margin-block-end: 8px;
+}
+.cb-pricing-instrument header {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+}
+.cb-pricing-instrument label {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	padding-block: 8px;
+	cursor: pointer;
+}
+.cb-pricing-instrument input {
+	width: 18px;
+	height: 18px;
+	accent-color: var(--cb-accent);
+}
+.cb-pricing-instrument table {
+	margin-block: 24px;
+	width: 100%;
+	text-align: start;
+	font-size: var(--cv-text-sm);
+	table-layout: fixed;
+}
+.cb-pricing-instrument :is(th, td) {
+	padding: 16px;
+	text-align: start;
+	border-bottom: 1px solid var(--cb-line);
+	overflow-wrap: anywhere;
+}
+.cb-pricing-instrument th {
+	font-weight: 600;
+}
+.cb-pricing-instrument thead {
+	background: var(--cb-wash);
+}
+.cb-pricing-instrument strong {
+	font-size: var(--cv-text-2xl);
+	line-height: 1.2;
+	color: var(--cb-accent);
+}
+.cb-pricing-instrument span + span,
+.cb-pricing-instrument:has(input:checked) span:where(:first-child) {
+	display: none;
+}
+.cb-pricing-instrument:has(input:checked) span + span {
+	display: inline;
+}
+@media (max-width: 600px) {
+	.cb-pricing-instrument :is(th, td) {
+		padding: 12px 4px;
+	}
+	.cb-pricing-instrument strong {
+		display: block;
+	}
+}
