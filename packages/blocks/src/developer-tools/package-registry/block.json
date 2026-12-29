@@ -1,0 +1,9 @@
+{
+	"title": "Package registry",
+	"section": "delivery",
+	"description": "Search packages, compare release notes and copy an installation command for a specific version.",
+	"html": false,
+	"accessibility": [
+		"Package selection is exposed as a pressed button. The version selector changes both the command and the release note."
+	]
+}
