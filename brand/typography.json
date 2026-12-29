@@ -1,0 +1,46 @@
+{
+	"font": {
+		"family": {
+			"heading": "Manrope, system-ui, sans-serif",
+			"body": "Inter, system-ui, sans-serif",
+			"mono": "\"IBM Plex Mono\", ui-monospace, monospace"
+		},
+		"size": {
+			"xs": "0.75rem",
+			"sm": "0.875rem",
+			"base": "1rem",
+			"lg": "1.125rem",
+			"xl": "1.25rem",
+			"2xl": "1.5rem",
+			"3xl": "2rem",
+			"4xl": "2.5rem",
+			"5xl": "3rem",
+			"6xl": "4rem"
+		},
+		"lineHeight": {
+			"xs": "1rem",
+			"sm": "1.25rem",
+			"base": "1.5rem",
+			"lg": "1.75rem",
+			"xl": "1.75rem",
+			"2xl": "2rem",
+			"3xl": "2.5rem",
+			"4xl": "3rem",
+			"5xl": "3.5rem",
+			"6xl": "4.5rem"
+		},
+		"weight": {
+			"regular": 400,
+			"medium": 500,
+			"semibold": 600,
+			"bold": 700,
+			"extrabold": 800
+		},
+		"letterSpacing": {
+			"display": "-0.04em",
+			"heading": "-0.025em",
+			"body": "0em",
+			"label": "0.01em"
+		}
+	}
+}
