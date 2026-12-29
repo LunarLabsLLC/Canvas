@@ -1,0 +1,46 @@
+.cb-deployments summary {
+	display: grid;
+	grid-template-columns: 16px minmax(0, 1.4fr) 120px 1fr 1fr auto;
+	align-items: center;
+	gap: 16px;
+	font-weight: 400;
+}
+.cb-deployments summary::before {
+	content: "";
+	width: 8px;
+	height: 8px;
+	border-block-end: 2px solid currentColor;
+	border-inline-end: 2px solid currentColor;
+	transform: rotate(-45deg);
+	justify-self: center;
+	color: var(--cb-quiet);
+}
+.cb-deployments [open] summary::before {
+	transform: rotate(45deg);
+}
+.cb-deployments :is(code, time) {
+	color: var(--cb-quiet);
+}
+.cb-deployments summary:hover strong {
+	color: var(--cb-accent);
+}
+.cb-deployments .cv-badge {
+	justify-self: start;
+}
+.cb-deployments .cb-log {
+	margin-block-end: 20px;
+}
+@media (max-width: 800px) {
+	.cb-deployments summary {
+		grid-template-columns: 16px minmax(0, 1fr) auto;
+		gap: 8px 12px;
+	}
+	.cb-deployments summary > span:nth-of-type(2),
+	.cb-deployments time {
+		grid-column: 2;
+	}
+	.cb-deployments .cv-badge,
+	.cb-deployments code {
+		justify-self: end;
+	}
+}

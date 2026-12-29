@@ -1,0 +1,9 @@
+{
+	"title": "Deployments",
+	"section": "delivery",
+	"description": "Filter release history by environment and expand a deployment to inspect the rollout log.",
+	"html": false,
+	"accessibility": [
+		"Every release includes a written status and a keyboard-operated disclosure. Times are shown in UTC."
+	]
+}
