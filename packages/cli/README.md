@@ -31,4 +31,8 @@ canvas add button dialog
 
 `canvas.json` follows `schema/canvas.json`. Set `registry` to a local path, a `file:` URL or an `https:` URL to install from another registry. Leave it out to use the one shipped with the CLI.
 
+Items are source code that runs in your project, and an item can ask for npm packages. Only use a registry you trust, and check the `registry` setting before you run the CLI in a project you didn't write. `canvas diff <item>` and `--dry-run` show what would change. Control characters in registry files are printed as `\u{…}`, so a diff can't hide text.
+
+The CLI never writes outside the project folder, also when a folder in it is a link that leads elsewhere.
+
 With `typescript` set to `false`, components are installed as JavaScript. With `aliases` set to `null`, they use relative imports.

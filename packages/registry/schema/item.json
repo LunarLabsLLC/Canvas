@@ -25,8 +25,8 @@
 				"registry:item"
 			]
 		},
-		"title": { "type": "string", "minLength": 1 },
-		"description": { "type": "string", "minLength": 1 },
+		"title": { "$ref": "#/definitions/line" },
+		"description": { "$ref": "#/definitions/line" },
 		"docs": { "type": "string", "minLength": 1 },
 		"categories": {
 			"type": "array",
@@ -59,6 +59,13 @@
 		"meta": { "$ref": "#/definitions/meta" }
 	},
 	"definitions": {
+		"line": {
+			"description": "One line of text without control or formatting characters.",
+			"type": "string",
+			"minLength": 1,
+			"maxLength": 300,
+			"pattern": "^\\P{C}+$"
+		},
 		"name": {
 			"type": "string",
 			"pattern": "^[a-z][a-z0-9-]*(/[a-z][a-z0-9-]*)?$"
@@ -144,6 +151,9 @@
 				},
 				"peerDependencies": {
 					"type": "object",
+					"propertyNames": {
+						"pattern": "^(@[a-z0-9][a-z0-9._-]*/)?[a-z0-9][a-z0-9._-]*$"
+					},
 					"additionalProperties": { "type": "string", "pattern": "^>=[0-9]+$" }
 				}
 			}

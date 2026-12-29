@@ -3,6 +3,15 @@
 	"title": "Canvas registry index",
 	"type": "object",
 	"required": ["name", "homepage", "items"],
+	"definitions": {
+		"line": {
+			"description": "One line of text without control or formatting characters.",
+			"type": "string",
+			"minLength": 1,
+			"maxLength": 300,
+			"pattern": "^\\P{C}+$"
+		}
+	},
 	"properties": {
 		"name": { "type": "string", "minLength": 1 },
 		"homepage": { "type": "string", "minLength": 1 },
@@ -27,9 +36,13 @@
 						"type": "string",
 						"pattern": "^[a-z][a-z0-9-]*(/[a-z][a-z0-9-]*)?$"
 					},
-					"title": { "type": "string", "minLength": 1 },
-					"description": { "type": "string", "minLength": 1 },
-					"categories": { "type": "array", "items": { "type": "string" } },
+					"title": { "$ref": "#/definitions/line" },
+					"description": { "$ref": "#/definitions/line" },
+					"categories": {
+						"type": "array",
+						"minItems": 1,
+						"items": { "type": "string", "pattern": "^[a-z][a-z-]*$" }
+					},
 					"meta": {
 						"type": "object",
 						"required": ["type"],

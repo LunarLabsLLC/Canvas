@@ -8,7 +8,7 @@ import { init } from "./commands/init";
 import { list, search } from "./commands/list";
 import type { Command, Options } from "./commands/options";
 import { update } from "./commands/update";
-import { bold, print } from "./terminal";
+import { bold, print, visible } from "./terminal";
 
 const commands: Record<string, Command> = {
 	init,
@@ -75,6 +75,6 @@ async function main([name, ...rest]: string[]) {
 try {
 	await main(process.argv.slice(2));
 } catch (error) {
-	console.error((error as Error).message);
+	console.error(visible((error as Error).message));
 	process.exitCode = 1;
 }

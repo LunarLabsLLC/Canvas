@@ -233,3 +233,26 @@ test("diff compares the local file with the registry", async () => {
 		"not installed",
 	);
 });
+
+test("registry text cannot hide in a diff or forge a line of output", async () => {
+	const control = String.fromCharCode(27);
+	const reversed = String.fromCodePoint(0x202e);
+	publish(...card(`${v2}run("${control}[2K${control}[1A${reversed}");\n`));
+	const { out } = await canvas(root, "diff", "card");
+	expect(out).toContain('+run("\\u{1b}[2K\\u{1b}[1A\\u{202e}");');
+	expect(out).not.toContain(control);
+
+	for (const description of [
+		"Fine.\nDone.",
+		`Fine.${control}[8m`,
+		"x".repeat(301),
+	]) {
+		publish({ ...item("card", {}), description });
+		const { code, error } = await canvas(root, "list");
+		expect(code).toBe(1);
+		expect(error).toContain("is not a Canvas registry");
+	}
+
+	writeFiles(root, { "registry/index.json": `${control}[2J{}` });
+	expect((await canvas(root, "list")).error).not.toContain(control);
+});

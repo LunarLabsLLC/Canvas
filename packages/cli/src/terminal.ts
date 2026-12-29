@@ -2,6 +2,7 @@ import { createInterface } from "node:readline/promises";
 import { styleText } from "node:util";
 import { createTwoFilesPatch } from "diff";
 import type { Change } from "./files/plan";
+import { unixLines } from "./project/lock";
 
 export const interactive = () =>
 	Boolean(process.stdin.isTTY && process.stdout.isTTY);
@@ -32,8 +33,21 @@ export async function confirm(question: string) {
 
 const lineStyles = { "+": "green", "-": "red", "@": "cyan" } as const;
 
+export const visible = (text: string) =>
+	unixLines(text).replace(
+		/[^\P{C}\n\t]/gu,
+		(hidden) => `\\u{${hidden.codePointAt(0)?.toString(16)}}`,
+	);
+
 export const patch = ({ path, current, incoming }: Change) =>
-	createTwoFilesPatch(path, path, current, incoming, "yours", "registry")
+	createTwoFilesPatch(
+		path,
+		path,
+		visible(current),
+		visible(incoming),
+		"yours",
+		"registry",
+	)
 		.split("\n")
 		.slice(1)
 		.map((line) => {
