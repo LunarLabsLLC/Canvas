@@ -5,6 +5,7 @@
 		"types": ["bun", "react", "react-dom"],
 		"paths": {
 			"@lunarlabs/canvas-tokens": ["../tokens/src/index.ts"],
+			"@lunarlabs/canvas-tokens/color": ["../tokens/src/color/math.ts"],
 			"@lunarlabs/canvas-themes": ["../themes/src/index.ts"]
 		}
 	},

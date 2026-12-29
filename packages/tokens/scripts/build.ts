@@ -11,7 +11,7 @@ const json = (value: unknown) => `${JSON.stringify(value, null, "\t")}\n`;
 await rm(output(""), { recursive: true, force: true });
 
 await Bun.build({
-	entrypoints: ["index", "tailwind-preset"].map(
+	entrypoints: ["index", "tailwind-preset", "color/math"].map(
 		(name) => new URL(`src/${name}.ts`, root).pathname,
 	),
 	outdir: output("").pathname,

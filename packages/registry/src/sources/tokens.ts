@@ -13,11 +13,25 @@ const declarations: Record<string, string> = {
 		.join("")}} as const;`,
 };
 
-export const tokensModule = {
-	item: "lib/tokens",
-	path: "packages/tokens/src/index.ts",
-	target: "@lib/canvas/tokens.ts",
-	content: `${Object.values(declarations).join("\n\n")}\n`,
+export const tokenModules = {
+	"@lunarlabs/canvas-tokens": {
+		item: "lib/tokens",
+		title: "Token types",
+		description: "Token names and values that Canvas component props accept.",
+		path: "packages/tokens/src/index.ts",
+		target: "@lib/canvas/tokens.ts",
+		content: `${Object.values(declarations).join("\n\n")}\n`,
+	},
+	"@lunarlabs/canvas-tokens/color": {
+		item: "lib/color",
+		title: "Colour conversions",
+		description: "Converts between hex, sRGB and OKLCH, and measures contrast.",
+		path: "packages/tokens/src/color/math.ts",
+		target: "@lib/canvas/color.ts",
+		content: await Bun.file(
+			new URL("../../../tokens/src/color/math.ts", import.meta.url),
+		).text(),
+	},
 };
 
 export function checkTokenImports(path: string, source: string) {

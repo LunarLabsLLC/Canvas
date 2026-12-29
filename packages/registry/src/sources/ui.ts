@@ -9,7 +9,7 @@ import {
 } from "../item";
 import { type Metadata, matchMetadata } from "../metadata/metadata";
 import { cssItemsFor } from "./css";
-import { checkTokenImports, tokensModule } from "./tokens";
+import { checkTokenImports, tokenModules } from "./tokens";
 
 interface Module {
 	item: string;
@@ -100,9 +100,10 @@ export async function uiItems(
 			checkTokenImports(path, source);
 			if (path.endsWith(".tsx")) addPackage(path, "react");
 			const content = replaceImports(source, (specifier) => {
-				if (specifier === "@lunarlabs/canvas-tokens") {
-					linked.add(tokensModule.item);
-					return aliasOf(tokensModule.target);
+				const token = tokenModules[specifier as keyof typeof tokenModules];
+				if (token) {
+					linked.add(token.item);
+					return aliasOf(token.target);
 				}
 				if (!specifier.startsWith(".")) {
 					addPackage(path, packageOf(specifier));
@@ -153,18 +154,24 @@ export async function uiItems(
 		};
 	});
 
-	const { item: name, path, target, content } = tokensModule;
-	if (
-		!items.some((item) => item.registryDependencies.includes(namespace + name))
-	)
-		return items;
-	return [
-		...items,
-		{
+	const used = Object.values(tokenModules).filter((module) =>
+		items.some(({ registryDependencies }) =>
+			registryDependencies.includes(namespace + module.item),
+		),
+	);
+	const shared = used.map(
+		({
+			item: name,
+			title,
+			description,
+			path,
+			target,
+			content,
+		}): RegistryItem => ({
 			name,
 			type: "registry:lib",
-			title: "Token types",
-			description: "Token names and values that Canvas component props accept.",
+			title,
+			description,
 			categories: ["internals"],
 			dependencies: [],
 			registryDependencies: [],
@@ -177,6 +184,7 @@ export async function uiItems(
 				css: { items: [], tokens: [] },
 				peerDependencies: {},
 			},
-		},
-	];
+		}),
+	);
+	return [...items, ...shared];
 }

@@ -20,6 +20,10 @@
 			"types": "./dist/index.d.ts",
 			"default": "./dist/index.js"
 		},
+		"./color": {
+			"types": "./dist/color/math.d.ts",
+			"default": "./dist/color/math.js"
+		},
 		"./tokens.css": "./dist/tokens.css",
 		"./tokens.json": "./dist/canvas.tokens.json",
 		"./tokens-studio.json": "./dist/tokens-studio.json",
