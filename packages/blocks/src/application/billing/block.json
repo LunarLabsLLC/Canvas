@@ -1,0 +1,9 @@
+{
+	"title": "Billing",
+	"section": "accounts",
+	"description": "Review the current subscription and invoice history, change the receipt address or stop renewal.",
+	"html": false,
+	"accessibility": [
+		"Invoice amounts have column headers. Stopping renewal requires confirmation and reports the access end date."
+	]
+}
