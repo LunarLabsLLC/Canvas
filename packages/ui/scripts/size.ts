@@ -1,16 +1,21 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import manifest from "../package.json";
 
 const root = new URL("../", import.meta.url);
 const workspace = await mkdtemp(join(tmpdir(), "canvas-size-"));
 
-const weigh = (code: Uint8Array<ArrayBuffer>) => ({
-	minified: code.length,
-	gzip: Bun.gzipSync(code, { level: 9 }).length,
-});
+const weigh = (...files: Uint8Array<ArrayBuffer>[]) => {
+	const total = { minified: 0, gzip: 0 };
+	for (const file of files) {
+		total.minified += file.length;
+		total.gzip += Bun.gzipSync(file, { level: 9 }).length;
+	}
+	return total;
+};
+const scanner = new Bun.Transpiler();
 
 async function measure(name: string, paths: string[]) {
 	const entry = join(workspace, `${name}.js`);
@@ -23,12 +28,33 @@ async function measure(name: string, paths: string[]) {
 		entrypoints: [entry],
 		external: ["react", "react-dom", "react/jsx-runtime"],
 		minify: true,
+		splitting: true,
 		target: "browser",
 		define: { "process.env.NODE_ENV": '"production"' },
 	});
-	const [bundle, ...rest] = outputs;
-	if (!bundle || rest.length > 0) throw new Error(`${name} is not one file`);
-	return { entry: name, ...weigh(new Uint8Array(await bundle.arrayBuffer())) };
+	const chunks = new Map(
+		await Promise.all(
+			outputs.map(
+				async (output) =>
+					[
+						basename(output.path),
+						new Uint8Array(await output.arrayBuffer()),
+					] as const,
+			),
+		),
+	);
+	const first = new Set([`${name}.js`]);
+	for (const chunk of first)
+		for (const { kind, path } of scanner.scanImports(chunks.get(chunk) ?? ""))
+			if (kind === "import-statement" && chunks.has(basename(path)))
+				first.add(basename(path));
+	const start = [...chunks].filter(([chunk]) => first.has(chunk));
+	const later = [...chunks].filter(([chunk]) => !first.has(chunk));
+	return {
+		entry: name,
+		...weigh(...start.map(([, code]) => code)),
+		later: weigh(...later.map(([, code]) => code)).gzip || undefined,
+	};
 }
 
 const components = Object.entries(manifest.exports).filter(
