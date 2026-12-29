@@ -21,7 +21,12 @@
 }
 
 .cv-table-scroll:focus-visible {
-	outline-offset: -2px;
+	outline-color: transparent;
+}
+
+.cv-table-frame:has(> .cv-table-scroll:focus-visible) {
+	outline: 2px solid var(--cv-color-focus-ring);
+	outline-offset: 2px;
 }
 
 .cv-table {
