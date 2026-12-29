@@ -4,7 +4,7 @@ export const formats: Record<ExportFormat, { label: string; usage: string }> = {
 	"design-tokens": {
 		label: "Design tokens",
 		usage:
-			"Design Tokens Community Group format. Import this file here to keep editing.",
+			"Design Tokens Community Group format. Import this file in the theme editor to keep editing.",
 	},
 	"tokens-studio": {
 		label: "Tokens Studio",
