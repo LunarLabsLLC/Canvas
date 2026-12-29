@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+import { semantic } from "../../src/color/semantic";
 import { tokensStudio } from "../../src/emit/tokens-studio";
 import { designTokens, walk } from "../../src/emit/tree";
 
@@ -20,10 +21,19 @@ test("design token names avoid reserved characters", () => {
 });
 
 test("Tokens Studio sets, themes and references agree", () => {
-	const { $metadata, $themes, ...sets } = tokensStudio();
+	const { $metadata, $themes, ...sets } = tokensStudio(undefined, {
+		light: semantic,
+		"high-contrast-light": semantic,
+	});
 	expect(Object.keys(sets)).toEqual($metadata.tokenSetOrder);
-	for (const theme of $themes)
-		expect(Object.keys(theme.selectedTokenSets)).toEqual(Object.keys(sets));
+	expect($themes.map(({ name }) => name)).toEqual([
+		"Light",
+		"High contrast light",
+	]);
+	expect($themes.map((theme) => Object.keys(theme.selectedTokenSets))).toEqual([
+		["primitives", "light"],
+		["primitives", "high-contrast-light"],
+	]);
 	for (const path of references(sets)) {
 		const target = (path ?? "")
 			.split(".")

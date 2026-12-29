@@ -1,5 +1,5 @@
 import { parseOklch, toHex } from "../color/math.js";
-import { semantic } from "../color/semantic.js";
+import { type SemanticColors, semantic } from "../color/semantic.js";
 import {
 	type ColorValue,
 	colorToCss,
@@ -95,15 +95,24 @@ function studioSet(tokens: TokenGroup): StudioSet {
 	return root;
 }
 
-export const tokensStudio = () => ({
-	primitives: studioSet(primitiveTokens),
-	light: studioSet({ color: semanticTokens(semantic) }),
-	$themes: [
-		{
-			id: "light",
-			name: "Light",
-			selectedTokenSets: { primitives: "source", light: "enabled" },
-		},
-	],
-	$metadata: { tokenSetOrder: ["primitives", "light"] },
+const title = (name: string) =>
+	name.charAt(0).toUpperCase() + name.slice(1).replaceAll("-", " ");
+
+export const tokensStudio = (
+	primitives: TokenGroup = primitiveTokens,
+	schemes: Record<string, SemanticColors> = { light: semantic },
+) => ({
+	primitives: studioSet(primitives),
+	...Object.fromEntries(
+		Object.entries(schemes).map(([name, colors]) => [
+			name,
+			studioSet({ color: semanticTokens(colors) }),
+		]),
+	),
+	$themes: Object.keys(schemes).map((name) => ({
+		id: name,
+		name: title(name),
+		selectedTokenSets: { primitives: "source", [name]: "enabled" },
+	})),
+	$metadata: { tokenSetOrder: ["primitives", ...Object.keys(schemes)] },
 });

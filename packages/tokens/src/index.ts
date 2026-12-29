@@ -41,6 +41,16 @@ export {
 	tokensCss,
 } from "./emit/css.js";
 export { springCurve } from "./emit/spring.js";
+export { tailwindPreset } from "./emit/tailwind.js";
+export { tokensStudio } from "./emit/tokens-studio.js";
+export {
+	paletteTokens,
+	primitiveTokens,
+	semanticTokens,
+	type Token,
+	type TokenGroup,
+	walk,
+} from "./emit/tree.js";
 export {
 	type ShadowLayer,
 	type ShadowName,
