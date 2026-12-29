@@ -12,6 +12,13 @@ export default defineConfig({
 			fullyParallel: true,
 			dependencies: ["icons"],
 		},
+		{
+			name: "accessibility",
+			testMatch: "accessibility/*.pw.ts",
+			fullyParallel: true,
+			use: { trace: "off" },
+			dependencies: ["icons"],
+		},
 	],
 	forbidOnly: Boolean(process.env.CI),
 	workers: process.env.CI ? "100%" : undefined,
@@ -24,9 +31,18 @@ export default defineConfig({
 			executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,
 		},
 	},
-	webServer: {
-		reuseExistingServer: true,
-		command: "bun run preview --port 4321",
-		url: `${baseURL}/icons/`,
-	},
+	webServer: [
+		{
+			reuseExistingServer: true,
+			command: "bun run preview --port 4321",
+			url: `${baseURL}/icons/`,
+		},
+		{
+			reuseExistingServer: true,
+			command: "bun run gallery",
+			cwd: "../../packages/ui",
+			env: { NODE_ENV: "production", PORT: "4322" },
+			url: "http://localhost:4322",
+		},
+	],
 });

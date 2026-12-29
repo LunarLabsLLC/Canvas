@@ -10,7 +10,7 @@ Hooks run gitleaks and format/lint checks on staged files before each commit, va
 CI also runs two suites that need `bun run build` first:
 
 - `bun run test:packages` installs every packed package into clean npm and Bun projects.
-- `bun run test:browser` in `apps/website` tests the built site in Chromium.
+- `bun run test:browser` in `apps/website` tests the built site and the component gallery in Chromium.
 
 ## Branches
 

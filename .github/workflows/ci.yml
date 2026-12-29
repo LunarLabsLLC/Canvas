@@ -118,7 +118,7 @@ jobs:
         working-directory: apps/website
         run: |
           ./node_modules/.bin/playwright install --only-shell chromium
-      - name: Test website in Chromium
+      - name: Test website and gallery in Chromium
         working-directory: apps/website
         run: |
           bun run test:browser
