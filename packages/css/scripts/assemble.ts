@@ -17,7 +17,7 @@ export async function canvasCss(): Promise<string> {
 		reset: await read("reset.css"),
 		tokens: `${primitivesCss()}\n${systemCss()}`,
 		base: await read("base.css"),
-		components: await read("components/*.css"),
+		components: await read("components/**/*.css"),
 	};
 	const names = Object.keys(layers).map((name) => `canvas.${name}`);
 	return [
