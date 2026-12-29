@@ -17,6 +17,10 @@
 		scale var(--cv-spring-snappy-duration) var(--cv-spring-snappy);
 }
 
+.cv-menu .cv-menu {
+	min-inline-size: 10rem;
+}
+
 .cv-menu:focus-visible {
 	outline-color: transparent;
 }
@@ -62,7 +66,7 @@
 	color: var(--cv-color-text-accent);
 }
 
-.cv-menu-item:is([data-highlighted], :focus-visible) {
+.cv-menu-item:is([data-highlighted], [aria-expanded="true"], :focus-visible) {
 	background-color: var(--cv-color-action-secondary);
 }
 

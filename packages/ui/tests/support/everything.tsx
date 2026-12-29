@@ -10,6 +10,10 @@ import {
 	Button,
 	Checkbox,
 	Container,
+	ContextMenu,
+	ContextMenuContent,
+	ContextMenuItem,
+	ContextMenuTrigger,
 	Dialog,
 	DialogContent,
 	DialogTitle,
@@ -118,6 +122,12 @@ export const Everything = () => (
 					<DropdownMenuItem>Open</DropdownMenuItem>
 				</DropdownMenuContent>
 			</DropdownMenu>
+			<ContextMenu>
+				<ContextMenuTrigger>worker.ts</ContextMenuTrigger>
+				<ContextMenuContent aria-label="worker.ts">
+					<ContextMenuItem>Open</ContextMenuItem>
+				</ContextMenuContent>
+			</ContextMenu>
 			<Breadcrumbs>
 				<Breadcrumb href="/">Projects</Breadcrumb>
 				<Breadcrumb current>Settings</Breadcrumb>

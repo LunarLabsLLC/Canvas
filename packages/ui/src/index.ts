@@ -25,6 +25,7 @@ export * from "./navigation/breadcrumbs.js";
 export * from "./navigation/pagination.js";
 export * from "./navigation/tabs.js";
 export * from "./overlays/alert-dialog.js";
+export * from "./overlays/context-menu.js";
 export * from "./overlays/dialog.js";
 export * from "./overlays/dropdown-menu.js";
 export * from "./overlays/popover.js";

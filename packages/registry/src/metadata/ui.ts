@@ -50,6 +50,16 @@ export const uiMetadata: Record<string, Metadata> = {
 			"Children become its label. Without children, pass aria-label or aria-labelledby.",
 		],
 	},
+	"context-menu": {
+		title: "Context Menu",
+		description:
+			"Actions for the thing under the pointer, with submenus, checkbox items and radio items.",
+		accessibility: [
+			"Opens on right click, Shift+F10 and the context menu key. The area needs something that takes focus.",
+			"Arrow keys, Home, End and typed letters move through the items. The forward arrow opens a submenu and the back arrow closes it.",
+			"Name the menu with aria-label or aria-labelledby, and offer the same actions somewhere else on the page.",
+		],
+	},
 	dialog: {
 		title: "Dialog",
 		description: "A modal window for a focused task.",

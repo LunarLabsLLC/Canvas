@@ -23,3 +23,17 @@
 		grid-template-columns: 11rem minmax(0, 1fr);
 	}
 }
+
+.gallery-rows {
+	padding: 0;
+	border-block-end: 1px solid var(--cv-color-border);
+	list-style: none;
+}
+
+.gallery-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	min-block-size: var(--cv-density-control-md);
+	border-block-start: 1px solid var(--cv-color-border);
+}
