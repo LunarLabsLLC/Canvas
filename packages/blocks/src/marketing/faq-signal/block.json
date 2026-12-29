@@ -1,0 +1,7 @@
+{
+	"title": "Signal FAQ",
+	"description": "A featured answer on Lagoon followed by two always-visible reference notes.",
+	"section": "faq",
+	"html": true,
+	"accessibility": ["All answers are visible without opening a disclosure."]
+}

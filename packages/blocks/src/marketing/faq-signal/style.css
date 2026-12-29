@@ -1,0 +1,28 @@
+.cb-faq-signal h2 {
+	font-size: clamp(2.5rem, 6vw, 5rem);
+}
+.cb-faq-signal p {
+	margin-top: 16px;
+}
+.cb-faq-signal dl {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 48px;
+	margin-block: 40px 32px;
+	border-block: 1px solid var(--cb-line);
+	padding-block: 28px;
+}
+.cb-faq-signal dt {
+	font: 800 var(--cv-text-xl) / 1.3 var(--cv-font-heading);
+	color: var(--cb-accent);
+}
+.cb-faq-signal dd {
+	margin-top: 8px;
+	max-width: 44ch;
+}
+@media (max-width: 680px) {
+	.cb-faq-signal dl {
+		grid-template-columns: 1fr;
+		gap: 24px;
+	}
+}
