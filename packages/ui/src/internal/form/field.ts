@@ -14,6 +14,7 @@ export interface FieldState extends Parts {
 	disabled: boolean;
 	invalid: boolean;
 	problem: HTMLInputElement | undefined;
+	report(control: HTMLInputElement | undefined): void;
 }
 
 export const FieldScope = createContext<FieldState | null>(null);

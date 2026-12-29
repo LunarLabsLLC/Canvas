@@ -10,6 +10,7 @@ import {
 	Button,
 	Checkbox,
 	CodeBlock,
+	Combobox,
 	CommandPalette,
 	CommandPaletteContent,
 	CommandPaletteTrigger,
@@ -116,6 +117,7 @@ export const Everything = () => (
 				<PasswordInput aria-label="Password" />
 				<SearchInput aria-label="Member" />
 				<Select aria-label="Region" items={["Frankfurt", "London"]} />
+				<Combobox aria-label="Zone" items={["a", "b"]} defaultValue="a" />
 				<OTPInput aria-label="Code" defaultValue="48" />
 				<Slider aria-label="Opacity" defaultValue={40} showValue />
 				<Checkbox defaultChecked="indeterminate">All regions</Checkbox>

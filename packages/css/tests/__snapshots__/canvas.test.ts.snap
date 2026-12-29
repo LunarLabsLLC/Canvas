@@ -91,6 +91,7 @@ exports[`ships every component, variant and size 1`] = `
   "cv-navigation-description",
   "cv-navigation-link",
   "cv-navigation-panel",
+  "cv-menu-status",
   "cv-otp",
   "cv-otp-slot",
   "cv-otp-slots",

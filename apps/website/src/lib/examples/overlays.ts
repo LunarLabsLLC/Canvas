@@ -10,6 +10,7 @@ export const overlays: Entry[] = [
 			"cv-menu-label",
 			"cv-menu-separator",
 			"cv-menu-shortcut",
+			"cv-menu-status",
 		],
 		description: "List actions in a floating panel.",
 		code: `<button class="cv-button cv-button--secondary" type="button" popovertarget="actions" aria-haspopup="menu">Actions</button>
@@ -25,7 +26,7 @@ export const overlays: Entry[] = [
   </div>
 </div>`,
 		usage:
-			"Canvas styles the panel and rows but doesn’t position them. Use the native popover attribute or your own positioning. Mark the active row with data-highlighted, or let focus do it.",
+			"Canvas styles the panel and rows but doesn’t position them. Use the native popover attribute or your own positioning. Mark the active row with data-highlighted, or let focus do it. Use cv-menu-status for a line such as “No matches” in a list of options.",
 		access:
 			"A menu role promises arrow-key movement, Enter to choose and Escape to close. Return focus to the button. Plain navigation links don’t need menu roles.",
 	},

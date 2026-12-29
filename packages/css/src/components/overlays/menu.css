@@ -99,6 +99,12 @@
 	line-height: var(--cv-text-xs-line-height);
 }
 
+.cv-menu-status {
+	padding-block: var(--cv-space-1);
+	padding-inline: var(--cv-space-2);
+	color: var(--cv-color-text-secondary);
+}
+
 .cv-menu-shortcut {
 	margin-inline-start: var(--cv-space-4);
 	color: var(--cv-color-text-tertiary);

@@ -93,6 +93,16 @@ export const uiMetadata: Record<string, Metadata> = {
 			"Only rows near the view are in the page, so the browser's find cannot see the rest. Offer filters for long lists.",
 		],
 	},
+	combobox: {
+		title: "Combobox",
+		description:
+			"A text field that filters a list, fixed or loaded while typing, and can accept values outside it.",
+		accessibility: [
+			"Follows the ARIA combobox pattern with a listbox popup. Focus stays in the field while arrows move through the options.",
+			"Alt and Down opens the list, Alt and Up or Escape closes it, Enter picks the highlighted option.",
+			"Loading, empty and failed states are announced. loadingText, emptyText and errorText translate them.",
+		],
+	},
 	dialog: {
 		title: "Dialog",
 		description: "A modal window for a focused task.",

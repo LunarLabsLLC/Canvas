@@ -78,6 +78,7 @@ export function Field({
 				disabled,
 				invalid: invalid ?? problem !== undefined,
 				problem: invalid === false ? undefined : problem?.control,
+				report: (control) => setProblem(control && { control }),
 			}}
 		>
 			{renderElement("div", mergeProps(own, props), render)}

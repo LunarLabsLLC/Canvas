@@ -73,6 +73,7 @@ import {
 	Tooltip,
 	toast,
 } from "../src/index.js";
+import { Search } from "./forms/search.js";
 import { Section } from "./section.js";
 import { Commands } from "./sections/command-palette.js";
 import { Files } from "./sections/context-menu.js";
@@ -403,6 +404,10 @@ function Gallery() {
 						/>
 					</Inline>
 				</Grid>
+			</Section>
+
+			<Section name="Search">
+				<Search />
 			</Section>
 
 			<Section name="Overlays">

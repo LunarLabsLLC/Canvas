@@ -4,6 +4,7 @@ export * from "./data/table.js";
 export * from "./data/timeline.js";
 export * from "./data/tree-view.js";
 export * from "./forms/checkbox.js";
+export * from "./forms/combobox.js";
 export * from "./forms/field.js";
 export * from "./forms/input.js";
 export * from "./forms/otp-input.js";
