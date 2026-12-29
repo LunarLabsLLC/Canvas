@@ -690,3 +690,16 @@ body {
 		transition: none;
 	}
 }
+@media (forced-colors: active) {
+	.studio :where(nav) button[aria-pressed="true"]::after {
+		background: Highlight;
+	}
+	.items button[aria-current],
+	:is(.size-options, .devices, .swatches) [aria-pressed="true"] {
+		outline: 2px solid Highlight;
+		outline-offset: -2px;
+	}
+	.swatches span {
+		forced-color-adjust: none;
+	}
+}

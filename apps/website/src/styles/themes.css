@@ -294,3 +294,13 @@
 		scroll-margin-top: 64px;
 	}
 }
+@media (forced-colors: active) {
+	.theme-actions fieldset [aria-pressed="true"] {
+		outline: 2px solid Highlight;
+		outline-offset: -2px;
+	}
+	.theme-dot,
+	.theme-color > span {
+		forced-color-adjust: none;
+	}
+}

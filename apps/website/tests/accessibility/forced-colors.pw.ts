@@ -1,5 +1,6 @@
-import { expect, type Locator, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 import sharp from "sharp";
+import { openLive } from "../hydration";
 
 const fill = (target: Locator) =>
 	target.evaluate((element) => {
@@ -48,3 +49,40 @@ for (const colorScheme of ["light", "dark"] as const)
 			expect(grey && grey.max - grey.min).toBeGreaterThan(128);
 		});
 	});
+
+test.describe("forced colours on the site", () => {
+	test.use({ colorScheme: "dark" });
+	test.beforeEach(({ page }) => page.emulateMedia({ forcedColors: "active" }));
+
+	const outlines = (page: Page, pressed: boolean) =>
+		page
+			.locator(`main button[aria-pressed="${pressed}"]:visible`)
+			.evaluateAll((buttons) =>
+				buttons.map((button) => getComputedStyle(button).outlineStyle),
+			);
+
+	test("Studio marks its pressed toggles and shows theme colours", async ({
+		page,
+	}) => {
+		await openLive(page, "/studio/");
+		const pressed = await outlines(page, true);
+		expect(pressed.length).toBeGreaterThan(3);
+		expect(new Set(pressed)).toEqual(new Set(["solid"]));
+		expect(new Set(await outlines(page, false))).toEqual(new Set(["none"]));
+		const chips = page.locator(".swatches span");
+		expect(
+			new Set(
+				await chips.evaluateAll((spans) =>
+					spans.map((span) => getComputedStyle(span).backgroundColor),
+				),
+			).size,
+		).toBe(await chips.count());
+	});
+
+	test("the theme editor marks the chosen preset", async ({ page }) => {
+		await openLive(page, "/themes/");
+		const presets = page.locator(".theme-actions fieldset button");
+		await expect(presets.first()).toHaveCSS("outline-style", "solid");
+		await expect(presets.nth(1)).toHaveCSS("outline-style", "none");
+	});
+});
