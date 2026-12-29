@@ -4,7 +4,7 @@
 
 ## Artwork
 
-Use the full logo at first mention. The two pieces of the **Turn** mark form a C. The diagonal cut repeats in the feet of both lowercase a’s. Keep the pieces together and use the outlined lettering as supplied.
+Use the full logo at first mention. The two pieces of the **Turn** mark form a C. The diagonal cut repeats in the feet of both lowercase a’s. Keep the pieces together and use the outlined lettering as supplied. The logo sets the lettering’s cap height on the mark’s centre, 22 units to its right on the mark’s 100-unit grid. Keep that spacing.
 
 | Asset    | Light ground                | Dark ground               | One colour                                                                                      | Minimum    |
 | -------- | --------------------------- | ------------------------- | ----------------------------------------------------------------------------------------------- | ---------- |
@@ -14,13 +14,13 @@ Use the full logo at first mention. The two pieces of the **Turn** mark form a C
 
 Leave a quarter of the artwork’s height clear on every side. Never stretch, rotate, outline or retype the logo. Keep gradients off the lettering. Use the inline SVGs to inherit `currentColor`. Give the logo the accessible name “Canvas” when it stands alone and hide it from assistive technology when adjacent text gives the same name.
 
-Use the [favicon](icons/favicon.svg) at 16px or the [32px PNG](icons/favicon-32.png) for a tab. Its wider cut preserves the gap at small sizes. The [app tile](icons/app-icon.svg) and opaque [180px](icons/favicon-180.png) and [512px](icons/favicon-512.png) exports leave corner masking to the platform.
+Below 24px, use the [favicon](icons/favicon.svg) or its [32px PNG](icons/favicon-32.png) instead of the mark. Its wider cut stays two pixels open at 16px. The [app tile](icons/app-icon.svg) and opaque [180px](icons/favicon-180.png) and [512px](icons/favicon-512.png) exports leave corner masking to the platform.
 
 [Compare every variant](previews/variants.png) · [See the other directions](explorations/README.md)
 
 ## Colour
 
-Use [Lagoon](palette.json) for primary actions and selection. On white, use primary 600 (`#007B72`) with white text. On graphite (neutral 950), use primary 400 with neutral 950 text. Reserve gradients for artwork.
+Use [Lagoon](palette.json) for primary actions and selection. On white, use primary 600 (`#007B72`) with white text. On graphite (neutral 950), use primary 400 with neutral 950 text. Build dark surfaces from neutral 950, 900 and 800, never black. Reserve gradients for artwork.
 
 Pair status text with its meaning in words. Use step 700 on its matching 50 or 100 tint, and 300 on 900 or 950. See the [measured contrast table](contrast.md) for solid fills, muted text and both colour formats.
 
@@ -28,7 +28,7 @@ Pair status text with its meaning in words. Use step 700 on its matching 50 or 1
 
 Use [Manrope](https://github.com/google/fonts/tree/main/ofl/manrope) 700–800 for headings, [Inter](https://github.com/google/fonts/tree/main/ofl/inter) 400–600 for reading and controls, and [IBM Plex Mono](https://github.com/google/fonts/tree/main/ofl/ibmplexmono) 400 for code. All three are self-hostable under SIL OFL 1.1. Keep the corresponding licence with each font. The [type scale](typography.json) pairs each size with its line height, from 12/16 to 64/72 at a 16px root.
 
-Write “Canvas by LunarLabs” on first reference and “Canvas” after that. Name the action and its object, such as “Copy SVG”. In errors, give the next step. “Choose a colour with more contrast” tells someone how to fix the selection.
+Write “Canvas by LunarLabs” on first reference and “Canvas” after that. Name the action and its object, such as “Copy SVG”. In errors, give the next step, such as “Choose a colour with more contrast”.
 
 ## Rebuilding
 
