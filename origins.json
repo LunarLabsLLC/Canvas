@@ -1,6 +1,6 @@
 {
-	"site": "http://localhost:4321",
-	"registry": "http://localhost:4321/r",
-	"schema": "http://localhost:4321/schema",
+	"site": "https://ui.lunarlabs.dev",
+	"registry": "https://ui.lunarlabs.dev/r",
+	"schema": "https://ui.lunarlabs.dev/schema",
 	"cdn": "http://localhost:4321/cdn"
 }

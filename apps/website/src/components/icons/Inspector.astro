@@ -49,11 +49,13 @@ import Icon from "../shell/Icon.astro";
 				<dt>Tags</dt><dd id="tags"></dd>
 				<dt>Aliases</dt><dd id="aliases"></dd>
 			</dl>
-			<details>
-				<summary>{cdnLive ? "CDN" : "CDN · planned, not live yet"}</summary>
-				<code>{`${origins.cdn}/<version>/icons/<style>/<name>.svg`}</code>
-				<Copy label="Copy CDN URL pattern" text="" />
-			</details>
+			{cdnLive && (
+				<details>
+					<summary>CDN</summary>
+					<code>{`${origins.cdn}/<version>/icons/<style>/<name>.svg`}</code>
+					<Copy label="Copy CDN URL pattern" text="" />
+				</details>
+			)}
 		</div>
 	</section>
 </aside>

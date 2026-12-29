@@ -44,8 +44,11 @@ function render() {
 	element('[aria-label="Copy SVG"]').dataset.copy = source;
 	element('[aria-label="Copy JSX"]').dataset.copy = code.jsx;
 	element('[aria-label="Copy import"]').dataset.copy = code.import;
-	element('[aria-label="Copy CDN URL pattern"]').dataset.copy =
-		`${origins.cdn}/<version>/icons/${style}/${sample}.svg`;
+	const cdn = details.querySelector<HTMLElement>(
+		'[aria-label="Copy CDN URL pattern"]',
+	);
+	if (cdn)
+		cdn.dataset.copy = `${origins.cdn}/<version>/icons/${style}/${sample}.svg`;
 }
 
 export function preview(name: IconName) {

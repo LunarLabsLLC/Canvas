@@ -139,10 +139,14 @@ test("copy and download use the preview settings, with the CDN pattern", async (
 		});
 		expect((await bitmap.stats()).channels[3]?.max).toBeGreaterThan(0);
 	}
-	await page.getByText(/^CDN/).click();
-	expect(await copy("Copy CDN URL pattern")).toBe(
-		`${origins.cdn}/<version>/icons/linear/arrow-left.svg`,
-	);
+	if (origins.cdn.startsWith("http://localhost")) {
+		await expect(page.getByText(/^CDN/)).toHaveCount(0);
+	} else {
+		await page.getByText(/^CDN/).click();
+		expect(await copy("Copy CDN URL pattern")).toBe(
+			`${origins.cdn}/<version>/icons/linear/arrow-left.svg`,
+		);
+	}
 	await page
 		.getByRole("group", { name: "Icon style" })
 		.getByText("solid")

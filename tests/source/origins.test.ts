@@ -58,18 +58,18 @@ test("a hard-coded origin is reported", () => {
 	).toEqual(["cdn.canvas.dev", "unpkg.com"]);
 });
 
-test("the four addresses go public together, over HTTPS", () => {
+test("the site, registry and schema go public together, over HTTPS", () => {
 	expect(Object.keys(origins).sort()).toEqual([
 		"cdn",
 		"registry",
 		"schema",
 		"site",
 	]);
-	const addresses = Object.values(origins);
-	for (const address of addresses) {
+	for (const address of Object.values(origins)) {
 		expect(address).not.toEndWith("/");
 		expect(new URL(address).search + new URL(address).hash).toBe("");
 	}
+	const addresses = [origins.site, origins.registry, origins.schema];
 	const isLocal = addresses.filter((address) => address.startsWith(local));
 	if (isLocal.length !== addresses.length) {
 		expect(isLocal).toEqual([]);

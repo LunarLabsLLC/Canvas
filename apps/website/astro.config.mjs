@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
@@ -27,9 +27,31 @@ const licenses = {
 	},
 };
 
+const headers = {
+	name: "canvas-headers",
+	hooks: {
+		"astro:build:done": ({ dir }) =>
+			writeFileSync(
+				new URL("_headers", dir),
+				[
+					"/*",
+					"  Content-Security-Policy: frame-ancestors 'self'",
+					"  X-Content-Type-Options: nosniff",
+					"  Strict-Transport-Security: max-age=31536000; includeSubDomains",
+					"  Referrer-Policy: strict-origin-when-cross-origin",
+					"/_astro/*",
+					"  Cache-Control: public, max-age=31536000, immutable",
+					"/studio/preview/*",
+					"  Cache-Control: no-cache",
+					"",
+				].join("\n"),
+			),
+	},
+};
+
 export default defineConfig({
 	site: origins.site,
 	output: "static",
-	integrations: [react(), sitemap()],
+	integrations: [react(), sitemap(), headers],
 	vite: { plugins: [licenses] },
 });

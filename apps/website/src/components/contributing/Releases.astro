@@ -45,13 +45,13 @@ const folders = [
 	<p>The command and the MCP server contain code from other projects and list its licenses in <code>dist/THIRD_PARTY_LICENSES</code>. This website lists the <a href="/third-party-licenses.txt">licenses of its code and fonts</a>. The build stops if any of that code is GPL, LGPL or MPL.</p>
 
 	<h2 id="cdn-files">CDN files</h2>
-	<p>{cdnLive ? "Each release has its own folder, which never changes." : "The CDN isn’t live yet. Each release will have its own folder, which never changes."} The address is <code>{`${origins.cdn}/<version>/`}</code>.</p>
+	<p>{cdnLive ? <>Each release has its own folder, which never changes. The address is <code>{`${origins.cdn}/<version>/`}</code>.</> : "The CDN isn’t live yet. Each release will have its own folder, which never changes."}</p>
 	<table aria-label="CDN files">
 		<thead><tr><th scope="col">Path</th><th scope="col">Contents</th></tr></thead>
 		<tbody>{folders.map(([path, contents]) => <tr><th scope="row"><code>{path}</code></th><td>{contents}</td></tr>)}</tbody>
 	</table>
-	<Code lang="html" code={`<link rel="stylesheet" href="${origins.cdn}/<version>/css/canvas.min.css"
-  integrity="<hash from integrity.json>" crossorigin>`} />
+	{cdnLive && <Code lang="html" code={`<link rel="stylesheet" href="${origins.cdn}/<version>/css/canvas.min.css"
+  integrity="<hash from integrity.json>" crossorigin>`} />}
 	<ul>
 		<li>An icon in <code>img</code> is black. To colour it, use the file as a CSS <code>mask</code> over a background colour.</li>
 		<li>Browsers don’t load <code>use</code> from another site. Fetch the sprite and add it to the page, or serve it yourself.</li>
