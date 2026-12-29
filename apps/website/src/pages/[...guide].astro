@@ -41,7 +41,7 @@ const headings = "headings" in page
 			? ["Build", "Link", "Stylesheet", "Packages"]
 			: page.title === "Tokens"
 				? ["Variables", "Colours", "Typography", "Layout", "Motion"]
-				: ["Appearance", "Presets", "Custom theme"];
+				: ["Appearance", "Presets", "Custom theme", "Contrast", "Export"];
 ---
 <Reference page={page} index={index} headings={headings} title={component && `${page.title} for React`}>
 	{page.href === "/docs/contributing/architecture/" ? <Architecture />

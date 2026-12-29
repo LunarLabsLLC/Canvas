@@ -14,6 +14,35 @@ const studio = createTheme({
 });
 
 const css = themeCss(studio);`;
+
+const contrast = `import { checkContrast, createTheme, fixContrast } from "@lunarlabs/canvas-themes";
+
+const options = { name: "studio", colors: { "text-secondary": "#c8c8c8" } } as const;
+const theme = createTheme(options);
+
+const failing = checkContrast(theme).filter(({ passes }) => !passes);
+const fixed = createTheme({
+  ...options,
+  colors: { ...options.colors, ...fixContrast(theme) }
+});`;
+
+const family = `import { exportTheme, importTheme } from "@lunarlabs/canvas-themes";
+
+const { filename, content } = exportTheme(
+  { name: "studio", accent: "#1f4fd8", variants: ["oled"] },
+  "design-tokens"
+);
+
+const { settings } = importTheme(content);`;
+
+const formats = [
+	["css", "CSS variables. Load it after Canvas CSS."],
+	["design-tokens", "Design Tokens Community Group JSON. The only format that can be imported."],
+	["tokens-studio", "JSON for the Tokens Studio plugin."],
+	["tailwind", "Tailwind 4 @theme block. Import it after tailwindcss."],
+	["tailwind-preset", "Tailwind 3 preset."],
+	["typescript", "An object with every value resolved."],
+];
 ---
 <h2 id="appearance">Appearance</h2>
 <p>Canvas CSS follows the device’s light or dark preference. Set <code>data-theme</code> on the root or a section to override it. Remove the root attribute to return to the system setting.</p>
@@ -30,11 +59,24 @@ const css = themeCss(studio);`;
 	))}
 </div>
 <h2 id="custom-theme">Custom theme</h2>
-<p>Generate a stylesheet from a built-in base. Choose a lowercase name and use an opaque hex or OKLCH accent. A radius scale of 0.5 halves the standard corner radii.</p>
+<p>Try the options in the <a class="cv-link" href="/themes/">theme editor</a>, or generate a stylesheet from a built-in base. Choose a lowercase name and use an opaque hex or OKLCH accent. A radius scale of 0.5 halves the standard corner radii.</p>
 <Code lang="ts" code={custom} />
-<p>Load the returned CSS after Canvas CSS and set <code>data-theme="studio"</code> on the target element.</p>
+<p>Load the returned CSS after Canvas CSS and set <code>data-theme="studio"</code> on the target element. <code>neutral</code> takes a hue and strength to tint the greys, and <code>colors</code> replaces single semantic colours.</p>
+<h2 id="contrast">Contrast</h2>
+<p><code>checkContrast</code> measures each text, control border and focus ring colour on the surfaces it is used on. Text needs 4.5:1, controls and focus rings need 3:1. High-contrast themes need 7:1 and 4.5:1. <code>fixContrast</code> returns the colours to change. It adjusts lightness first, and switches to black or white only when no lightness passes.</p>
+<Code lang="ts" code={contrast} />
+<h2 id="export">Export</h2>
+<p><code>exportTheme</code> writes light, dark and any extra <code>variants</code> to one file. <code>importTheme</code> restores the settings from a <code>design-tokens</code> file and throws with a reason when the file is not valid.</p>
+<Code lang="ts" code={family} />
+<dl class="formats">
+	{formats.map(([name, description]) => <div><dt><code>{name}</code></dt><dd>{description}</dd></div>)}
+</dl>
 <style>
 	.presets {margin-top:20px; border:1px solid var(--line); border-radius:var(--cv-radius-lg); overflow:hidden;}
 	.presets div {display:flex; align-items:center; justify-content:space-between; padding:20px; gap:8px; flex-wrap:wrap;}
+	.formats {margin-top:20px;}
+	.formats div {display:grid; grid-template-columns:160px minmax(0,1fr); gap:4px 16px; padding-block:12px; border-bottom:1px solid var(--line);}
+	.formats dd {margin:0;}
+	@media(max-width:600px) {.formats div {grid-template-columns:minmax(0,1fr);}}
 	@media(max-width:420px) {.presets div {padding:16px 12px;}}
 </style>
