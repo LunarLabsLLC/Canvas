@@ -8,8 +8,11 @@ const pages = readdirSync(dist, { encoding: "utf8", recursive: true })
 	.filter((file) => file.endsWith(".html"))
 	.map((file) => `/${file.replace(/index\.html$/, "")}`)
 	.sort();
+const interleaved = [
+	...Map.groupBy(pages, (_, index) => index % 10).values(),
+].flat();
 
-for (const path of pages)
+for (const path of interleaved)
 	test(`${path} has no axe violations`, async ({ page }) => {
 		await openLive(page, path);
 		expect.soft(await violations(page), "light desktop").toEqual([]);
