@@ -3,7 +3,7 @@ import { writeFileSync } from "node:fs";
 import { color } from "../palette.json" with { type: "json" };
 
 const turn =
-	'<path d="M2 66V42C2 17 17 2 42 2H69L98 31H50C29 31 21 47 2 66Z"/><path d="M2 77C15 64 25 50 35 44V68H66C81 68 91 63 98 56V58C98 83 83 98 58 98H23Z"/>';
+	'<path d="M2 66V42C2 17 17 2 42 2H69L98 31H50C29 31 21 47 2 66Z"/><path d="M2 77C19 60 30 46 35 43.5V68H66C81 68 91 63 98 56V58C98 83 83 98 58 98H23Z"/>';
 const small =
 	'<path d="M0 11V7C0 2.6 2.6 0 7 0H11L16 5H8.5C5 5 3.5 7.5 0 11Z"/><path d="M0 13C2 11 4 8.5 6 7V11H11C13 11 15 10 16 9C16 13.5 13.5 16 9 16H3Z"/>';
 const a =
