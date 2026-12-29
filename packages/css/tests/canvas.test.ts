@@ -86,6 +86,19 @@ test("every moving part respects reduced motion", async () => {
 	}
 });
 
+test("menu items drop native button and link styles", () => {
+	const [, rule] = components.match(/^\.cv-menu-item \{\n(.*?)^\}/ms) ?? [];
+	for (const reset of [
+		"inline-size: 100%",
+		"border: 0",
+		"background-color: transparent",
+		"color: inherit",
+		"text-align: start",
+		"text-decoration: none",
+	])
+		expect(rule).toContain(`\t${reset};\n`);
+});
+
 test("keeps a visible focus ring", () => {
 	expect(authored).toContain("outline: 2px solid var(--cv-color-focus-ring)");
 	expect(authored).not.toMatch(/outline(?:-style)?:\s*(?:none|0)\b/);
