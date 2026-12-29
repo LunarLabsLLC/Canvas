@@ -1,0 +1,9 @@
+{
+	"title": "Signal pricing",
+	"description": "A single workshop offer with an inset booking panel and agenda.",
+	"section": "pricing",
+	"html": true,
+	"accessibility": [
+		"The price includes its currency and unit. Replace the example booking address before use."
+	]
+}

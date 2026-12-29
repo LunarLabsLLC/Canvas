@@ -1,0 +1,47 @@
+.cb-pricing-signal {
+	display: grid;
+	grid-template-columns: 1.4fr 1fr;
+	gap: 64px;
+	align-items: center;
+}
+.cb-pricing-signal ul {
+	margin-top: 32px;
+}
+.cb-pricing-signal li {
+	border-top: 1px solid var(--cb-line);
+	padding-block: 12px;
+}
+.cb-pricing-signal aside {
+	background: var(--cv-color-primary-200);
+	padding: 40px;
+	color: var(--cv-color-primary-950);
+	clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 40px, 100% 100%, 0 100%);
+}
+.cb-pricing-signal aside p {
+	color: inherit;
+	font-size: var(--cv-text-sm);
+}
+.cb-pricing-signal strong {
+	display: block;
+	margin-block: 16px 32px;
+	font: 800 clamp(4rem, 7vw, 6rem) / 1 var(--cv-font-heading);
+	letter-spacing: -0.04em;
+}
+.cb-pricing-signal .cv-button {
+	--button-fill: var(--cv-color-primary-950);
+	--button-fill-hover: var(--cv-color-primary-800);
+	--button-fill-active: var(--cv-color-primary-700);
+	--button-label: var(--cv-color-primary-50);
+}
+.cb-pricing-signal .cv-button:focus-visible {
+	outline-color: var(--cv-color-primary-950);
+}
+@media (max-width: 760px) {
+	.cb-pricing-signal {
+		grid-template-columns: 1fr;
+		gap: 24px;
+	}
+	.cb-pricing-signal aside {
+		padding: 24px;
+	}
+}
