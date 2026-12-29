@@ -95,6 +95,7 @@ async function typeText(checker: Checker, project: Project, member: Member) {
 async function partOf(
 	checker: Checker,
 	project: Project,
+	name: string,
 	member: Member,
 ): Promise<ExtractedPart | undefined> {
 	const type = await checker.getTypeOfSymbol(member);
@@ -136,7 +137,7 @@ async function partOf(
 		}
 	}
 	return {
-		name: member.name,
+		name,
 		props,
 		...(native.length > 0 && { native: nativeText(element, native) }),
 	};
@@ -167,8 +168,12 @@ export async function extractParts(ui: string, paths: string[]) {
 			const found: ExtractedPart[] = [];
 			for (const member of await checker.getExportsOfModule(module)) {
 				if (!/^[A-Z]/.test(member.name)) continue;
-				if (!(member.flags & SymbolFlags.Function)) continue;
-				const part = await partOf(checker, project, member);
+				const target =
+					member.flags & SymbolFlags.Alias
+						? await checker.getAliasedSymbol(member)
+						: member;
+				if (!(target.flags & SymbolFlags.Function)) continue;
+				const part = await partOf(checker, project, member.name, target);
 				if (part) found.push(part);
 			}
 			if (found.length === 0)
