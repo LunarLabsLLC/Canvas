@@ -2,6 +2,7 @@ import { gzipSync } from "node:zlib";
 
 const site = "http://canvas.test";
 const pages = {
+	"/": { limit: 12, html: ["/"], lazy: () => false },
 	"/studio/": {
 		limit: 120,
 		html: ["/studio/", "/studio/preview/Components.html"],

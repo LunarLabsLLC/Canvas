@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 import { openLive } from "../hydration";
 
 for (const [path, ready] of [
+	["/", "#find-icon"],
 	["/studio/", "pre"],
 	["/icons/", "#icon-grid"],
 ] as const)
