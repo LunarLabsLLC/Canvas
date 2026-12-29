@@ -40,12 +40,11 @@ const examples = await Bun.build({
 });
 for (const { success, logs } of [build, examples])
 	if (!success) throw new AggregateError(logs, "Studio preview failed");
-type Bundled = { metafile?: { inputs: object } };
 await Bun.write(
 	"src/generated/preview-inputs.json",
 	JSON.stringify(
-		[build, examples].flatMap((output) =>
-			Object.keys((output as Bundled).metafile?.inputs ?? {}),
+		[build, examples].flatMap(({ metafile }) =>
+			Object.keys(metafile?.inputs ?? {}),
 		),
 	),
 );
