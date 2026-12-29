@@ -24,9 +24,10 @@ function save(file, viewBox, body) {
 	);
 }
 
-function gradient(id, stops, size = 100) {
+function gradient(id, stops, size = 100, axis = [35, 2, 65, 96]) {
 	const offsets = [0, 0.32, 0.63, 1];
-	return `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${0.35 * size}" y1="${0.02 * size}" x2="${0.65 * size}" y2="${0.96 * size}">${stops.map((ink, i) => `<stop offset="${offsets[i]}" stop-color="${ink}"/>`).join("")}</linearGradient>`;
+	const [x1, y1, x2, y2] = axis.map((unit) => (unit * size) / 100);
+	return `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${stops.map((ink, i) => `<stop offset="${offsets[i]}" stop-color="${ink}"/>`).join("")}</linearGradient>`;
 }
 
 function symbol(id, stops, paths, size) {
@@ -66,12 +67,12 @@ save(
 	),
 );
 
-const tile = gradient("canvas-tile", [
-	"#4DE7C6",
-	"#00B7A0",
-	"#027F79",
-	"#003F53",
-]);
+const tile = gradient(
+	"canvas-tile",
+	["#4DE7C6", "#00B7A0", "#027F79", "#003F53"],
+	100,
+	[31, -10, 69, 110],
+);
 const white = gradient("canvas-paper", ["#fff", "#fff", "#F5FFFE", "#CBFAF1"]);
 const shadows = [1.75, 0.6]
 	.map(
