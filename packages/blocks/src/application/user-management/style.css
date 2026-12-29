@@ -1,0 +1,47 @@
+.cb-invite {
+	display: grid;
+	grid-template-columns: minmax(0, 384px) 160px max-content;
+	gap: 16px;
+	align-items: start;
+	padding-block: 28px;
+}
+.cb-invite > label {
+	display: grid;
+	gap: 8px;
+	font-weight: 500;
+}
+.cb-invite > button {
+	margin-top: 28px;
+}
+.cb-members li {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) 24% 104px;
+	gap: 16px;
+	align-items: center;
+	padding-block: 16px;
+	border-top: 1px solid var(--cb-line);
+	overflow-wrap: anywhere;
+}
+.cb-members li > button {
+	justify-self: end;
+}
+@media (max-width: 680px) {
+	.cb-invite {
+		grid-template-columns: 1fr auto;
+	}
+	.cb-invite .cv-field {
+		grid-column: 1 / -1;
+	}
+	.cb-members li {
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		gap: 4px 12px;
+	}
+	.cb-members li > span:nth-child(3) {
+		grid-column: 2;
+		color: var(--cb-quiet);
+	}
+	.cb-members li > button {
+		grid-row: 1 / 3;
+		grid-column: 3;
+	}
+}

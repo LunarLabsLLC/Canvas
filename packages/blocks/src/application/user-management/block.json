@@ -1,0 +1,9 @@
+{
+	"title": "User management",
+	"section": "accounts",
+	"description": "Invite people, review pending invitations and remove access from the member list.",
+	"html": false,
+	"accessibility": [
+		"Each removal names the account and opens a confirmation. Duplicate invitations stay in the form for correction."
+	]
+}
