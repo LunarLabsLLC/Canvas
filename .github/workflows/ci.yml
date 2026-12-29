@@ -285,3 +285,16 @@ jobs:
             sbom.cdx.json
             sbom.spdx.json
           retention-days: 30
+
+  ci-ok:
+    if: always()
+    needs: [conventional-commits, secrets, verify, build, browser, report, scan]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require every job to pass
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<< "$NEEDS"
+          jq -e 'all(to_entries[]; .value.result == "success" or (.value.result == "skipped" and (.key | IN("conventional-commits", "report"))))' <<< "$NEEDS"
