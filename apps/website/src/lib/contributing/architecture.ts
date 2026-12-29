@@ -23,6 +23,10 @@ export const rules: Record<string, Rule> = {
 		build: ["website"],
 	},
 	cli: { runtime: [], build: ["registry", "css"] },
+	mcp: {
+		runtime: [],
+		build: ["registry", "icons", "themes", "cli", "website"],
+	},
 };
 
 export const shipsModules = ["tokens", "icons", "themes", "ui"];

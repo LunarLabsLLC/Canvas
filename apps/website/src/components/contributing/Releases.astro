@@ -16,7 +16,7 @@ bun scripts/release/pack.ts 0.0.0
 for tarball in dist/lunarlabs-*.tgz; do
   npm publish "./$tarball" --provenance=false
 done`;
-const trust = `for name in canvas canvas-{tokens,css,themes,icons,motion,ui,blocks,registry}; do
+const trust = `for name in canvas canvas-{tokens,css,themes,icons,motion,ui,blocks,registry,mcp}; do
   npm trust github "@lunarlabs/$name" --repo ${slug} --file release.yml --env npm --allow-publish --yes
   sleep 2
 done`;

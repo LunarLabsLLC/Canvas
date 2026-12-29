@@ -20,6 +20,7 @@ Motion, Blocks and Studio are part of the ecosystem but have no code in this rep
 | [`@lunarlabs/canvas-icons`](packages/icons/README.md)   | `packages/icons`  | Original SVG icons with React and web component bindings.                                              | Unpublished |
 | [`@lunarlabs/canvas-ui`](packages/ui/README.md)         | `packages/ui`     | Accessible React components styled by the Canvas CSS.                                                  | Unpublished |
 | [`@lunarlabs/canvas-themes`](packages/themes/README.md) | `packages/themes` | Contrast-checked themes and a builder for custom ones.                                                 | Unpublished |
+| [`@lunarlabs/canvas-mcp`](packages/mcp/README.md)       | `packages/mcp`    | Read-only MCP server for components, icons, themes and their documentation.                            | Unpublished |
 
 None of the packages is on npm yet. All are at version `0.0.0`.
 

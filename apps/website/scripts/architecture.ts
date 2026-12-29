@@ -50,8 +50,7 @@ function targetOf(path: string, specifier: string) {
 	if (named) return short(named);
 	if (!specifier.startsWith(".")) return;
 	const [area, name] = posix.join(posix.dirname(path), specifier).split("/");
-	if (area === "apps") return path.startsWith("apps/") ? name : "apps";
-	return area === "packages" ? name : undefined;
+	return area === "apps" || area === "packages" ? name : undefined;
 }
 
 export function violations({ manifests, sources }: Workspace): string[] {

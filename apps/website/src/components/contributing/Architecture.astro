@@ -41,7 +41,7 @@ const entries = packages.flatMap(({ name, bin, exports }) => [
 	</table>
 	<ul>
 		<li>In <code>tokens</code>, <code>icons</code>, <code>themes</code> and <code>ui</code>, which ship their modules, <code>src</code> imports runtime dependencies only.</li>
-		<li>No package imports from <code>apps/</code>. Studio uses the website’s reference data and editors.</li>
+		<li>Only <code>mcp</code> imports from <code>apps/</code>. It bundles the website’s reference data at build time. Studio uses the same data and the website’s editors.</li>
 		<li><code>tokens</code> also reads <code>brand/palette.json</code> and <code>brand/typography.json</code>.</li>
 		<li>A new package needs a row before its tests pass.</li>
 	</ul>
@@ -71,7 +71,7 @@ const entries = packages.flatMap(({ name, bin, exports }) => [
 			<tr><th scope="row">React 19.3</th><td>Tested. <code>ui</code> asks for 19 or newer and <code>icons</code> for 18 or newer. No test runs an older release.</td></tr>
 			<tr><th scope="row">TypeScript 7.1</th><td>Tested. No test compiles the published types with an earlier release.</td></tr>
 			<tr><th scope="row">Tailwind CSS 4.3 and 3.4</th><td>Tested against the token theme and preset.</td></tr>
-			<tr><th scope="row">Node.js</th><td>Untested. The command line tool is built for Node 22.13 or newer, but its tests run it under Bun.</td></tr>
+			<tr><th scope="row">Node.js</th><td>The MCP server’s tests run its build in Node. The command line tool is built for Node 22.13 or newer too, but its tests run it under Bun.</td></tr>
 			<tr><th scope="row">Deno</th><td>Untested.</td></tr>
 		</tbody>
 	</table>

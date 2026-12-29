@@ -40,6 +40,7 @@ Canvas is the LunarLabs design and component ecosystem: Canvas UI, Icons, Motion
 | `packages/blocks`   | Full interface sections.                                                                                                     |
 | `packages/registry` | Machine-readable component registry.                                                                                         |
 | `packages/cli`      | `canvas` installation CLI.                                                                                                   |
+| `packages/mcp`      | Read-only MCP server for the registry, icons, themes and docs data. Bundles the website's reference data at build time.      |
 | `apps/website`      | Public site and docs (Astro).                                                                                                |
 | `apps/playground`   | Canvas Studio.                                                                                                               |
 | `brand/`            | Logo, mark, wordmark, palette, brand guidelines.                                                                             |

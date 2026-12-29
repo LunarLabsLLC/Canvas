@@ -1,0 +1,43 @@
+{
+	"name": "@lunarlabs/canvas-mcp",
+	"version": "0.0.0",
+	"description": "Read-only MCP server for Canvas components, icons and themes.",
+	"license": "SEE LICENSE IN dist/LICENSE",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/LunarLabsLLC/Canvas.git",
+		"directory": "packages/mcp"
+	},
+	"publishConfig": {
+		"access": "public",
+		"provenance": true
+	},
+	"type": "module",
+	"sideEffects": false,
+	"bin": {
+		"canvas-mcp": "./dist/canvas-mcp.js"
+	},
+	"files": [
+		"dist"
+	],
+	"exports": {
+		"./package.json": "./package.json"
+	},
+	"engines": {
+		"node": ">=22.13"
+	},
+	"scripts": {
+		"build": "bun scripts/build.ts",
+		"typecheck": "tsc -p tsconfig.json",
+		"test": "bun test"
+	},
+	"devDependencies": {
+		"@lunarlabs/canvas-registry": "workspace:*",
+		"@lunarlabs/canvas-themes": "workspace:*",
+		"@modelcontextprotocol/client": "2.6.0",
+		"@modelcontextprotocol/server": "2.6.0",
+		"@types/bun": "1.5.0",
+		"@types/node": "22.19.3",
+		"zod": "4.6.7"
+	}
+}
