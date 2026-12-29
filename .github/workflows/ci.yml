@@ -314,7 +314,7 @@ jobs:
           jq -e 'all(to_entries[]; .value.result == "success" or (.value.result == "skipped" and (.key | IN("conventional-commits", "report"))))' <<< "$NEEDS"
 
   deploy:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: always() && needs.ci-ok.result == 'success' && github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: ci-ok
     runs-on: ubuntu-24.04
     timeout-minutes: 10
