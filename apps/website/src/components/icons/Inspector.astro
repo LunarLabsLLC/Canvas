@@ -1,9 +1,8 @@
 ---
 import origins from "../../../../../origins.json";
+import { cdnLive } from "../../lib/catalog";
 import Copy from "../examples/Copy.astro";
 import Icon from "../shell/Icon.astro";
-
-const live = !origins.cdn.startsWith("http://localhost");
 ---
 <aside id="preview">
 	<section id="inspector" aria-labelledby="icon-title">
@@ -51,7 +50,7 @@ const live = !origins.cdn.startsWith("http://localhost");
 				<dt>Aliases</dt><dd id="aliases"></dd>
 			</dl>
 			<details>
-				<summary>{live ? "CDN" : "CDN · planned, not live yet"}</summary>
+				<summary>{cdnLive ? "CDN" : "CDN · planned, not live yet"}</summary>
 				<code>{`${origins.cdn}/<version>/icons/<style>/<name>.svg`}</code>
 				<Copy label="Copy CDN URL pattern" text="" />
 			</details>

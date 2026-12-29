@@ -1,3 +1,4 @@
+import origins from "../../../../origins.json";
 import blocks from "../generated/blocks.json";
 import reference from "../generated/reference.json";
 import { examples } from "./examples";
@@ -11,6 +12,7 @@ export const components = reference.map(({ name, title, description }) => ({
 }));
 
 export const repository = "https://github.com/LunarLabsLLC/Canvas";
+export const cdnLive = !origins.cdn.startsWith("http://localhost");
 
 export const sections = [
 	{
@@ -122,6 +124,19 @@ export const contributing = [
 			"Patterns",
 			"Automated checks",
 			"Manual review",
+		],
+	},
+	{
+		title: "Releases",
+		href: "/docs/contributing/releases/",
+		description:
+			"How versions, npm packages and CDN files are made, and what turns publishing on.",
+		headings: [
+			"Versions",
+			"Release files",
+			"CDN files",
+			"npm setup",
+			"CDN setup",
 		],
 	},
 ];

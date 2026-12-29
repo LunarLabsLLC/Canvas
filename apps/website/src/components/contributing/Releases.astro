@@ -1,0 +1,93 @@
+---
+import origins from "../../../../../origins.json";
+import { cacheControl, uploadCommands } from "../../../../../scripts/cdn/commands";
+import { cdnLive, repository } from "../../lib/catalog";
+import Code from "../examples/Code.astro";
+import Prose from "./Prose.astro";
+
+const slug = new URL(repository).pathname.slice(1);
+const verify = `cosign verify-blob --bundle SHA256SUMS.sigstore.json \\
+  --certificate-identity "${repository}/.github/workflows/release.yml@refs/heads/main" \\
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \\
+  SHA256SUMS
+sha256sum -c SHA256SUMS`;
+const placeholders = `bun install --frozen-lockfile --ignore-scripts
+bun scripts/release/pack.ts 0.0.0
+for tarball in dist/lunarlabs-*.tgz; do
+  npm publish "./$tarball" --provenance=false
+done`;
+const trust = `for name in canvas canvas-{tokens,css,themes,icons,motion,ui,blocks,registry}; do
+  npm trust github "@lunarlabs/$name" --repo ${slug} --file release.yml --env npm --allow-publish --yes
+  sleep 2
+done`;
+const folders = [
+	["css", "canvas.css and canvas.min.css, with tokens and the light and dark themes"],
+	["themes", "One stylesheet per theme, plus themes.css with all of them and system.css"],
+	["tokens", "tokens.css and canvas.tokens.json"],
+	["icons", "manifest.json, one sprite per style such as linear.svg, and each icon such as linear/check.svg"],
+	["integrity.json", "The SHA-384 hash of every other file"],
+];
+---
+<Prose>
+	<h2 id="versions">Versions</h2>
+	<p>All packages share one version. A push to <code>main</code> releases when it holds a <code>feat</code>, <code>fix</code>, <code>perf</code>, <code>security</code> or <code>revert</code> commit, or a breaking change. <code>alpha</code>, <code>beta</code> and <code>rc</code> make prereleases, which npm lists under a tag of the same name.</p>
+	<ul>
+		<li>semantic-release chooses the version and creates the tag. The first release is 1.0.0.</li>
+		<li>The packages stay at <code>0.0.0</code> in the repository. The release writes the version before it builds, because the registry and the CLI contain it.</li>
+		<li>Canvas packages depend on each other at exactly the same version.</li>
+	</ul>
+	<p>To build the packages of a version yourself, run this in a clean checkout. It changes the version in each <code>package.json</code> and writes the tarballs to <code>dist</code>.</p>
+	<Code code="bun scripts/release/pack.ts 1.4.0" />
+
+	<h2 id="release-files">Release files</h2>
+	<p>A GitHub release holds one tarball per package, the CDN files, an SBOM as CycloneDX and SPDX, and <code>SHA256SUMS</code>, which is signed with Sigstore. npm gets the same tarballs after their signature is checked again. To verify a download:</p>
+	<Code code={verify} />
+
+	<h2 id="cdn-files">CDN files</h2>
+	<p>{cdnLive ? "Each release has its own folder, which never changes." : "The CDN isn’t live yet. Each release will have its own folder, which never changes."} The address is <code>{`${origins.cdn}/<version>/`}</code>.</p>
+	<table aria-label="CDN files">
+		<thead><tr><th scope="col">Path</th><th scope="col">Contents</th></tr></thead>
+		<tbody>{folders.map(([path, contents]) => <tr><th scope="row"><code>{path}</code></th><td>{contents}</td></tr>)}</tbody>
+	</table>
+	<Code lang="html" code={`<link rel="stylesheet" href="${origins.cdn}/<version>/css/canvas.min.css"
+  integrity="<hash from integrity.json>" crossorigin>`} />
+	<ul>
+		<li>An icon in <code>img</code> is black. To colour it, use the file as a CSS <code>mask</code> over a background colour.</li>
+		<li>Browsers don’t load <code>use</code> from another site. Fetch the sprite and add it to the page, or serve it yourself.</li>
+		<li>Motion, React components and the icon web component aren’t on the CDN.</li>
+	</ul>
+	<p>This checks the files and writes them to <code>cdn</code> without uploading anything. CI runs it on every pull request.</p>
+	<Code code="bun run cdn:dry-run" />
+
+	<h2 id="npm-setup">npm setup</h2>
+	<p>Nothing is published until a maintainer has done these steps in this order.</p>
+	<ol>
+		<li>Make the GitHub repository public. npm doesn’t support provenance for a private one.</li>
+		<li>Create the <code>lunarlabs</code> organisation on npm, with two-factor authentication on every account.</li>
+		<li>Publish version 0.0.0 of each package once by hand. npm can only trust a workflow for a package that exists.</li>
+	</ol>
+	<Code code={placeholders} />
+	<ol start="4">
+		<li>Create the GitHub environment <code>npm</code> and add the people who approve a publish as required reviewers.</li>
+		<li>Let the release workflow publish each package. This needs npm 11.15 or later. npm drops the permission if nothing is published within two days.</li>
+	</ol>
+	<Code code={trust} />
+	<ol start="6">
+		<li>Set the repository variable <code>NPM_PUBLISH</code> to <code>true</code>. No npm token is stored in GitHub.</li>
+		<li>Protect <code>main</code>. The release workflow only runs on a protected branch. It pushes <code>CHANGELOG.md</code> to <code>main</code>, so a rule that requires pull requests must let the release identity through.</li>
+		<li>Merge a change that puts the public HTTPS addresses in <code>origins.json</code> and rewrites the pages that say the packages aren’t on npm. The release stops and lists the lines while any are left. This merge publishes the first release.</li>
+		<li>In the settings of each npm package, choose “Require two-factor authentication and disallow tokens”.</li>
+	</ol>
+
+	<h2 id="cdn-setup">CDN setup</h2>
+	<p>The files go to a public bucket in Parcel, through its S3 endpoint.</p>
+	<ol>
+		<li>Set <code>PARCEL_CONTENT_URL</code> to its own HTTPS host, <code>PARCEL_S3_API_URL</code> to the S3 host and <code>PARCEL_PUBLIC_EXPOSURE</code> to <code>allowed</code>. With any other exposure Parcel replaces the cache header with <code>public, no-cache</code>.</li>
+		<li>Create a public bucket, and a service account key for it with <code>object:list</code> and <code>object:write</code>.</li>
+		<li>Set <code>cdn</code> in <code>origins.json</code> to <code>https://&lt;content host&gt;/c/&lt;bucket id&gt;</code>.</li>
+		<li>Download <code>canvas-cdn-&lt;version&gt;.tar.gz</code> from the release, verify it and unpack it.</li>
+		<li>Set <code>AWS_ENDPOINT_URL</code>, <code>AWS_REGION</code> to <code>us-east-1</code>, the two key variables and <code>CDN_BUCKET</code>, then upload. The first line stops if the version is already there.</li>
+	</ol>
+	<Code code={uploadCommands("<version>")} />
+	<p>Every file is sent with its content type and <code>Cache-Control: {cacheControl}</code>, so never replace a file of a released version. Release a new one.</p>
+</Prose>

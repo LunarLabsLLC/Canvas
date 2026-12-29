@@ -2,6 +2,7 @@
 import Accessibility from "../components/contributing/Accessibility.astro";
 import Architecture from "../components/contributing/Architecture.astro";
 import Components from "../components/contributing/Components.astro";
+import Releases from "../components/contributing/Releases.astro";
 import Component from "../components/reference/Component.astro";
 import Installation from "../components/reference/Installation.astro";
 import Motion from "../components/reference/Motion.astro";
@@ -47,6 +48,7 @@ const headings = "headings" in page
 	{page.href === "/docs/contributing/architecture/" ? <Architecture />
 		: page.href === "/docs/contributing/components/" ? <Components />
 		: page.href === "/docs/contributing/accessibility/" ? <Accessibility />
+		: page.href === "/docs/contributing/releases/" ? <Releases />
 		: "effect" in page ? <Motion page={page} />
 		: component ? <ReactComponent component={component} />
 		: "code" in page ? <Component example={page} />
