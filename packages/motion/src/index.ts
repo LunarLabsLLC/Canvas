@@ -1,3 +1,4 @@
+export { animatedGrid } from "./backgrounds/animated-grid.js";
 export { aurora } from "./backgrounds/aurora.js";
 export { meshGradient } from "./backgrounds/mesh-gradient.js";
 export { accordion } from "./interactive/accordion.js";

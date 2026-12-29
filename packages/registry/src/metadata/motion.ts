@@ -238,4 +238,10 @@ export const motionMetadata = {
 		description: "Blend three drifting pools of colour across a surface.",
 		accessibility: backgroundAccessibility,
 	},
+	"motion/animated-grid": {
+		title: "Animated grid",
+		description:
+			"Send a ripple of colour across the intersections of a fixed grid.",
+		accessibility: backgroundAccessibility,
+	},
 } satisfies Record<string, Metadata>;

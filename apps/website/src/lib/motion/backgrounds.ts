@@ -13,4 +13,11 @@ export const backgrounds = {
 		chromium: [0.237, 0.226, 0.203],
 		firefox: [0.392, 0.646, 0.985],
 	},
+	"animated-grid": {
+		name: "animatedGrid",
+		usage:
+			"The grid keeps a 40 px pitch as its container grows. Only the highlights move.",
+		chromium: [0.15, 0.124, 0.138],
+		firefox: [0.315, 0.463, 0.781],
+	},
 } as const;
