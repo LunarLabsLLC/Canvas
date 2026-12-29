@@ -79,6 +79,7 @@
 .cv-tabs[data-orientation="vertical"] .cv-tabs-list {
 	flex: none;
 	flex-direction: column;
+	gap: 0;
 	overflow: visible;
 	padding-inline-start: var(--cv-space-1);
 	border-inline-start: 1px solid var(--cv-color-border);
@@ -86,6 +87,7 @@
 }
 
 .cv-tabs[data-orientation="vertical"] .cv-tabs-tab {
+	min-block-size: var(--cv-density-control-md);
 	text-align: start;
 }
 
@@ -100,7 +102,10 @@
 
 .cv-tabs[data-orientation="vertical"] .cv-tabs-panel {
 	flex: 1;
-	padding-block: calc(var(--cv-density-control-md) / 2 - var(--cv-space-2));
+	padding-block: calc(
+		(var(--cv-density-control-md) - var(--cv-text-sm-line-height)) /
+		2
+	);
 }
 
 @media (prefers-reduced-motion: reduce) {
