@@ -1,12 +1,14 @@
 ---
-import { examples as cssExamples } from "../../lib/examples";
-import { cli, cliNote, importLine, markdown } from "../../lib/react/markdown";
+import { documentOf } from "../../lib/markdown/documents";
+import { cli, cliNote } from "../../lib/markdown/install";
+import { htmlSource, importLine } from "../../lib/markdown/react";
 import type { Component } from "../../lib/react/types";
 import Code from "../examples/Code.astro";
 import Copy from "../examples/Copy.astro";
 import Stage from "../examples/Stage.astro";
 import ThemeSelect from "../examples/ThemeSelect.astro";
 import Demo from "../react/Demo";
+import Inline from "./Inline.astro";
 import PropsTable from "./PropsTable.astro";
 import SourceTabs from "./SourceTabs.astro";
 
@@ -24,12 +26,8 @@ const examples = component.examples.map((example) => ({
 const [preview, ...variants] = examples;
 if (!preview) throw new Error(`${name} has no preview`);
 
-const css = cssExamples.find(({ href }) => href === `/docs/css/${component.html}/`);
-if (component.html && !css) throw new Error(`${name} names a missing CSS reference ${component.html}`);
-const html = css && component.styles.includes(`css/${component.html}`) ? { code: css.code, item: `css/${component.html}` } : undefined;
-if (css && !html) throw new Error(`${name} does not use css/${component.html}`);
-
-const text = markdown(component, examples, html?.code);
+const html = htmlSource(component);
+const text = documentOf(`/docs/react/${name}/`);
 const prompt = `Use the Canvas React ${title} component in my project. Add it with the Canvas CLI, keep its accessibility behaviour and use only the props listed below. Do not invent props.\n\n${text}`;
 ---
 <div class="actions">
@@ -42,7 +40,7 @@ const prompt = `Use the Canvas React ${title} component in my project. Add it wi
 </div>
 <Stage><Demo client:load file={preview.file} /></Stage>
 <SourceTabs tsx={preview.code} html={html} />
-{css && <p><a class="cv-link" href={css.href}>{css.title} CSS reference</a></p>}
+{html && <p><a class="cv-link" href={html.href}>{html.title} CSS reference</a></p>}
 
 {variants.length > 0 && <h2 id="variants">Variants</h2>}
 {variants.map((variant) => (
@@ -55,7 +53,7 @@ const prompt = `Use the Canvas React ${title} component in my project. Add it wi
 
 <h2 id="installation">Installation</h2>
 <Code code={cli(name)} label="Copy install command" />
-<p>{cliNote.split("`").map((text, i) => (i % 2 ? <code>{text}</code> : text))}</p>
+<p><Inline text={cliNote} /></p>
 <p>The CLI copies the component, the helpers it imports and its styles into your project. Import from there:</p>
 <Code lang="ts" code={importLine(component)} label="Copy import" />
 <p>The examples on this page import from <code>@lunarlabs/canvas-ui</code>, the workspace package in the repository.</p>

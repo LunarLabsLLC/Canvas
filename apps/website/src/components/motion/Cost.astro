@@ -1,23 +1,21 @@
 ---
-import { backgrounds } from "../../lib/motion/backgrounds";
+import { costNote, costRows, measureNote } from "../../lib/motion/usage";
 
 interface Props { effect: string }
 const { effect } = Astro.props;
-const { chromium, firefox } = backgrounds[effect as keyof typeof backgrounds];
 ---
 <h2 id="frame-cost">Frame cost</h2>
-<p>Mean main-thread time per drawn frame at 1440 × 900 and 1× pixel density. Lower values leave more time for the rest of the page.</p>
+<p>{costNote}</p>
 <table aria-label="Main-thread time per frame">
 	<thead><tr><th scope="col">Quality</th><th scope="col">Chromium</th><th scope="col">Firefox</th></tr></thead>
 	<tbody>
-		{["Low","Medium","High"].map((label,index) => <tr>
-			<th scope="row">{label}</th>
-			<td>{chromium[index]?.toFixed(3)} ms</td>
-			<td>{firefox[index]?.toFixed(3)} ms</td>
+		{costRows(effect).map(([quality, ...times]) => <tr>
+			<th scope="row">{quality}</th>
+			{times.map((time) => <td>{time}</td>)}
 		</tr>)}
 	</tbody>
 </table>
-<p>Measured on an Instabox Debian 13 VM with four AMD EPYC vCPUs and 8 GiB RAM, using Chromium 161 and Firefox 162. Performance marks timed 60 draw callbacks after 10 warm-up frames. The measurements exclude compositing and display time. {effect === "shader" ? "Chromium used SwiftShader and Firefox used llvmpipe. Neither exposed GPU timer queries." : "Canvas 2D exposes no separate GPU timing here."}</p>
+<p>{measureNote(effect)}</p>
 <style>
 	table {width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:var(--cv-text-sm);}
 	th, td {padding:12px 0; text-align:end; border-bottom:1px solid var(--line);}

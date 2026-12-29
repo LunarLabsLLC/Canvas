@@ -1,5 +1,7 @@
 ---
 import type { Example } from "../../lib/examples";
+import { documentOf } from "../../lib/markdown/documents";
+import { cssPackage } from "../../lib/markdown/install";
 import Code from "../examples/Code.astro";
 import Copy from "../examples/Copy.astro";
 import Preview from "../examples/Preview.astro";
@@ -8,37 +10,8 @@ interface Props {
 	example: Example;
 }
 const { example } = Astro.props;
-const { title, description, code, usage, access, classes } = example;
-const command = "bun link @lunarlabs/canvas-css";
-const markdown = `# ${title}
-
-${description}
-
-\`\`\`html
-${code}
-\`\`\`
-
-## Usage
-
-${usage}
-
-Classes: ${classes.map((name) => `\`${name}\``).join(", ")}
-
-## Accessibility
-
-${access}
-
-## Installation
-
-Build and register the local package first. See [Installation](${new URL("/docs/", Astro.site)}).
-
-\`\`\`sh
-${command}
-\`\`\`
-
-\`\`\`css
-@import "@lunarlabs/canvas-css/canvas.css";
-\`\`\``;
+const { title, href, code, usage, access, classes } = example;
+const markdown = documentOf(href);
 const prompt = `Use the Canvas CSS ${title.toLowerCase()} in my project. Keep the native HTML semantics and use @lunarlabs/canvas-css/canvas.css. ${usage} ${access}\n\nStart from this markup:\n${code}`;
 ---
 <div class="actions">
@@ -53,7 +26,7 @@ const prompt = `Use the Canvas CSS ${title.toLowerCase()} in my project. Keep th
 <p>{access}</p>
 <h2 id="installation">Installation</h2>
 <p>Canvas CSS isn’t on npm yet. <a class="cv-link" href="/docs/">Build and register the package</a> before linking it in your project.</p>
-<Code code={command} label="Copy install command" />
+<Code code={cssPackage.link} label="Copy install command" />
 <style>
 	.actions {display:flex; flex-wrap:wrap; gap:4px; margin-left:-12px; color:var(--muted);}
 	.actions :global(button) {padding-inline:12px; color:inherit;}
