@@ -1,0 +1,9 @@
+{
+	"title": "Incident room",
+	"section": "monitoring",
+	"description": "Review customer impact, work through recovery checks and read the incident timeline.",
+	"html": false,
+	"accessibility": [
+		"Severity and status are written out. Each recovery task has a labelled checkbox and the completed count is announced."
+	]
+}

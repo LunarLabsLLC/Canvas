@@ -1,0 +1,51 @@
+.cb-incident {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 80px;
+	padding-top: 32px;
+}
+.cb-incident > div h2 {
+	margin-block: 16px 12px;
+	font-size: clamp(1.75rem, 3vw, 2.5rem);
+	line-height: 1.1;
+}
+.cb-incident > div > p {
+	font-size: var(--cv-text-base);
+}
+.cb-incident dl {
+	display: flex;
+	gap: 16px 48px;
+	flex-wrap: wrap;
+	margin-block: 24px;
+	padding-block: 16px;
+	border-block: 1px solid var(--cb-line);
+}
+.cb-incident dt,
+.cb-incident output {
+	font-size: var(--cv-text-xs);
+	color: var(--cb-quiet);
+}
+.cb-incident dd {
+	margin-top: 4px;
+	font-weight: 500;
+}
+.cb-incident .cb-ops-row {
+	padding-block: 4px 12px;
+}
+.cb-incident li:has(.cv-checkbox) {
+	padding-block: 8px;
+}
+.cb-incident > section > h2 {
+	margin-bottom: 24px;
+}
+@media (max-width: 800px) {
+	.cb-incident {
+		grid-template-columns: 1fr;
+		gap: 24px;
+		padding-top: 24px;
+	}
+	.cb-incident > section {
+		border-top: 1px solid var(--cb-line);
+		padding-top: 24px;
+	}
+}
