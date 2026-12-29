@@ -1,0 +1,51 @@
+.cv-sparkline {
+	--tone: var(--cv-color-action-primary);
+
+	position: relative;
+	display: inline-block;
+	inline-size: 6rem;
+	block-size: 1.5rem;
+	padding-block: var(--cv-space-1);
+	padding-inline-end: var(--cv-space-1);
+	vertical-align: middle;
+}
+
+.cv-sparkline > svg {
+	display: block;
+	inline-size: 100%;
+	block-size: 100%;
+	overflow: visible;
+	fill: none;
+}
+
+.cv-sparkline > svg:dir(rtl) {
+	scale: -1 1;
+}
+
+.cv-sparkline .cv-chart-line {
+	stroke: var(--cv-color-border-strong);
+	stroke-width: 1.5px;
+}
+
+.cv-sparkline > .cv-chart-dot {
+	inset-block-end: calc(
+		var(--cv-space-1) +
+		(100% - var(--cv-space-2)) *
+		var(--y) /
+		100 -
+		5px
+	);
+	inset-inline: auto calc(var(--cv-space-1) - 5px);
+	inline-size: 10px;
+	block-size: 10px;
+}
+
+@media (forced-colors: active) {
+	.cv-sparkline {
+		--tone: Highlight;
+	}
+
+	.cv-sparkline .cv-chart-line {
+		stroke: CanvasText;
+	}
+}

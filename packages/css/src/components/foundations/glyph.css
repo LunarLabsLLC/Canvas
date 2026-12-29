@@ -17,6 +17,7 @@
 	--cv-glyph-show: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.75 8Q4.25 3.75 8 3.75T14.25 8Q11.75 12.25 8 12.25T1.75 8Z'/%3E%3Ccircle cx='8' cy='8' r='1.75'/%3E%3C/svg%3E");
 	--cv-glyph-hide: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.75 6.5Q4.25 10.75 8 10.75T14.25 6.5M8 10.75V13M4 9.75 2.75 11.5M12 9.75l1.25 1.75'/%3E%3C/svg%3E");
 	--cv-glyph-sidebar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1.75' y='2.75' width='12.5' height='10.5' rx='2.25'/%3E%3Cpath d='M6 2.75v10.5'/%3E%3C/svg%3E");
+	--cv-glyph-table: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1.75' y='2.75' width='12.5' height='10.5' rx='2.25'/%3E%3Cpath d='M1.75 6.25h12.5M1.75 9.75h12.5M6.25 6.25v7'/%3E%3C/svg%3E");
 	--cv-glyph-info: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6.25'/%3E%3Cpath d='M8 7.5v3.25M8 5.25v.01'/%3E%3C/svg%3E");
 	--cv-glyph-success: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='6.25'/%3E%3Cpath d='m5.25 8.25 2 2 3.5-4'/%3E%3C/svg%3E");
 	--cv-glyph-warning: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2.25 14.25 13H1.75ZM8 6.75v2.5M8 11v.01'/%3E%3C/svg%3E");
@@ -94,6 +95,10 @@
 
 .cv-glyph--upload {
 	--glyph: var(--cv-glyph-upload);
+}
+
+.cv-glyph--table {
+	--glyph: var(--cv-glyph-table);
 }
 
 .cv-glyph--show {

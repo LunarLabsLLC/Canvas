@@ -36,7 +36,9 @@ const setWhileRunning = [
 	"--active-tab-top",
 	"--active-tab-width",
 	"--anchor-width",
+	"--at",
 	"--available-height",
+	"--base",
 	"--drawer-grow",
 	"--drawer-snap",
 	"--drawer-swipe",
@@ -50,7 +52,9 @@ const setWhileRunning = [
 	"--pinned-end",
 	"--pinned-start",
 	"--progress",
+	"--room",
 	"--rows",
+	"--size",
 	"--toast-count",
 	"--toast-front-height",
 	"--toast-height",
@@ -60,6 +64,7 @@ const setWhileRunning = [
 	"--toast-swipe-x",
 	"--toast-swipe-y",
 	"--transform-origin",
+	"--y",
 ];
 
 test("every variable in use is declared or set while running", () => {

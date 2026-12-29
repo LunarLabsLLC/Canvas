@@ -1,0 +1,79 @@
+.cv-status-strip.cv-chart {
+	gap: var(--cv-space-2);
+}
+
+.cv-status-strip-cells {
+	position: relative;
+	display: flex;
+	block-size: var(--cv-space-8);
+}
+
+.cv-status-strip-cell {
+	display: grid;
+	flex: 1 1 0;
+	align-items: end;
+	min-inline-size: 0;
+	padding-inline: min(1px, 15%);
+	border-radius: var(--cv-radius-xs);
+}
+
+.cv-status-strip-cell::before,
+.cv-chart-key[data-mark="status"] {
+	content: "";
+	block-size: 100%;
+	border-radius: 2px;
+	background: var(--shape, linear-gradient(var(--tone) 0 0));
+}
+
+.cv-chart-key[data-mark="status"] {
+	inline-size: 4px;
+	block-size: var(--cv-space-3);
+}
+
+.cv-status-strip [data-tone="success"] {
+	--tone: color-mix(
+		in oklab,
+		var(--cv-color-success-fg),
+		var(--cv-color-success-500)
+	);
+}
+
+.cv-status-strip [data-tone="warning"] {
+	--tone: color-mix(
+		in oklab,
+		var(--cv-color-warning-fg),
+		var(--cv-color-warning-500)
+	);
+	--shape: linear-gradient(to top, var(--tone) 60%, transparent 0);
+}
+
+.cv-status-strip [data-tone="error"] {
+	--tone: var(--cv-color-action-danger);
+	--shape: linear-gradient(var(--tone) 40%, transparent 0 60%, var(--tone) 0);
+}
+
+.cv-status-strip [data-tone="unknown"] {
+	--tone: var(--cv-color-text-tertiary);
+	--shape: linear-gradient(to top, var(--tone) 20%, transparent 0);
+}
+
+.cv-status-strip-cell[data-active]:not(:focus-visible)::before {
+	outline: 2px solid var(--cv-color-text-primary);
+	outline-offset: 1px;
+}
+
+.cv-status-strip .cv-chart-tip {
+	inset-block: auto calc(100% + var(--cv-space-1));
+}
+
+@media (forced-colors: active) {
+	.cv-status-strip [data-tone] {
+		--tone: CanvasText;
+	}
+}
+
+@media print {
+	.cv-status-strip-cell::before {
+		print-color-adjust: exact;
+	}
+}

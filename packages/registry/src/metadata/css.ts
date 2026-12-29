@@ -56,6 +56,14 @@ export const cssMetadata: Record<string, Metadata> = {
 		description: "A bordered surface, flat or raised.",
 		accessibility: ["Use article or section with a heading for its content."],
 	},
+	chart: {
+		title: "Chart styles",
+		description:
+			"The plot, axes, legend, lines, bars and tips that charts are made of.",
+		accessibility: [
+			"Styles only. Name and describe the plot in words, and offer its numbers as a table.",
+		],
+	},
 	checkbox: {
 		title: "Checkbox styles",
 		description: "Checked, mixed, invalid and disabled checkbox states.",
@@ -245,10 +253,24 @@ export const cssMetadata: Record<string, Metadata> = {
 			"Styles only. Thumb roles and keyboard steps need script or the Slider component.",
 		],
 	},
+	sparkline: {
+		title: "Sparkline styles",
+		description: "A small line with a dot on its latest value.",
+		accessibility: [
+			"Give it an image role and a name with the lowest, highest and latest value.",
+		],
+	},
 	spinner: {
 		title: "Spinner styles",
 		description: "A turning ring that pulses with reduced motion.",
 		accessibility: ["Announce the task in text and hide the ring."],
+	},
+	"status-strip": {
+		title: "Status strip styles",
+		description: "A row of cells with a shape and a colour for each state.",
+		accessibility: [
+			"Keep the legend, and describe the periods that were not operational in words.",
+		],
 	},
 	stepper: {
 		title: "Stepper styles",
