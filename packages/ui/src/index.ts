@@ -24,6 +24,7 @@ export * from "./foundations/text.js";
 export * from "./navigation/breadcrumbs.js";
 export * from "./navigation/navigation-menu.js";
 export * from "./navigation/pagination.js";
+export * from "./navigation/sidebar.js";
 export * from "./navigation/tabs.js";
 export * from "./overlays/alert-dialog.js";
 export * from "./overlays/command-palette.js";

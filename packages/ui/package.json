@@ -45,6 +45,7 @@
 		"./radio-group": "./dist/forms/radio-group.js",
 		"./search-input": "./dist/forms/search-input.js",
 		"./select": "./dist/forms/select.js",
+		"./sidebar": "./dist/navigation/sidebar.js",
 		"./skeleton": "./dist/foundations/skeleton.js",
 		"./slider": "./dist/forms/slider.js",
 		"./spinner": "./dist/foundations/spinner.js",

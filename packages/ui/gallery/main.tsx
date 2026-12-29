@@ -78,6 +78,7 @@ import { Files } from "./sections/context-menu.js";
 import { Drawers } from "./sections/drawer.js";
 import { Mention } from "./sections/hover-card.js";
 import { SiteNavigation } from "./sections/navigation-menu.js";
+import { AppSidebar } from "./sections/sidebar.js";
 
 const portrait = `data:image/svg+xml,${encodeURIComponent(
 	'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" fill="#c8ddd6"/><circle cx="24" cy="19" r="9" fill="#4b6b64"/><path d="M6 48a18 18 0 0 1 36 0Z" fill="#4b6b64"/></svg>',
@@ -537,6 +538,10 @@ function Gallery() {
 
 			<Section name="Navigation menu">
 				<SiteNavigation />
+			</Section>
+
+			<Section name="Sidebar">
+				<AppSidebar />
 			</Section>
 
 			<Section name="Navigation">

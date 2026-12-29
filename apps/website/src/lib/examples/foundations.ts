@@ -127,7 +127,7 @@ export const foundations: Entry[] = [
 <span class="cv-glyph cv-glyph--warning" role="img" aria-label="Warning"></span>
 <span class="cv-glyph cv-glyph--error" role="img" aria-label="Error"></span>`,
 		usage:
-			"Choose the symbol with cv-glyph--check, cv-glyph--close, cv-glyph--down, cv-glyph--forward, cv-glyph--back, cv-glyph--search, cv-glyph--show, cv-glyph--hide, cv-glyph--info, cv-glyph--success, cv-glyph--warning or cv-glyph--error. A glyph takes the current text colour. Forward and back mirror in right-to-left text.",
+			"Choose the symbol with cv-glyph--check, cv-glyph--close, cv-glyph--down, cv-glyph--forward, cv-glyph--back, cv-glyph--search, cv-glyph--show, cv-glyph--hide, cv-glyph--sidebar, cv-glyph--info, cv-glyph--success, cv-glyph--warning or cv-glyph--error. A glyph takes the current text colour. Forward, back and sidebar mirror in right-to-left text.",
 		access:
 			'Hide a decorative glyph with aria-hidden="true". A glyph that stands alone needs role="img" and a label.',
 	},

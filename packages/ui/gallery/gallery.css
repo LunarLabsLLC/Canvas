@@ -37,3 +37,44 @@
 	min-block-size: var(--cv-density-control-md);
 	border-block-start: 1px solid var(--cv-color-border);
 }
+
+.gallery-app {
+	display: flex;
+	block-size: 28rem;
+	overflow: hidden;
+	border: 1px solid var(--cv-color-border);
+	border-radius: var(--cv-radius-md);
+}
+
+.gallery-app > :last-child {
+	flex: 1;
+	min-inline-size: 0;
+	padding: var(--cv-space-4);
+}
+
+.gallery-icon {
+	inline-size: 1rem;
+	block-size: 1rem;
+	background-color: currentcolor;
+	mask: center / contain no-repeat;
+}
+
+.gallery-icon--home {
+	mask-image: url("../../icons/src/svg/linear/home.svg");
+}
+
+.gallery-icon--server {
+	mask-image: url("../../icons/src/svg/linear/server.svg");
+}
+
+.gallery-icon--globe {
+	mask-image: url("../../icons/src/svg/linear/globe.svg");
+}
+
+.gallery-icon--key {
+	mask-image: url("../../icons/src/svg/linear/key.svg");
+}
+
+.gallery-icon--users {
+	mask-image: url("../../icons/src/svg/linear/users.svg");
+}

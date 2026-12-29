@@ -177,6 +177,15 @@ export const cssMetadata: Record<string, Metadata> = {
 			"Styles a button with aria-expanded. The list needs script or the Select component.",
 		],
 	},
+	sidebar: {
+		title: "Sidebar styles",
+		description:
+			"A column of grouped links with icons, a collapsed state and indented nested lists.",
+		accessibility: [
+			"Styles only. Collapsing, sections and the drawer on small screens need script or the Sidebar component.",
+			'Set aria-current="page" on the link to the current page.',
+		],
+	},
 	skeleton: {
 		title: "Skeleton styles",
 		description: "A pulsing placeholder that holds still with reduced motion.",

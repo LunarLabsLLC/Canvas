@@ -68,6 +68,51 @@ export const navigation: Entry[] = [
 			'Use lists, links and buttons, not menu roles. Set aria-current="page" on the current link, and don’t open panels on hover alone.',
 	},
 	{
+		title: "Sidebar",
+		classes: [
+			"cv-sidebar",
+			"cv-sidebar-header",
+			"cv-sidebar-body",
+			"cv-sidebar-footer",
+			"cv-sidebar-group",
+			"cv-sidebar-group-label",
+			"cv-sidebar-list",
+			"cv-sidebar-item",
+			"cv-sidebar-icon",
+			"cv-sidebar-label",
+			"cv-sidebar-flyout",
+		],
+		description: "Navigate an app from a column of grouped links.",
+		code: `<nav class="cv-sidebar" aria-label="Notebook">
+  <div class="cv-sidebar-header">
+    <span class="cv-sidebar-label">Field notes</span>
+  </div>
+  <div class="cv-sidebar-body">
+    <div class="cv-sidebar-group">
+      <div class="cv-sidebar-group-label" id="library">Library</div>
+      <ul class="cv-sidebar-list" aria-labelledby="library">
+        <li>
+          <a class="cv-sidebar-item" href="#sidebar" aria-current="page">
+            <span class="cv-sidebar-icon" aria-hidden="true"><span class="cv-glyph cv-glyph--search"></span></span>
+            <span class="cv-sidebar-label">Search</span>
+          </a>
+        </li>
+        <li>
+          <a class="cv-sidebar-item" href="#sidebar">
+            <span class="cv-sidebar-icon" aria-hidden="true"><span class="cv-glyph cv-glyph--info"></span></span>
+            <span class="cv-sidebar-label">Help</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>`,
+		usage:
+			"Add data-collapsed to cv-sidebar to show the icons only. Set --sidebar-size to change the width. Add data-wide to hide it below 768 pixels, and show it inside a cv-drawer there instead. Put cv-sidebar-footer last for an account row, and cv-sidebar-flyout on a cv-popover that holds nested items while collapsed.",
+		access:
+			'Name the nav and each list, and set aria-current="page" on the current link. Collapsed labels stay readable for assistive technology, so show them in a tooltip too.',
+	},
+	{
 		title: "Pagination",
 		classes: ["cv-pagination", "cv-pagination-gap"],
 		description: "Move through a long set of results.",

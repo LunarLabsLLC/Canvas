@@ -60,6 +60,11 @@ import {
 	RadioGroup,
 	SearchInput,
 	Select,
+	Sidebar,
+	SidebarItem,
+	SidebarProvider,
+	SidebarSection,
+	SidebarTrigger,
 	Skeleton,
 	Slider,
 	Spinner,
@@ -177,6 +182,17 @@ export const Everything = () => (
 					</NavigationMenuPanel>
 				</NavigationMenuItem>
 			</NavigationMenu>
+			<SidebarProvider>
+				<SidebarTrigger />
+				<Sidebar>
+					<ul>
+						<SidebarItem href="#logs">Logs</SidebarItem>
+						<SidebarSection label="Settings">
+							<SidebarItem href="#keys">Keys</SidebarItem>
+						</SidebarSection>
+					</ul>
+				</Sidebar>
+			</SidebarProvider>
 			<Pagination pageCount={3} />
 		</Stack>
 		<Toaster />

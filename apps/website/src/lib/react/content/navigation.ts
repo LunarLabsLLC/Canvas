@@ -85,6 +85,49 @@ export const navigation: Record<string, Docs> = {
 		},
 		variants: { links: "Links" },
 	},
+	sidebar: {
+		html: "sidebar",
+		pattern: apg("Disclosure", "disclosure"),
+		keyboard: [
+			["Tab, Shift+Tab", "Moves through the links and buttons."],
+			["Enter", "Follows the focused link."],
+			["Enter, Space", "On a section, shows or hides its items."],
+			["Enter, Space", "On the trigger, collapses or expands the sidebar."],
+			["Escape", "Closes the drawer or an open popover of nested items."],
+		],
+		parts: {
+			SidebarProvider: {
+				children: "The sidebar, its triggers and the page.",
+				collapsed: "Controlled collapsed state.",
+				defaultCollapsed: "Whether it starts collapsed when uncontrolled.",
+				onCollapsedChange:
+					"Called before it collapses or expands. Save the state here.",
+			},
+			Sidebar: {
+				"aria-label": "Accessible name of the navigation and of the drawer.",
+			},
+			SidebarTrigger: {},
+			SidebarHeader: {},
+			SidebarBody: {},
+			SidebarFooter: {},
+			SidebarLabel: {},
+			SidebarGroup: { label: "Heading of the group. It names the list." },
+			SidebarItem: {
+				icon: "Shown before the label, and alone while collapsed. Give one to every top-level item.",
+				current: "Marks the link to the current page.",
+			},
+			SidebarSection: {
+				label: "Text of the button and name of the nested list.",
+				icon: "Shown before the label, and alone while collapsed.",
+				open: "Controls whether the nested items show.",
+				defaultOpen: "Whether they start shown when uncontrolled.",
+				onOpenChange: "Called before the nested items show or hide.",
+				children: "The nested items.",
+			},
+		},
+		usage:
+			"Canvas does not store the collapsed state. Save it in onCollapsedChange, and pass it back as defaultCollapsed or collapsed. Put a SidebarTrigger outside the sidebar too, because the sidebar is a closed drawer below 768 pixels.",
+	},
 	tabs: {
 		html: "tabs",
 		pattern: apg("Tabs", "tabs"),

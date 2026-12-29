@@ -232,6 +232,17 @@ export const uiMetadata: Record<string, Metadata> = {
 			"Focus returns to the trigger after a choice. Option groups are labelled.",
 		],
 	},
+	sidebar: {
+		title: "Sidebar",
+		description:
+			"App navigation that collapses to icons, with groups and nested items, and becomes a drawer on small screens.",
+		accessibility: [
+			"A labelled nav with lists. Set current on the item for the current page, so that it is announced.",
+			"Sections follow the disclosure pattern. While the sidebar is collapsed they open their items in a popover instead.",
+			"Collapsed items keep their names and show them in a tooltip on hover and focus.",
+			"Below 768 pixels it is a modal drawer that holds focus, closes on Escape and returns focus to the trigger.",
+		],
+	},
 	skeleton: {
 		title: "Skeleton",
 		description: "Holds the place of content that is still loading.",
