@@ -36,7 +36,7 @@ const opposite = {
 	right: "left",
 } as const;
 
-const physical = (side: Side, rtl: boolean): PhysicalSide => {
+export const physical = (side: Side, rtl: boolean): PhysicalSide => {
 	if (side.endsWith("start")) return rtl ? "right" : "left";
 	if (side.endsWith("end")) return rtl ? "left" : "right";
 	return side as PhysicalSide;

@@ -27,6 +27,7 @@
 		"./context-menu": "./dist/overlays/context-menu.js",
 		"./dialog": "./dist/overlays/dialog.js",
 		"./divider": "./dist/foundations/divider.js",
+		"./drawer": "./dist/overlays/drawer.js",
 		"./dropdown-menu": "./dist/overlays/dropdown-menu.js",
 		"./field": "./dist/forms/field.js",
 		"./icon-button": "./dist/foundations/icon-button.js",

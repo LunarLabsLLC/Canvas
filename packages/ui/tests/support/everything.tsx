@@ -22,6 +22,10 @@ import {
 	DialogTitle,
 	DialogTrigger,
 	Divider,
+	Drawer,
+	DrawerContent,
+	DrawerTitle,
+	DrawerTrigger,
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuItem,
@@ -124,6 +128,12 @@ export const Everything = () => (
 					<PopoverTitle>Share preview</PopoverTitle>
 				</PopoverContent>
 			</Popover>
+			<Drawer>
+				<DrawerTrigger render={<Button />}>Filters</DrawerTrigger>
+				<DrawerContent>
+					<DrawerTitle>Filters</DrawerTitle>
+				</DrawerContent>
+			</Drawer>
 			<DropdownMenu>
 				<DropdownMenuTrigger render={<Button />}>Options</DropdownMenuTrigger>
 				<DropdownMenuContent>

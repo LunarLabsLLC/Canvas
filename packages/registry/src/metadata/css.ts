@@ -75,6 +75,14 @@ export const cssMetadata: Record<string, Metadata> = {
 		description: "A horizontal or vertical rule.",
 		accessibility: ["Use hr for a thematic break and hide decorative rules."],
 	},
+	drawer: {
+		title: "Drawer styles",
+		description:
+			"A panel fixed to one side of the screen, with a header, a scrolling body and a row of actions.",
+		accessibility: [
+			"Use a native dialog with showModal, or name the panel yourself. Swiping and snap points need script or the Drawer component.",
+		],
+	},
 	field: {
 		title: "Field styles",
 		description: "Label, description, error and choice layout for controls.",

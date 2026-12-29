@@ -84,6 +84,34 @@ export const overlays: Entry[] = [
 			"A modal dialog traps focus and closes on Escape. Name it with its title, and put the safest action first.",
 	},
 	{
+		title: "Drawer",
+		classes: [
+			"cv-drawer",
+			"cv-drawer-handle",
+			"cv-drawer-header",
+			"cv-drawer-body",
+			"cv-drawer-actions",
+		],
+		description: "Slide a dialog in from the side of the screen.",
+		code: `<button class="cv-button cv-button--secondary" type="button" commandfor="filters" command="show-modal">Filters</button>
+<dialog class="cv-drawer" data-side="end" id="filters" aria-labelledby="filters-title">
+  <div class="cv-drawer-header">
+    <h2 class="cv-dialog-title" id="filters-title">Filters</h2>
+    <button class="cv-button cv-button--ghost cv-button--icon" type="button" commandfor="filters" command="close" aria-label="Close"><span class="cv-glyph cv-glyph--close" aria-hidden="true"></span></button>
+  </div>
+  <div class="cv-drawer-body">
+    <label class="cv-choice"><input class="cv-checkbox" type="checkbox" checked /> Shared with me</label>
+  </div>
+  <div class="cv-drawer-actions">
+    <button class="cv-button" type="button" commandfor="filters" command="close">Show 12 notes</button>
+  </div>
+</dialog>`,
+		usage:
+			"Set data-side to start, end, top or bottom. Change --drawer-size for a wider side drawer. The body scrolls, and the header and actions stay in place. Put a cv-drawer-handle first in a bottom sheet.",
+		access:
+			"Name it with its title and keep a close button inside. Opening it with showModal holds focus and closes on Escape.",
+	},
+	{
 		title: "Command palette",
 		classes: [
 			"cv-command-palette",

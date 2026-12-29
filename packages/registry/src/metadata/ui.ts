@@ -84,6 +84,17 @@ export const uiMetadata: Record<string, Metadata> = {
 		description: "A horizontal or vertical rule between sections.",
 		accessibility: ["Renders hr with aria-orientation."],
 	},
+	drawer: {
+		title: "Drawer",
+		description:
+			"A dialog that slides in from any side, modal or beside the page, with snap points for a bottom sheet.",
+		accessibility: [
+			"Uses the dialog role, named by its title. A modal drawer holds focus, and every drawer returns focus to its trigger.",
+			"Escape closes it, and so does a press outside a modal drawer. Swiping it away works by touch and pen, so add a close button as well.",
+			"With several snap points the handle is a button. Press it or use the arrow keys to change the height.",
+			"With reduced motion it fades instead of sliding.",
+		],
+	},
 	"dropdown-menu": {
 		title: "Dropdown Menu",
 		description:

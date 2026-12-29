@@ -29,6 +29,7 @@ export * from "./overlays/alert-dialog.js";
 export * from "./overlays/command-palette.js";
 export * from "./overlays/context-menu.js";
 export * from "./overlays/dialog.js";
+export * from "./overlays/drawer.js";
 export * from "./overlays/dropdown-menu.js";
 export * from "./overlays/popover.js";
 export * from "./overlays/toast.js";

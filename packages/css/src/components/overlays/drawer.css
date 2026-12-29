@@ -1,0 +1,191 @@
+.cv-drawer {
+	--drawer-size: 24rem;
+
+	position: fixed;
+	inset: 0 0 var(--keyboard-inset, 0px);
+	inline-size: min(var(--drawer-size), 100vi - var(--cv-space-12));
+	max-inline-size: none;
+	block-size: auto;
+	max-block-size: none;
+	margin: 0;
+	overflow: hidden;
+	padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+		env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+	border: 0 solid var(--cv-color-border);
+	background-color: var(--cv-color-surface-elevated);
+	box-shadow: var(--cv-shadow-xl);
+	color: var(--cv-color-text-primary);
+	translate: var(--drawer-swipe, 0px 0px);
+	transition:
+		translate var(--cv-spring-smooth-duration) var(--cv-spring-smooth),
+		block-size var(--cv-spring-smooth-duration) var(--cv-spring-smooth),
+		opacity var(--cv-duration-base) var(--cv-ease-standard);
+	touch-action: pan-y pinch-zoom;
+}
+
+.cv-drawer:is([open], :popover-open) {
+	display: flex;
+	flex-direction: column;
+}
+
+.cv-drawer[data-side="start"] {
+	--drawer-away: -100% 0px;
+
+	inset-inline-end: auto;
+	border-inline-end-width: 1px;
+}
+
+.cv-drawer[data-side="end"] {
+	--drawer-away: 100% 0px;
+
+	inset-inline-start: auto;
+	border-inline-start-width: 1px;
+}
+
+.cv-drawer[data-side="start"]:dir(rtl) {
+	--drawer-away: 100% 0px;
+}
+
+.cv-drawer[data-side="end"]:dir(rtl) {
+	--drawer-away: -100% 0px;
+}
+
+.cv-drawer:is([data-side="top"], [data-side="bottom"]) {
+	inline-size: auto;
+	max-block-size: calc(
+		100dvb -
+		var(--keyboard-inset, 0px) -
+		var(--cv-space-12)
+	);
+	touch-action: pinch-zoom;
+}
+
+.cv-drawer[data-side="top"] {
+	--drawer-away: 0px -100%;
+
+	inset-block-end: auto;
+	padding-block-end: 0;
+	border-block-end-width: 1px;
+	border-end-start-radius: var(--cv-radius-xl);
+	border-end-end-radius: var(--cv-radius-xl);
+}
+
+.cv-drawer[data-side="bottom"] {
+	--drawer-away: 0px 100%;
+
+	inset-block-start: auto;
+	padding-block-start: 0;
+	border-block-start-width: 1px;
+	border-start-start-radius: var(--cv-radius-xl);
+	border-start-end-radius: var(--cv-radius-xl);
+}
+
+.cv-drawer[data-snap]:is([data-side="top"], [data-side="bottom"]) {
+	block-size: calc(var(--drawer-snap) * 100dvb + var(--drawer-grow, 0px));
+	max-block-size: calc(100dvb - var(--keyboard-inset, 0px));
+}
+
+.cv-drawer:is([data-starting-style], [data-ending-style]) {
+	box-shadow: none;
+	translate: var(--drawer-away);
+}
+
+.cv-drawer[data-ending-style] {
+	transition-duration: var(--cv-duration-base);
+	transition-timing-function: var(--cv-ease-standard);
+}
+
+.cv-drawer[data-swiping] {
+	transition: none;
+	user-select: none;
+}
+
+.cv-drawer-handle {
+	display: grid;
+	flex: none;
+	align-self: center;
+	place-items: center;
+	inline-size: var(--cv-space-16);
+	block-size: var(--cv-space-6);
+	padding: 0;
+	border: 0;
+	border-radius: var(--cv-radius-sm);
+	background-color: transparent;
+}
+
+button.cv-drawer-handle {
+	cursor: pointer;
+}
+
+.cv-drawer-handle::before {
+	content: "";
+	inline-size: var(--cv-space-8);
+	block-size: var(--cv-space-1);
+	border-radius: var(--cv-radius-full);
+	background-color: var(--cv-color-border-strong);
+}
+
+.cv-drawer-header {
+	display: grid;
+	flex: none;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	column-gap: var(--cv-space-3);
+	padding-block: var(--cv-space-4);
+	padding-inline: var(--cv-space-5);
+}
+
+.cv-drawer-handle + .cv-drawer-header {
+	padding-block-start: 0;
+}
+
+.cv-drawer-header > .cv-button {
+	grid-area: 1 / 2;
+}
+
+.cv-drawer-body {
+	flex: 1;
+	min-block-size: 0;
+	overflow: auto;
+	overscroll-behavior: contain;
+	padding-block: var(--cv-space-1) var(--cv-space-5);
+	padding-inline: var(--cv-space-5);
+	touch-action: pan-y pinch-zoom;
+}
+
+.cv-drawer-body:first-child {
+	padding-block-start: var(--cv-space-5);
+}
+
+.cv-drawer-handle:focus-visible,
+.cv-drawer-body:focus-visible {
+	outline-offset: -2px;
+}
+
+.cv-drawer-actions {
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: var(--cv-space-2);
+	padding-block: var(--cv-space-3);
+	padding-inline: var(--cv-space-5);
+	border-block-start: 1px solid var(--cv-color-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cv-drawer {
+		transition-property: opacity;
+	}
+
+	.cv-drawer:is([data-starting-style], [data-ending-style]) {
+		opacity: 0;
+		translate: var(--drawer-swipe, 0px 0px);
+	}
+}
+
+@media (forced-colors: active) {
+	.cv-drawer-handle::before {
+		background-color: CanvasText;
+	}
+}
