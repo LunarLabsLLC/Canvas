@@ -1,0 +1,9 @@
+{
+	"title": "File manager",
+	"section": "administration",
+	"description": "Browse folders, switch between list and grid views, upload files and rename or delete a selection.",
+	"html": false,
+	"accessibility": [
+		"Navigate folders with the arrow keys. Select files with Space in either view. The file picker also accepts drops, and deletion requires confirmation."
+	]
+}
