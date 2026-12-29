@@ -72,7 +72,7 @@ const none: File[] = [];
 
 export function FileUpload({
 	value: controlled,
-	defaultValue = none,
+	defaultValue: ownDefault,
 	onValueChange,
 	onReject,
 	getFileState,
@@ -91,11 +91,10 @@ export function FileUpload({
 	"aria-describedby": ownDescribedBy,
 	"aria-invalid": invalid,
 	className,
-	children = maxFiles === 1
-		? "Choose a file or drop it here"
-		: "Choose files or drop them here",
+	children,
 	...props
 }: FileUploadProps) {
+	const defaultValue = ownDefault ?? none;
 	const input = useRef<HTMLInputElement>(null);
 	const list = useRef<HTMLUListElement>(null);
 	const removed = useRef(-1);
@@ -215,7 +214,12 @@ export function FileUpload({
 					}}
 				/>
 				<span className="cv-glyph cv-glyph--upload" aria-hidden="true" />
-				<span>{children}</span>
+				<span>
+					{children ??
+						(maxFiles === 1
+							? "Choose a file or drop it here"
+							: "Choose files or drop them here")}
+				</span>
 			</label>
 			{rejections.length > 0 && (
 				<div className="cv-field-error" role="alert">

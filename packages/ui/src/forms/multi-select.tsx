@@ -48,7 +48,7 @@ export function MultiSelect({
 	loadingText,
 	errorText,
 	value: controlled,
-	defaultValue = none,
+	defaultValue: ownDefault,
 	onValueChange,
 	onInputValueChange,
 	getLabel,
@@ -67,6 +67,7 @@ export function MultiSelect({
 	ref,
 	...props
 }: MultiSelectProps) {
+	const defaultValue = ownDefault ?? none;
 	const input = useRef<HTMLInputElement>(null);
 	const [value, change] = useControlled(
 		controlled,

@@ -37,7 +37,7 @@ const none: string[] = [];
 
 export function TagsInput({
 	value: controlled,
-	defaultValue = none,
+	defaultValue: ownDefault,
 	onValueChange,
 	validate,
 	separator = /[,;\n\r\t]+/,
@@ -52,6 +52,7 @@ export function TagsInput({
 	ref,
 	...props
 }: TagsInputProps) {
+	const defaultValue = ownDefault ?? none;
 	const input = useRef<HTMLInputElement>(null);
 	const [value, change] = useControlled(
 		controlled,

@@ -15,9 +15,6 @@ export interface DateRange {
 	end: string;
 }
 
-export const earliest = isoAt(first);
-export const latest = isoAt(last);
-
 export function timeOf(date: string) {
 	const [year, month, day] = partsOf(date);
 	return stamp(year, month - 1, day);

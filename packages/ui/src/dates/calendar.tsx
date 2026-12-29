@@ -17,8 +17,6 @@ import {
 	clampDate,
 	type DateRange,
 	daysBetween,
-	earliest,
-	latest as furthest,
 	sortDates,
 	today,
 	weekdayOf,
@@ -71,6 +69,8 @@ export type CalendarProps<Mode extends CalendarMode = "single"> = Omit<
 		form?: string;
 	};
 
+const empty: CalendarValues = { single: null, range: null, multiple: [] };
+
 type AnyValue = CalendarValues[CalendarMode];
 
 const datesIn = (value: AnyValue): string[] => {
@@ -94,13 +94,13 @@ const useToday = () =>
 	);
 
 export function Calendar<Mode extends CalendarMode = "single">({
-	mode = "single" as Mode,
+	mode: ownMode,
 	value: controlled,
-	defaultValue = (mode === "multiple" ? [] : null) as CalendarValues[Mode],
+	defaultValue: ownDefault,
 	onValueChange,
 	defaultMonth,
-	min = earliest,
-	max = furthest,
+	min = "0001-01-01",
+	max = "9999-12-31",
 	isDateDisabled,
 	locale: ownLocale,
 	weekStart,
@@ -120,6 +120,8 @@ export function Calendar<Mode extends CalendarMode = "single">({
 	const pageLocale = usePageLocale();
 	const locale = ownLocale ?? pageLocale;
 	const now = useToday();
+	const mode = ownMode ?? ("single" as Mode);
+	const defaultValue = ownDefault ?? empty[mode];
 	const [value, change] = useControlled(
 		controlled,
 		defaultValue,
