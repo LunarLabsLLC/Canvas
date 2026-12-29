@@ -19,6 +19,13 @@ export default defineConfig({
 			use: { trace: "off" },
 			dependencies: ["icons"],
 		},
+		...(["chromium", "firefox"] as const).map((browserName) => ({
+			name: `studio-${browserName}`,
+			testMatch: "studio/*.pw.ts",
+			fullyParallel: true,
+			use: { browserName, launchOptions: {} },
+			dependencies: ["icons"],
+		})),
 		{
 			name: "themes",
 			testMatch: "themes/*.pw.ts",
