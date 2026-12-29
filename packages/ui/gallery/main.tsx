@@ -73,19 +73,19 @@ import {
 	Tooltip,
 	toast,
 } from "../src/index.js";
-import { Colour } from "./forms/colour.js";
-import { Dates } from "./forms/dates.js";
-import { Files } from "./forms/files.js";
-import { Search } from "./forms/search.js";
 import { Section } from "./section.js";
+import { Colour } from "./sections/colour.js";
 import { Commands } from "./sections/command-palette.js";
 import { Files } from "./sections/context-menu.js";
 import { DataSection } from "./sections/data.js";
+import { Dates } from "./sections/dates.js";
 import { Drawers } from "./sections/drawer.js";
 import { Mention } from "./sections/hover-card.js";
 import { SiteNavigation } from "./sections/navigation-menu.js";
+import { Search } from "./sections/search.js";
 import { AppSidebar } from "./sections/sidebar.js";
 import { Steppers } from "./sections/stepper.js";
+import { Uploads } from "./sections/uploads.js";
 
 const portrait = `data:image/svg+xml,${encodeURIComponent(
 	'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" fill="#c8ddd6"/><circle cx="24" cy="19" r="9" fill="#4b6b64"/><path d="M6 48a18 18 0 0 1 36 0Z" fill="#4b6b64"/></svg>',
@@ -421,8 +421,8 @@ function Gallery() {
 				<Colour />
 			</Section>
 
-			<Section name="Files">
-				<Files />
+			<Section name="Uploads">
+				<Uploads />
 			</Section>
 
 			<Section name="Overlays">

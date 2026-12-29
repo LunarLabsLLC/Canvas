@@ -5,6 +5,9 @@
 		"types": ["astro/client", "bun", "react", "react-dom"],
 		"paths": {
 			"@lunarlabs/canvas-tokens": ["../../packages/tokens/src/index.ts"],
+			"@lunarlabs/canvas-tokens/color": [
+				"../../packages/tokens/src/color/math.ts"
+			],
 			"@lunarlabs/canvas-themes": ["../../packages/themes/src/index.ts"],
 			"@lunarlabs/canvas-ui": ["../../packages/ui/src/index.ts"]
 		},

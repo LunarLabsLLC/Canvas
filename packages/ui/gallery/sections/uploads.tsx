@@ -36,7 +36,7 @@ const states = [
 	{ error: "The connection was lost" },
 ];
 
-export const Files = () => {
+export const Uploads = () => {
 	const [files, setFiles] = useState<File[]>([]);
 	const [progress, setProgress] = useState(0);
 	useEffect(() => {
