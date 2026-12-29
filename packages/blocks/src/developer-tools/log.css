@@ -1,0 +1,11 @@
+.cb-log {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 12px;
+}
+.cb-log .cv-code {
+	max-height: 360px;
+}
+.cb-log .cv-pagination {
+	flex-wrap: wrap;
+}

@@ -1,0 +1,9 @@
+{
+	"title": "Terminal",
+	"section": "development",
+	"description": "Read a session transcript, enter a command and copy its output. The sample prompt echoes text locally. Connect onCommand to provide output.",
+	"html": false,
+	"accessibility": [
+		"Output is plain, selectable text. Enter submits the prompt and a status message announces completion. Long transcripts are paginated."
+	]
+}
