@@ -9,13 +9,17 @@ export default defineConfig({
 		{
 			name: "reference",
 			testMatch: "reference/*.pw.ts",
+			fullyParallel: true,
 			dependencies: ["icons"],
 		},
 	],
+	forbidOnly: Boolean(process.env.CI),
+	workers: process.env.CI ? "100%" : undefined,
 	outputDir: "./.astro/test-results",
 	use: {
 		baseURL,
 		viewport: { width: 1440, height: 900 },
+		trace: "retain-on-failure",
 		launchOptions: {
 			executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,
 		},

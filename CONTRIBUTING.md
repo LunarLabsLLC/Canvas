@@ -7,6 +7,11 @@
 
 Hooks run gitleaks and format/lint checks on staged files before each commit, validate the commit message, and run lint, typecheck, tests and the build before each push. Never bypass them with `--no-verify`; fix the cause instead.
 
+CI also runs two suites that need `bun run build` first:
+
+- `bun run test:packages` installs every packed package into clean npm and Bun projects.
+- `bun run test:browser` in `apps/website` tests the built site in Chromium.
+
 ## Branches
 
 Branch from `main` using `<type>/<short-description>`: `feat/`, `fix/`, `security/`, `refactor/`, `docs/`, `chore/`, `release/`.
