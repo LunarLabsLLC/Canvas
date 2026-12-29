@@ -6,7 +6,7 @@ export function outline(host: HTMLElement) {
 	bounds.className = "bounds";
 	bounds.setAttribute("aria-hidden", "true");
 	document.body.append(bounds);
-	const observer = new ResizeObserver(() => {
+	const place = () => {
 		const { left, top, width, height } = target.getBoundingClientRect();
 		bounds.hidden =
 			!width ||
@@ -20,7 +20,8 @@ export function outline(host: HTMLElement) {
 			height: `${height}px`,
 		});
 		bounds.dataset.size = `${Math.round(width)} × ${Math.round(height)}`;
-	});
+	};
+	const observer = new ResizeObserver(() => requestAnimationFrame(place));
 	observer.observe(target);
 	observer.observe(host);
 	return () => {
