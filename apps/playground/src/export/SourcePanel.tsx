@@ -1,11 +1,10 @@
-import { type ExportedTheme, exportFormats } from "@lunarlabs/canvas-themes";
+import type { ExportedTheme, ExportFormat } from "@lunarlabs/canvas-themes";
 import { Button, CodeBlock, Spinner } from "@lunarlabs/canvas-ui";
 import { useEffect, useState } from "react";
 import { formats } from "../../../website/src/lib/themes/formats";
 import type { Config } from "../config/share";
 import { Code, Download } from "../shell/icons";
-import { file } from "./files";
-import type { Format } from "./source";
+import { type Format, file } from "./files/file";
 
 export default function Source({
 	config,
@@ -21,7 +20,7 @@ export default function Source({
 	const { tool } = config;
 	const options: Format[] =
 		tool === "Themes"
-			? exportFormats
+			? (Object.keys(formats) as ExportFormat[])
 			: tool === "Icons"
 				? ["svg", "react"]
 				: tool === "Motion"

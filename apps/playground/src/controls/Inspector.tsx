@@ -8,7 +8,6 @@ import {
 	Switch,
 } from "@lunarlabs/canvas-ui";
 import { lazy, Suspense, useState } from "react";
-import { effects } from "../../../website/src/lib/motion";
 import { themeLabel } from "../../../website/src/lib/themes/roles";
 import type { Field, Recipe, Value } from "../config/fields";
 import { accepts, type Config, select } from "../config/share";
@@ -160,7 +159,7 @@ export default function Inspector({
 				? "/icons/"
 				: isTheme
 					? "/themes/"
-					: effects.find((e) => e.effect === name)?.href;
+					: item.href;
 	return (
 		<aside tabIndex={-1} className="inspector" aria-label="Inspector">
 			<div className="panel-heading">

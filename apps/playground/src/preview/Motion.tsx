@@ -1,3 +1,4 @@
+import "../config/motion";
 import { Scene } from "../../../website/src/components/motion/Demo";
 import { effects } from "../../../website/src/lib/motion";
 import { mount } from "./render";

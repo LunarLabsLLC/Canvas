@@ -2,9 +2,8 @@ import { presets } from "@lunarlabs/canvas-themes";
 import { palette } from "@lunarlabs/canvas-tokens";
 import { SearchInput } from "@lunarlabs/canvas-ui";
 import { lazy, Suspense, useState } from "react";
-import { search } from "../../../website/src/lib/icons/search";
 import { themeLabel } from "../../../website/src/lib/themes/roles";
-import { catalog, type Tool } from "../config/catalog";
+import { catalog, searches, type Tool } from "../config/catalog";
 import { ChevronDown, Search } from "./icons";
 
 const Icon = lazy(async () => {
@@ -33,7 +32,8 @@ export default function Library({
 }) {
 	const [filter, setFilter] = useState("");
 	const query = filter.trim().toLowerCase();
-	const matches = tool === "Icons" ? new Set<string>(search(filter, "")) : null;
+	const search = searches[tool];
+	const matches = search && new Set(search(filter));
 	const items = catalog[tool].filter((item) =>
 		matches
 			? matches.has(item.name)

@@ -3,12 +3,11 @@ import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { test } from "@playwright/test";
 import { catalog } from "../../../playground/src/config/catalog";
+import "../../../playground/src/config/motion";
 import { select } from "../../../playground/src/config/share";
-import {
-	componentSource,
-	motionSource,
-	themed,
-} from "../../../playground/src/export/source";
+import { componentSource } from "../../../playground/src/export/source/component";
+import { motionSource } from "../../../playground/src/export/source/motion";
+import { themed } from "../../../playground/src/export/source/theme";
 import { react } from "../../src/lib/icons/drawing";
 import { effects } from "../../src/lib/motion";
 

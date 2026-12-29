@@ -12,6 +12,7 @@ export interface Recipe {
 	name: string;
 	title: string;
 	category: string;
+	href?: string;
 	fields: Field[];
 }
 

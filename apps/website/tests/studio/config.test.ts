@@ -1,5 +1,7 @@
 import { expect, test } from "bun:test";
 import { catalog, tools } from "../../../playground/src/config/catalog";
+import "../../../playground/src/config/icons";
+import "../../../playground/src/config/motion";
 import {
 	decode,
 	encode,

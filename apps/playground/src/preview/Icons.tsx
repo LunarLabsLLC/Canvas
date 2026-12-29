@@ -1,3 +1,4 @@
+import "../config/icons";
 import {
 	type IconName,
 	type IconVariant,

@@ -12,12 +12,13 @@ import {
 	Kbd,
 	useCommandShortcut,
 } from "@lunarlabs/canvas-ui";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { catalog, recipe, type Tool, tools } from "./config/catalog";
-import { type Config, decode, encode, select } from "./config/share";
+import { load, open } from "./config/load";
+import { type Config, encode, select } from "./config/share";
 import Inspector from "./controls/Inspector";
+import type { Format } from "./export/files/file";
 import Source from "./export/SourcePanel";
-import type { Format } from "./export/source";
 import Viewport from "./preview/Viewport";
 import {
 	ChevronDown,
@@ -48,13 +49,13 @@ const first = {
 	Icons: "layers",
 };
 
-function initial() {
+async function initial() {
 	const config = select("Components", "button");
 	config.dark = document.documentElement.dataset.theme === "dark";
 	if (matchMedia("(max-width: 720px)").matches) config.frame = "Phone";
 	if (location.hash)
 		try {
-			return { config: decode(location.hash.slice(1)), notice: "" };
+			return { config: await open(location.hash.slice(1)), notice: "" };
 		} catch (error) {
 			return {
 				config,
@@ -67,12 +68,14 @@ function initial() {
 	return { config, notice: "" };
 }
 
+const start = await initial();
+
 export default function Studio() {
-	const [start] = useState(initial);
 	const [config, setConfig] = useState(start.config);
 	const [notice, setNotice] = useState(start.notice);
 	const [commands, setCommands] = useState(false);
 	const [picking, setPicking] = useState(false);
+	const [, setLoaded] = useState(false);
 	const previous = useRef<
 		Partial<Record<Tool, Pick<Config, "name" | "values">>>
 	>({});
@@ -111,7 +114,7 @@ export default function Studio() {
 			);
 		}
 	};
-	const choose = (next: Tool, id?: string) => {
+	const show = (next: Tool, id?: string) => {
 		if (!id && next === tool) return;
 		const last = previous.current[next];
 		if (next === "Icons" && id && tool === next) edit({ name: id });
@@ -126,6 +129,33 @@ export default function Studio() {
 		else if (!id && last) edit({ tool: next, ...last });
 		else edit(select(next, id ?? first[next], config));
 	};
+	const latest = useRef(show);
+	useLayoutEffect(() => {
+		latest.current = show;
+	});
+	const request = useRef(0);
+	const choose = (next: Tool, id?: string) => {
+		const current = ++request.current;
+		if (catalog[next].length) show(next, id);
+		else
+			load(next).then(
+				() => {
+					if (current === request.current) latest.current(next, id);
+				},
+				() =>
+					setNotice(`Could not load ${next}. Check your connection and retry.`),
+			);
+	};
+	useEffect(() => {
+		if (!commands) return;
+		Promise.all(tools.map(load)).then(
+			() => setLoaded(true),
+			() =>
+				setNotice(
+					"Could not load every tool. Check your connection and retry.",
+				),
+		);
+	}, [commands]);
 	const share = async () => {
 		const url = new URL(location.pathname, location.origin);
 		url.hash = encoded;

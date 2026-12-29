@@ -1,11 +1,10 @@
 import { expect, test } from "bun:test";
 import { catalog } from "../../../playground/src/config/catalog";
+import "../../../playground/src/config/motion";
 import { select } from "../../../playground/src/config/share";
-import {
-	componentSource,
-	motionSource,
-	themed,
-} from "../../../playground/src/export/source";
+import { componentSource } from "../../../playground/src/export/source/component";
+import { motionSource } from "../../../playground/src/export/source/motion";
+import { themed } from "../../../playground/src/export/source/theme";
 
 test("exports the configured labels, typed props and theme", async () => {
 	const config = select("Components", "button");
