@@ -1,0 +1,100 @@
+---
+import Copy from "../examples/Copy.astro";
+import Icon from "../shell/Icon.astro";
+---
+<aside id="preview">
+	<section id="inspector" aria-labelledby="icon-title">
+		<div class="heading">
+			<h2 id="icon-title" tabindex="-1">Preview</h2>
+			<button type="button" id="close-detail" class="icon-button" aria-label="Close details" hidden><Icon name="close" /></button>
+		</div>
+		<div class="samples">
+			{["light","dark"].map(theme => (
+				<div data-theme={theme}>
+					<span><Icon name="layers" variant="linear" size={32} /></span>
+					<small>{theme}</small>
+				</div>
+			))}
+		</div>
+		<div class="settings">
+			<label for="icon-size">Size</label>
+			<input id="icon-size" type="range" value="32" min="16" max="64" step="1" />
+			<output for="icon-size">32 px</output>
+			<label for="icon-stroke">Stroke</label>
+			<input id="icon-stroke" type="range" value="1.5" min="0.5" max="3" step="0.25" />
+			<output for="icon-stroke">1.5</output>
+			<label for="icon-colour">Colour</label>
+			<label class="colour">
+				<input type="color" id="icon-colour" value="#192c30" />
+				<span>Auto</span>
+			</label>
+			<button id="reset-icon" type="button">Reset</button>
+		</div>
+		<div id="details" hidden>
+			<div class="copy-actions">
+				<Copy label="Copy SVG" text="" />
+				<Copy label="Copy JSX" text="" />
+				<Copy label="Copy import" text="" />
+			</div>
+			<div class="downloads">
+				<button type="button" id="save-svg" class="cv-button cv-button--secondary" aria-label="Download SVG"><Icon name="download" /> SVG</button>
+				<button type="button" id="save-png" class="cv-button cv-button--secondary" aria-label="Download PNG"><Icon name="download" /> PNG</button>
+				<select aria-label="PNG scale" id="png-scale"><option value="1">1×</option><option value="2">2×</option></select>
+			</div>
+			<div id="icon-error" aria-live="polite"></div>
+			<dl>
+				<dt>Tags</dt><dd id="tags"></dd>
+				<dt>Aliases</dt><dd id="aliases"></dd>
+			</dl>
+			<details>
+				<summary>CDN · planned, not live yet</summary>
+				<code>https://cdn.lunarlabs.gg/canvas/icons/&lt;version&gt;/&lt;style&gt;/&lt;name&gt;.svg</code>
+				<Copy label="Copy CDN URL pattern" text="" />
+			</details>
+		</div>
+	</section>
+</aside>
+<dialog id="mobile-inspector" aria-labelledby="icon-title"></dialog>
+<style>
+	#preview {position:sticky; top:96px; grid-column:-2; grid-row:2/span 2;}
+	#inspector {font-size:var(--cv-text-sm);}
+	.heading {display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:48px; margin-bottom:8px;}
+	h2 {font-size:var(--cv-text-lg); letter-spacing:-.02em;}
+	#close-detail[hidden] {display:none;}
+	.samples {display:grid; grid-template-columns:1fr 1fr; overflow:hidden; border-radius:var(--cv-radius-lg);}
+	.samples div {display:grid; justify-items:center; align-items:center; grid-template-rows:1fr auto; height:144px; padding:12px; background:var(--wash);}
+	.samples small {color:var(--muted); font-size:var(--cv-text-xs); text-transform:capitalize;}
+	.settings {display:grid; grid-template-columns:auto 1fr 52px; gap:4px 12px; align-items:center; margin-block:16px;}
+	.settings:has(#icon-stroke[hidden]) :is([for=icon-stroke], #icon-stroke) {display:none;}
+	.settings input[type=range] {width:100%; min-width:0; height:36px; cursor:pointer; accent-color:var(--cv-color-text-primary);}
+	output, .colour {font-variant-numeric:tabular-nums; color:var(--muted);}
+	output, #reset-icon {text-align:end;}
+	.colour {display:flex; gap:8px; align-items:center; cursor:pointer; height:40px; font-size:var(--cv-text-xs);}
+	#icon-colour {flex:none; width:24px; height:24px; border:1px solid var(--line); border-radius:var(--cv-radius-sm); padding:0; background:none; cursor:pointer;}
+	#icon-colour::-webkit-color-swatch-wrapper {padding:0;}
+	#icon-colour::-webkit-color-swatch {border:0; border-radius:var(--cv-radius-sm);}
+	#reset-icon {min-height:36px; color:var(--muted);}
+	#reset-icon:hover, summary:hover {text-decoration:underline;}
+	#details {border-top:1px solid var(--line); padding-block:16px;}
+	.copy-actions {display:grid; gap:4px;}
+	#details :global(.copy) {justify-content:start; min-height:36px;}
+	.downloads {display:grid; grid-template-columns:1fr 1fr auto; gap:8px; margin-block:16px;}
+	.downloads button {min-height:40px;}
+	select {background:var(--hover); border:0; border-radius:var(--cv-radius-md); padding:4px;}
+	dl {display:grid; grid-template-columns:auto 1fr; gap:4px 16px;}
+	dt, details {color:var(--muted);}
+	dd {overflow-wrap:anywhere;}
+	details {margin-top:12px; font-size:var(--cv-text-xs);}
+	summary {cursor:pointer; padding-block:8px;}
+	code {display:block; overflow-wrap:anywhere; margin-block:4px 8px; font-size:inherit;}
+	#mobile-inspector {margin:auto auto 0; width:min(100%,480px); max-width:100%; max-height:90dvh; padding:12px 20px max(12px,env(safe-area-inset-bottom)); border-radius:var(--cv-radius-lg) var(--cv-radius-lg) 0 0; overscroll-behavior:contain;}
+	@media(min-width:801px) {
+		#inspector {max-height:calc(100dvh - 112px); overflow:auto; scrollbar-width:thin; padding-inline:4px;}
+	}
+	@media(max-width:800px) {
+		#preview {display:none;}
+		.samples div {height:120px;}
+		.settings {margin-block:8px;}
+		#details :global(.copy) {min-height:40px;}
+	}
+</style>

@@ -1,42 +1,137 @@
 ---
-import { type IconName, icons, styles } from "@lunarlabs/canvas-icons";
+import { type IconName, styles } from "@lunarlabs/canvas-icons";
 import manifest from "@lunarlabs/canvas-icons/manifest.json";
+import Inspector from "../components/icons/Inspector.astro";
 import Icon from "../components/shell/Icon.astro";
 import Site from "../layouts/Site.astro";
 import { repository } from "../lib/catalog";
 
-const categories = [...new Set(manifest.map((icon) => icon.category))];
+const categories = ["", ...new Set(manifest.map((icon) => icon.category).sort())];
 ---
-<Site title="Icons" description="Browse the Canvas SVG icon set by category and compare the five drawing styles.">
-	<div class="catalogue">
+<Site title="Icons" description="Find Canvas icons by name, tag or alias. Compare five styles, adjust colour and stroke, and export SVG, PNG or React code.">
+	<div id="explorer">
 		<h1>Icons</h1>
-		<p>{Object.keys(icons).length} icons on a 24px grid. Each comes in {styles.length} styles. <a class="cv-link" href={`${repository}/tree/main/packages/icons`}>View source</a></p>
-		<ul class="variants">
-			{styles.map(variant => <li><Icon name="layers" size={36} variant={variant} />{variant}</li>)}
-		</ul>
-		{categories.map(category => (
-			<section>
-				<h2>{category}</h2>
-				<ul>
-					{manifest.filter(icon => icon.category === category).map(({name}) => (
-						<li><Icon name={name as IconName} size={28} />{name}</li>
-					))}
-				</ul>
+		<div class="cv-affix">
+			<Icon name="search" />
+			<input id="icon-search" class="cv-input" type="search" aria-label="Search icons" aria-keyshortcuts="/" placeholder="Search by name, tag or alias…" autocomplete="off" spellcheck="false" maxlength="100" />
+			<kbd class="cv-kbd">/</kbd>
+		</div>
+		<div class="actions">
+			<a class="source" href={`${repository}/tree/main/packages/icons`}>View source <Icon name="external" size={16} /></a>
+		</div>
+		<nav aria-label="Icon categories">
+			<h2>Categories</h2>
+			{categories.map(category => (
+				<button type="button" value={category} aria-pressed={!category}>
+					{category || "All icons"} <span>{manifest.filter(icon => !category || icon.category === category).length}</span>
+				</button>
+			))}
+		</nav>
+		<div class="results">
+			<div class="styles" role="group" aria-label="Icon style">
+				{styles.map(variant => (
+					<label>
+						<input class="visually-hidden" name="variant" type="radio" checked={variant === "linear"} value={variant} />
+						<Icon name="layers" variant={variant} size={20} />{variant}
+					</label>
+				))}
+			</div>
+			<div class="summary">
+				<select aria-label="Category" id="category">
+					{categories.map(category => <option value={category}>{category || "All icons"}</option>)}
+				</select>
+				<output id="result-count" aria-live="polite">{manifest.length} icons</output>
+				<small id="shortcuts"><kbd class="cv-kbd">↑↓←→</kbd> Move <kbd class="cv-kbd">Enter</kbd> Details</small>
+			</div>
+			<div id="icon-grid" role="group" aria-label="Icons" aria-describedby="shortcuts">
+				{manifest.map(({name}, index) => (
+					<button type="button" value={name} tabindex={index === 0 ? 0 : -1} aria-controls="inspector" aria-expanded="false">
+						<Icon name={name as IconName} variant="linear" size={32} />
+						<span>{name}</span>
+					</button>
+				))}
+			</div>
+			<section id="no-results" hidden>
+				<h2>No matching icons</h2>
+				<p>Try another search or choose an alias.</p>
+				<div></div>
+				<button type="button" class="cv-button cv-button--secondary" id="clear-filters">Clear filters</button>
 			</section>
-		))}
+		</div>
+		<Inspector />
 	</div>
 </Site>
+<script src="../lib/icons/explorer.ts"></script>
 <style>
-	.catalogue { padding-block: 64px; }
-	p { margin-top: 12px; color: var(--muted); }
-	ul { display: grid; padding: 0; grid-template-columns: repeat(auto-fill,minmax(128px,1fr)); row-gap: 12px; }
-	li { display: grid; justify-items: center; gap: 12px; padding-block: 16px; font-size: var(--cv-text-sm); }
-	.variants { display: flex; flex-wrap: wrap; gap: 16px 48px; color: var(--accent); margin-top: 24px; }
-	h2 { text-transform: capitalize; margin: 40px 0 16px; border-bottom: 1px solid var(--line); padding-bottom: 16px; font-size: var(--cv-text-2xl); }
-	@media (max-width: 600px) {
-		.catalogue { padding-block: 32px; }
-		ul { grid-template-columns: repeat(3,minmax(0,1fr)); }
-		li { font-size: var(--cv-text-xs); }
-		.variants { justify-content: space-between; gap: 4px; }
+	#explorer {
+		display:grid;
+		grid-template-columns:184px minmax(0,1fr) 280px;
+		gap:32px;
+		align-items:start;
+		padding-block:40px 80px;
+		font-size:var(--cv-text-sm);
+		font-variant-numeric:tabular-nums;
+	}
+	h1 {font-size:var(--cv-text-4xl); line-height:48px;}
+	.cv-affix :global(svg), .cv-affix kbd {grid-area:1/1; z-index:1; color:var(--muted); pointer-events:none; margin-inline:16px;}
+	.cv-affix kbd {justify-self:end;}
+	.cv-input {min-height:48px; padding-inline:48px 16px; border-color:var(--line); background:var(--wash); font-size:var(--cv-text-base);}
+	.cv-input::placeholder {color:var(--muted);}
+	.cv-input:not(:placeholder-shown) + kbd {display:none;}
+	.actions, .source, .styles, .styles label, .summary, small, nav button {display:flex; align-items:center; gap:8px;}
+	.actions {justify-content:flex-end; gap:24px; min-height:48px;}
+	.source {color:var(--muted); font-weight:500;}
+	.source:hover {text-decoration:underline;}
+	nav {position:sticky; top:96px; max-height:calc(100dvh - 112px); overflow:auto; scrollbar-width:thin;}
+	nav h2 {font:600 var(--cv-text-sm)/48px var(--cv-font-body); letter-spacing:normal; padding-inline:12px; margin-bottom:8px;}
+	nav button {width:100%; min-height:40px; justify-content:space-between; padding-inline:12px; border-radius:var(--cv-radius-md); text-transform:capitalize; color:var(--muted);}
+	nav button:first-of-type {text-transform:none;}
+	nav button:focus-visible {outline-offset:-2px;}
+	nav span {font-size:var(--cv-text-xs);}
+	nav button:hover, #icon-grid button:hover {background:var(--wash);}
+	nav button[aria-pressed=true] {color:var(--accent); background:var(--cv-color-selected); font-weight:600;}
+	.styles {gap:clamp(16px,2vw,32px); border-bottom:1px solid var(--line);}
+	.styles label {min-height:48px; justify-content:center; color:var(--muted); text-transform:capitalize; cursor:pointer; font-weight:500;}
+	.styles label:hover {color:inherit;}
+	.styles label:has(:checked) {color:var(--accent); box-shadow:inset 0 -2px; font-weight:600;}
+	.styles label:has(:focus-visible) {outline:2px solid var(--cv-color-focus-ring); outline-offset:2px;}
+	.summary {justify-content:space-between; min-height:64px; color:var(--muted);}
+	#category {display:none; border:none; background:var(--cv-color-background); min-height:44px; text-transform:capitalize; font-weight:600; color:var(--cv-color-text-primary);}
+	small, kbd {font-size:var(--cv-text-xs);}
+	small kbd:not(:first-child) {margin-inline-start:8px;}
+	#icon-grid {display:grid; grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); gap:4px;}
+	#icon-grid button {display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:12px; padding:16px 4px 8px; min-height:96px; min-width:0; border-radius:var(--cv-radius-md); font-size:var(--cv-text-xs); letter-spacing:-.01em;}
+	#icon-grid button :global(svg) {width:var(--icon-size,32px); height:var(--icon-size,32px); color:var(--icon-colour, currentColor); stroke-width:var(--icon-stroke,1.5);}
+	#icon-grid button span {color:var(--muted); max-width:100%; overflow-wrap:anywhere;}
+	#icon-grid button[aria-expanded=true] {box-shadow:inset 0 0 0 1px var(--accent); color:var(--accent);}
+	#no-results {padding-block:64px; text-align:center;}
+	#no-results h2 {font-size:var(--cv-text-xl);}
+	#no-results p {margin-top:8px; color:var(--muted);}
+	#no-results div {display:flex; flex-wrap:wrap; gap:16px; justify-content:center; margin-block:12px 24px;}
+	#no-results :global(div button) {min-height:40px; text-decoration:underline; text-underline-offset:4px;}
+	@media(max-width:1200px) {
+		#explorer {grid-template-columns:168px minmax(0,1fr) 256px; gap:24px;}
+		.styles {justify-content:space-between; gap:4px;}
+		.styles label {gap:4px;}
+	}
+	@media(max-width:1024px) {
+		#explorer {grid-template-columns:minmax(0,1fr) 256px;}
+		h1, .cv-affix {grid-column:1;}
+		.actions {grid-area:1/2;}
+		.results {grid-column:1;}
+		nav, small {display:none;}
+		#category {display:block;}
+	}
+	@media(max-width:800px) {
+		#explorer {grid-template-columns:auto 1fr; gap:16px; padding-block:24px 64px;}
+		h1 {font-size:var(--cv-text-3xl); line-height:40px;}
+		.actions {gap:16px; min-height:40px;}
+		.cv-affix, .results {grid-column:1/-1;}
+		.styles label {flex:1; flex-direction:column; font-size:var(--cv-text-xs); min-height:60px; padding-bottom:8px;}
+		.summary {min-height:56px;}
+	}
+	@media(max-width:600px) {
+		.cv-affix kbd {display:none;}
+		#icon-grid {grid-template-columns:repeat(3,minmax(0,1fr));}
 	}
 </style>
