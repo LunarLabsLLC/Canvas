@@ -2,15 +2,14 @@ import { afterEach, expect, mock, test } from "bun:test";
 import { background } from "../../src/internal/background";
 import { configureMotion } from "../../src/primitives/config";
 
-const original = window.IntersectionObserver;
-const frame = window.requestAnimationFrame;
-const cancel = window.cancelAnimationFrame;
-const surface = document.createElement("section");
-let intersect: (visible: boolean) => void;
-let next: FrameRequestCallback | undefined;
+afterEach(() => configureMotion({ quality: "high", reducedMotion: "system" }));
 
-function setup() {
-	window.IntersectionObserver = class extends original {
+test("a background waits for visibility, caps work and resumes from its frozen time", () => {
+	const { window: view } = new Window();
+	const surface = view.document.createElement("section");
+	let intersect!: (visible: boolean) => void;
+	let next: FrameRequestCallback | undefined;
+	view.IntersectionObserver = class extends view.IntersectionObserver {
 		constructor(callback: IntersectionObserverCallback) {
 			super(callback);
 			intersect = (isIntersecting) => {
@@ -22,9 +21,9 @@ function setup() {
 								target,
 								isIntersecting,
 								time: 0,
-								boundingClientRect: new DOMRect(),
+								boundingClientRect: new view.DOMRect(),
 								intersectionRatio: Number(isIntersecting),
-								intersectionRect: new DOMRect(),
+								intersectionRect: new view.DOMRect(),
 								rootBounds: null,
 							},
 						],
@@ -33,26 +32,15 @@ function setup() {
 			};
 		}
 	};
-	window.requestAnimationFrame = (callback) => {
+	view.requestAnimationFrame = (callback) => {
 		next = callback;
 		return 1;
 	};
-	window.cancelAnimationFrame = () => {
+	view.cancelAnimationFrame = () => {
 		next = undefined;
 	};
-	document.body.append(surface);
-}
+	view.document.body.append(surface);
 
-afterEach(() => {
-	window.IntersectionObserver = original;
-	window.requestAnimationFrame = frame;
-	window.cancelAnimationFrame = cancel;
-	configureMotion({ quality: "high", reducedMotion: "system" });
-	surface.remove();
-});
-
-test("a background waits for visibility, caps work and resumes from its frozen time", () => {
-	setup();
 	const times: number[] = [];
 	const dispose = mock();
 	const mount = mock(() => ({
@@ -79,7 +67,7 @@ test("a background waits for visibility, caps work and resumes from its frozen t
 	expect(times).toEqual([0]);
 	expect(next).toBeUndefined();
 	stop.setPaused(false);
-	const start = window.performance.now();
+	const start = view.performance.now();
 	next?.(start + 30);
 	expect(times).toEqual([0, 0]);
 	next?.(start + 120);
@@ -99,4 +87,5 @@ test("a background waits for visibility, caps work and resumes from its frozen t
 	expect(surface.querySelector("canvas")).toBeNull();
 	expect(surface.style.isolation).toBe("");
 	expect(next).toBeUndefined();
+	view.close();
 });
