@@ -48,7 +48,7 @@ const url=`/blocks/preview/${slug}/`;
   if(theme)root.dataset.theme=theme;
   else delete root.dataset.theme;
  };
- const observer=new ResizeObserver(resize);
+ const observer=new ResizeObserver(()=>requestAnimationFrame(resize));
  const connect=()=>{
   observer.disconnect();
   observer.observe(stage);
