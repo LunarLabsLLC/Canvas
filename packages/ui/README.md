@@ -1,6 +1,6 @@
 # @lunarlabs/canvas-ui
 
-Accessible React components for Canvas. Keyboard, focus and ARIA behaviour comes from `@ui-sdk`; appearance comes from the Canvas tokens and CSS.
+Accessible React components for Canvas. Keyboard, focus and ARIA behaviour lives in `src/internal`; appearance comes from the Canvas tokens and CSS.
 
 Part of [Canvas](../../README.md). Not yet published to npm.
 
@@ -45,5 +45,5 @@ import {
 | ------------------ | ----------------------------------------------------------------- |
 | `.`                | Every component                                                   |
 | `./<component>`    | One component module, such as `./button`, `./tabs` or `./tooltip` |
-| `./styles.css`     | Canvas CSS and the `@ui-sdk` layer, unminified                    |
+| `./styles.css`     | Canvas CSS, unminified                                            |
 | `./styles.min.css` | The same stylesheet, minified                                     |

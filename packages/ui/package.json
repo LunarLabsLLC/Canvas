@@ -61,9 +61,7 @@
 		"gallery": "bun gallery/index.html"
 	},
 	"dependencies": {
-		"@lunarlabs/canvas-tokens": "workspace:*",
-		"@ui-sdk/core": "0.1.0-beta.26",
-		"@ui-sdk/react": "0.1.0-beta.26"
+		"@lunarlabs/canvas-tokens": "workspace:*"
 	},
 	"peerDependencies": {
 		"react": ">=19",

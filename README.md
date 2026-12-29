@@ -18,7 +18,7 @@ Motion, Blocks and Studio are part of the ecosystem but have no code in this rep
 | [`@lunarlabs/canvas-tokens`](packages/tokens/README.md) | `packages/tokens` | Colour, type, space, radius, shadow and motion tokens as CSS variables, JSON, TypeScript and Tailwind. | Unpublished |
 | [`@lunarlabs/canvas-css`](packages/css/README.md)       | `packages/css`    | Framework-free CSS components built on the tokens.                                                     | Unpublished |
 | [`@lunarlabs/canvas-icons`](packages/icons/README.md)   | `packages/icons`  | Original SVG icons with React and web component bindings.                                              | Unpublished |
-| [`@lunarlabs/canvas-ui`](packages/ui/README.md)         | `packages/ui`     | Accessible React components built on `@ui-sdk`.                                                        | Unpublished |
+| [`@lunarlabs/canvas-ui`](packages/ui/README.md)         | `packages/ui`     | Accessible React components styled by the Canvas CSS.                                                  | Unpublished |
 | [`@lunarlabs/canvas-themes`](packages/themes/README.md) | `packages/themes` | Contrast-checked themes and a builder for custom ones.                                                 | Unpublished |
 
 None of the packages is on npm yet. All are at version `0.0.0`.

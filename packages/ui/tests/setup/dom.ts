@@ -3,11 +3,9 @@ import { GlobalRegistrator } from "@happy-dom/global-registrator";
 GlobalRegistrator.register({ url: "http://localhost/" });
 
 declare global {
-	var __UI_SDK_STRICT__: boolean | undefined;
 	var IS_REACT_ACT_ENVIRONMENT: boolean | undefined;
 }
 
-globalThis.__UI_SDK_STRICT__ = true;
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
 HTMLElement.prototype.showPopover = () => {};
