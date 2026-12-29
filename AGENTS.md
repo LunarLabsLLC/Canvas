@@ -57,7 +57,7 @@ Runtime: Bun workspaces (needs the npm ecosystem, Vite, Biome, `tsc`). TypeScrip
 - Never fabricate benchmark numbers, testimonials or statistics.
 - No code comments. Names carry the meaning.
 - `docs/` is local scratch (specs, plans) and is gitignored. Public documentation lives in `apps/website`.
-- No AI attribution in commits, PRs or code. This file and `CLAUDE.md` are the only places agents are mentioned.
+- No AI attribution in commits, PRs or code: nothing says an agent wrote or co-wrote a change. This file and `CLAUDE.md` are the only agent instructions for working in this repo. Product features for users of AI tools (`packages/mcp`, `skills/canvas`, the AI tools docs page, `llms.txt`) are documentation, not attribution.
 
 ## Model responsibilities
 
