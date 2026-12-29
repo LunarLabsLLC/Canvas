@@ -1,4 +1,10 @@
 export {
+	type ContrastResult,
+	checkContrast,
+} from "./contrast/check.js";
+export { fixContrast } from "./contrast/fix.js";
+export type { ContrastPair } from "./contrast/pairs.js";
+export {
 	createTheme,
 	createThemes,
 	type ThemeOptions,
