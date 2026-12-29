@@ -1,6 +1,10 @@
-import manifest from "@lunarlabs/canvas-icons/manifest.json";
+import manifest from "@lunarlabs/canvas-icons/manifest.json" with {
+	type: "json",
+};
 import { presets } from "@lunarlabs/canvas-themes";
-import components from "../../../website/src/generated/studio.json";
+import components from "../../../website/src/generated/studio.json" with {
+	type: "json",
+};
 import { effects } from "../../../website/src/lib/motion";
 import { themeLabel } from "../../../website/src/lib/themes/roles";
 import type { Field, Recipe } from "./fields";

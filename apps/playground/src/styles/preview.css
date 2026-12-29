@@ -50,3 +50,22 @@ main:has(.motion-demo[data-background]) {
 .motion-background {
 	min-height: 100dvh;
 }
+
+.bounds {
+	position: absolute;
+	pointer-events: none;
+	outline: 1px solid var(--accent);
+	outline-offset: 4px;
+}
+.bounds::after {
+	content: attr(data-size);
+	position: absolute;
+	top: calc(100% + 12px);
+	left: 50%;
+	transform: translateX(-50%);
+	white-space: nowrap;
+	font: 500 11px / 16px var(--cv-font-mono);
+	color: var(--accent);
+	background: var(--cv-color-background);
+	padding-inline: 4px;
+}

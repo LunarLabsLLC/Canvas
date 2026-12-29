@@ -103,7 +103,9 @@ export function encode(config: Config) {
 export function decode(encoded: string) {
 	if (encoded.length > limit) throw new Error("Studio link is too long");
 	try {
-		return parse(JSON.parse(decodeURIComponent(encoded)));
+		const config = parse(JSON.parse(decodeURIComponent(encoded)));
+		encode(config);
+		return config;
 	} catch (error) {
 		if (
 			error instanceof Error &&

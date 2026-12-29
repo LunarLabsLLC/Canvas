@@ -4,8 +4,8 @@
 	"type": "module",
 	"scripts": {
 		"reference": "bun scripts/reference.ts",
-		"dev": "bun run reference && astro dev",
-		"build": "bun run reference && astro build",
+		"dev": "bun run reference && bun scripts/preview.ts --inline && astro dev",
+		"build": "bun run reference && bun scripts/preview.ts && astro build",
 		"preview": "astro preview",
 		"test": "bun run --filter @lunarlabs/canvas-icons build && bun run reference && bun test",
 		"screenshots": "BLOCK_SCREENSHOTS=1 playwright test reference/blocks.pw.ts --no-deps",

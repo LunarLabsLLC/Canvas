@@ -11,3 +11,4 @@ lefthook-local.yml
 docs/
 .DS_Store
 apps/website/src/generated/
+apps/website/public/studio/preview/

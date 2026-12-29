@@ -1,5 +1,6 @@
 import { generateItems } from "../../../packages/registry/src/generate";
 import { studioComponents } from "../../playground/scripts/components";
+import { effects } from "../src/lib/motion";
 import { buildReference, closure, demoRoot } from "./reference/build";
 
 const registry = await generateItems();
@@ -43,3 +44,21 @@ await Bun.write(
 	`${JSON.stringify(reference, null, "\t")}\n`,
 );
 console.log(`${reference.length} component pages`);
+
+for (const [key, directory, names] of [
+	[
+		"motion",
+		"../components/motion/demos",
+		effects.filter((e) => !e.background).map((e) => e.effect),
+	],
+	["component", "./studio", reference.map((item) => item.name)],
+] as const) {
+	const imports = names.map(
+		(name, index) => `import Demo${index} from "${directory}/${name}";`,
+	);
+	const items = names.map((name, index) => `"${name}":Demo${index}`);
+	await Bun.write(
+		new URL(`../src/generated/${key}-demos.ts`, import.meta.url),
+		`${imports.join("\n")}\nexport const ${key}Demos={${items.join(",")}};\n`,
+	);
+}

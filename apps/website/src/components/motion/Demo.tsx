@@ -1,13 +1,9 @@
 import type { MotionConfig as Settings } from "@lunarlabs/canvas-motion";
 import { MotionConfig } from "@lunarlabs/canvas-motion/react";
 import { type ComponentType, useState } from "react";
+import { motionDemos } from "../../generated/motion-demos";
 import type { Effect } from "../../lib/motion";
 import Background from "./Background";
-
-const demos = import.meta.glob<ComponentType<{ value: string | number }>>(
-	"./demos/*.tsx",
-	{ eager: true, import: "default" },
-);
 
 export default function Demo({ page }: { page: Effect }) {
 	const { effect, control, background } = page;
@@ -172,7 +168,9 @@ export function Scene({
 	count?: number;
 	scale?: number;
 }) {
-	const Example = demos[`./demos/${effect}.tsx`];
+	const Example = motionDemos[effect as keyof typeof motionDemos] as
+		| ComponentType<{ value: string | number }>
+		| undefined;
 	if (!Example && !background)
 		throw new Error(`Missing motion example for ${effect}`);
 	return (
