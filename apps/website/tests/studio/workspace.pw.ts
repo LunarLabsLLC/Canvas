@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, type Page, test } from "@playwright/test";
+import origins from "../../../../origins.json" with { type: "json" };
 import { catalog } from "../../../playground/src/config/catalog";
 import { violations } from "../accessibility/axe";
 
@@ -165,9 +166,15 @@ test("blocks hostile links, forged messages and same-origin access", async ({
 				(element) => (element as HTMLIFrameElement).contentDocument === null,
 			),
 	).toBe(true);
-	await expect(
-		frame(page).locator('meta[http-equiv="Content-Security-Policy"]'),
-	).toHaveAttribute("content", /default-src 'none'/);
+	const policy = await frame(page)
+		.locator('meta[http-equiv="Content-Security-Policy"]')
+		.getAttribute("content");
+	expect(policy).toContain("default-src 'none'");
+	for (const sources of [
+		"script-src 'self'",
+		"style-src 'self' 'unsafe-inline'",
+	])
+		expect(policy).toContain(`${sources} ${origins.site}/studio/preview/;`);
 	await page.evaluate(() =>
 		window.postMessage("studio:error", location.origin),
 	);

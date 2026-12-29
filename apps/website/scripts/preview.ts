@@ -3,6 +3,7 @@ import { basename } from "node:path";
 import { exportTheme } from "@lunarlabs/canvas-themes";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import origins from "../../../origins.json";
 import { catalog, tools } from "../../playground/src/config/catalog";
 import {
 	encode,
@@ -14,6 +15,7 @@ import { fontChoices } from "../src/lib/themes/fonts";
 
 const inline = process.argv.includes("--inline");
 const outdir = "public/studio/preview";
+const served = new URL("/studio/preview/", origins.site).href;
 const options = {
 	target: "browser",
 	minify: true,
@@ -114,7 +116,7 @@ for (const tool of tools) {
 						`'sha256-${createHash("sha256").update(script).digest("base64")}'`,
 				)
 				.join(" ")
-		: "'self'";
+		: `'self' ${served}`;
 	const instant = !inline && tool === "Components";
 	await Bun.write(
 		`${outdir}/${tool}.html`,
@@ -122,7 +124,7 @@ for (const tool of tools) {
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src ${policy}; style-src 'self' 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src ${policy}; style-src 'self' 'unsafe-inline'${inline ? "" : ` ${served}`}; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${tool} preview · Canvas Studio</title>

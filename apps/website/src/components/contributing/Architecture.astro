@@ -82,7 +82,7 @@ const entries = packages.flatMap(({ name, bin, exports }) => [
 		<tbody>
 			<tr><th scope="row">Chromium</th><td>The whole Playwright suite of the website runs in it, in CI.</td></tr>
 			<tr><th scope="row">Firefox</th><td>The theme editor, Studio and the HTML overlay examples run in it, in CI.</td></tr>
-			<tr><th scope="row">Safari on macOS and iOS</th><td>Untested in Safari itself. Playwright's WebKit build on Linux runs the gallery popups, the reference pages, Blocks, Motion, the theme editor and Studio, in CI.</td></tr>
+			<tr><th scope="row">Safari on macOS and iOS</th><td>Untested in Safari itself. Playwright's WebKit build on Linux runs the gallery popups, the reference pages, Blocks, Motion, the theme editor and Studio, in CI. Studio was also opened by hand in WebKit 18.2, which refuses <code>'self'</code> sources in the sandboxed preview frame, so the preview's policy also names its own folder on the site.</td></tr>
 			<tr><th scope="row">Edge and Chrome on Android</th><td>Untested.</td></tr>
 		</tbody>
 	</table>
