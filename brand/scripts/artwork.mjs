@@ -50,8 +50,8 @@ for (const [name, [ink, stops]] of Object.entries(variants)) {
 	save(`wordmark/${name}`, "0 -1 364 74", wordmark);
 	save(
 		`logo/${name}`,
-		"0 0 480 100",
-		`${mark("logo")}<g transform="translate(116 10)">${wordmark}</g>`,
+		"0 0 484 100",
+		`${mark("logo")}<g transform="translate(120 13)">${wordmark}</g>`,
 	);
 }
 
