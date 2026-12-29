@@ -20,10 +20,8 @@ Every release carries `SHA256SUMS`, a Sigstore bundle `SHA256SUMS.sigstore.json`
 
 ```sh
 cosign verify-blob --bundle SHA256SUMS.sigstore.json \
-  --certificate-identity "https://github.com/OWNER/REPO/.github/workflows/release.yml@refs/heads/main" \
+  --certificate-identity "https://github.com/LunarLabsLLC/Canvas/.github/workflows/release.yml@refs/heads/main" \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
   SHA256SUMS
 sha256sum -c SHA256SUMS
 ```
-
-Key-signed releases (Forgejo) verify with `cosign verify-blob --key cosign.pub --bundle SHA256SUMS.sigstore.json SHA256SUMS`.
