@@ -3,6 +3,7 @@ import { animate, type MotionOptions } from "./animate.js";
 import { motionSettings, observeMotion } from "./config.js";
 
 let serial = 0;
+const originalNames = new WeakMap<HTMLElement, string>();
 export async function sharedElement(
 	element: HTMLElement,
 	change: () => void | Promise<void>,
@@ -21,7 +22,9 @@ export async function sharedElement(
 		return;
 	}
 	const name = `cv-motion-${++serial}`;
-	const previous = element.style.viewTransitionName;
+	const previous =
+		originalNames.get(element) ?? element.style.viewTransitionName;
+	originalNames.set(element, previous);
 	element.style.viewTransitionName = name;
 	const transition = doc.startViewTransition(change);
 	const stop = observeMotion(element, options, (visible, reduced) => {
@@ -37,7 +40,9 @@ export async function sharedElement(
 		await transition.finished;
 	} finally {
 		stop();
-		if (element.style.viewTransitionName === name)
+		if (element.style.viewTransitionName === name) {
 			element.style.viewTransitionName = previous;
+			originalNames.delete(element);
+		}
 	}
 }

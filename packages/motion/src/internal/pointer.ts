@@ -42,3 +42,28 @@ export function capture(
 	});
 	return controller;
 }
+
+export function onHover(element: HTMLElement, set: (active: boolean) => void) {
+	const touch = (event: PointerEvent) => {
+		if (event.pointerType === "touch") set(event.type === "pointerdown");
+	};
+	const controller = capture(element, touch, () => {}, touch);
+	const { signal } = controller;
+	for (const type of ["pointerenter", "pointerleave"] as const)
+		element.addEventListener(
+			type,
+			(event) => {
+				if (event.pointerType !== "touch") set(type === "pointerenter");
+			},
+			{ signal },
+		);
+	element.addEventListener(
+		"focus",
+		() => {
+			if (element.matches(":focus-visible")) set(true);
+		},
+		{ signal },
+	);
+	element.addEventListener("blur", () => set(false), { signal });
+	return () => controller.abort();
+}

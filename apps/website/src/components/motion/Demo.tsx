@@ -12,7 +12,7 @@ export default function Demo({ page }: { page: Effect }) {
 	const { effect, control } = page;
 	const unit = ["Interval", "Duration"].includes(control.label)
 		? " ms"
-		: control.label === "Distance"
+		: ["Distance", "Size", "Radius"].includes(control.label)
 			? " px"
 			: "";
 	const Example = demos[`./demos/${effect}.tsx`];
@@ -40,6 +40,7 @@ export default function Demo({ page }: { page: Effect }) {
 				<label className="motion-field">
 					{control.label}
 					<select
+						name="property"
 						value={index}
 						onChange={(event) => setIndex(Number(event.currentTarget.value))}
 					>
@@ -53,6 +54,7 @@ export default function Demo({ page }: { page: Effect }) {
 				<label className="motion-field">
 					Quality
 					<select
+						name="quality"
 						value={quality}
 						onChange={(event) =>
 							setQuality(event.currentTarget.value as Settings["quality"])
@@ -65,6 +67,7 @@ export default function Demo({ page }: { page: Effect }) {
 				</label>
 				<label className="motion-reduce">
 					<input
+						name="reduce-motion"
 						type="checkbox"
 						checked={reduced}
 						onChange={(event) => setReduced(event.currentTarget.checked)}

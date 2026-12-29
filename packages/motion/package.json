@@ -25,7 +25,16 @@
 		"./counter": "./dist/motion/src/text/counter.js",
 		"./gradient-text": "./dist/motion/src/text/gradient-text.js",
 		"./blur-reveal": "./dist/motion/src/text/blur-reveal.js",
-		"./character-transition": "./dist/motion/src/text/character-transition.js"
+		"./character-transition": "./dist/motion/src/text/character-transition.js",
+		"./magnetic": "./dist/motion/src/interactive/magnetic.js",
+		"./tilt-card": "./dist/motion/src/interactive/tilt-card.js",
+		"./hover-effect": "./dist/motion/src/interactive/hover-effect.js",
+		"./expandable-nav": "./dist/motion/src/interactive/expandable-nav.js",
+		"./tabs-indicator": "./dist/motion/src/interactive/tabs-indicator.js",
+		"./accordion": "./dist/motion/src/interactive/accordion.js",
+		"./page-transition": "./dist/motion/src/interactive/page-transition.js",
+		"./notifications": "./dist/motion/src/interactive/notifications.js",
+		"./cursor": "./dist/motion/src/interactive/cursor.js"
 	},
 	"scripts": {
 		"build": "tsc -p tsconfig.build.json && cp ../../LICENSE dist/LICENSE",

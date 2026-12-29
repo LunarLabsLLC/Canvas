@@ -1,4 +1,4 @@
-import { capture } from "../internal/pointer.js";
+import { onHover } from "../internal/pointer.js";
 import { animate, type MotionOptions } from "./animate.js";
 import { motionSettings } from "./config.js";
 
@@ -22,29 +22,9 @@ export function hover(
 			fill: active ? "forwards" : "none",
 		});
 	};
-	const touch = (event: PointerEvent) => {
-		if (event.pointerType === "touch") set(event.type === "pointerdown");
-	};
-	const controller = capture(element, touch, () => {}, touch);
-	const { signal } = controller;
-	for (const type of ["pointerenter", "pointerleave"] as const)
-		element.addEventListener(
-			type,
-			(event) => {
-				if (event.pointerType !== "touch") set(type === "pointerenter");
-			},
-			{ signal },
-		);
-	element.addEventListener(
-		"focus",
-		() => {
-			if (element.matches(":focus-visible")) set(true);
-		},
-		{ signal },
-	);
-	element.addEventListener("blur", () => set(false), { signal });
+	const stop = onHover(element, set);
 	return () => {
-		controller.abort();
+		stop();
 		animation?.cancel();
 	};
 }

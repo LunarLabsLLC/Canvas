@@ -24,10 +24,13 @@ export function animate(
 	const easing = curve
 		? `linear(${curve.points.join(",")})`
 		: (options.easing ?? `cubic-bezier(${ease.out})`);
+	const time = options.duration ?? curve?.duration ?? duration.slow;
 	const animation = element.animate(frames, {
 		duration: reduced
 			? 0
-			: (options.duration ?? curve?.duration ?? duration.slow),
+			: quality === "low"
+				? Math.min(time, duration.base)
+				: time,
 		delay: reduced ? 0 : (options.delay ?? 0),
 		easing:
 			curve &&

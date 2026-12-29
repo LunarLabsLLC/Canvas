@@ -24,7 +24,8 @@ if (!code) throw new Error(`Missing motion demo for ${page.effect}`);
 <h2 id="installation">Installation</h2>
 <Code code={cli(`motion/${page.effect}`)} label="Copy install command" />
 <p>{cliNote.split("`").map((text, i) => (i % 2 ? <code>{text}</code> : text))}</p>
-<p>The example uses the workspace package. The CLI copies the source into your project’s library directory under <code>canvas/motion</code>. {page.effect === "presence" ? "Presence requires React 19." : "The core effect runs without React."}</p>
+<p>The CLI copies the source to <code>canvas/motion</code> in your project’s library directory. {page.effect === "presence" ? "Presence requires React 19." : "The core effect runs without React."}</p>
+<p>The example imports the workspace packages. For the React bindings in a CLI project, add <code>motion/presence</code> and import from <code>canvas/motion/react</code>. The <code>motion-</code> classes style this preview.</p>
 <h2 id="accessibility">Accessibility</h2>
 <p>{page.accessibility[0]} The preview follows your system setting. Turn on Reduce motion to try the alternative.</p>
 <style>

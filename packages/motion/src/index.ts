@@ -1,3 +1,12 @@
+export { accordion } from "./interactive/accordion.js";
+export { cursor } from "./interactive/cursor.js";
+export { expandableNav } from "./interactive/expandable-nav.js";
+export { hoverEffect } from "./interactive/hover-effect.js";
+export { magnetic } from "./interactive/magnetic.js";
+export { notifications } from "./interactive/notifications.js";
+export { pageTransition } from "./interactive/page-transition.js";
+export { tabsIndicator } from "./interactive/tabs-indicator.js";
+export { tiltCard } from "./interactive/tilt-card.js";
 export { animate, type MotionOptions } from "./primitives/animate.js";
 export {
 	configureMotion,

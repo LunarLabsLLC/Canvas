@@ -121,6 +121,60 @@ const controls = {
 		usage:
 			"Pass the starting word as the second argument. Put the final word in the markup. Use matching lengths for a one-to-one change.",
 	},
+	magnetic: {
+		label: "Distance",
+		values: [12, 6, 18],
+		usage:
+			"Set distance in pixels. The button follows the pointer inside its original bounds and settles back on exit.",
+	},
+	"tilt-card": {
+		label: "Angle",
+		values: [8, 4, 12],
+		usage:
+			"Set angle in degrees for each axis. High quality adds a moving highlight. Lower settings keep the tilt.",
+	},
+	"hover-effect": {
+		label: "Duration",
+		values: [200, 120, 320],
+		usage:
+			"Set duration in milliseconds. The line enters from one edge and leaves through the other.",
+	},
+	"expandable-nav": {
+		label: "Duration",
+		values: [200, 120, 320],
+		usage:
+			"Apply expandableNav to the navigation root. The effect follows the popover and Canvas panel states.",
+	},
+	"tabs-indicator": {
+		label: "Preset",
+		values: ["snappy", "smooth", "bouncy"],
+		usage:
+			"Attach tabsIndicator to the Canvas tab list. It animates the change in position and size reported by the list.",
+	},
+	accordion: {
+		label: "Duration",
+		values: [200, 320, 480],
+		usage:
+			"Place the content in one element after summary. Browsers without intrinsic size transitions animate the measured height.",
+	},
+	"page-transition": {
+		label: "Duration",
+		values: [320, 200, 480],
+		usage:
+			"Pass the persistent page container and a callback that updates its contents. Await the result before starting a dependent action.",
+	},
+	notifications: {
+		label: "Duration",
+		values: [200, 320, 480],
+		usage:
+			"Attach notifications to the container around a toaster. Add several messages to compare the collapsed stack and its expanded view on focus.",
+	},
+	cursor: {
+		label: "Size",
+		values: [32, 24, 48],
+		usage:
+			"Set the ring diameter in pixels. The effect is confined to the element you pass to cursor.",
+	},
 };
 export const effects = Object.entries(controls).map(([effect, control]) => ({
 	effect,

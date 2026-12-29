@@ -170,3 +170,163 @@ test("typing and scramble hold a single line on narrow screens", async ({
 		expect(lines).toBe(1);
 	}
 });
+
+test("pointer effects leave clicks, focus and touch intact", async ({
+	page,
+}) => {
+	for (const [slug, selector, property] of [
+		["magnetic", "button", "translate"],
+		["tilt-card", ".motion-sample", "transform"],
+		["cursor", ".motion-cursor > span", "transform"],
+	] as const) {
+		await page.goto(`/motion/${slug}/`);
+		const subject = page.locator(`.motion-scene ${selector}`);
+		const target = slug === "cursor" ? page.locator(".motion-cursor") : subject;
+		await target.hover({ position: { x: 12, y: 16 } });
+		await expect(subject).not.toHaveCSS(property, "none");
+		await expect(target).not.toHaveCSS("cursor", "none");
+		if (slug === "cursor") {
+			await target.dispatchEvent("pointermove", {
+				pointerType: "touch",
+				clientX: 10,
+				clientY: 20,
+			});
+			await expect(subject).toHaveCSS("opacity", "0");
+			await target.getByRole("button").first().click();
+			await expect(page.locator(".motion-scene strong")).toHaveText(
+				"Lagoon 400",
+			);
+		}
+		if (slug === "magnetic") {
+			await target.press("Enter");
+			await expect(target).toHaveAttribute("aria-pressed", "true");
+		}
+		await page.getByLabel("Reduce motion").check();
+		await target.hover({ position: { x: 12, y: 16 } });
+		await expect(subject).toHaveCSS(property, "none");
+	}
+	await page.goto("/motion/hover-effect/");
+	const link = page.locator(".motion-link");
+	await link.focus();
+	await expect(link.locator("span")).toHaveCSS(
+		"transform",
+		"matrix(1, 0, 0, 1, 0, 0)",
+	);
+});
+
+test("Canvas owns navigation dismissal, tab focus and stack announcements", async ({
+	page,
+}) => {
+	await page.goto("/motion/expandable-nav/");
+	const trigger = page.getByRole("button", { name: "Foundations" });
+	await trigger.press("Enter");
+	await expect(trigger).toHaveAttribute("aria-expanded", "true");
+	await page.keyboard.press("Escape");
+	await expect(trigger).toBeFocused();
+	await page.goto("/motion/tabs-indicator/");
+	const tabs = page.locator(".motion-tabs").getByRole("tab");
+	await tabs.first().press("ArrowRight");
+	await expect(tabs.nth(1)).toBeFocused();
+	await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+	await expect(page.locator(".motion-tabs .cv-tabs-indicator")).toBeVisible();
+	await page.goto("/motion/notifications/");
+	const add = page.getByRole("button", { name: "Add notification" });
+	await add.click();
+	await add.click();
+	await expect(page.locator(".cv-toast")).toHaveCount(2);
+	await expect(
+		page.locator('[aria-live="polite"]').filter({ hasText: "Draft saved" }),
+	).toHaveCount(1);
+	await page.keyboard.press("F6");
+	await page.keyboard.press("Escape");
+	await expect(page.locator(".cv-toast")).toHaveCount(1);
+});
+
+for (const fallback of [false, true]) {
+	test(`disclosure reversal and page changes with fallback ${fallback}`, async ({
+		page,
+	}) => {
+		if (fallback)
+			await page.addInitScript(() => {
+				Object.defineProperty(document, "startViewTransition", {
+					value: undefined,
+				});
+				const supports = CSS.supports.bind(CSS);
+				CSS.supports = (name: string, value?: string) =>
+					name === "interpolate-size"
+						? false
+						: value
+							? supports(name, value)
+							: supports(name);
+			});
+		await page.goto("/motion/accordion/");
+		const summary = page.locator(".motion-disclosure summary");
+		await summary.press("Enter");
+		await expect(page.locator(".motion-disclosure > div")).toBeVisible();
+		await summary.press("Space");
+		await summary.press("Space");
+		await expect(page.locator(".motion-disclosure")).toHaveAttribute(
+			"open",
+			"",
+		);
+		await summary.press("Enter");
+		await expect(page.locator(".motion-disclosure")).not.toHaveAttribute(
+			"open",
+		);
+		await page.goto("/motion/page-transition/");
+		const next = page.locator(".motion-scene button");
+		await next.click();
+		await expect(page.locator(".motion-type")).toHaveText("Typography");
+		await next.click();
+		await expect(page.locator(".motion-type")).toHaveText("Colours");
+		await expect(next).toBeFocused();
+	});
+}
+
+test("rapid shared moves restore the original transition name", async ({
+	page,
+}) => {
+	await page.goto("/motion/shared-element/");
+	await page.locator("astro-island:not([ssr])").waitFor({ state: "attached" });
+	const block = page.locator(".motion-block");
+	await page
+		.locator(".motion-scene button")
+		.evaluate((button: HTMLButtonElement) => {
+			const element = button.previousElementSibling
+				?.firstElementChild as HTMLElement;
+			element.style.viewTransitionName = "sample";
+			button.click();
+			button.click();
+		});
+	await expect(block).toHaveCSS("view-transition-name", "sample");
+	await expect(page.locator(".motion-lane")).toHaveAttribute(
+		"data-end",
+		"false",
+	);
+});
+
+test("a hidden document pauses a running animation until visible", async ({
+	page,
+}) => {
+	await page.goto("/motion/animate/");
+	await page.locator("astro-island:not([ssr])").waitFor({ state: "attached" });
+	const states = await page.evaluate(async () => {
+		document
+			.querySelector<HTMLButtonElement>(".motion-controls button")
+			?.click();
+		await Promise.resolve();
+		const [player] =
+			document
+				.querySelector(".motion-scene")
+				?.getAnimations({ subtree: true }) ?? [];
+		return [true, false].map((hidden) => {
+			Object.defineProperty(document, "hidden", {
+				configurable: true,
+				value: hidden,
+			});
+			document.dispatchEvent(new Event("visibilitychange"));
+			return player?.playState;
+		});
+	});
+	expect(states).toEqual(["paused", "running"]);
+});

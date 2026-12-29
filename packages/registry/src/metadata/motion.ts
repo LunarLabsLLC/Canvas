@@ -153,4 +153,75 @@ export const motionMetadata = {
 			"Only the destination is announced. The starting word adds visual context.",
 		],
 	},
+	"motion/magnetic": {
+		title: "Magnetic button",
+		description:
+			"Move the pointer across the button to draw it a short distance towards you.",
+		accessibility: [
+			"The button keeps its native click and keyboard behaviour. Touch and reduced motion skip the pull.",
+		],
+	},
+	"motion/tilt-card": {
+		title: "Tilt and spotlight",
+		description:
+			"Tilt a colour sample towards the pointer and follow the light across its surface.",
+		accessibility: [
+			"Keep card content and actions visible at rest. Touch and reduced motion leave the card still.",
+		],
+	},
+	"motion/hover-effect": {
+		title: "Hover underline",
+		description:
+			"Draw a line beneath a link as it gains focus or the pointer passes over it.",
+		accessibility: [
+			"The line also appears on keyboard focus and touch. Leave the original focus indicator in place.",
+		],
+	},
+	"motion/expandable-nav": {
+		title: "Expandable navigation",
+		description:
+			"Open a navigation panel to reveal its links from the top edge.",
+		accessibility: [
+			"Canvas handles focus, dismissal and the expanded state. Press Escape to return to the trigger.",
+		],
+	},
+	"motion/tabs-indicator": {
+		title: "Tabs indicator",
+		description:
+			"Keep the active underline aligned as you switch between tabs of different widths.",
+		accessibility: [
+			"Use the arrow keys to move between tabs. The selected state changes immediately.",
+		],
+	},
+	"motion/accordion": {
+		title: "Accordion",
+		description: "Expand a native disclosure to the height of its contents.",
+		accessibility: [
+			"Use Space or Enter on the summary. Reduced motion switches between open and closed immediately.",
+		],
+	},
+	"motion/page-transition": {
+		title: "Page transitions",
+		description:
+			"Move between two views while keeping the surrounding page in place.",
+		accessibility: [
+			"Keep focus on a stable control or move it to the new page heading after navigation.",
+		],
+	},
+	"motion/notifications": {
+		title: "Notification stack",
+		description:
+			"Add a notification and watch earlier messages settle into the stack.",
+		accessibility: [
+			"The Canvas toaster keeps its live regions, dismiss controls and F6 shortcut.",
+		],
+	},
+	"motion/cursor": {
+		title: "Interactive cursor",
+		description:
+			"Move the pointer across a colour strip to try an optional follower.",
+		accessibility: [
+			"The system cursor and focus indicator stay visible. Touch and reduced motion hide the follower.",
+		],
+	},
 } satisfies Record<string, Metadata>;
