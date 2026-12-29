@@ -1,10 +1,9 @@
 import { type FocusEvent, type KeyboardEvent, type Ref, useRef } from "react";
 import { cx, type PartProps } from "../../lib/props.js";
-import { useDraft } from "../form/draft.js";
-import { useFormEvent, useRevalidation } from "../form/events.js";
+import { useFormEvent } from "../form/events.js";
 import { useFieldControl, useFieldGroup } from "../form/field.js";
 import { HiddenValues } from "../form/hidden-values.js";
-import { useProblem } from "../form/problem.js";
+import { type Resolution, useTypedValue } from "../form/typed.js";
 import { useLabels } from "../listbox/labels.js";
 import type { ListOption } from "../listbox/options.js";
 import { useOverlay } from "../overlay/state.js";
@@ -36,8 +35,6 @@ export interface TextComboboxProps extends InputProps, ComboboxFieldProps {
 	defaultValue?: string | null;
 	onValueChange?: ChangeHandler<string | null, TextComboboxReason>;
 }
-
-export type Resolution = { value: string } | { problem: string } | undefined;
 
 export function TextCombobox({
 	items,
@@ -75,8 +72,12 @@ export function TextCombobox({
 		defaultValue,
 		onValueChange,
 	);
-	const [draft, setDraft] = useDraft(value);
-	const [problem, report] = useProblem(input);
+	const { draft, problem, write, clear, commit } = useTypedValue({
+		input,
+		value,
+		resolve: (text) => resolve(text, known),
+		change: (next, event) => change(next, "input-commit", event),
+	});
 	const overlay = useOverlay<ComboboxReason>({
 		open: controlledOpen,
 		defaultOpen,
@@ -92,11 +93,6 @@ export function TextCombobox({
 		"aria-labelledby": useFieldGroup(props),
 	};
 
-	const settle = (next: string | null, event: Event) => {
-		setDraft(undefined);
-		report("");
-		return change(next, "input-commit", event);
-	};
 	const { list, show, ...combobox } = useCombobox({
 		overlay,
 		items,
@@ -110,8 +106,7 @@ export function TextCombobox({
 		locked,
 		startAtFirst,
 		onPick: (option, event) => {
-			setDraft(undefined);
-			report("");
+			clear();
 			remember(option);
 			change(option.value, "item-press", event);
 			overlay.change(false, "item-press", event);
@@ -120,24 +115,9 @@ export function TextCombobox({
 	const { known, labelOf, remember } = useLabels(items, list.options, getLabel);
 	const text = draft ?? (value === null ? "" : labelOf(value));
 
-	const commit = (event: Event, aloud = false) => {
-		const typed = draft?.trim();
-		if (draft === undefined || typed === undefined) return true;
-		if (!typed) return settle(null, event);
-		const next = resolve(typed, known);
-		if (!next) return false;
-		if ("value" in next) return settle(next.value, event);
-		setDraft(draft, null);
-		change(null, "input-commit", event);
-		report(next.problem, aloud);
-		return false;
-	};
 	useFormEvent("reset", input, (event) => {
-		setDraft(undefined);
-		report("");
 		change(defaultValue, "reset", event);
 	});
-	useRevalidation(input, value);
 
 	const own = {
 		...combobox.input,
@@ -152,8 +132,7 @@ export function TextCombobox({
 			currentTarget: HTMLInputElement;
 			nativeEvent: Event;
 		}) => {
-			setDraft(currentTarget.value);
-			report("");
+			write(currentTarget.value);
 			list.highlight(undefined);
 			show("input-change", nativeEvent);
 			onInputValueChange?.(currentTarget.value, {
@@ -169,8 +148,7 @@ export function TextCombobox({
 			else overlay.change(false, "input-change", event.nativeEvent);
 		},
 		onBlur: ({ nativeEvent }: FocusEvent) => {
-			if (!commit(nativeEvent) && !input.current?.validity.customError)
-				setDraft(undefined);
+			if (!commit(nativeEvent) && !input.current?.validity.customError) clear();
 			overlay.change(false, "focus-out", nativeEvent);
 		},
 	};
