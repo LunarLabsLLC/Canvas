@@ -1,6 +1,7 @@
 import {
 	animatedGrid,
 	aurora,
+	fluid,
 	geometricPattern,
 	meshGradient,
 	noise,
@@ -16,6 +17,7 @@ const renderers = {
 	particleField,
 	noise,
 	geometricPattern,
+	fluid,
 };
 
 interface Props {

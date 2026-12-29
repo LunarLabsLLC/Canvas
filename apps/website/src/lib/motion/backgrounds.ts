@@ -41,4 +41,11 @@ export const backgrounds = {
 		chromium: [0.499, 0.556, 0.589],
 		firefox: [0.814, 1.012, 1.388],
 	},
+	fluid: {
+		name: "fluid",
+		usage:
+			"Speed changes the pace of the folds without changing the spacing at the edges.",
+		chromium: [0.158, 0.146, 0.12],
+		firefox: [0.962, 1.237, 1.777],
+	},
 } as const;

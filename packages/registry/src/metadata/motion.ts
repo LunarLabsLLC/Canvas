@@ -260,4 +260,9 @@ export const motionMetadata = {
 			"Fold three triangular sails around each point of a staggered lattice.",
 		accessibility: backgroundAccessibility,
 	},
+	"motion/fluid": {
+		title: "Fluid lines",
+		description: "Bend fine, parallel strands into a flowing ribbon.",
+		accessibility: backgroundAccessibility,
+	},
 } satisfies Record<string, Metadata>;
