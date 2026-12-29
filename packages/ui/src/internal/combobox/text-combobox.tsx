@@ -1,25 +1,20 @@
-import {
-	type ComponentProps,
-	type FocusEvent,
-	type KeyboardEvent,
-	type Ref,
-	useRef,
-	useState,
-} from "react";
+import { type FocusEvent, type KeyboardEvent, type Ref, useRef } from "react";
 import { cx, type PartProps } from "../../lib/props.js";
 import { useDraft } from "../form/draft.js";
 import { useFormEvent, useRevalidation } from "../form/events.js";
 import { useFieldControl, useFieldGroup } from "../form/field.js";
+import { HiddenValues } from "../form/hidden-values.js";
 import { useProblem } from "../form/problem.js";
-import { type ListOption, optionsIn } from "../listbox/options.js";
-import { type OverlayOptions, useOverlay } from "../overlay/state.js";
+import { useLabels } from "../listbox/labels.js";
+import type { ListOption } from "../listbox/options.js";
+import { useOverlay } from "../overlay/state.js";
 import { mergeProps, mergeRefs } from "../render/render-element.js";
+import { type ChangeHandler, useControlled } from "../state/change.js";
 import {
-	type ChangeHandler,
-	type EventDetails,
-	useControlled,
-} from "../state/change.js";
-import { type ComboboxReason, type SearchProps, useCombobox } from "./popup.js";
+	type ComboboxFieldProps,
+	type ComboboxReason,
+	useCombobox,
+} from "./popup.js";
 
 export type TextComboboxReason = "item-press" | "input-commit" | "reset";
 
@@ -36,22 +31,10 @@ type InputProps = Omit<
 	| "value"
 >;
 
-export interface TextComboboxProps
-	extends InputProps,
-		SearchProps,
-		Pick<
-			OverlayOptions<ComboboxReason>,
-			"open" | "defaultOpen" | "onOpenChange"
-		> {
+export interface TextComboboxProps extends InputProps, ComboboxFieldProps {
 	value?: string | null;
 	defaultValue?: string | null;
 	onValueChange?: ChangeHandler<string | null, TextComboboxReason>;
-	onInputValueChange?: (
-		text: string,
-		details: EventDetails<"input-change">,
-	) => void;
-	getLabel?: (value: string) => string | undefined;
-	toggleLabel?: string;
 }
 
 export type Resolution = { value: string } | { problem: string } | undefined;
@@ -82,7 +65,7 @@ export function TextCombobox({
 	ref,
 	...props
 }: TextComboboxProps & {
-	glyph: ComponentProps<"span">;
+	glyph: string;
 	startAtFirst: boolean;
 	resolve(text: string, options: ListOption[]): Resolution;
 }) {
@@ -94,7 +77,6 @@ export function TextCombobox({
 	);
 	const [draft, setDraft] = useDraft(value);
 	const [problem, report] = useProblem(input);
-	const [picked, setPicked] = useState<ListOption>();
 	const overlay = useOverlay<ComboboxReason>({
 		open: controlledOpen,
 		defaultOpen,
@@ -115,7 +97,7 @@ export function TextCombobox({
 		report("");
 		return change(next, "input-commit", event);
 	};
-	const { list, visible, show, ...combobox } = useCombobox({
+	const { list, show, ...combobox } = useCombobox({
 		overlay,
 		items,
 		filter,
@@ -130,19 +112,12 @@ export function TextCombobox({
 		onPick: (option, event) => {
 			setDraft(undefined);
 			report("");
-			setPicked(option);
+			remember(option);
 			change(option.value, "item-press", event);
 			overlay.change(false, "item-press", event);
 		},
 	});
-	const known = [
-		...(typeof items === "function" ? list.options : optionsIn(items)),
-		...(picked ? [picked] : []),
-	];
-	const labelOf = (value: string) =>
-		getLabel?.(value) ??
-		known.find((option) => option.value === value)?.label ??
-		value;
+	const { known, labelOf, remember } = useLabels(items, list.options, getLabel);
 	const text = draft ?? (value === null ? "" : labelOf(value));
 
 	const commit = (event: Event, aloud = false) => {
@@ -212,27 +187,14 @@ export function TextCombobox({
 					disabled={disabled}
 					aria-invalid={problem ? true : field["aria-invalid"]}
 				/>
-				<button
-					type="button"
-					tabIndex={-1}
-					aria-label={toggleLabel}
-					aria-expanded={visible}
-					aria-controls={list.mounted ? list.id : undefined}
-					disabled={locked}
-					className="cv-button cv-button--ghost cv-button--icon"
-					onMouseDown={(event) => event.preventDefault()}
-					onClick={({ nativeEvent }) => {
-						input.current?.focus();
-						if (visible) overlay.change(false, "trigger-press", nativeEvent);
-						else show("trigger-press", nativeEvent);
-					}}
-				>
-					<span {...glyph} aria-hidden="true" />
-				</button>
+				{combobox.toggle(toggleLabel, glyph, input)}
 			</div>
-			{name && value !== null && !disabled && (
-				<input type="hidden" name={name} form={form} value={value} />
-			)}
+			<HiddenValues
+				name={name}
+				form={form}
+				disabled={disabled}
+				values={value === null ? [] : [value]}
+			/>
 			{combobox.popup(named)}
 		</>
 	);

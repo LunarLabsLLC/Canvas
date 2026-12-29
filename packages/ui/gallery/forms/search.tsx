@@ -3,8 +3,11 @@ import {
 	type ComboboxLoader,
 	Field,
 	FieldDescription,
+	FieldError,
 	FieldLabel,
 	Grid,
+	MultiSelect,
+	TagsInput,
 } from "../../src/index.js";
 
 const regions = [
@@ -63,6 +66,28 @@ export const Search = () => (
 				placeholder="main"
 			/>
 			<FieldDescription>Pick one or type any name.</FieldDescription>
+		</Field>
+		<Field>
+			<FieldLabel>Replicas</FieldLabel>
+			<MultiSelect items={regions} defaultValue={["hel", "iad", "yul"]} />
+		</Field>
+		<Field>
+			<FieldLabel>Allowed hosts</FieldLabel>
+			<TagsInput
+				defaultValue={["app.lagoon.dev", "api.lagoon.dev"]}
+				placeholder="host.example.com"
+				validate={(host) =>
+					host.includes(".") ? undefined : `${host} needs a domain ending`
+				}
+			/>
+			<FieldError />
+			<FieldDescription>
+				Paste a list, or separate names with commas.
+			</FieldDescription>
+		</Field>
+		<Field disabled>
+			<FieldLabel>Inherited labels</FieldLabel>
+			<TagsInput value={["production", "eu"]} />
 		</Field>
 		<Field disabled>
 			<FieldLabel>Backup region</FieldLabel>

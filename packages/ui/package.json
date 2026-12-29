@@ -39,6 +39,7 @@
 		"./kbd": "./dist/foundations/kbd.js",
 		"./layout": "./dist/foundations/layout.js",
 		"./link": "./dist/foundations/link.js",
+		"./multi-select": "./dist/forms/multi-select.js",
 		"./navigation-menu": "./dist/navigation/navigation-menu.js",
 		"./otp-input": "./dist/forms/otp-input.js",
 		"./pagination": "./dist/navigation/pagination.js",

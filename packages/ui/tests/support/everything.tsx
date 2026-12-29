@@ -46,6 +46,7 @@ import {
 	Input,
 	Kbd,
 	Link,
+	MultiSelect,
 	NavigationMenu,
 	NavigationMenuItem,
 	NavigationMenuLink,
@@ -79,6 +80,7 @@ import {
 	TabsList,
 	TabsPanel,
 	TabsTab,
+	TagsInput,
 	Text,
 	Textarea,
 	Timeline,
@@ -118,6 +120,12 @@ export const Everything = () => (
 				<SearchInput aria-label="Member" />
 				<Select aria-label="Region" items={["Frankfurt", "London"]} />
 				<Combobox aria-label="Zone" items={["a", "b"]} defaultValue="a" />
+				<MultiSelect
+					aria-label="Replicas"
+					items={["Frankfurt", "London"]}
+					defaultValue={["London"]}
+				/>
+				<TagsInput aria-label="Hosts" defaultValue={["app.lagoon.dev"]} />
 				<OTPInput aria-label="Code" defaultValue="48" />
 				<Slider aria-label="Opacity" defaultValue={40} showValue />
 				<Checkbox defaultChecked="indeterminate">All regions</Checkbox>

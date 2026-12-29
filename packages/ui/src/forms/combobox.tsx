@@ -24,7 +24,7 @@ export function Combobox({
 		<TextCombobox
 			{...props}
 			emptyText={emptyText}
-			glyph={{ className: "cv-glyph cv-glyph--down" }}
+			glyph="cv-glyph cv-glyph--down"
 			startAtFirst={!allowCustomValue}
 			resolve={(text, options) => {
 				const option = findOption(options, text);

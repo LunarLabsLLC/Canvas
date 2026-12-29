@@ -191,6 +191,16 @@ export const uiMetadata: Record<string, Metadata> = {
 			"Renders an anchor and keeps its underline, so it stands out without colour.",
 		],
 	},
+	"multi-select": {
+		title: "Multi Select",
+		description:
+			"Picks several values from a searchable list and shows them as removable tags.",
+		accessibility: [
+			"Follows the ARIA combobox pattern with a multiselectable listbox that stays open while picking.",
+			"Backspace in the empty field removes the last tag. Left moves to the tags, where Delete or Enter removes one.",
+			"Removals are announced. getRemoveLabel and getRemovedMessage translate the texts.",
+		],
+	},
 	"otp-input": {
 		title: "OTP Input",
 		description: "A one-time code field with one slot per character.",

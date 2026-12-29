@@ -1,4 +1,4 @@
-import type { KeyboardEvent, MouseEvent, ReactNode } from "react";
+import type { KeyboardEvent, MouseEvent, ReactNode, RefObject } from "react";
 import type { DismissReason } from "../dismiss/layers.js";
 import { Listbox, useListbox } from "../listbox/listbox.js";
 import { type ItemLoader, useItems } from "../listbox/load.js";
@@ -11,7 +11,8 @@ import {
 	optionsIn,
 } from "../listbox/options.js";
 import { LiveRegion } from "../live/region.js";
-import type { Overlay } from "../overlay/state.js";
+import type { Overlay, OverlayOptions } from "../overlay/state.js";
+import type { EventDetails } from "../state/change.js";
 
 export type ComboboxReason =
 	DismissReason | "trigger-press" | "input-change" | "item-press" | "focus-out";
@@ -23,6 +24,20 @@ export interface SearchProps {
 	emptyText?: string;
 	loadingText?: string;
 	errorText?: string;
+}
+
+export type ComboboxOpenProps = Pick<
+	OverlayOptions<ComboboxReason>,
+	"open" | "defaultOpen" | "onOpenChange"
+>;
+
+export interface ComboboxFieldProps extends SearchProps, ComboboxOpenProps {
+	onInputValueChange?: (
+		text: string,
+		details: EventDetails<"input-change">,
+	) => void;
+	getLabel?: (value: string) => string | undefined;
+	toggleLabel?: string;
 }
 
 interface ComboboxOptions extends SearchProps {
@@ -112,6 +127,29 @@ export function useCombobox({
 			onClick: ({ nativeEvent }: MouseEvent) =>
 				show("trigger-press", nativeEvent),
 		} as const,
+		toggle: (
+			label: string,
+			glyph: string,
+			input: RefObject<HTMLInputElement | null>,
+		): ReactNode => (
+			<button
+				type="button"
+				tabIndex={-1}
+				aria-label={label}
+				aria-expanded={visible}
+				aria-controls={list.mounted ? list.id : undefined}
+				disabled={locked}
+				className="cv-button cv-button--ghost cv-button--icon"
+				onMouseDown={(event) => event.preventDefault()}
+				onClick={({ nativeEvent }) => {
+					input.current?.focus();
+					if (visible) turn(false, "trigger-press", nativeEvent);
+					else show("trigger-press", nativeEvent);
+				}}
+			>
+				<span className={glyph} aria-hidden="true" />
+			</button>
+		),
 		popup: (named: {
 			"aria-label"?: string;
 			"aria-labelledby"?: string;
