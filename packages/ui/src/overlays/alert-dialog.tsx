@@ -1,33 +1,46 @@
-import * as Base from "@ui-sdk/react/alert-dialog";
-import type { ComponentProps } from "react";
-import { cx, type PartProps } from "../lib/props.js";
+"use client";
 
-export {
-	AlertDialog,
-	AlertDialogClose,
-	type AlertDialogProps,
-	AlertDialogTrigger,
-} from "@ui-sdk/react/alert-dialog";
+import { type ComponentProps, createContext } from "react";
+import {
+	ModalContent,
+	type ModalContentProps,
+} from "../internal/overlay/modal.js";
+import {
+	type ButtonPartProps,
+	type DescriptionPartProps,
+	OverlayClose,
+	OverlayDescription,
+	type OverlayProps,
+	type OverlayReason,
+	OverlayTitle,
+	OverlayTrigger,
+	type TitlePartProps,
+} from "../internal/overlay/parts.js";
+import { type Overlay, useOverlay } from "../internal/overlay/state.js";
+import { useScope } from "../internal/state/scope.js";
+import { cx } from "../lib/props.js";
 
-export type AlertDialogContentProps = PartProps<typeof Base.AlertDialogContent>;
-export type AlertDialogTitleProps = PartProps<typeof Base.AlertDialogTitle>;
-export type AlertDialogDescriptionProps = PartProps<
-	typeof Base.AlertDialogDescription
->;
+const AlertDialogScope = createContext<Overlay<OverlayReason> | null>(null);
+const useAlertDialog = () => useScope(AlertDialogScope, "AlertDialog");
 
-export function AlertDialogContent({
-	className,
-	...props
-}: AlertDialogContentProps) {
-	return (
-		<>
-			<Base.AlertDialogBackdrop className="cv-backdrop" />
-			<Base.AlertDialogContent
-				className={cx("cv-dialog cv-dialog--sm", className)}
-				{...props}
-			/>
-		</>
-	);
+export type AlertDialogProps = Omit<OverlayProps, "closeOnOutsidePress">;
+export type AlertDialogTriggerProps = ButtonPartProps;
+export type AlertDialogCloseProps = ButtonPartProps;
+export type AlertDialogTitleProps = TitlePartProps;
+export type AlertDialogDescriptionProps = DescriptionPartProps;
+export type AlertDialogContentProps = ModalContentProps;
+
+export function AlertDialog({ children, ...options }: AlertDialogProps) {
+	const overlay = useOverlay({ ...options, closeOnOutsidePress: false });
+	return <AlertDialogScope value={overlay}>{children}</AlertDialogScope>;
+}
+
+export function AlertDialogTrigger(props: AlertDialogTriggerProps) {
+	return <OverlayTrigger overlay={useAlertDialog()} {...props} />;
+}
+
+export function AlertDialogClose(props: AlertDialogCloseProps) {
+	return <OverlayClose overlay={useAlertDialog()} {...props} />;
 }
 
 export function AlertDialogTitle({
@@ -35,7 +48,8 @@ export function AlertDialogTitle({
 	...props
 }: AlertDialogTitleProps) {
 	return (
-		<Base.AlertDialogTitle
+		<OverlayTitle
+			overlay={useAlertDialog()}
 			className={cx("cv-dialog-title", className)}
 			{...props}
 		/>
@@ -47,8 +61,23 @@ export function AlertDialogDescription({
 	...props
 }: AlertDialogDescriptionProps) {
 	return (
-		<Base.AlertDialogDescription
+		<OverlayDescription
+			overlay={useAlertDialog()}
 			className={cx("cv-dialog-description", className)}
+			{...props}
+		/>
+	);
+}
+
+export function AlertDialogContent({
+	className,
+	...props
+}: AlertDialogContentProps) {
+	return (
+		<ModalContent
+			role="alertdialog"
+			overlay={useAlertDialog()}
+			className={cx("cv-dialog cv-dialog--sm", className)}
 			{...props}
 		/>
 	);
