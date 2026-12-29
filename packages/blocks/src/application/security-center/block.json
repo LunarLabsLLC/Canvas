@@ -1,0 +1,9 @@
+{
+	"title": "Security center",
+	"section": "accounts",
+	"description": "Change a password, identify the current device and sign out other sessions.",
+	"html": false,
+	"accessibility": [
+		"Password fields support autofill and visibility controls. Each sign-out confirmation identifies the affected device."
+	]
+}

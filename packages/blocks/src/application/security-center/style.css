@@ -1,0 +1,27 @@
+.cb-devices {
+	display: grid;
+	grid-template-columns: 32% minmax(0, 544px);
+	gap: 16px;
+	border-top: 1px solid var(--cb-line);
+	padding-top: 28px;
+}
+.cb-devices li {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding-bottom: 16px;
+}
+.cb-devices li + li {
+	border-top: 1px solid var(--cb-line);
+	padding-top: 16px;
+}
+.cb-devices li > span {
+	color: var(--cb-accent);
+	font-weight: 500;
+}
+@media (max-width: 680px) {
+	.cb-devices {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
