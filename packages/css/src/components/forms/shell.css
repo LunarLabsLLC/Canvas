@@ -17,6 +17,18 @@
 	background-color: transparent;
 }
 
+.cv-shell > input:has(~ input:not([type="hidden"])) {
+	flex: none;
+	inline-size: 11.5ch;
+}
+
+@supports (field-sizing: content) {
+	.cv-shell > input:has(~ input:not([type="hidden"])) {
+		inline-size: auto;
+		field-sizing: content;
+	}
+}
+
 .cv-shell > input::placeholder {
 	color: var(--cv-color-text-tertiary);
 	opacity: 1;
