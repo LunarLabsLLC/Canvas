@@ -25,7 +25,7 @@ Do not push, publish, deploy or release without explicit authorization from a ma
 
 ## Product
 
-Canvas is the LunarLabs design and component ecosystem: Canvas UI, Icons, Motion, Themes, Blocks and Studio. Licensed under the LunarLabs Open Source License (`LICENSE`). Tagline: "Everything you need to build something beautiful."
+Canvas is a free, open-source component, icon and motion library for anyone to use in their own projects, in the spirit of daisyUI, React Bits, shadcn/ui and Iconsax. It is made and maintained by LunarLabs but is not tied to LunarLabs products. Products: Canvas UI, Icons, Motion, Themes, Blocks and Studio. Licensed under the LunarLabs Open Source License (`LICENSE`). Tagline: "Everything you need to build something beautiful."
 
 ## Layout
 

@@ -1,7 +1,7 @@
 ---
 
 name: canvas
-description: Build interfaces with Canvas, the LunarLabs design system. Covers the canvas CLI, registry items, React and CSS components, design tokens, themes and accessibility rules. Use when a project has canvas.json, @lunarlabs/canvas packages, cv- classes or --cv- variables, or when someone asks for Canvas components, blocks, icons, motion or themes.
+description: Build interfaces with Canvas, a free open-source component, icon and motion library. Covers the canvas CLI, registry items, React and CSS components, design tokens, themes and accessibility rules. Use when a project has canvas.json, @lunarlabs/canvas packages, cv- classes or --cv- variables, or when someone asks for Canvas components, blocks, icons, motion or themes.
 ---
 
 # Canvas
