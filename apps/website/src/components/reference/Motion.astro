@@ -1,16 +1,28 @@
 ---
 import type { Effect } from "../../lib/motion";
+import { backgroundProps } from "../../lib/motion/options";
 import { cli, cliNote } from "../../lib/react/markdown";
 import Code from "../examples/Code.astro";
 import Stage from "../examples/Stage.astro";
 import ThemeSelect from "../examples/ThemeSelect.astro";
+import Cost from "../motion/Cost.astro";
 import Demo from "../motion/Demo";
+import PropsTable from "./PropsTable.astro";
 import "../../styles/motion.css";
 
 interface Props { page: Effect }
 const {page} = Astro.props;
 const sources = import.meta.glob<string>("../motion/demos/*.tsx", {query:"?raw", import:"default",eager:true});
-const code = sources[`../motion/demos/${page.effect}.tsx`]?.trim();
+const code = page.background ? `import { ${page.background} } from "@lunarlabs/canvas-motion";
+
+export function mount(surface: HTMLElement) {
+	const stop = ${page.background}(surface, {
+		quality: "high",
+		speed: 1,${page.effect === "particle-field" ? "\n\t\tcount: 240," : ""}
+		reducedMotion: "system",
+	});
+	return stop;
+}` : sources[`../motion/demos/${page.effect}.tsx`]?.trim();
 if (!code) throw new Error(`Missing motion demo for ${page.effect}`);
 ---
 <div class="tools">
@@ -20,12 +32,19 @@ if (!code) throw new Error(`Missing motion demo for ${page.effect}`);
 <Stage><Demo client:load page={page} /></Stage>
 <p>{page.control.usage}</p>
 <h2 id="code">Code</h2>
-<Code lang="tsx" code={code} />
+<Code lang={page.background ? "ts" : "tsx"} code={code} />
+{page.background && <p>Pass an element with a visible size to <code>mount</code>. Keep the returned function as <code>stop</code>. Call <code>stop.setPaused(true)</code> to freeze the current frame, <code>stop.setPaused(false)</code> to resume and <code>stop()</code> to remove the background.</p>}
+{page.background && <>
+<h2 id="options">Options</h2>
+<PropsTable part={page.title} props={backgroundProps(page.effect)} />
+<p>Playback pauses outside the viewport or in a hidden tab. Save Data holds a still frame. Low-memory devices, devices with two or fewer logical processors and unplugged batteries at 20% or less use low quality.</p>
+<Cost effect={page.effect} />
+</>}
 <h2 id="installation">Installation</h2>
 <Code code={cli(`motion/${page.effect}`)} label="Copy install command" />
 <p>{cliNote.split("`").map((text, i) => (i % 2 ? <code>{text}</code> : text))}</p>
 <p>The CLI copies the source to <code>canvas/motion</code> in your project’s library directory. {page.effect === "presence" ? "Presence requires React 19." : "The core effect runs without React."}</p>
-<p>The example imports the workspace packages. For the React bindings in a CLI project, add <code>motion/presence</code> and import from <code>canvas/motion/react</code>. The <code>motion-</code> classes style this preview.</p>
+{page.background ? <p>For a CLI install, import from <code>canvas/motion/backgrounds/{page.effect}</code> in your library directory.</p> : <p>The example imports the workspace packages. For the React bindings in a CLI project, add <code>motion/presence</code> and import from <code>canvas/motion/react</code>. The <code>motion-</code> classes style this preview.</p>}
 <h2 id="accessibility">Accessibility</h2>
 <p>{page.accessibility[0]} The preview follows your system setting. Turn on Reduce motion to try the alternative.</p>
 <style>

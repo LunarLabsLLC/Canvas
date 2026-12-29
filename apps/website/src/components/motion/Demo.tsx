@@ -2,6 +2,7 @@ import type { MotionConfig as Settings } from "@lunarlabs/canvas-motion";
 import { MotionConfig } from "@lunarlabs/canvas-motion/react";
 import { type ComponentType, useState } from "react";
 import type { Effect } from "../../lib/motion";
+import Background from "./Background";
 
 const demos = import.meta.glob<ComponentType<{ value: string | number }>>(
 	"./demos/*.tsx",
@@ -9,12 +10,14 @@ const demos = import.meta.glob<ComponentType<{ value: string | number }>>(
 );
 
 export default function Demo({ page }: { page: Effect }) {
-	const { effect, control } = page;
-	const unit = ["Interval", "Duration"].includes(control.label)
-		? " ms"
-		: ["Distance", "Size", "Radius"].includes(control.label)
-			? " px"
-			: "";
+	const { effect, control, background } = page;
+	const unit = background
+		? "×"
+		: ["Interval", "Duration"].includes(control.label)
+			? " ms"
+			: ["Distance", "Size", "Radius"].includes(control.label)
+				? " px"
+				: "";
 	const Example = demos[`./demos/${effect}.tsx`];
 	const [quality, setQuality] = useState<Settings["quality"]>("high");
 	const [reduced, setReduced] = useState(false);
@@ -22,18 +25,33 @@ export default function Demo({ page }: { page: Effect }) {
 		effect === "drag" || effect === "press" ? 1 : 0,
 	);
 	const [run, setRun] = useState(0);
+	const [paused, setPaused] = useState(false);
+	const [fps, setFps] = useState(0);
+	const [scale, setScale] = useState(1);
+	const [count, setCount] = useState(0);
 	const value = control.values[index];
-	if (!Example || value === undefined)
+	if ((!Example && !background) || value === undefined)
 		throw new Error(`Missing motion example for ${effect}`);
 	return (
-		<div className="motion-demo">
+		<div className="motion-demo" data-background={background ? "" : undefined}>
 			<div className="motion-scene">
 				<MotionConfig
 					key={`${run}-${index}-${quality}-${reduced}`}
 					quality={quality}
 					reducedMotion={reduced ? "always" : "system"}
 				>
-					<Example value={value} />
+					{background ? (
+						<Background
+							name={background}
+							speed={Number(value)}
+							paused={paused}
+							fps={fps || undefined}
+							resolutionScale={scale}
+							count={count || undefined}
+						/>
+					) : (
+						Example && <Example value={value} />
+					)}
 				</MotionConfig>
 			</div>
 			<div className="motion-controls">
@@ -65,6 +83,51 @@ export default function Demo({ page }: { page: Effect }) {
 						<option value="low">Low</option>
 					</select>
 				</label>
+				{background &&
+					[
+						{
+							label: "FPS cap",
+							name: "fps",
+							choices: effect === "noise" ? [0, 6, 12] : [0, 12, 20, 30, 60],
+							value: fps,
+							set: setFps,
+						},
+						{
+							label: "Resolution",
+							name: "resolution",
+							choices: [1, 0.75, 0.5],
+							value: scale,
+							set: setScale,
+						},
+						...(effect === "particle-field"
+							? [
+									{
+										label: "Particles",
+										name: "particles",
+										choices: [0, 64, 128, 240, 480],
+										value: count,
+										set: setCount,
+									},
+								]
+							: []),
+					].map(({ label, name, choices, value, set }) => (
+						<label key={name} className="motion-field">
+							{label}
+							<select
+								name={name}
+								value={value}
+								onChange={(event) => set(Number(event.currentTarget.value))}
+							>
+								{choices.map((choice) => (
+									<option key={choice} value={choice}>
+										{name === "resolution"
+											? `${choice * 100}%`
+											: choice || "Auto"}
+									</option>
+								))}
+							</select>
+						</label>
+					))}
 				<label className="motion-reduce">
 					<input
 						name="reduce-motion"
@@ -74,10 +137,23 @@ export default function Demo({ page }: { page: Effect }) {
 					/>
 					Reduce motion
 				</label>
+				{background && (
+					<button
+						type="button"
+						className="cv-button cv-button--secondary"
+						disabled={reduced}
+						onClick={() => setPaused(!paused)}
+					>
+						{paused ? "Resume" : "Pause"}
+					</button>
+				)}
 				<button
 					type="button"
 					className="cv-button cv-button--secondary"
-					onClick={() => setRun(run + 1)}
+					onClick={() => {
+						setPaused(false);
+						setRun(run + 1);
+					}}
 				>
 					Replay
 				</button>

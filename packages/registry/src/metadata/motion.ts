@@ -1,4 +1,8 @@
 import type { Metadata } from "./metadata";
+
+const backgroundAccessibility = [
+	"The decorative canvas stays out of the accessibility tree. Reduced motion keeps a still frame.",
+];
 export const motionMetadata = {
 	"motion/config": {
 		title: "Motion settings",
@@ -223,5 +227,10 @@ export const motionMetadata = {
 		accessibility: [
 			"The system cursor and focus indicator stay visible. Touch and reduced motion hide the follower.",
 		],
+	},
+	"motion/aurora": {
+		title: "Aurora",
+		description: "Layer slow curtains of light behind a heading.",
+		accessibility: backgroundAccessibility,
 	},
 } satisfies Record<string, Metadata>;

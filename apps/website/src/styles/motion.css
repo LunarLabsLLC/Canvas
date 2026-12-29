@@ -258,3 +258,46 @@
 	outline: 2px solid currentColor;
 	outline-offset: -4px;
 }
+.motion-background canvas {
+	mask-image: radial-gradient(ellipse closest-side, #0007, #000 84%);
+}
+.motion-demo[data-background] .motion-scene {
+	min-height: 0;
+	padding: 0;
+}
+.motion-background {
+	width: 100%;
+	min-height: clamp(224px, 56cqw, 288px);
+	background: var(--cv-color-background);
+	display: grid;
+	place-items: center;
+}
+.motion-demo[data-background] .motion-controls {
+	gap: 8px 16px;
+}
+.motion-demo[data-background] .motion-field {
+	justify-content: space-between;
+}
+.motion-demo[data-background] .motion-reduce {
+	margin-inline-start: 0;
+	margin-inline-end: auto;
+}
+@container (width < 640px) {
+	.motion-demo[data-background] .motion-controls {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+	}
+	.motion-demo[data-background] .motion-field {
+		justify-self: stretch;
+	}
+	.motion-demo[data-background] .motion-reduce {
+		justify-self: start;
+	}
+	.motion-demo[data-background] .motion-field:nth-child(4) + .motion-reduce {
+		grid-column: 1 / -1;
+	}
+	.motion-demo[data-background] button {
+		min-height: 40px;
+		justify-self: stretch;
+	}
+}

@@ -34,7 +34,8 @@
 		"./accordion": "./dist/motion/src/interactive/accordion.js",
 		"./page-transition": "./dist/motion/src/interactive/page-transition.js",
 		"./notifications": "./dist/motion/src/interactive/notifications.js",
-		"./cursor": "./dist/motion/src/interactive/cursor.js"
+		"./cursor": "./dist/motion/src/interactive/cursor.js",
+		"./aurora": "./dist/motion/src/backgrounds/aurora.js"
 	},
 	"scripts": {
 		"build": "tsc -p tsconfig.build.json && cp ../../LICENSE dist/LICENSE",

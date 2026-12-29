@@ -1,4 +1,5 @@
 import { motionMetadata } from "../../../../packages/registry/src/metadata/motion";
+import { backgrounds } from "./motion/backgrounds";
 
 const controls = {
 	config: {
@@ -176,10 +177,20 @@ const controls = {
 			"Set the ring diameter in pixels. The effect is confined to the element you pass to cursor.",
 	},
 };
-export const effects = Object.entries(controls).map(([effect, control]) => ({
-	effect,
-	control,
-	...motionMetadata[`motion/${effect}` as keyof typeof motionMetadata],
-	href: effect === "config" ? "/motion/" : `/motion/${effect}/`,
-}));
+const backgroundControls = Object.entries(backgrounds).map(
+	([effect, { usage, name }]) =>
+		[
+			effect,
+			{ label: "Speed", values: [1, 0.5, 2], usage, background: name },
+		] as const,
+);
+export const effects = [...Object.entries(controls), ...backgroundControls].map(
+	([effect, control]) => ({
+		background: "background" in control ? control.background : undefined,
+		effect,
+		control,
+		...motionMetadata[`motion/${effect}` as keyof typeof motionMetadata],
+		href: effect === "config" ? "/motion/" : `/motion/${effect}/`,
+	}),
+);
 export type Effect = (typeof effects)[number];

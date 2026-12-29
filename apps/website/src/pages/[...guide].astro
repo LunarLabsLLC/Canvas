@@ -26,7 +26,7 @@ const component =
 		: undefined;
 const headings = "headings" in page
 	? page.headings
-	: "effect" in page ? ["Preview","Code","Installation","Accessibility"] : component
+	: "effect" in page ? ["Preview","Code",...(page.background ? ["Options","Frame cost"] : []),"Installation","Accessibility"] : component
 	? [
 			"Preview",
 			...(component.examples.length > 1 ? ["Variants"] : []),

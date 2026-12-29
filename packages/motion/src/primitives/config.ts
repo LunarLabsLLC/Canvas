@@ -68,9 +68,14 @@ function viewport(doc: Document) {
 	doc.addEventListener("visibilitychange", update);
 	media?.addEventListener("change", update);
 	subscribers.add(update);
-	return (element: Element, settings: MotionConfig, listener: Listener) => {
+	return (
+		element: Element,
+		settings: MotionConfig,
+		listener: Listener,
+		defer: boolean,
+	) => {
 		const group = elements.get(element) ?? {
-			visible: true,
+			visible: !observer || !defer,
 			listeners: new Set<() => void>(),
 		};
 		const notify = () =>
@@ -103,9 +108,10 @@ export function observeMotion(
 	element: Element,
 	settings: MotionConfig,
 	listener: Listener,
+	defer = false,
 ) {
 	const doc = element.ownerDocument;
 	const monitor = monitors.get(doc) ?? viewport(doc);
 	monitors.set(doc, monitor);
-	return monitor(element, settings, listener);
+	return monitor(element, settings, listener, defer);
 }

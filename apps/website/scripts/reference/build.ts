@@ -90,12 +90,14 @@ export async function buildReference(
 	const problems: string[] = [];
 	for (const item of all.filter((item) => item.meta.type === "motion")) {
 		const effect = item.name.slice("motion/".length);
-		if (!effects.some((page) => page.effect === effect))
-			problems.push(`${item.name} has no docs data`);
+		const page = effects.find((entry) => entry.effect === effect);
+		if (!page) problems.push(`${item.name} has no docs data`);
 		if (
 			!existsSync(
 				new URL(
-					`../../src/components/motion/demos/${effect}.tsx`,
+					page?.background
+						? "../../src/components/motion/Background.tsx"
+						: `../../src/components/motion/demos/${effect}.tsx`,
 					import.meta.url,
 				),
 			)
