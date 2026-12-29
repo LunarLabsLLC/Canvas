@@ -79,7 +79,7 @@
 		"typecheck": "tsc -p tsconfig.json",
 		"test": "bun test",
 		"size": "bun scripts/size.ts",
-		"gallery": "bun gallery/index.html"
+		"gallery": "bun gallery/server.ts"
 	},
 	"dependencies": {
 		"@lunarlabs/canvas-tokens": "workspace:*"
