@@ -77,6 +77,7 @@ export async function canvasInTerminal(
 	...args: string[]
 ) {
 	let screen = "";
+	let unanswered = "";
 	const pending = [...answers];
 	const child = Bun.spawn([process.execPath, entry, ...args], {
 		cwd: folder,
@@ -85,8 +86,11 @@ export async function canvasInTerminal(
 			cols: 200,
 			rows: 50,
 			data(terminal, data) {
-				screen += new TextDecoder().decode(data);
-				if (/\? (\[Y\/n\] )?$/.test(stripVTControlCharacters(screen))) {
+				const text = new TextDecoder().decode(data);
+				screen += text;
+				unanswered += text;
+				if (/\? (\[Y\/n\] )?$/.test(stripVTControlCharacters(unanswered))) {
+					unanswered = "";
 					const answer = pending.shift();
 					if (answer !== undefined) terminal.write(`${answer}\r`);
 				}
