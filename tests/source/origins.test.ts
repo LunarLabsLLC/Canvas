@@ -19,6 +19,7 @@ const references = new Set([
 	"token.actions.githubusercontent.com",
 	"ui.shadcn.com",
 	"www.conventionalcommits.org",
+	"www.npmjs.com",
 	"www.w3.org",
 ]);
 const binary = new Set([".png", ".webp", ".woff2", ".ico"]);
