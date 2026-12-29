@@ -1,0 +1,9 @@
+{
+	"title": "Instrument hero",
+	"description": "An interactive type specimen paired with the token reference.",
+	"section": "hero",
+	"html": true,
+	"accessibility": [
+		"Tab to the size group and use the arrow keys to change the specimen."
+	]
+}

@@ -1,0 +1,86 @@
+.cb-hero-instrument {
+	display: grid;
+	grid-template-columns: 4fr 6fr;
+	align-items: center;
+	gap: 64px;
+}
+.cb-hero-instrument h1 {
+	font-size: clamp(2.75rem, 5vw, 4.5rem);
+}
+.cb-hero-instrument > div p {
+	margin-block: 20px 28px;
+}
+.cb-hero-instrument fieldset {
+	min-width: 0;
+	border: 1px solid var(--cb-line);
+	border-radius: var(--cv-radius-lg);
+	padding: 16px 24px 24px;
+}
+.cb-hero-instrument legend {
+	font-size: var(--cv-text-sm);
+	padding-inline: 8px;
+}
+.cb-hero-instrument fieldset p {
+	display: grid;
+	place-items: center;
+	min-height: 176px;
+	color: var(--cb-ink);
+	text-align: center;
+	overflow-wrap: anywhere;
+}
+.cb-hero-instrument fieldset:has([value="XL"]:checked) p {
+	font-size: var(--cv-text-xl);
+}
+.cb-hero-instrument fieldset:has([value="4XL"]:checked) p {
+	font: 800 var(--cv-text-4xl) / 1.15 var(--cv-font-heading);
+}
+.cb-hero-instrument .cb-choices {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+.cb-hero-instrument label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	cursor: pointer;
+	padding: 8px;
+	font-size: var(--cv-text-sm);
+}
+.cb-hero-instrument input {
+	accent-color: var(--cb-accent);
+}
+.cb-hero-instrument kbd:first-of-type {
+	margin-left: auto;
+}
+.cb-hero-instrument code {
+	display: block;
+	background: var(--cb-wash);
+	padding: 12px;
+	border-radius: var(--cv-radius-md);
+	overflow-wrap: anywhere;
+}
+.cb-hero-instrument code span {
+	display: none;
+}
+.cb-hero-instrument fieldset:has([value="Base"]:checked) span:first-child,
+.cb-hero-instrument fieldset:has([value="XL"]:checked) span:nth-child(2),
+.cb-hero-instrument fieldset:has([value="4XL"]:checked) span:last-child {
+	display: inline;
+}
+@media (max-width: 800px) {
+	.cb-hero-instrument {
+		grid-template-columns: 1fr;
+		gap: 32px;
+	}
+	.cb-hero-instrument fieldset {
+		padding: 12px;
+	}
+	.cb-hero-instrument fieldset p {
+		min-height: 136px;
+	}
+	.cb-hero-instrument kbd {
+		display: none;
+	}
+}
