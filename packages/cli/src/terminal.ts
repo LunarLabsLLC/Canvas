@@ -7,8 +7,11 @@ export const interactive = () =>
 	Boolean(process.stdin.isTTY && process.stdout.isTTY);
 
 export const print = (text = "") => console.log(text);
-export const bold = (text: string) => styleText("bold", text);
-export const dim = (text: string) => styleText("dim", text);
+const paint = (style: Parameters<typeof styleText>[0], text: string) =>
+	process.stdout.isTTY && !process.env.NO_COLOR ? styleText(style, text) : text;
+
+export const bold = (text: string) => paint("bold", text);
+export const dim = (text: string) => paint("dim", text);
 
 export async function ask(question: string) {
 	const terminal = createInterface({
@@ -35,6 +38,6 @@ export const patch = ({ path, current, incoming }: Change) =>
 		.slice(1)
 		.map((line) => {
 			const style = lineStyles[line[0] as keyof typeof lineStyles];
-			return style ? styleText(style, line) : line;
+			return style ? paint(style, line) : line;
 		})
 		.join("\n");
