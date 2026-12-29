@@ -265,4 +265,9 @@ export const motionMetadata = {
 		description: "Bend fine, parallel strands into a flowing ribbon.",
 		accessibility: backgroundAccessibility,
 	},
+	"motion/shader": {
+		title: "Tidal shader",
+		description: "Refract bands of colour across a moving WebGL2 surface.",
+		accessibility: backgroundAccessibility,
+	},
 } satisfies Record<string, Metadata>;

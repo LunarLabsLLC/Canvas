@@ -5,6 +5,7 @@ export { geometricPattern } from "./backgrounds/geometric-pattern.js";
 export { meshGradient } from "./backgrounds/mesh-gradient.js";
 export { noise } from "./backgrounds/noise.js";
 export { particleField } from "./backgrounds/particle-field.js";
+export { shader } from "./backgrounds/shader.js";
 export { accordion } from "./interactive/accordion.js";
 export { cursor } from "./interactive/cursor.js";
 export { expandableNav } from "./interactive/expandable-nav.js";

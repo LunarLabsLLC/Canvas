@@ -48,4 +48,11 @@ export const backgrounds = {
 		chromium: [0.158, 0.146, 0.12],
 		firefox: [0.962, 1.237, 1.777],
 	},
+	shader: {
+		name: "shader",
+		usage:
+			"A static CSS gradient takes over if WebGL2 is unavailable or the context is lost. Motion resumes when the context returns.",
+		chromium: [0.121, 0.091, 0.069],
+		firefox: [0.129, 0.166, 0.138],
+	},
 } as const;

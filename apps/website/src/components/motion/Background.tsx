@@ -6,6 +6,7 @@ import {
 	meshGradient,
 	noise,
 	particleField,
+	shader,
 } from "@lunarlabs/canvas-motion";
 import { useLayoutEffect, useRef } from "react";
 import type { Effect } from "../../lib/motion";
@@ -18,6 +19,7 @@ const renderers = {
 	noise,
 	geometricPattern,
 	fluid,
+	shader,
 };
 
 interface Props {

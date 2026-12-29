@@ -41,7 +41,8 @@
 		"./particle-field": "./dist/motion/src/backgrounds/particle-field.js",
 		"./noise": "./dist/motion/src/backgrounds/noise.js",
 		"./geometric-pattern": "./dist/motion/src/backgrounds/geometric-pattern.js",
-		"./fluid": "./dist/motion/src/backgrounds/fluid.js"
+		"./fluid": "./dist/motion/src/backgrounds/fluid.js",
+		"./shader": "./dist/motion/src/backgrounds/shader.js"
 	},
 	"scripts": {
 		"build": "tsc -p tsconfig.build.json && cp ../../LICENSE dist/LICENSE",
