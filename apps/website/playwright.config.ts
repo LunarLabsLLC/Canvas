@@ -6,6 +6,7 @@ export default defineConfig({
 	testDir: "./tests",
 	projects: [
 		{ name: "icons", testMatch: "icons/*.pw.ts" },
+		{ name: "budget", testMatch: "budget/*.pw.ts", dependencies: ["icons"] },
 		{
 			name: "reference",
 			testMatch: "reference/**/*.pw.ts",
