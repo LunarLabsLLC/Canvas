@@ -1,4 +1,5 @@
 ---
+import Demo from "../../generated/ReactDemo.astro";
 import { documentOf } from "../../lib/markdown/documents";
 import { cli, cliNote } from "../../lib/markdown/install";
 import { htmlSource, importLine } from "../../lib/markdown/react";
@@ -7,7 +8,6 @@ import Code from "../examples/Code.astro";
 import Copy from "../examples/Copy.astro";
 import Stage from "../examples/Stage.astro";
 import ThemeSelect from "../examples/ThemeSelect.astro";
-import Demo from "../react/Demo";
 import Inline from "./Inline.astro";
 import PropsTable from "./PropsTable.astro";
 import SourceTabs from "./SourceTabs.astro";
@@ -38,7 +38,7 @@ const prompt = `Use the Canvas React ${title} component in my project. Add it wi
 	<h2 id="preview">Preview</h2>
 	<ThemeSelect />
 </div>
-<Stage><Demo client:load file={preview.file} /></Stage>
+<Stage><Demo file={preview.file} /></Stage>
 <SourceTabs tsx={preview.code} html={html} />
 {html && <p><a class="cv-link" href={html.href}>{html.title} CSS reference</a></p>}
 
@@ -46,7 +46,7 @@ const prompt = `Use the Canvas React ${title} component in my project. Add it wi
 {variants.map((variant) => (
 	<section>
 		<h3>{variant.title}</h3>
-		<Stage><Demo client:load file={variant.file} /></Stage>
+		<Stage><Demo file={variant.file} /></Stage>
 		<Code lang="tsx" code={variant.code} />
 	</section>
 ))}

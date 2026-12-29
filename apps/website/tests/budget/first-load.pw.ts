@@ -6,6 +6,7 @@ for (const [path, ready] of [
 	["/", "#find-icon"],
 	["/studio/", "pre"],
 	["/icons/", "#icon-grid"],
+	["/docs/react/button/", ".stage"],
 ] as const)
 	test(`${path} loads only the JavaScript its budget counts`, async ({
 		page,
@@ -16,7 +17,7 @@ for (const [path, ready] of [
 			if (pathname.endsWith(".js")) loaded.add(pathname);
 		});
 		await openLive(page, path);
-		await expect(page.locator(ready)).toBeVisible();
+		await expect(page.locator(ready).first()).toBeVisible();
 		await page.waitForLoadState("networkidle");
 		const counted = JSON.parse(
 			await readFile(".astro/first-load.json", "utf8"),

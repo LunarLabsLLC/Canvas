@@ -14,6 +14,11 @@ const pages = {
 		html: ["/icons/"],
 		lazy: (path: string) => path.includes("/linear."),
 	},
+	"/docs/react/button/": {
+		limit: 85,
+		html: ["/docs/react/button/"],
+		lazy: () => false,
+	},
 };
 const scanner = new Bun.Transpiler({ loader: "js" });
 const read = (path: string) =>

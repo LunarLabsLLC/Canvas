@@ -40,3 +40,16 @@ await Bun.write(
 	new URL("../src/generated/motion-demos.ts", import.meta.url),
 	`${imports.join("\n")}\nexport const motionDemos={${items.join(",")}};\n`,
 );
+
+const files = [
+	...new Set(reference.flatMap(({ examples }) => examples.map((e) => e.file))),
+];
+await Bun.write(
+	new URL("../src/generated/ReactDemo.astro", import.meta.url),
+	`---
+${files.map((file, index) => `import Demo${index} from "../components/react/demos/${file}";`).join("\n")}
+const { file } = Astro.props;
+---
+${files.map((file, index) => `{file === "${file}" && <Demo${index} client:load />}`).join("\n")}
+`,
+);
