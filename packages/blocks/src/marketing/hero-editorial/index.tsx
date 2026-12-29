@@ -2,7 +2,7 @@ import { Button } from "@lunarlabs/canvas-ui/button";
 import { Link } from "@lunarlabs/canvas-ui/link";
 
 const sample = {
-	headline: "Give your interface a type system.",
+	headline: "Give your interface a type system",
 	summary:
 		"Set a reading size, pair headings with body text, and carry the same scale from CSS to React.",
 	start: "/docs/",

@@ -52,3 +52,42 @@ for (const { slug, title, category, href, html } of blocks) {
 		}
 	});
 }
+
+test("the gallery shows a linked preview for every block in each theme", async ({
+	page,
+}) => {
+	await page.goto("/blocks/");
+	const links = page.locator(".gallery a");
+	await expect(links).toHaveCount(blocks.length);
+	for (const theme of ["light", "dark"]) {
+		await page.getByLabel("Site theme").selectOption(theme);
+		const images = links.locator("img:visible");
+		await expect(images).toHaveCount(blocks.length);
+		await images.evaluateAll((nodes) =>
+			Promise.all(
+				nodes.map((node) => {
+					const image = node as HTMLImageElement;
+					image.loading = "eager";
+					return image.decode();
+				}),
+			),
+		);
+	}
+});
+
+test("native marketing controls work from the keyboard", async ({ page }) => {
+	await page.goto("/blocks/preview/hero-instrument/");
+	await page.getByLabel("4XL").focus();
+	await page.keyboard.press("ArrowLeft");
+	await expect(page.getByLabel("XL", { exact: true })).toBeChecked();
+	await expect(page.locator("code span:visible")).toHaveText("xl");
+	await page.goto("/blocks/preview/pricing-instrument/");
+	await page.getByLabel("Annual billing").press("Space");
+	await expect(page.getByText("$180", { exact: true })).toBeVisible();
+	await page.goto("/blocks/preview/showcase-instrument/");
+	await page.getByLabel("Open only").press("Space");
+	await expect(page.locator("li:visible")).toHaveCount(2);
+	await page.goto("/blocks/preview/faq-editorial/");
+	await page.locator("summary").first().press("Enter");
+	await expect(page.locator("details p").first()).toBeVisible();
+});

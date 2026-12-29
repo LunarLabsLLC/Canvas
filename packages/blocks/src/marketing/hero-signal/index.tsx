@@ -1,7 +1,7 @@
 import { Button } from "@lunarlabs/canvas-ui/button";
 
 const sample = {
-	headline: "Make it yours.",
+	headline: "Make it yours",
 	description:
 		"Switch the palette across every Canvas component with one theme.",
 	href: "/docs/themes/",

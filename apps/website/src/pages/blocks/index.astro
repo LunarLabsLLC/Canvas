@@ -1,26 +1,28 @@
 ---
-import Site from "../../layouts/Site.astro";
-import blocks from "../../generated/blocks.json";
 import Icon from "../../components/shell/Icon.astro";
+import blocks from "../../generated/blocks.json";
+import Site from "../../layouts/Site.astro";
 
 const shots = import.meta.glob<string>("../../../../../packages/blocks/src/*/*/screenshots/*-1440.webp",{eager:true,query:"?url&no-inline",import:"default"});
 const sections = ["hero","features","pricing","faq","showcase","navigation","footer"];
 const groups = [
- {name:"Marketing",sections},
- {name:"Application",sections:["monitoring"]},
-].map(group=>({...group,entries:group.sections.flatMap(section=>blocks.filter(b=>b.section===section))}));
+ ["marketing","Marketing"],
+ ["application","Application"],
+ ["developer-tools","Developer tools"],
+].map(([id,name])=>({id,name,entries:blocks.filter(block=>block.category===id)
+ .sort((a,b)=>sections.indexOf(a.section)-sections.indexOf(b.section))})).filter(group=>group.entries.length);
 ---
 <Site title="Blocks" description="Browse responsive marketing sections and monitoring layouts. Preview the source in React or copy the HTML and CSS.">
  <header class="intro">
   <h1>Blocks</h1>
-  <nav aria-label="Categories">{groups.map(({name})=><a class="cv-link" href={`#${name.toLowerCase()}`}>{name}</a>)}</nav>
+  <nav aria-label="Categories">{groups.map(({id,name})=><a class="cv-link" href={`#${id}`}>{name}</a>)}</nav>
  </header>
- {groups.map(({name,entries})=><section>
-  <h2 id={name.toLowerCase()}>{name}</h2>
-  <div class="gallery">{entries.map(({slug,title,category,href})=>{
+ {groups.map(({id,name,entries})=><section>
+  <h2 id={id}>{name}</h2>
+  <div class="gallery">{entries.map(({slug,title,category,href,section})=>{
    const path=`../../../../../packages/blocks/src/${category}/${slug}/screenshots`;
    return <a href={href}>
-    <div class="art">{["light","dark"].map(mode=>shots[`${path}/${mode}-1440.webp`] && <img class={mode==="light"?"day":"night"} src={shots[`${path}/${mode}-1440.webp`]} alt="" loading="lazy" width="1440" height="900"/>)}</div>
+    <div class="art" data-section={section}>{["light","dark"].map(mode=>shots[`${path}/${mode}-1440.webp`] && <img class={mode==="light"?"day":"night"} src={shots[`${path}/${mode}-1440.webp`]} alt="" loading="lazy" width="1440" height="900"/>)}</div>
     <strong>{title}<Icon name="arrow-right" size={16}/></strong>
    </a>;
   })}</div>
@@ -33,7 +35,8 @@ const groups = [
  section{border-top:1px solid var(--line);padding-block:32px 64px}
  h2{font-size:var(--cv-text-2xl);margin-bottom:24px}
  .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px}
- .art{display:grid;place-items:center;aspect-ratio:1.6;background:var(--wash);padding:16px;border-radius:var(--cv-radius-lg);transition:background-color var(--cv-duration-fast)}
+ .art{display:grid;grid-template-rows:minmax(0,1fr);place-items:center;aspect-ratio:1.8;background:var(--wash);padding:16px;border-radius:var(--cv-radius-lg);transition:background-color var(--cv-duration-fast)}
+ .art[data-section="navigation"]{aspect-ratio:3.2}
  img{width:100%;height:100%;object-fit:contain;min-height:0;filter:drop-shadow(0 2px 4px rgb(0 0 0 / .08))}
  strong{font-size:var(--cv-text-sm);font-weight:600;margin-top:12px}
  a:is(:hover,:focus-visible) .art{background:var(--hover)}
