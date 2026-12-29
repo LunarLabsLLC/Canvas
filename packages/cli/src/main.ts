@@ -3,7 +3,9 @@ import { parseArgs } from "node:util";
 import manifest from "../package.json";
 import { add } from "./commands/add";
 import { diff } from "./commands/diff";
+import { doctor } from "./commands/doctor";
 import { init } from "./commands/init";
+import { list, search } from "./commands/list";
 import type { Command, Options } from "./commands/options";
 import { update } from "./commands/update";
 import { bold, print } from "./terminal";
@@ -11,8 +13,11 @@ import { bold, print } from "./terminal";
 const commands: Record<string, Command> = {
 	init,
 	add,
+	list,
+	search,
 	diff,
 	update,
+	doctor,
 };
 
 const flags: Record<
