@@ -1,8 +1,9 @@
-import { isAbsolute, posix, relative, resolve } from "node:path";
+import { posix } from "node:path";
 import { transform } from "sucrase";
 import { replaceImports } from "../../../registry/src/imports";
 import type { RegistryFile } from "../../../registry/src/item";
 import type { Project } from "../project/config";
+import { projectPath } from "../project/path";
 
 const location = /^@(components|lib)\/(.+)$/;
 const alias = /^@\/(components|lib)\/(.+)$/;
@@ -12,11 +13,6 @@ const split = (value: string, pattern: RegExp) => {
 	return place && rest
 		? { place: place as "components" | "lib", rest }
 		: undefined;
-};
-
-export const inProject = (root: string, path: string) => {
-	const inside = relative(root, resolve(root, path));
-	return !inside.startsWith("..") && !isAbsolute(inside);
 };
 
 function toJavaScript(path: string, source: string) {
@@ -39,7 +35,7 @@ export function renderFile(
 	if (!placed) throw new Error(`Unknown install path ${target}`);
 	const source = /\.tsx?$/.test(target);
 	const path = posix.join(config.directories[placed.place], placed.rest);
-	if (!inProject(root, path)) throw new Error(`${path} is outside the project`);
+	projectPath(root, path);
 	if (!source) return { path, content };
 
 	const rewritten = replaceImports(content, (specifier) => {

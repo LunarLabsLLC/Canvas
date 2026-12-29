@@ -10,6 +10,7 @@ import type { Change } from "../files/plan";
 import { entryCss, entryPath } from "../files/stylesheet";
 import type { Project } from "../project/config";
 import { hash, writeLock } from "../project/lock";
+import { projectPath } from "../project/path";
 import { ask, interactive, patch, print } from "../terminal";
 import { type Plan, showConflicts } from "./plan";
 import { installPackages } from "./requirements";
@@ -55,8 +56,9 @@ export async function applyPlan(project: Project, plan: Plan) {
 	if (packages.length > 0) installPackages(project, packages);
 
 	const write = (path: string, content: string) => {
-		mkdirSync(dirname(join(root, path)), { recursive: true });
-		writeFileSync(join(root, path), content);
+		const file = projectPath(root, path);
+		mkdirSync(dirname(file), { recursive: true });
+		writeFileSync(file, content);
 	};
 
 	const applyChange = (change: Change) => {
@@ -75,7 +77,7 @@ export async function applyPlan(project: Project, plan: Plan) {
 			case "edited":
 				return next;
 			case "remove":
-				rmSync(join(root, path));
+				rmSync(projectPath(root, path));
 				return undefined;
 			case "orphan":
 				return undefined;

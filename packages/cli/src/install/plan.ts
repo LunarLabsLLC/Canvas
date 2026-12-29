@@ -1,10 +1,11 @@
 import { existsSync, readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname } from "node:path";
 import type { RegistryIndex, RegistryItem } from "../../../registry/src/item";
 import { type Change, planFiles, type State } from "../files/plan";
-import { linkEntry } from "../files/stylesheet";
+import { entryPath, linkEntry } from "../files/stylesheet";
 import type { Project } from "../project/config";
-import { type Lock, readLock } from "../project/lock";
+import { type Lock, lockFile, readLock } from "../project/lock";
+import { projectPath } from "../project/path";
 import { projectSource, resolveItems } from "../registry/source";
 import { bold, dim, patch, print } from "../terminal";
 import {
@@ -26,7 +27,7 @@ export interface Plan {
 function planStylesheet({ root, config }: Project): Plan["stylesheet"] {
 	const path = config.stylesheet;
 	if (path === null) return undefined;
-	const file = join(root, path);
+	const file = projectPath(root, path);
 	if (!existsSync(file))
 		throw new Error(`canvas.json: stylesheet ${path} does not exist`);
 	const current = readFileSync(file, "utf8");
@@ -40,6 +41,8 @@ export async function planInstall(
 	{ force = false, restore = false } = {},
 ): Promise<Plan> {
 	const { root } = project;
+	for (const path of [entryPath(project.config), lockFile])
+		projectPath(root, path);
 	const source = projectSource(project);
 	const items = await resolveItems(source, names);
 	checkFrameworks(project, items);

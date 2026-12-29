@@ -7,6 +7,7 @@ import { planInstall, reportPlan } from "../install/plan";
 import { type Config, configFile } from "../project/config";
 import { detectConfig, frameworkNames } from "../project/detect";
 import { writeJson } from "../project/json";
+import { projectPath } from "../project/path";
 import { bold, confirm, interactive, print } from "../terminal";
 import type { Command } from "./options";
 
@@ -39,7 +40,7 @@ export const init: Command = {
 	summary: "Set up canvas.json and the base styles",
 	options: ["yes", "dry-run", "registry"],
 	async run(root, _names, options) {
-		if (existsSync(join(root, configFile)))
+		if (existsSync(projectPath(root, configFile)))
 			throw new Error(
 				`${configFile} already exists. Run canvas doctor to check it.`,
 			);

@@ -3,7 +3,8 @@ import { join } from "node:path";
 import type { RegistryItem } from "../../../registry/src/item";
 import type { Project } from "../project/config";
 import { hash, type Lock, unixLines } from "../project/lock";
-import { inProject, renderFile } from "./render";
+import { inProject } from "../project/path";
+import { renderFile } from "./render";
 
 export type State =
 	| "create"
