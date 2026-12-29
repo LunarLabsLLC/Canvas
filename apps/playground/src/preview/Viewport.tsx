@@ -37,9 +37,10 @@ export default function Viewport({
 	const width = frames[frame];
 	const scale = level || Math.min(1, size.width / width);
 	const height = scale ? Math.round(size.height / scale) : 0;
-	useEffect(() => {
+	useLayoutEffect(() => {
 		const area = host.current;
 		if (!area) return;
+		setSize(area.getBoundingClientRect());
 		const observer = new ResizeObserver(([entry]) => {
 			if (entry)
 				setSize({
