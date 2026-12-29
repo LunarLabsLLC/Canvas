@@ -1,6 +1,7 @@
 export { animatedGrid } from "./backgrounds/animated-grid.js";
 export { aurora } from "./backgrounds/aurora.js";
 export { meshGradient } from "./backgrounds/mesh-gradient.js";
+export { noise } from "./backgrounds/noise.js";
 export { particleField } from "./backgrounds/particle-field.js";
 export { accordion } from "./interactive/accordion.js";
 export { cursor } from "./interactive/cursor.js";

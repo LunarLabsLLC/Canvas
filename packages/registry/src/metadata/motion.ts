@@ -249,4 +249,9 @@ export const motionMetadata = {
 		description: "Scatter a current of small dots across three moving layers.",
 		accessibility: backgroundAccessibility,
 	},
+	"motion/noise": {
+		title: "Grain texture",
+		description: "Add fine moving grain to a wash of colour.",
+		accessibility: backgroundAccessibility,
+	},
 } satisfies Record<string, Metadata>;

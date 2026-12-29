@@ -2,12 +2,13 @@ import {
 	animatedGrid,
 	aurora,
 	meshGradient,
+	noise,
 	particleField,
 } from "@lunarlabs/canvas-motion";
 import { useLayoutEffect, useRef } from "react";
 import type { Effect } from "../../lib/motion";
 
-const renderers = { aurora, meshGradient, animatedGrid, particleField };
+const renderers = { aurora, meshGradient, animatedGrid, particleField, noise };
 
 interface Props {
 	name: NonNullable<Effect["background"]>;

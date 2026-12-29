@@ -27,4 +27,11 @@ export const backgrounds = {
 		chromium: [0.163, 0.184, 0.246],
 		firefox: [0.399, 0.56, 0.894],
 	},
+	noise: {
+		name: "noise",
+		usage:
+			"The texture reuses a small tile. Set speed to zero for printed grain.",
+		chromium: [0.128, 0.125, 0.132],
+		firefox: [0.421, 0.613, 0.914],
+	},
 } as const;
