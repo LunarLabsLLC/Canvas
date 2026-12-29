@@ -1,0 +1,39 @@
+.cb-settings {
+	display: grid;
+	gap: 24px;
+	padding-block: 32px;
+}
+.cb-settings fieldset {
+	display: grid;
+	gap: 20px;
+	min-width: 0;
+	border: none;
+	padding: 0;
+	margin: 0;
+}
+.cb-settings fieldset > section {
+	display: grid;
+	grid-template-columns: 32% minmax(0, 544px);
+	align-items: start;
+	gap: 16px;
+}
+.cb-settings fieldset > section + section {
+	padding-top: 24px;
+	border-top: 1px solid var(--cb-line);
+}
+.cb-settings fieldset > section > div {
+	display: grid;
+	gap: 16px;
+	min-width: 0;
+}
+.cb-settings:has(fieldset > section) > .cb-actions {
+	padding-inline-start: calc(32% + 16px);
+}
+@media (max-width: 680px) {
+	.cb-settings fieldset > section {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.cb-settings:has(fieldset > section) > .cb-actions {
+		padding-inline-start: 0;
+	}
+}

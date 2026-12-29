@@ -1,0 +1,9 @@
+{
+	"title": "Account settings",
+	"section": "accounts",
+	"description": "Edit a profile and choose which updates to receive. Save the changes together through one callback.",
+	"html": false,
+	"accessibility": [
+		"Labelled name and email fields support autofill. Validation keeps the draft intact, and save results are announced."
+	]
+}
