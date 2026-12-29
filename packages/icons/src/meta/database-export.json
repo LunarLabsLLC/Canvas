@@ -1,0 +1,5 @@
+{
+	"category": "databases",
+	"tags": ["dump", "backup"],
+	"aliases": ["db-export"]
+}

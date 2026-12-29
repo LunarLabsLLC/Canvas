@@ -1,0 +1,5 @@
+{
+	"category": "networking",
+	"tags": ["traffic", "nat", "bridge"],
+	"aliases": ["proxy"]
+}

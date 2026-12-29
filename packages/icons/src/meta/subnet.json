@@ -1,0 +1,5 @@
+{
+	"category": "networking",
+	"tags": ["lan", "address", "range"],
+	"aliases": ["subnetwork"]
+}

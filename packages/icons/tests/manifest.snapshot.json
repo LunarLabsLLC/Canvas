@@ -70,10 +70,24 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "backup",
+		"category": "storage",
+		"tags": ["restore", "recovery", "history"],
+		"aliases": ["time-machine"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "ban",
 		"category": "security",
 		"tags": ["block", "deny", "restricted"],
 		"aliases": ["forbidden"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "bandwidth",
+		"category": "networking",
+		"tags": ["transfer", "throughput", "traffic"],
+		"aliases": ["data-transfer"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -112,10 +126,24 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "bucket",
+		"category": "storage",
+		"tags": ["object", "cloud", "blob"],
+		"aliases": ["object-store"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "bug",
 		"category": "development",
 		"tags": ["issue", "debug"],
 		"aliases": ["beetle"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "cache",
+		"category": "databases",
+		"tags": ["memory", "fast", "temporary"],
+		"aliases": ["key-value"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -378,6 +406,41 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "database-add",
+		"category": "databases",
+		"tags": ["create", "provision"],
+		"aliases": ["new-database"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "database-check",
+		"category": "databases",
+		"tags": ["available", "healthy"],
+		"aliases": ["database-ready"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "database-export",
+		"category": "databases",
+		"tags": ["dump", "backup"],
+		"aliases": ["db-export"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "database-import",
+		"category": "databases",
+		"tags": ["restore", "load"],
+		"aliases": ["db-import"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "database-off",
+		"category": "databases",
+		"tags": ["disconnected", "failed"],
+		"aliases": ["database-outage"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "deploy",
 		"category": "infrastructure",
 		"tags": ["release", "launch"],
@@ -406,6 +469,20 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "drive-download",
+		"category": "storage",
+		"tags": ["read", "restore"],
+		"aliases": ["disk-read"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "drive-upload",
+		"category": "storage",
+		"tags": ["backup", "write"],
+		"aliases": ["disk-write"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "edit",
 		"category": "actions",
 		"tags": ["modify", "write"],
@@ -420,10 +497,31 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "eject",
+		"category": "storage",
+		"tags": ["unmount", "removable"],
+		"aliases": ["disconnect-drive"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "endpoint",
+		"category": "networking",
+		"tags": ["destination", "api", "host"],
+		"aliases": ["terminus"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "error",
 		"category": "general",
 		"tags": ["failure", "status"],
 		"aliases": ["x-circle"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "ethernet",
+		"category": "networking",
+		"tags": ["lan", "wired", "socket"],
+		"aliases": ["rj45"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -494,6 +592,13 @@
 		"category": "communication",
 		"tags": ["message", "redirect"],
 		"aliases": ["share-message"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "gateway",
+		"category": "networking",
+		"tags": ["traffic", "nat", "bridge"],
+		"aliases": ["proxy"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -613,6 +718,13 @@
 		"category": "devices",
 		"tags": ["computer", "portable"],
 		"aliases": ["notebook"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "latency",
+		"category": "networking",
+		"tags": ["speed", "response", "time"],
+		"aliases": ["ping"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -833,6 +945,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "plug",
+		"category": "networking",
+		"tags": ["connect", "power", "adapter"],
+		"aliases": ["connector"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "plus",
 		"category": "general",
 		"tags": ["add", "create"],
@@ -847,10 +966,31 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "port",
+		"category": "networking",
+		"tags": ["socket", "tcp", "udp"],
+		"aliases": ["network-port"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "pull-request",
 		"category": "development",
 		"tags": ["git", "review"],
 		"aliases": ["merge-request"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "query",
+		"category": "databases",
+		"tags": ["sql", "records", "lookup"],
+		"aliases": ["data-search"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "raid",
+		"category": "storage",
+		"tags": ["redundancy", "storage", "array"],
+		"aliases": ["disk-array"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -910,6 +1050,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "route",
+		"category": "networking",
+		"tags": ["path", "hop", "traffic"],
+		"aliases": ["routing"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "router",
 		"category": "infrastructure",
 		"tags": ["internet", "gateway"],
@@ -921,6 +1068,20 @@
 		"category": "actions",
 		"tags": ["store", "write"],
 		"aliases": ["floppy"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "schema",
+		"category": "databases",
+		"tags": ["relation", "entity", "diagram"],
+		"aliases": ["erd"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "sd-card",
+		"category": "storage",
+		"tags": ["flash", "memory", "portable"],
+		"aliases": ["memory-card"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -1015,6 +1176,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "signal",
+		"category": "networking",
+		"tags": ["cellular", "reception", "strength"],
+		"aliases": ["coverage"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "sliders",
 		"category": "interfaces",
 		"tags": ["adjust", "controls"],
@@ -1050,6 +1218,20 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "storage-volume",
+		"category": "storage",
+		"tags": ["persistent", "mount", "filesystem"],
+		"aliases": ["persistent-volume", "pv"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "subnet",
+		"category": "networking",
+		"tags": ["lan", "address", "range"],
+		"aliases": ["subnetwork"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "success",
 		"category": "general",
 		"tags": ["positive", "status"],
@@ -1061,6 +1243,20 @@
 		"category": "interfaces",
 		"tags": ["light", "theme"],
 		"aliases": ["day"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "switch",
+		"category": "networking",
+		"tags": ["lan", "packet", "ports"],
+		"aliases": ["network-switch"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "table",
+		"category": "databases",
+		"tags": ["data", "grid", "records"],
+		"aliases": ["spreadsheet"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -1124,6 +1320,13 @@
 		"category": "actions",
 		"tags": ["transfer", "file"],
 		"aliases": ["export"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "usb-drive",
+		"category": "storage",
+		"tags": ["flash", "removable", "stick"],
+		"aliases": ["thumb-drive"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -1257,6 +1460,13 @@
 		"category": "infrastructure",
 		"tags": ["wireless", "internet"],
 		"aliases": ["wi-fi"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "wifi-off",
+		"category": "networking",
+		"tags": ["wireless", "disconnected"],
+		"aliases": ["no-wifi"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	}
 ]
