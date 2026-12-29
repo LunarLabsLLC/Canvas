@@ -1,4 +1,5 @@
 import { examples } from "./examples";
+
 export const repository = "https://github.com/LunarLabsLLC/Canvas";
 
 export const sections = [
@@ -6,7 +7,7 @@ export const sections = [
 		title: "Components",
 		slug: "components",
 		description:
-			"The React component library is in progress. The framework-free CSS components are ready to try.",
+			"Canvas UI for React is still in development. The framework-free CSS components are ready to try.",
 	},
 	{
 		title: "Icons",
@@ -18,19 +19,19 @@ export const sections = [
 		title: "Motion",
 		slug: "motion",
 		description:
-			"The motion library is in progress. Spring curves and durations are already available as tokens.",
+			"Canvas Motion is still in development. Spring curves and durations are already available as tokens.",
 	},
 	{
 		title: "Blocks",
 		slug: "blocks",
 		description:
-			"Full page sections are in progress. Start with individual CSS components today.",
+			"Canvas Blocks will bring together complete page sections. Individual CSS components are available now.",
 	},
 	{
 		title: "Studio",
 		slug: "studio",
 		description:
-			"The Canvas playground is in progress. Try the live component previews on the home page.",
+			"The Canvas playground is still in development. Try the live component previews on the home page.",
 	},
 ].map((section) => ({ ...section, href: `/${section.slug}/` }));
 
@@ -65,4 +66,4 @@ export const navigation = [
 export const pages = [...guides, ...examples];
 export const searchIndex = [...pages, ...sections];
 export const install =
-	"bun link @lunarlabs/canvas-tokens @lunarlabs/canvas-themes @lunarlabs/canvas-css";
+	"bun link @lunarlabs/canvas-tokens\nbun link @lunarlabs/canvas-themes\nbun link @lunarlabs/canvas-css";

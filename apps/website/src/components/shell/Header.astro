@@ -1,11 +1,12 @@
 ---
 import dark from "../../../../../brand/logo/dark.svg?url";
 import light from "../../../../../brand/logo/light.svg?url";
-import { navigation, repository } from "../../lib/catalog";
+import { guides, navigation, repository } from "../../lib/catalog";
 import Icon from "./Icon.astro";
 import Search from "./Search.astro";
 
 const path = Astro.url.pathname;
+const active = path.startsWith(guides[0].href) && path !== guides[2].href ? guides[0].href : path;
 ---
 <header class="mast">
 	<div class="wrap mast-inner">
@@ -15,7 +16,7 @@ const path = Astro.url.pathname;
 		</a>
 		<nav id="primary" aria-label="Main">
 			{navigation.map(({href, title}) => (
-				<a href={href} aria-current={path === href ? "page" : undefined}>{title}</a>
+				<a href={href} aria-current={path === href ? "page" : active === href ? "location" : undefined}>{title}</a>
 			))}
 			<a href={repository}>GitHub <Icon name="external" size={16} /></a>
 		</nav>
@@ -34,7 +35,9 @@ const path = Astro.url.pathname;
 	</div>
 </header>
 <script>
-	const theme = document.querySelector<HTMLSelectElement>(".appearance select")!;
+	import {element} from "../../lib/element";
+
+	const theme = element<HTMLSelectElement>(".appearance select");
 	const root = document.documentElement;
 	theme.value = root.dataset.theme ?? "system";
 	theme.onchange = () => {
@@ -42,14 +45,14 @@ const path = Astro.url.pathname;
 		else root.dataset.theme = theme.value;
 		try { localStorage.setItem("canvas-theme",theme.value) } catch {}
 	};
-	const menu = document.querySelector<HTMLButtonElement>(".menu")!;
-	const header = menu.closest("header")!;
+	const menu = element<HTMLButtonElement>(".menu");
+
 	const close = () => menu.setAttribute("aria-expanded","false");
 	menu.onclick = () => {
 		if (menu.getAttribute("aria-expanded") === "true") close();
 		else {
 			menu.setAttribute("aria-expanded", "true");
-			header.querySelector<HTMLAnchorElement>("nav a")?.focus();
+			element("#primary a").focus();
 		}
 	};
 	document.addEventListener("keydown", e => {

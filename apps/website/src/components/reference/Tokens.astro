@@ -17,6 +17,7 @@ const entries = Array.from(
 const primitive = (group: string) =>
 	entries.filter(({ name }) => name?.startsWith(`--cv-${group}-`));
 const ramps = Object.keys(palette);
+const isSwatch = (name?: string) => /-\d+$/.test(name ?? "");
 const groups = [
 	{
 		title: "Colours",
@@ -25,12 +26,12 @@ const groups = [
 		tables: [
 			{
 				title: "Semantic colours",
-				rows: primitive("color").filter(
-					({ name }) =>
-						!ramps.some((ramp) => name?.startsWith(`--cv-color-${ramp}-`)),
-				),
+				rows: primitive("color").filter(({ name }) => !isSwatch(name)),
 			},
-			...ramps.map((key) => ({ title: key, rows: primitive(`color-${key}`) })),
+			...ramps.map((key) => ({
+				title: key,
+				rows: primitive(`color-${key}`).filter(({ name }) => isSwatch(name)),
+			})),
 		],
 	},
 	{
@@ -73,7 +74,7 @@ const groups = [
 ---
 <h2 id="variables">Variables</h2>
 <p>Import the token stylesheet once if you aren’t using Canvas CSS. Use a semantic variable for a role that changes between themes.</p>
-<Code code={'@import "@lunarlabs/canvas-tokens/tokens.css";\n\n.note {\n  color: var(--cv-color-text-primary);\n  padding: var(--cv-space-4);\n  border-radius: var(--cv-radius-md);\n}'} />
+<Code lang="css" code={'@import "@lunarlabs/canvas-tokens/tokens.css";\n\n.note {\n  color: var(--cv-color-text-primary);\n  padding: var(--cv-space-4);\n  border-radius: var(--cv-radius-md);\n}'} />
 {groups.map(({title, intro, tables}) => (
 	<section>
 		<h2 id={title.toLowerCase()}>{title}</h2>

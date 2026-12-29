@@ -5,7 +5,7 @@ import Icon from "../shell/Icon.astro";
 
 const shades = [600, 500, 400, 300, 200, 100] as const;
 ---
-<div class="fan" aria-label="Lagoon colour samples" role="group">
+<figure class="fan" aria-label="Lagoon colour samples">
 	{shades.map((step, i) => (
 		<button type="button" data-copy={palette.primary[step].hex}
 			aria-label={`Copy Lagoon ${step} ${palette.primary[step].hex}`}
@@ -21,7 +21,7 @@ const shades = [600, 500, 400, 300, 200, 100] as const;
 			</span>
 		</button>
 	))}
-</div>
+</figure>
 <style>
 	.fan {position:relative; container-type:inline-size; aspect-ratio:1.32;}
 	button {position:absolute; width:44%; height:74%; left:calc(4% + var(--i) * 7.4%); top:calc(8% + var(--i) * var(--i) * .5%); rotate:calc(var(--i) * 8deg); z-index:calc(6 - var(--i)); border-radius:4cqw; filter:drop-shadow(0 1.5cqw 2cqw color-mix(in srgb,var(--cv-color-primary-950) 14%,transparent));}

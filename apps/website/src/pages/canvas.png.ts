@@ -10,7 +10,7 @@ export async function GET() {
 		.composite([
 			{
 				input: await sharp(logo, { density: 192 })
-					.resize(768, 160)
+					.resize({ width: 768 })
 					.png()
 					.toBuffer(),
 				left: 216,

@@ -19,9 +19,9 @@ done`;
 <Code code={install} label="Copy install command" />
 <h2 id="stylesheet">Stylesheet</h2>
 <p>Import the stylesheet at the top of your CSS with a bundler that resolves package imports. It includes the reset, design tokens, light and dark themes, and all nine CSS components.</p>
-<Code code={'@import "@lunarlabs/canvas-css/canvas.css";'} />
+<Code lang="css" code={'@import "@lunarlabs/canvas-css/canvas.css";'} />
 <p>Use the component classes directly in HTML.</p>
-<Code code={'<button class="cv-button" type="button">Save</button>'} />
+<Code lang="html" code={'<button class="cv-button" type="button">Save</button>'} />
 <h2 id="packages">Packages</h2>
 <p>For <a class="cv-link" href="/docs/tokens/">tokens</a> without component styles, import <code>@lunarlabs/canvas-tokens/tokens.css</code>. Add <code>@lunarlabs/canvas-themes/themes.css</code> for all six <a class="cv-link" href="/docs/themes/">themes</a>.</p>
 <p>Canvas uses Manrope for headings, Inter for body text and IBM Plex Mono for code. Supply the fonts in your project or use the fallback stacks.</p>

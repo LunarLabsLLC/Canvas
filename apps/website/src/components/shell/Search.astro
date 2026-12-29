@@ -8,31 +8,33 @@ import Icon from "./Icon.astro";
 <dialog id="search" aria-label="Search Canvas">
 	<form method="dialog">
 		<Icon name="search" />
-		<input type="search" placeholder="Search Canvas…" aria-label="Search Canvas" autocomplete="off" />
-		<button aria-label="Close search" class="icon-button"><Icon name="close" /></button>
+		<input type="search" name="q" placeholder="Search Canvas…" aria-label="Search Canvas" autocomplete="off" />
+		<button type="submit" aria-label="Close search" class="icon-button"><Icon name="close" /></button>
 	</form>
 	<p class="visually-hidden" aria-live="polite"></p>
 	<nav aria-label="Search results">
 		{searchIndex.map(({title, description, href}) => (
-			<a href={href}><strong>{title}</strong><small>{description}</small></a>
+			<a href={href} data-keywords={href.includes("/css/") ? `cv-${title.toLowerCase()}` : undefined}><strong>{title}</strong><small>{description}</small></a>
 		))}
 		<p hidden>No results. Try “button” or “tokens”.</p>
 	</nav>
 </dialog>
 <script>
-	const button = document.querySelector<HTMLButtonElement>(".search-button")!;
-	const dialog = document.querySelector<HTMLDialogElement>("#search")!;
-	const field = dialog.querySelector("input")!;
+	import {element} from "../../lib/element";
+
+	const button = element<HTMLButtonElement>(".search-button");
+	const dialog = element<HTMLDialogElement>("#search");
+	const field = element<HTMLInputElement>("#search input");
 	const links = Array.from(dialog.querySelectorAll("a"));
-	const status = dialog.querySelector("p")!;
-	const empty = dialog.querySelector("nav p")!;
-	if (/Mac|iPhone|iPad/.test(navigator.platform)) button.querySelector("kbd")!.textContent = "⌘ K";
+	const status = element("#search > p");
+	const empty = element("#search nav p");
+	if (/Mac|iPhone|iPad/.test(navigator.platform)) element(".search-button kbd").textContent = "⌘ K";
 
 	function filter() {
 		const words = field.value.toLowerCase().trim().split(/\s+/);
 		let count = 0;
 		for (const link of links) {
-			const text = `${link.textContent} ${link.pathname}`.toLowerCase();
+			const text = `${link.textContent} ${link.pathname} ${link.dataset.keywords ?? ""}`.toLowerCase();
 			link.hidden = !words.every(word => text.includes(word));
 			if (!link.hidden) count++;
 		}
@@ -64,8 +66,8 @@ import Icon from "./Icon.astro";
 		}
 		if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
 		event.preventDefault();
-		const targets = [field, ...options];
-		const i = targets.findIndex(item => item === document.activeElement);
+		const targets: HTMLElement[] = [field, ...options];
+		const i = document.activeElement instanceof HTMLElement ? targets.indexOf(document.activeElement) : 0;
 		targets[(i + targets.length + (event.key === "ArrowDown" ? 1 : -1)) % targets.length]?.focus();
 	});
 </script>
