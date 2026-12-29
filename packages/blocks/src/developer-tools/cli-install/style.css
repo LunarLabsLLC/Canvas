@@ -1,0 +1,24 @@
+.cb-install li {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+	gap: 40px;
+	padding-block: 32px;
+	align-items: start;
+}
+.cb-install li + li {
+	border-top: 1px solid var(--cb-line);
+}
+.cb-install p {
+	margin-top: 8px;
+	max-width: 40ch;
+}
+@media (max-width: 760px) {
+	.cb-install li {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+		padding-block: 24px;
+	}
+	.cb-install .cv-tabs-tab {
+		padding-inline: 8px;
+	}
+}

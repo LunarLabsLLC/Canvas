@@ -1,0 +1,9 @@
+{
+	"title": "CLI installation",
+	"section": "development",
+	"description": "Build the CLI from a local checkout, choose how to run it and copy the commands.",
+	"html": false,
+	"accessibility": [
+		"Each command has a copy control. Arrow keys switch between installation and direct execution."
+	]
+}
