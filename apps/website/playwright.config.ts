@@ -55,7 +55,8 @@ export default defineConfig({
 	use: {
 		baseURL,
 		viewport: { width: 1440, height: 900 },
-		trace: "retain-on-failure",
+		trace: { mode: "retain-on-failure", screenshots: false },
+		screenshot: "only-on-failure",
 		launchOptions: {
 			executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,
 		},
