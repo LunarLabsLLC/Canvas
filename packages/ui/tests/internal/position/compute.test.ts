@@ -78,6 +78,18 @@ test("shifts to stay on screen and keeps its origin at the anchor", () => {
 	expect(place(at(0, 300), { collisionPadding: 20 }).left).toBe(20);
 });
 
+test("a popup beside its anchor covers it rather than leaving the screen", () => {
+	const wide = { width: 700, height: 100 };
+	expect(place(at(400, 300), { side: "right" }, false, wide)).toMatchObject({
+		side: "right",
+		left: 292,
+	});
+	expect(place(at(500, 300), { side: "left" }, false, wide)).toMatchObject({
+		side: "left",
+		left: 8,
+	});
+});
+
 test("a popup wider than the screen starts at the padding", () => {
 	const wide = { width: 1200, height: 100 };
 	expect(place(at(400, 300), {}, false, wide).left).toBe(8);

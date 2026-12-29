@@ -37,7 +37,8 @@ function onPointerDown(event: PointerEvent) {
 
 function onPointerUp(event: PointerEvent) {
 	for (const layer of pressed)
-		if (!holds(layer, event)) layer.dismiss("outside-press", event);
+		if (layers.includes(layer) && !holds(layer, event))
+			layer.dismiss("outside-press", event);
 	pressed = [];
 }
 

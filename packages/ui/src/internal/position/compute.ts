@@ -77,6 +77,11 @@ export function computePlacement(
 	);
 	const height = Math.min(popup.height, availableHeight);
 
+	const inView = (start: number, size: number, limit: number) =>
+		Math.max(
+			collisionPadding,
+			Math.min(start, limit - size - collisionPadding),
+		);
 	const mirrored = vertical && rtl;
 	const along = (
 		start: number,
@@ -90,10 +95,7 @@ export function computePlacement(
 				: (align === "end") === mirrored
 					? start + alignOffset
 					: start + extent - size - alignOffset;
-		return Math.max(
-			collisionPadding,
-			Math.min(aligned, limit - size - collisionPadding),
-		);
+		return inView(aligned, size, limit);
 	};
 	const place = {
 		top: anchor.top - sideOffset - height,
@@ -103,7 +105,10 @@ export function computePlacement(
 	}[side];
 	const [left, top] = vertical
 		? [along(anchor.left, anchor.width, popup.width, view.width), place]
-		: [place, along(anchor.top, anchor.height, height, view.height)];
+		: [
+				inView(place, popup.width, view.width),
+				along(anchor.top, anchor.height, height, view.height),
+			];
 	const within = (value: number, size: number) =>
 		Math.max(0, Math.min(value, size));
 	const originX = vertical
