@@ -1,0 +1,25 @@
+.gallery-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: end;
+	justify-content: space-between;
+	gap: var(--cv-space-4);
+	padding-block: var(--cv-space-10) var(--cv-space-6);
+}
+
+.gallery-section {
+	display: grid;
+	gap: var(--cv-space-4) var(--cv-space-8);
+	padding-block: var(--cv-space-6);
+	border-block-start: 1px solid var(--cv-color-border);
+}
+
+.gallery-section > :last-child {
+	min-inline-size: 0;
+}
+
+@media (min-width: 768px) {
+	.gallery-section {
+		grid-template-columns: 11rem minmax(0, 1fr);
+	}
+}

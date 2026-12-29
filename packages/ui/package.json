@@ -56,7 +56,8 @@
 	"scripts": {
 		"build": "rm -rf dist && tsc -p tsconfig.build.json && bun scripts/build.ts",
 		"typecheck": "tsc -p tsconfig.json",
-		"test": "bun test"
+		"test": "bun test",
+		"gallery": "bun gallery/index.html"
 	},
 	"dependencies": {
 		"@lunarlabs/canvas-tokens": "workspace:*",
