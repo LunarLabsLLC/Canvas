@@ -1,0 +1,135 @@
+import {
+	AlertDialog,
+	AlertDialogContent,
+	AlertDialogTitle,
+	AlertDialogTrigger,
+	Avatar,
+	Badge,
+	Breadcrumb,
+	Breadcrumbs,
+	Button,
+	Checkbox,
+	Container,
+	Dialog,
+	DialogContent,
+	DialogTitle,
+	DialogTrigger,
+	Divider,
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuItem,
+	DropdownMenuTrigger,
+	Field,
+	FieldDescription,
+	FieldLabel,
+	Grid,
+	Heading,
+	IconButton,
+	Inline,
+	Input,
+	Kbd,
+	Link,
+	OTPInput,
+	Pagination,
+	PasswordInput,
+	Popover,
+	PopoverContent,
+	PopoverTitle,
+	PopoverTrigger,
+	Progress,
+	Radio,
+	RadioGroup,
+	SearchInput,
+	Select,
+	Skeleton,
+	Slider,
+	Spinner,
+	Stack,
+	Switch,
+	Tabs,
+	TabsList,
+	TabsPanel,
+	TabsTab,
+	Text,
+	Textarea,
+	Toaster,
+	Tooltip,
+} from "../../src/index";
+
+export const Everything = () => (
+	<Container>
+		<Stack>
+			<Heading>Projects</Heading>
+			<Text>Ready</Text>
+			<Inline>
+				<Button loading>Publish</Button>
+				<Tooltip content="Add a file">
+					<IconButton aria-label="Add">+</IconButton>
+				</Tooltip>
+				<Link href="/docs">Docs</Link>
+				<Badge>Draft</Badge>
+				<Avatar name="Noor Haddad" src="/noor.png" />
+				<Kbd>K</Kbd>
+				<Spinner />
+				<Skeleton />
+			</Inline>
+			<Divider />
+			<Progress aria-label="Upload" value={40} />
+			<Progress aria-label="Build" variant="circular" />
+			<Grid columns={2}>
+				<Field>
+					<FieldLabel>Name</FieldLabel>
+					<Input defaultValue="lagoon" />
+					<FieldDescription>Lowercase.</FieldDescription>
+				</Field>
+				<Textarea aria-label="Notes" />
+				<PasswordInput aria-label="Password" />
+				<SearchInput aria-label="Member" />
+				<Select aria-label="Region" items={["Frankfurt", "London"]} />
+				<OTPInput aria-label="Code" defaultValue="48" />
+				<Slider aria-label="Opacity" defaultValue={40} showValue />
+				<Checkbox defaultChecked="indeterminate">All regions</Checkbox>
+				<Switch defaultChecked>Deploys</Switch>
+				<RadioGroup aria-label="Digest" defaultValue="daily">
+					<Radio value="daily">Daily</Radio>
+				</RadioGroup>
+			</Grid>
+			<Dialog>
+				<DialogTrigger render={<Button />}>Rename</DialogTrigger>
+				<DialogContent>
+					<DialogTitle>Rename project</DialogTitle>
+				</DialogContent>
+			</Dialog>
+			<AlertDialog>
+				<AlertDialogTrigger render={<Button />}>Delete</AlertDialogTrigger>
+				<AlertDialogContent>
+					<AlertDialogTitle>Delete project?</AlertDialogTitle>
+				</AlertDialogContent>
+			</AlertDialog>
+			<Popover>
+				<PopoverTrigger render={<Button />}>Share</PopoverTrigger>
+				<PopoverContent>
+					<PopoverTitle>Share preview</PopoverTitle>
+				</PopoverContent>
+			</Popover>
+			<DropdownMenu>
+				<DropdownMenuTrigger render={<Button />}>Options</DropdownMenuTrigger>
+				<DropdownMenuContent>
+					<DropdownMenuItem>Open</DropdownMenuItem>
+				</DropdownMenuContent>
+			</DropdownMenu>
+			<Breadcrumbs>
+				<Breadcrumb href="/">Projects</Breadcrumb>
+				<Breadcrumb current>Settings</Breadcrumb>
+			</Breadcrumbs>
+			<Tabs defaultValue="overview">
+				<TabsList aria-label="Project">
+					<TabsTab value="overview">Overview</TabsTab>
+				</TabsList>
+				<TabsPanel value="overview">Three regions</TabsPanel>
+			</Tabs>
+			<Pagination pageCount={3} />
+		</Stack>
+		<Toaster />
+	</Container>
+);
