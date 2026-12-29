@@ -13,10 +13,18 @@ const interleaved = [
 ].flat();
 
 for (const path of interleaved)
-	test(`${path} has no axe violations`, async ({ page }) => {
+	test(`${path} has no axe violations and loads within its policy`, async ({
+		page,
+	}) => {
+		const refused: string[] = [];
+		page.on("console", (message) => {
+			if (message.text().includes("Content Security Policy"))
+				refused.push(message.text());
+		});
 		await openLive(page, path);
 		expect.soft(await violations(page), "light desktop").toEqual([]);
 		await page.emulateMedia({ colorScheme: "dark" });
 		await page.setViewportSize({ width: 390, height: 844 });
 		expect.soft(await violations(page), "dark phone").toEqual([]);
+		expect(refused).toEqual([]);
 	});
