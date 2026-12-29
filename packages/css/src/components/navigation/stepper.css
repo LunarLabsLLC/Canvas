@@ -126,7 +126,7 @@ button.cv-stepper-step {
 }
 
 @media (hover: hover) {
-	button.cv-stepper-step:hover:enabled {
+	:not([data-state="error"]) > button.cv-stepper-step:hover:enabled {
 		color: var(--cv-color-text-primary);
 	}
 
