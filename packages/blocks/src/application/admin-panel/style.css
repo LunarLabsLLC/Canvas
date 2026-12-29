@@ -1,0 +1,24 @@
+.cb-project-filter .cv-affix {
+	flex: 1;
+	max-width: 400px;
+}
+.cb-project-filter select {
+	width: auto;
+}
+.cb-project-edit {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+	align-items: end;
+	gap: 16px;
+	border-top: 1px solid var(--cb-line);
+	padding-top: 20px;
+}
+@media (max-width: 580px) {
+	.cb-project-filter .cv-affix {
+		flex-basis: 100%;
+		max-width: none;
+	}
+	.cb-project-edit {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

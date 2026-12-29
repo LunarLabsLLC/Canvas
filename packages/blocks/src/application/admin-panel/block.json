@@ -1,0 +1,9 @@
+{
+	"title": "Project administration",
+	"section": "administration",
+	"description": "Search active and archived projects, edit the selected project and archive or restore a selection.",
+	"html": false,
+	"accessibility": [
+		"Use arrow keys in the grid and Space to select rows. Filtering clears the selection. Archiving asks for confirmation."
+	]
+}

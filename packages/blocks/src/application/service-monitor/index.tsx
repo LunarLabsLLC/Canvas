@@ -4,8 +4,8 @@ import { Badge } from "@lunarlabs/canvas-ui/badge";
 import { DataGrid } from "@lunarlabs/canvas-ui/data-grid";
 import { SearchInput } from "@lunarlabs/canvas-ui/search-input";
 import { Table } from "@lunarlabs/canvas-ui/table";
-import { useState, useSyncExternalStore } from "react";
-import { type FeedProps, Operations } from "../operations";
+import { useState } from "react";
+import { type FeedProps, Operations, useNarrow } from "../operations";
 
 const sample = {
 	services: [
@@ -118,22 +118,11 @@ function CapacityTrend({
 	);
 }
 
-const narrow = "(max-width: 580px)";
-function observeWidth(listener: () => void) {
-	const media = matchMedia(narrow);
-	media.addEventListener("change", listener);
-	return () => media.removeEventListener("change", listener);
-}
-
 export default function ServiceMonitor({
 	data = sample,
 	...feed
 }: FeedProps & { data?: typeof sample }) {
-	const small = useSyncExternalStore(
-		observeWidth,
-		() => matchMedia(narrow).matches,
-		() => false,
-	);
+	const small = useNarrow();
 	const [query, setQuery] = useState("");
 	const [region, setRegion] = useState("");
 	const pool = data.pools.find((item) => item.name === region) ?? data.pools[0];

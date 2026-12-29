@@ -2,7 +2,7 @@
 
 import { Button } from "@lunarlabs/canvas-ui/button";
 import { Skeleton } from "@lunarlabs/canvas-ui/skeleton";
-import type { ReactNode } from "react";
+import { type ReactNode, useSyncExternalStore } from "react";
 
 export interface FeedProps {
 	state?: "loading" | "empty" | "error" | "degraded";
@@ -60,5 +60,20 @@ export function Operations({
 				children
 			)}
 		</section>
+	);
+}
+
+const narrow = "(max-width: 580px)";
+function observeWidth(listener: () => void) {
+	const media = matchMedia(narrow);
+	media.addEventListener("change", listener);
+	return () => media.removeEventListener("change", listener);
+}
+
+export function useNarrow() {
+	return useSyncExternalStore(
+		observeWidth,
+		() => matchMedia(narrow).matches,
+		() => false,
 	);
 }
