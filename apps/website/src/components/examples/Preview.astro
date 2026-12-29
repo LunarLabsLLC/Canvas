@@ -1,0 +1,95 @@
+---
+import "@lunarlabs/canvas-themes/themes.css";
+import { themes } from "@lunarlabs/canvas-themes";
+import type { Example } from "../../lib/examples";
+import Icon from "../shell/Icon.astro";
+import Code from "./Code.astro";
+
+interface Props {
+	items: Example[];
+}
+const { items } = Astro.props;
+const browse = items.length > 1;
+---
+<div class="workbench">
+	<div class="tools">
+		{browse ? <h2>CSS components</h2> : <h2 id="preview">Preview</h2>}
+		<label>
+			<Icon name="layers" size={16} />
+			<select aria-label="Preview theme">
+				<option value="">Site theme</option>
+				{Object.keys(themes).map(name => <option value={name}>{name.replaceAll("-"," ")}</option>)}
+			</select>
+		</label>
+	</div>
+	<div class:list={[{browser: browse}]}>
+		{browse && <div class="picker">
+			{items.map(({title}, i) => (
+				<button type="button" aria-pressed={i === 0}>{title}<Icon name="chevron-right" size={16} /></button>
+			))}
+		</div>}
+		<div class="examples">
+			{items.map(({title, href, code}, i) => (
+				<div class="example" hidden={i > 0}>
+					<div class="stage">
+						<Fragment set:html={code} />
+						{title === "Button" && <output aria-live="polite"></output>}
+					</div>
+					{!browse && <h2 id="code">HTML</h2>}
+					<Code code={code} />
+					{browse && <a class="details" href={href}>{title} reference <Icon name="arrow-right" size={16} /></a>}
+				</div>
+			))}
+		</div>
+	</div>
+</div>
+<script>
+	const stages = document.querySelectorAll<HTMLElement>(".stage");
+	const picker = document.querySelectorAll<HTMLButtonElement>(".picker button");
+	const examples = document.querySelectorAll<HTMLElement>(".example");
+	picker.forEach((button, index) => {
+		button.onclick = () => {
+			picker.forEach((item,i) => item.setAttribute("aria-pressed",String(i === index)));
+			examples.forEach((item,i) => { item.hidden = index !== i; });
+			button.scrollIntoView({block:"nearest", inline:"nearest"});
+		};
+	});
+	const theme = document.querySelector<HTMLSelectElement>(".tools select")!;
+	theme.onchange = () => {
+		for (const stage of stages) {
+			if (theme.value) stage.dataset.theme = theme.value;
+			else delete stage.dataset.theme;
+		}
+	};
+	for (const button of document.querySelectorAll<HTMLButtonElement>(".stage button")) {
+		button.onclick = () => {
+			button.parentElement!.querySelector("output")!.textContent = `${button.textContent} pressed`;
+		};
+	}
+</script>
+<style>
+	.tools, .tools label, .picker button, .stage, .details {display:flex; align-items:center;}
+	.tools {justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:16px;}
+	.tools label {color:var(--muted); gap:8px; font-size:var(--cv-text-sm);}
+	select {background:var(--cv-color-background); border:0; min-height:40px; max-width:160px; text-transform:capitalize;}
+	.browser {display:grid; grid-template-columns:200px minmax(0,1fr); gap:48px;}
+	.picker button {width:100%; justify-content:space-between; padding:0 12px; min-height:40px; border-radius:var(--cv-radius-md); font-size:var(--cv-text-sm); font-weight:500;}
+	.picker button:hover {background:var(--hover);}
+	.picker button[aria-pressed=true] {background:var(--cv-color-selected); color:var(--accent); font-weight:600;}
+	.picker button[aria-pressed=false] :global(svg) {visibility:hidden;}
+	.stage {position:relative; min-height:208px; padding:48px 20px; justify-content:center; flex-wrap:wrap; gap:12px; border:1px solid var(--line); border-radius:var(--cv-radius-lg); color:var(--cv-color-text-primary); background-color:var(--cv-color-background); background-image:radial-gradient(var(--line) .8px, transparent 1px); background-size:16px 16px; margin-bottom:16px;}
+	.stage :global(label) {display:grid; gap:8px; font-size:var(--cv-text-sm); font-weight:500; width:min(100%,280px);}
+	.stage :global(.cv-divider) {margin-block:12px;}
+	output {position:absolute; bottom:16px; font-size:var(--cv-text-sm); color:var(--muted);}
+	.details {gap:8px; width:fit-content; margin-top:16px; font-weight:600; color:var(--accent); font-size:var(--cv-text-sm);}
+	.details:hover {text-decoration:underline;}
+	@media(max-width:800px) {
+		.browser {display:block;}
+		.picker {display:flex; gap:4px; overflow-x:auto; margin:0 -4px 8px; padding:4px; scrollbar-width:thin;}
+		.picker button {width:auto;}
+		.picker button :global(svg) {display:none;}
+		.tools {margin-bottom:8px;}
+		.tools h2 {font-size:var(--cv-text-2xl);}
+		select {max-width:104px;}
+	}
+</style>

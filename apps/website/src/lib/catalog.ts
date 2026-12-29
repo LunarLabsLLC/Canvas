@@ -1,3 +1,4 @@
+import { examples } from "./examples";
 export const repository = "https://github.com/LunarLabsLLC/Canvas";
 
 export const sections = [
@@ -61,4 +62,7 @@ export const navigation = [
 	{ title: "Docs", href: "/docs/" },
 ];
 
-export const searchIndex = [...guides, ...sections];
+export const pages = [...guides, ...examples];
+export const searchIndex = [...pages, ...sections];
+export const install =
+	"bun link @lunarlabs/canvas-tokens @lunarlabs/canvas-themes @lunarlabs/canvas-css";

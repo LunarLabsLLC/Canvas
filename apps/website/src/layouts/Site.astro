@@ -50,6 +50,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 		<a class="skip cv-button" href="#main">Skip to content</a>
 		<Header />
 		<main class="wrap" id="main" tabindex="-1"><slot /></main>
+		<output class="feedback" aria-live="polite"></output>
 		<footer>
 			<div class="wrap">
 				<img src={mark} alt="" height="24" width="24" />
@@ -57,5 +58,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 				<a href={`${repository}/blob/main/LICENSE`}>LunarLabs Open Source License</a>
 			</div>
 		</footer>
+		<script src="../lib/clipboard.ts"></script>
 	</body>
 </html>

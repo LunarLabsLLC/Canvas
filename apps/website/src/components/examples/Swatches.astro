@@ -1,0 +1,39 @@
+---
+import { palette } from "@lunarlabs/canvas-tokens";
+import mark from "../../../../../brand/mark/white.svg?url";
+import Icon from "../shell/Icon.astro";
+
+const shades = [600, 500, 400, 300, 200, 100] as const;
+---
+<div class="fan" aria-label="Lagoon colour samples" role="group">
+	{shades.map((step, i) => (
+		<button type="button" data-copy={palette.primary[step].hex}
+			aria-label={`Copy Lagoon ${step} ${palette.primary[step].hex}`}
+			title={`Copy ${palette.primary[step].hex}`}
+			style={`--i:${i}; --swatch:var(--cv-color-primary-${step})`}>
+			<span class="sheet">
+				<span class="number">{step}</span>
+				{i === 0 && <>
+					<img src={mark} width="112" height="112" alt="" />
+					<span class="label">Lagoon</span>
+					<code>{palette.primary[step].hex} <Icon name="copy" size={20} /></code>
+				</>}
+			</span>
+		</button>
+	))}
+</div>
+<style>
+	.fan {position:relative; container-type:inline-size; aspect-ratio:1.32;}
+	button {position:absolute; width:44%; height:74%; left:calc(4% + var(--i) * 7.4%); top:calc(8% + var(--i) * var(--i) * .5%); rotate:calc(var(--i) * 8deg); z-index:calc(6 - var(--i)); border-radius:4cqw; filter:drop-shadow(0 1.5cqw 2cqw color-mix(in srgb,var(--cv-color-primary-950) 14%,transparent));}
+	.sheet {display:flex; flex-direction:column; height:100%; padding:4cqw; background:var(--swatch); color:var(--cv-color-neutral-950); border-radius:3.5cqw; text-align:left; box-shadow:inset 0 1px 0 #ffffff40,inset 0 -2px 0 #0001;}
+	button:first-child .sheet {color:white;}
+	.number {align-self:end; font:500 clamp(12px,2.5cqw,16px) var(--cv-font-mono);}
+	img {width:48%; margin-bottom:auto;}
+	.label {font:800 5.5cqw/1.2 var(--cv-font-heading); letter-spacing:-.04em;}
+	code {display:flex; align-items:center; justify-content:space-between; font-size:clamp(13px,3cqw,20px); margin-top:1cqw;}
+	@media(prefers-reduced-motion:no-preference) {
+		button {transition:translate var(--cv-spring-smooth-duration) var(--cv-spring-smooth), scale var(--cv-spring-snappy-duration) var(--cv-spring-snappy);}
+		button:is(:hover,:focus-visible) {translate:0 -4cqw;}
+		button:active {scale:.97;}
+	}
+</style>

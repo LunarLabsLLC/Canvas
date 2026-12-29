@@ -1,0 +1,23 @@
+---
+import Copy from "./Copy.astro";
+
+interface Props {
+	code: string;
+	label?: string;
+}
+const { code, label = "Copy code" } = Astro.props;
+---
+<div class="source">
+	<pre><code>{code}</code></pre>
+	<Copy text={code} label={label} compact />
+</div>
+<style>
+	.source {display:flex; align-items:flex-start; gap:8px; background:var(--wash); padding:8px; border-radius:var(--cv-radius-md);}
+	pre {margin:0; padding:8px 0 8px 12px; white-space:pre-wrap; overflow-wrap:anywhere; flex:1; min-width:0; line-height:1.7; tab-size:2;}
+	code {font-size:var(--cv-text-sm);}
+	.source :global(.copy) {flex:none; color:var(--muted);}
+	@media(max-width:600px) {
+		code {font-size:0.8125rem;}
+		pre {padding-left:4px;}
+	}
+</style>

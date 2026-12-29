@@ -1,0 +1,13 @@
+---
+import Icon from "../shell/Icon.astro";
+
+interface Props {
+	text: string;
+	label: string;
+	compact?: boolean;
+}
+const { text, label, compact } = Astro.props;
+---
+<button type="button" data-copy={text} aria-label={label} title={label} class:list={["copy", compact ? "icon-button" : "cv-button cv-button--ghost"]}>
+	<Icon name="copy" size={16} />{!compact && label}
+</button>
