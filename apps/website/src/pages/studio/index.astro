@@ -1,0 +1,38 @@
+---
+import "@lunarlabs/canvas-css/canvas.css";
+import "@fontsource/manrope/latin-800.css";
+import "@fontsource/inter/latin-400.css";
+import "@fontsource/inter/latin-500.css";
+import "@fontsource/inter/latin-600.css";
+import "@fontsource/ibm-plex-mono/latin-400.css";
+import "../../styles/themes.css";
+import "../../../../playground/src/styles/studio.css";
+import Studio from "../../../../playground/src/Studio";
+
+const description = "Configure Canvas components, edit theme tokens, tune motion and customise icons. Share a live preview or export your source.";
+---
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Canvas Studio · LunarLabs</title>
+		<meta name="description" content={description} />
+		<meta property="og:title" content="Canvas Studio" />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={new URL("/canvas.png", Astro.site)} />
+		<link rel="canonical" href={new URL("/studio/", Astro.site)} />
+		<link rel="icon" href="/favicon.svg" />
+		<script is:inline>
+			const scheme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+			document.documentElement.dataset.theme = scheme;
+			try {
+				const saved = localStorage.getItem("canvas-theme");
+				if (saved === "dark" || saved === "light") document.documentElement.dataset.theme = saved;
+			} catch {}
+		</script>
+	</head>
+	<body>
+		<Studio client:only="react"><p slot="fallback">Opening Canvas Studio…</p></Studio>
+	</body>
+</html>

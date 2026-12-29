@@ -16,7 +16,7 @@ test("exports the configured labels, typed props and theme", async () => {
 		await Bun.file("src/generated/studio/button.tsx").text(),
 		config.values,
 	);
-	expect(source).toContain('variant={"secondary"}');
+	expect(source).toContain('variant="secondary"');
 	expect(source).toContain('{"Schedule"}');
 	expect(source).not.toContain("values[");
 	expect(themed(source, config, "react")).toContain("--cv-radius-md");

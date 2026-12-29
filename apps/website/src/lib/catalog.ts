@@ -41,7 +41,7 @@ export const sections = [
 		title: "Studio",
 		slug: "studio",
 		description:
-			"The Canvas playground is still in development. Try the live component previews on the home page.",
+			"Configure components, themes, motion and icons, then share a preview or export the source.",
 	},
 ].map((section) => ({ ...section, href: `/${section.slug}/` }));
 
