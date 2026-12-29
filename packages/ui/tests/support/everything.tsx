@@ -9,6 +9,7 @@ import {
 	Breadcrumbs,
 	Button,
 	Checkbox,
+	CodeBlock,
 	CommandPalette,
 	CommandPaletteContent,
 	CommandPaletteTrigger,
@@ -210,6 +211,7 @@ export const Everything = () => (
 				defaultSelection={new Set(["fra-2"])}
 				selectable
 			/>
+			<CodeBlock filename="index.ts" code="let a = 1" lineNumbers />
 			<Timeline
 				items={[
 					{

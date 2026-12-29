@@ -85,6 +85,40 @@ export const data: Entry[] = [
 			"A grid role promises arrow keys between cells and a single tab stop. Use a table when people only read the data.",
 	},
 	{
+		title: "Code",
+		classes: [
+			"cv-code",
+			"cv-code-header",
+			"cv-code-name",
+			"cv-code-actions",
+			"cv-code-status",
+			"cv-code-frame",
+			"cv-code-view",
+			"cv-code-line",
+		],
+		description: "Show source code, marked lines and diffs.",
+		code: `<div class="cv-code">
+  <div class="cv-code-header">
+    <span class="cv-code-name">server.ts</span>
+    <div class="cv-code-actions">
+      <span class="cv-code-status" aria-live="polite"></span>
+      <button class="cv-button cv-button--ghost cv-button--icon cv-button--sm" type="button" aria-label="Copy code"><span class="cv-glyph cv-glyph--copy" aria-hidden="true"></span></button>
+    </div>
+  </div>
+  <div class="cv-code-frame cv-scroll-edges" dir="ltr" style="--gutter: 3ch">
+    <pre class="cv-code-view"><code><span class="cv-code-line" data-gutter="1  ">const server = serve({
+</span><del class="cv-code-line" data-gutter="2 -">  port: 8080,
+</del><ins class="cv-code-line" data-gutter="2 +">  port: Number(process.env.PORT),
+</ins><span class="cv-code-line" data-gutter="3  ">});
+</span></code></pre>
+  </div>
+</div>`,
+		usage:
+			"Put each line in its own element and end it with a line break. data-gutter holds the number and sign, and --gutter is its width in characters. Use mark for a marked line. Add data-wrap to cv-code to wrap long lines. Token colors are custom properties set on cv-code.",
+		access:
+			"Use ins and del for changed lines so the change is announced. Make the view focusable and name it when it scrolls.",
+	},
+	{
 		title: "Timeline",
 		classes: [
 			"cv-timeline",

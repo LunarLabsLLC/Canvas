@@ -1,3 +1,4 @@
+export * from "./data/code-block.js";
 export * from "./data/data-grid.js";
 export * from "./data/table.js";
 export * from "./data/timeline.js";

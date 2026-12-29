@@ -41,6 +41,7 @@ const setWhileRunning = [
 	"--drawer-snap",
 	"--drawer-swipe",
 	"--grid-columns",
+	"--gutter",
 	"--grid-width",
 	"--keyboard-inset",
 	"--level",

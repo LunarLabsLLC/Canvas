@@ -125,6 +125,7 @@
         "axe-core": "4.14.1",
         "react": "19.3.1",
         "react-dom": "19.3.1",
+        "shiki": "4.8.3",
       },
       "peerDependencies": {
         "react": ">=19",

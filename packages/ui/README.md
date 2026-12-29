@@ -64,6 +64,57 @@ It is tested with 100,000 rows. Browsers cap how tall an element can be, which s
 | `comfortable` | 838,861      | 447,392     |
 | `spacious`    | 699,051      | 372,827     |
 
+## Syntax colors
+
+`CodeBlock` ships without a highlighter. Pass `highlight`, a function that returns colored tokens for a piece of code, and import the highlighter inside it so it loads with the first block:
+
+```tsx
+<CodeBlock
+	code={source}
+	language="typescript"
+	highlight={(code, language) =>
+		import("./highlight").then((module) => module.highlight(code, language))
+	}
+/>;
+```
+
+With [Shiki](https://shiki.style), `highlight.ts` looks like this. The `--cv-code-` prefix connects Shiki to the token colors in the Canvas styles, so code follows the theme:
+
+```ts
+import type { CodeHighlighter } from "@lunarlabs/canvas-ui/code-block";
+import { createCssVariablesTheme, createHighlighterCore } from "shiki/core";
+import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
+
+const languages = {
+	json: () => import("shiki/langs/json.mjs"),
+	typescript: () => import("shiki/langs/typescript.mjs"),
+};
+
+const highlighter = createHighlighterCore({
+	themes: [
+		createCssVariablesTheme({ name: "canvas", variablePrefix: "--cv-code-" }),
+	],
+	langs: [],
+	engine: createJavaScriptRegexEngine(),
+});
+
+export const highlight: CodeHighlighter = async (code, language) => {
+	const shiki = await highlighter;
+	await shiki.loadLanguage(languages[language as keyof typeof languages]);
+	return shiki.codeToTokens(code, { lang: language, theme: "canvas" }).tokens;
+};
+```
+
+Measured with Shiki 4.8.3, minified and gzipped:
+
+| Setup                                            | Before the first TypeScript block has color |
+| ------------------------------------------------ | ------------------------------------------- |
+| Core, JavaScript engine, languages on demand     | 80 kB                                       |
+| Core, JavaScript engine, five languages built in | 114 kB                                      |
+| Core, WebAssembly engine, languages on demand    | 222 kB                                      |
+
+For pages rendered ahead of time, run the highlighter during the build and pass its result as `tokens`. The browser then loads no highlighter at all.
+
 ## Exports
 
 | Path               | Contents                                                          |

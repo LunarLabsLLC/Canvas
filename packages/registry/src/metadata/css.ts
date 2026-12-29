@@ -56,6 +56,15 @@ export const cssMetadata: Record<string, Metadata> = {
 			'Works on a native checkbox or role="checkbox" with aria-checked.',
 		],
 	},
+	code: {
+		title: "Code styles",
+		description:
+			"A code frame with a header, line numbers, marked and changed lines, and syntax colors.",
+		accessibility: [
+			"Give code that scrolls a tab stop, a region role and a name.",
+			"Use ins, del and mark for changed and marked lines, and put the sign in data-gutter.",
+		],
+	},
 	"command-palette": {
 		title: "Command palette styles",
 		description: "A search row above a scrolling list of commands.",

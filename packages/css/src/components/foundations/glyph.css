@@ -6,6 +6,8 @@
 	--cv-glyph-forward: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.25 4.25 10 8l-3.75 3.75'/%3E%3C/svg%3E");
 	--cv-glyph-sort: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 6.25 3-3 3 3m-6 3.5 3 3 3-3'/%3E%3C/svg%3E");
 	--cv-glyph-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 3.25v9.5M4.5 9.25l3.5 3.5 3.5-3.5'/%3E%3C/svg%3E");
+	--cv-glyph-copy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M6.75 5.5h6.5a1 1 0 0 1 1 1v6.75a1 1 0 0 1-1 1h-6.5a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1ZM10.25 3v-.25a1 1 0 0 0-1-1h-6.5a1 1 0 0 0-1 1V9.5a1 1 0 0 0 1 1H3'/%3E%3C/svg%3E");
+	--cv-glyph-wrap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 3.25h12M2 7.75h9.5a2.5 2.5 0 0 1 0 5H8.25M10 11l-1.75 1.75L10 14.5M2 12.75h2.75'/%3E%3C/svg%3E");
 	--cv-glyph-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='4.25'/%3E%3Cpath d='m10.25 10.25 3.25 3.25'/%3E%3C/svg%3E");
 	--cv-glyph-show: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.75 8Q4.25 3.75 8 3.75T14.25 8Q11.75 12.25 8 12.25T1.75 8Z'/%3E%3Ccircle cx='8' cy='8' r='1.75'/%3E%3C/svg%3E");
 	--cv-glyph-hide: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.75 6.5Q4.25 10.75 8 10.75T14.25 6.5M8 10.75V13M4 9.75 2.75 11.5M12 9.75l1.25 1.75'/%3E%3C/svg%3E");
@@ -32,6 +34,14 @@
 
 .cv-glyph--close {
 	--glyph: var(--cv-glyph-close);
+}
+
+.cv-glyph--copy {
+	--glyph: var(--cv-glyph-copy);
+}
+
+.cv-glyph--wrap {
+	--glyph: var(--cv-glyph-wrap);
 }
 
 .cv-glyph--down {
