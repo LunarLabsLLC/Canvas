@@ -178,6 +178,14 @@ export const cssMetadata: Record<string, Metadata> = {
 			'Works on a native radio or role="radio" with aria-checked. Group radios in a fieldset with a legend.',
 		],
 	},
+	"scroll-edges": {
+		title: "Scroll edge styles",
+		description:
+			"Fades at the sides of a scroll area that show there is more to see.",
+		accessibility: [
+			"The fades are decoration. Give the scroll area itself a tab stop, a role and a name.",
+		],
+	},
 	select: {
 		title: "Select styles",
 		description: "The trigger that opens a list of options.",

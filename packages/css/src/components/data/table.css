@@ -1,48 +1,8 @@
 .cv-table-frame {
-	position: relative;
 	display: flex;
 	flex-direction: column;
-	min-inline-size: 0;
-	overflow: clip;
-	isolation: isolate;
 	background-color: var(--cv-color-background);
 	color: var(--cv-color-text-primary);
-}
-
-.cv-table-frame::before,
-.cv-table-frame::after {
-	content: "";
-	position: absolute;
-	z-index: 3;
-	inset-block: 0;
-	inline-size: var(--cv-space-6);
-	background-image: linear-gradient(
-		to right,
-		var(--cv-color-action-secondary-active),
-		transparent
-	);
-	box-shadow: inset 1px 0 var(--cv-color-border-strong);
-	opacity: 0;
-	pointer-events: none;
-	transition: opacity var(--cv-duration-fast) var(--cv-ease-standard);
-}
-
-.cv-table-frame::before {
-	inset-inline-start: var(--pinned-start, 0);
-}
-
-.cv-table-frame::after {
-	inset-inline-end: var(--pinned-end, 0);
-}
-
-.cv-table-frame:dir(ltr)::after,
-.cv-table-frame:dir(rtl)::before {
-	scale: -1 1;
-}
-
-.cv-table-frame[data-overflow-start]::before,
-.cv-table-frame[data-overflow-end]::after {
-	opacity: 1;
 }
 
 .cv-table-frame > .cv-progress {
@@ -187,13 +147,6 @@
 @media (hover: hover) {
 	.cv-table-sort:hover {
 		color: var(--cv-color-text-primary);
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.cv-table-frame::before,
-	.cv-table-frame::after {
-		transition: none;
 	}
 }
 

@@ -107,6 +107,20 @@ export const foundations: Entry[] = [
 			"Mark the loading region as busy. Replace the placeholder with content and clear aria-busy when loading finishes.",
 	},
 	{
+		title: "Scroll edges",
+		classes: ["cv-scroll-edges"],
+		description: "Show that wide content continues past the edge.",
+		code: `<div class="cv-scroll-edges" data-overflow-end>
+  <div role="region" aria-label="Request log" tabindex="0" style="overflow: auto; white-space: nowrap">
+    2026-12-29T09:42:18Z edge-router fra-1 GET /v1/deployments?limit=100&amp;status=live 200 18 ms 9d3d41c
+  </div>
+</div>`,
+		usage:
+			"Wrap the scroll area and add data-overflow-start or data-overflow-end while there is hidden content on that side. A short script on the scroll event keeps them current.",
+		access:
+			"Keep the scroll area itself focusable and named, so arrow keys can move it.",
+	},
+	{
 		title: "Text",
 		classes: ["cv-text", "cv-heading"],
 		description: "Set body copy and headings from the type scale.",

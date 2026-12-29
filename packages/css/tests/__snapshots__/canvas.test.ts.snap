@@ -94,6 +94,7 @@ exports[`ships every component, variant and size 1`] = `
   "cv-progress circular",
   "cv-progress-fill",
   "cv-radio",
+  "cv-scroll-edges",
   "cv-select",
   "cv-sidebar",
   "cv-sidebar-body",

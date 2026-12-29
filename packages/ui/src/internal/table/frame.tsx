@@ -11,7 +11,7 @@ export function TableFrame({
 	...props
 }: PartProps<"div"> & { loading?: string; message?: ReactNode }) {
 	return (
-		<div className={cx("cv-table-frame", className)} {...props}>
+		<div className={cx("cv-table-frame cv-scroll-edges", className)} {...props}>
 			{loading && <Progress aria-label={loading} />}
 			{children}
 			<LiveRegion priority="polite">{loading || message}</LiveRegion>

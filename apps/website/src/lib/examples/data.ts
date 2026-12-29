@@ -11,7 +11,7 @@ export const data: Entry[] = [
 			"cv-table-empty",
 		],
 		description: "Compare records in rows and columns.",
-		code: `<div class="cv-table-frame">
+		code: `<div class="cv-table-frame cv-scroll-edges">
   <div class="cv-table-scroll" role="region" aria-labelledby="regions" tabindex="0">
     <table class="cv-table">
       <caption id="regions">Regions</caption>
@@ -38,7 +38,7 @@ export const data: Entry[] = [
   </div>
 </div>`,
 		usage:
-			"cv-table works on its own. The frame adds an edge shadow while data-overflow-start or data-overflow-end is set, and a max-block-size on it keeps the header in view. Row height follows data-density. Put cv-table-empty on a cell that spans every column when there are no rows.",
+			"cv-table works on its own. cv-scroll-edges on the frame marks hidden columns, and a max-block-size on the frame keeps the header in view. Row height follows data-density. Put cv-table-empty on a cell that spans every column when there are no rows.",
 		access:
 			"Name the table with a caption, scope its headers and set aria-sort on the sorted column only. A scrolling region needs a name and a tab stop.",
 	},
@@ -56,7 +56,7 @@ export const data: Entry[] = [
 			"cv-data-grid-status",
 		],
 		description: "Move through dense records cell by cell.",
-		code: `<div class="cv-table-frame cv-data-grid" data-density="compact" style="--grid-columns: 1fr 1fr 6rem; --grid-width: 20rem">
+		code: `<div class="cv-table-frame cv-scroll-edges cv-data-grid" data-density="compact" style="--grid-columns: 1fr 1fr 6rem; --grid-width: 20rem">
   <div class="cv-data-grid-scroll" role="grid" aria-label="Nodes" aria-rowcount="3">
     <div class="cv-data-grid-head" role="rowgroup">
       <div class="cv-data-grid-row" role="row" aria-rowindex="1">

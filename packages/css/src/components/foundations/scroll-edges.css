@@ -1,0 +1,49 @@
+.cv-scroll-edges {
+	position: relative;
+	min-inline-size: 0;
+	overflow: clip;
+	isolation: isolate;
+}
+
+.cv-scroll-edges::before,
+.cv-scroll-edges::after {
+	content: "";
+	position: absolute;
+	z-index: 3;
+	inset-block: 0;
+	inline-size: var(--cv-space-6);
+	background-image: linear-gradient(
+		to right,
+		var(--cv-color-action-secondary-active),
+		transparent
+	);
+	box-shadow: inset 1px 0 var(--cv-color-border-strong);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity var(--cv-duration-fast) var(--cv-ease-standard);
+}
+
+.cv-scroll-edges::before {
+	inset-inline-start: var(--pinned-start, 0);
+}
+
+.cv-scroll-edges::after {
+	inset-inline-end: var(--pinned-end, 0);
+}
+
+.cv-scroll-edges:dir(ltr)::after,
+.cv-scroll-edges:dir(rtl)::before {
+	scale: -1 1;
+}
+
+.cv-scroll-edges[data-overflow-start]::before,
+.cv-scroll-edges[data-overflow-end]::after {
+	opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cv-scroll-edges::before,
+	.cv-scroll-edges::after {
+		transition: none;
+	}
+}
