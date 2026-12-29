@@ -83,7 +83,7 @@ const shadows = [1.75, 0.6]
 save(
 	"icons/app-icon",
 	"0 0 100 100",
-	`<defs>${tile}${white}${shadows}<g id="canvas-turn" transform="translate(17 17) scale(.66)">${turn}</g></defs><path fill="url(#canvas-tile)" d="M0 0H100V100H0Z"/><g fill="#003A44"><use href="#canvas-turn" y="2" filter="url(#canvas-shadow-0)" opacity=".3"/><use href="#canvas-turn" y=".6" filter="url(#canvas-shadow-1)" opacity=".28"/></g><use href="#canvas-turn" fill="url(#canvas-paper)"/>`,
+	`<defs>${tile}${white}${shadows}<g id="canvas-turn" transform="translate(18.5 16.5) scale(.66)">${turn}</g></defs><path fill="url(#canvas-tile)" d="M0 0H100V100H0Z"/><g fill="#003A44"><use href="#canvas-turn" y="2" filter="url(#canvas-shadow-0)" opacity=".3"/><use href="#canvas-turn" y=".6" filter="url(#canvas-shadow-1)" opacity=".28"/></g><use href="#canvas-turn" fill="url(#canvas-paper)"/>`,
 );
 
 for (const size of [32, 180, 512]) {
