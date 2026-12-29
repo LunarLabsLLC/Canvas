@@ -5,7 +5,7 @@
 1. Install [lefthook](https://lefthook.dev) and [gitleaks](https://github.com/gitleaks/gitleaks), plus the project toolchain.
 2. Run `lefthook install` once after cloning.
 
-Hooks run gitleaks and format/lint checks on staged files before each commit, validate the commit message, and run typecheck, lint and tests before each push. Never bypass them with `--no-verify`; fix the cause instead.
+Hooks run gitleaks and format/lint checks on staged files before each commit, validate the commit message, and run lint, typecheck, tests and the build before each push. Never bypass them with `--no-verify`; fix the cause instead.
 
 ## Branches
 
