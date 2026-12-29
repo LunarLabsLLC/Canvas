@@ -48,6 +48,7 @@ const setWhileRunning = [
 	"--pinned-end",
 	"--pinned-start",
 	"--progress",
+	"--rows",
 	"--toast-count",
 	"--toast-front-height",
 	"--toast-height",

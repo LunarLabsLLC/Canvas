@@ -19,6 +19,13 @@ textarea.cv-input {
 	resize: vertical;
 }
 
+textarea.cv-input--auto {
+	min-block-size: calc(var(--rows, 3) * 1lh + var(--cv-space-4) + 2px);
+	overflow: hidden auto;
+	field-sizing: content;
+	resize: none;
+}
+
 .cv-input::placeholder {
 	color: var(--cv-color-text-tertiary);
 	opacity: 1;

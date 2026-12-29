@@ -23,7 +23,7 @@ export const foundations: Entry[] = [
   <input class="cv-input" type="text" name="project" placeholder="Sketchbook…" />
 </label>`,
 		usage:
-			"Use cv-input on an input or textarea. The field fills its container. A disabled field and an invalid field each have a distinct border treatment.",
+			"Use cv-input on an input or textarea. The field fills its container. A disabled field and an invalid field each have a distinct border treatment. Add cv-input--auto to a textarea so it grows with its text where field-sizing works, and set --rows for its smallest height.",
 		access:
 			"Use a visible label. On validation failure, set aria-invalid to true and associate an error message with the field using aria-describedby.",
 	},

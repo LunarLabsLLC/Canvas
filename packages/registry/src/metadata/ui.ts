@@ -336,7 +336,8 @@ export const uiMetadata: Record<string, Metadata> = {
 	},
 	textarea: {
 		title: "Textarea",
-		description: "A text field for several lines.",
+		description:
+			"A text field for several lines that can grow with its content.",
 		accessibility: [
 			"Needs a visible label. Inside Field the label, description and error are linked for you.",
 		],

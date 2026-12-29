@@ -303,6 +303,16 @@ function Gallery() {
 						<FieldLabel>Release notes</FieldLabel>
 						<Textarea placeholder="What changed?" />
 					</Field>
+					<Field>
+						<FieldLabel>Commit message</FieldLabel>
+						<Textarea
+							autoResize
+							rows={1}
+							defaultValue={
+								"Move traffic to Frankfurt\n\nLondon stays warm for a day."
+							}
+						/>
+					</Field>
 					<Field disabled>
 						<FieldLabel>Billing email</FieldLabel>
 						<Input defaultValue="billing@example.com" />
