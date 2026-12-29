@@ -7,6 +7,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "announcement",
+		"category": "communication",
+		"tags": ["broadcast", "news", "notify"],
+		"aliases": ["megaphone"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "api",
 		"category": "development",
 		"tags": ["endpoint", "integration"],
@@ -49,6 +56,20 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "audit",
+		"category": "security",
+		"tags": ["compliance", "inspection", "history"],
+		"aliases": ["audit-log"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "ban",
+		"category": "security",
+		"tags": ["block", "deny", "restricted"],
+		"aliases": ["forbidden"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "bar",
 		"category": "charts",
 		"tags": ["chart", "comparison"],
@@ -77,6 +98,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "broadcast",
+		"category": "communication",
+		"tags": ["radio", "live", "stream"],
+		"aliases": ["transmit"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "bug",
 		"category": "development",
 		"tags": ["issue", "debug"],
@@ -91,10 +119,24 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "call",
+		"category": "communication",
+		"tags": ["voice", "telephone", "contact"],
+		"aliases": ["handset"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "certificate",
 		"category": "security",
 		"tags": ["trust", "tls"],
 		"aliases": ["badge"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "channel",
+		"category": "communication",
+		"tags": ["topic", "chat", "tag"],
+		"aliases": ["hashtag"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -196,6 +238,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "comment",
+		"category": "communication",
+		"tags": ["feedback", "discussion", "text"],
+		"aliases": ["annotation"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "container",
 		"category": "infrastructure",
 		"tags": ["runtime", "shipping"],
@@ -294,6 +343,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "face-scan",
+		"category": "authentication",
+		"tags": ["biometric", "identity", "unlock"],
+		"aliases": ["facial-recognition"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "file",
 		"category": "files",
 		"tags": ["document", "page"],
@@ -326,6 +382,13 @@
 		"category": "files",
 		"tags": ["directory", "collection"],
 		"aliases": ["directory"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "forward",
+		"category": "communication",
+		"tags": ["message", "redirect"],
+		"aliases": ["share-message"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -385,6 +448,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "id-card",
+		"category": "users",
+		"tags": ["identity", "employee", "profile"],
+		"aliases": ["identification"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "image",
 		"category": "files",
 		"tags": ["photo", "picture"],
@@ -403,6 +473,13 @@
 		"category": "security",
 		"tags": ["access", "secret"],
 		"aliases": ["credential"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "keyhole",
+		"category": "security",
+		"tags": ["private", "permission", "access"],
+		"aliases": ["privacy"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -448,6 +525,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "log-in",
+		"category": "authentication",
+		"tags": ["session", "enter", "account"],
+		"aliases": ["sign-in", "login"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "log-out",
 		"category": "actions",
 		"tags": ["account", "exit"],
@@ -462,6 +546,20 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "mail-open",
+		"category": "communication",
+		"tags": ["email", "letter", "read"],
+		"aliases": ["envelope-open"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "mailbox",
+		"category": "communication",
+		"tags": ["post", "incoming", "delivery"],
+		"aliases": ["letterbox"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "maximize",
 		"category": "interfaces",
 		"tags": ["window", "size"],
@@ -473,6 +571,13 @@
 		"category": "infrastructure",
 		"tags": ["ram", "hardware"],
 		"aliases": ["dimm"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "mention",
+		"category": "communication",
+		"tags": ["email", "username", "address"],
+		"aliases": ["at-sign"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -553,6 +658,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "password",
+		"category": "authentication",
+		"tags": ["login", "hidden", "secure"],
+		"aliases": ["passphrase"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "pause",
 		"category": "media",
 		"tags": ["stop", "playback"],
@@ -623,6 +735,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "reply",
+		"category": "communication",
+		"tags": ["message", "respond"],
+		"aliases": ["answer"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "router",
 		"category": "infrastructure",
 		"tags": ["internet", "gateway"],
@@ -644,6 +763,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "security-key",
+		"category": "authentication",
+		"tags": ["hardware", "usb", "login"],
+		"aliases": ["hardware-key"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "send",
 		"category": "actions",
 		"tags": ["message", "submit"],
@@ -655,6 +781,13 @@
 		"category": "infrastructure",
 		"tags": ["host", "rack"],
 		"aliases": ["servers"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "session",
+		"category": "authentication",
+		"tags": ["browser", "active", "access"],
+		"aliases": ["signed-in"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -676,6 +809,27 @@
 		"category": "security",
 		"tags": ["protection", "defense"],
 		"aliases": ["guard"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "shield-alert",
+		"category": "security",
+		"tags": ["risk", "vulnerability"],
+		"aliases": ["security-warning"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "shield-check",
+		"category": "security",
+		"tags": ["protected", "verified"],
+		"aliases": ["secure"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "shield-off",
+		"category": "security",
+		"tags": ["disabled", "unprotected"],
+		"aliases": ["unsafe"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -735,6 +889,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "token",
+		"category": "authentication",
+		"tags": ["api", "access", "bearer"],
+		"aliases": ["access-token"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "trash",
 		"category": "actions",
 		"tags": ["remove", "delete"],
@@ -784,10 +945,59 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "user-add",
+		"category": "users",
+		"tags": ["invite", "member"],
+		"aliases": ["new-user"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "user-block",
+		"category": "users",
+		"tags": ["deny", "access"],
+		"aliases": ["ban-user"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "user-check",
+		"category": "users",
+		"tags": ["approved", "verified"],
+		"aliases": ["verified-user"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "user-circle",
+		"category": "users",
+		"tags": ["account", "avatar", "profile"],
+		"aliases": ["account-circle"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "user-remove",
+		"category": "users",
+		"tags": ["revoke", "member"],
+		"aliases": ["delete-user"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "users",
 		"category": "users",
 		"tags": ["group", "team"],
 		"aliases": ["people"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "vault",
+		"category": "security",
+		"tags": ["safe", "secrets", "credentials"],
+		"aliases": ["safe-box"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "verification-code",
+		"category": "authentication",
+		"tags": ["otp", "token", "two-factor"],
+		"aliases": ["one-time-code", "mfa"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{

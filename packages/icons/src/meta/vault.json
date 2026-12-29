@@ -1,0 +1,5 @@
+{
+	"category": "security",
+	"tags": ["safe", "secrets", "credentials"],
+	"aliases": ["safe-box"]
+}
