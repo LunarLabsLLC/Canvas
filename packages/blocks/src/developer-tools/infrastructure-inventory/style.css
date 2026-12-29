@@ -1,0 +1,16 @@
+.cb-inventory .cv-affix {
+	width: min(100%, 384px);
+}
+.cb-resources
+	.cv-data-grid-body
+	.cv-data-grid-cell
+	> div
+	> span:not(.cv-badge) {
+	display: block;
+	font-size: var(--cv-text-xs);
+	line-height: 1.3;
+	color: var(--cb-quiet);
+}
+.cb-resource-count {
+	margin-top: 16px;
+}

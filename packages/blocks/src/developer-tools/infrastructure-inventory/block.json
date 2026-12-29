@@ -1,0 +1,9 @@
+{
+	"title": "Infrastructure inventory",
+	"section": "delivery",
+	"description": "Find resources by name, region or owner and isolate services that need attention.",
+	"html": false,
+	"accessibility": [
+		"Health is written out. Arrow keys navigate the grid, and sorting keeps the matching resources in view."
+	]
+}
