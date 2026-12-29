@@ -14,7 +14,7 @@ beforeAll(async () => {
 }, 60000);
 
 test("the catalog has one metadata record per icon and a stable manifest", () => {
-	expect(names.length).toBeGreaterThanOrEqual(120);
+	expect(names.length).toBeGreaterThanOrEqual(300);
 	for (const name of names) {
 		const { category, tags, aliases } = JSON.parse(
 			read(`src/meta/${name}.json`),
@@ -62,7 +62,10 @@ for (const style of styles) {
 	});
 }
 
-test("all five styles have distinct silhouettes or detailing", () => {
+test("every drawing is distinct and stays inside the live area", () => {
+	const size = 48;
+	const inset = (1.5 * size) / 24;
+	const renders = new Map<string, string>();
 	for (const name of names) {
 		const paths = (style: string) =>
 			read(`dist/${style}/${name}.svg`).match(/\sd="[^"]+"/g);
@@ -70,10 +73,22 @@ test("all five styles have distinct silhouettes or detailing", () => {
 		for (const style of ["sharp", "rounded"]) {
 			expect(paths(style), `${style}/${name}`).not.toEqual(linear);
 		}
-		const renders = styles.map((style) =>
-			pixels(read(`dist/${style}/${name}.svg`), 48).toString("base64"),
-		);
-		expect(new Set(renders).size, name).toBe(styles.length);
+		for (const style of styles) {
+			const file = `dist/${style}/${name}.svg`;
+			const image = pixels(read(file), size);
+			const render = image.toString("base64");
+			expect(renders.get(render), file).toBeUndefined();
+			renders.set(render, file);
+			for (let i = 0; i < size * size; i++) {
+				if (!image[i * 4 + 3]) continue;
+				const x = i % size;
+				const y = Math.floor(i / size);
+				if (Math.min(x, y, size - 1 - x, size - 1 - y) < inset)
+					throw new Error(
+						`${file} has ink outside the live area at ${x}, ${y}`,
+					);
+			}
+		}
 	}
 });
 
