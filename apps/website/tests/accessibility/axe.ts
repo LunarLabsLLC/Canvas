@@ -1,7 +1,7 @@
-import type { Page } from "@playwright/test";
+import type { Frame, Page } from "@playwright/test";
 import axe, { type AxeResults } from "axe-core";
 
-export async function violations(page: Page, ...within: string[]) {
+export async function violations(page: Frame | Page, ...within: string[]) {
 	await page.evaluate(async () => {
 		await new Promise((settled) =>
 			requestAnimationFrame(() => requestAnimationFrame(settled)),

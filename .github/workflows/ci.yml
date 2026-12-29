@@ -114,11 +114,11 @@ jobs:
       - name: Build
         run: |
           bun run build
-      - name: Install Chromium
+      - name: Install Chromium and Firefox
         working-directory: apps/website
         run: |
-          ./node_modules/.bin/playwright install --only-shell chromium
-      - name: Test website and gallery in Chromium
+          ./node_modules/.bin/playwright install --only-shell chromium firefox
+      - name: Test website and gallery
         working-directory: apps/website
         run: |
           bun run test:browser
