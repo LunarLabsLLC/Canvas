@@ -7,11 +7,20 @@ const sources = import.meta.glob<
 	{ eager: true, import: "default" },
 );
 
-export default function Live({ file }: { file: string }) {
+export default function Live({
+	file,
+	monitoring,
+}: {
+	file: string;
+	monitoring: boolean;
+}) {
 	const Block = sources[`../../../../../packages/blocks/src/${file}/index.tsx`];
-	const [state, setState] = useState("degraded");
+	const [state, setState] = useState<string | undefined>(
+		monitoring ? "degraded" : undefined,
+	);
 	useEffect(() => {
-		setState(new URLSearchParams(location.search).get("state") ?? "degraded");
+		const state = new URLSearchParams(location.search).get("state");
+		if (state && state !== "ready") setState(state);
 	}, []);
 	if (!Block) throw new Error(`Missing block ${file}`);
 	return (

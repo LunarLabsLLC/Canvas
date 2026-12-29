@@ -8,7 +8,13 @@ const blocks = registry
 	.map((item) => {
 		const slug = item.name.slice(6);
 		const [category, section] = item.categories;
-		const dependencies = closure(item, byName)
+		const required = closure(item, byName);
+		const shared = required
+			.filter((dep) => dep.meta.type === "lib")
+			.flatMap((dep) => dep.files.map((file) => file.path))
+			.filter((path) => /^packages\/blocks\/src\/[^/]+\/[^/]+$/.test(path))
+			.map((path) => path.slice("packages/blocks/src/".length));
+		const dependencies = required
 			.filter((dep) => dep.meta.type === "ui")
 			.map((dep) => dep.name)
 			.sort();
@@ -19,6 +25,7 @@ const blocks = registry
 			title: item.title,
 			description: item.description,
 			accessibility: item.meta.accessibility,
+			shared,
 			dependencies,
 			html: byName.has(`html/${slug}`),
 			href: `/blocks/${slug}/`,

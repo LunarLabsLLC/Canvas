@@ -45,7 +45,7 @@ for (const { slug, title, category, href, html } of blocks) {
 					await page.evaluate(() => document.documentElement.scrollWidth),
 				).toBeLessThanOrEqual(width);
 				if (process.env.BLOCK_SCREENSHOTS)
-					await sharp(await block.screenshot())
+					await sharp(await block.screenshot({ animations: "disabled" }))
 						.webp({ quality: 90 })
 						.toFile(`${folder}/${colorScheme}-${width}.webp`);
 			}

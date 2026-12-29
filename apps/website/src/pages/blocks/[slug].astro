@@ -1,16 +1,16 @@
 ---
-import operationsCss from "@lunarlabs/canvas-blocks/application/operations.css?raw";
-import operations from "@lunarlabs/canvas-blocks/application/operations.tsx?raw";
 import base from "@lunarlabs/canvas-blocks/base.css?raw";
 import Preview from "../../components/blocks/Preview.astro";
 import Code from "../../components/examples/Code.astro";
 import SourceTabs from "../../components/reference/SourceTabs.astro";
 import blocks from "../../generated/blocks.json";
 import Site from "../../layouts/Site.astro";
+
+const helpers=import.meta.glob<string>("../../../../../packages/blocks/src/*/*.{tsx,css}",{query:"?raw",import:"default"});
 export function getStaticPaths(){
  return blocks.map(block=>({params:{slug:block.slug},props:block}));
 }
-const {slug,category,title,description,dependencies,html,accessibility}=Astro.props;
+const {slug,category,title,description,dependencies,html,accessibility,section:group,shared}=Astro.props;
 const files=import.meta.glob<string>("../../../../../packages/blocks/src/*/*/*.{tsx,css,html}",{query:"?raw",import:"default"});
 const source=(name:string)=>files[`../../../../../packages/blocks/src/${category}/${slug}/${name}`]();
 const markup=html?{code:await source("index.html"),item:`html/${slug}`}:undefined;
@@ -21,7 +21,7 @@ const markup=html?{code:await source("index.html"),item:`html/${slug}`}:undefine
   <h1>{title}</h1>
   <p>{description}</p>
  </div>
- <Preview {slug} {title} application={category==="application"} />
+ <Preview {slug} {title} interactive={!html} monitoring={group==="monitoring"} />
  <section>
   <h2>Install</h2>
   <Code code={`canvas add block/${slug}`} />
@@ -32,7 +32,7 @@ const markup=html?{code:await source("index.html"),item:`html/${slug}`}:undefine
   {accessibility.map(note=><p>{note}</p>)}
   <h2>Source</h2>
   <SourceTabs tsx={await source("index.tsx")} html={markup}/>
-  {category==="application" && <details><summary>Shared monitoring source</summary><Code lang="tsx" code={operations}/><Code lang="css" code={operationsCss}/></details>}
+  {shared.map(async path=><details><summary>{path}</summary><Code lang={path.endsWith(".css")?"css":"tsx"} code={await helpers[`../../../../../packages/blocks/src/${path}`]()} /></details>)}
   <details><summary>Section styles</summary><Code lang="css" code={await source("style.css")}/></details>
   <details><summary>Shared styles</summary><Code lang="css" code={base}/></details>
  </section>

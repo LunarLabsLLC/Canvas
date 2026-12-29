@@ -39,6 +39,7 @@
 		"react-dom": ">=19"
 	},
 	"devDependencies": {
+		"@lunarlabs/canvas-motion": "workspace:*",
 		"@types/react": "19.3.4",
 		"@types/react-dom": "19.3.0",
 		"react": "19.3.1",

@@ -1,0 +1,97 @@
+.cb-operations.cb-auth {
+	position: relative;
+	isolation: isolate;
+	overflow: clip;
+	display: grid;
+	align-content: start;
+	justify-content: center;
+	grid-template-columns: minmax(0, 384px);
+	min-height: 704px;
+	padding-block: 128px 80px;
+}
+.cb-auth::before,
+.cb-auth::after {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	top: -160px;
+	left: -120px;
+	width: min(44%, 640px);
+	height: 320px;
+	border-radius: 0 0 88% 0;
+	transform: skewX(-24deg);
+	background: var(--cv-color-primary-700);
+	box-shadow:
+		36px 24px var(--cv-color-primary-600),
+		72px 48px var(--cv-color-primary-500),
+		108px 72px var(--cv-color-primary-300);
+}
+.cb-auth::after {
+	inset: auto -120px -160px auto;
+	transform: rotate(180deg) skewX(-24deg);
+}
+.cb-operations.cb-auth > header {
+	display: grid;
+	justify-content: stretch;
+	grid-template-rows: 96px auto;
+	align-items: end;
+	text-align: center;
+	border: 0;
+	padding-bottom: 32px;
+}
+.cb-auth svg {
+	width: 52px;
+	justify-self: center;
+	transform-origin: 0 0;
+	margin-bottom: 8px;
+}
+.cb-auth svg[data-step="email"] {
+	width: 88px;
+}
+.cb-auth svg[data-step="reset"] {
+	width: 44px;
+}
+.cb-auth svg[data-step="password"],
+.cb-auth svg[data-step="reset"] {
+	justify-self: start;
+}
+.cb-auth header:has([data-step="password"], [data-step="reset"]) {
+	text-align: start;
+}
+.cb-auth:has([data-step="password"], [data-step="reset"])::before,
+.cb-auth:has([data-step="password"], [data-step="reset"])::after {
+	scale: 0.72;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.cb-auth::before,
+	.cb-auth::after {
+		transition: scale var(--cv-duration-slow) ease-out;
+	}
+}
+.cb-auth form {
+	display: grid;
+	gap: 20px;
+	overflow-wrap: anywhere;
+}
+.cb-auth .cv-input {
+	min-height: 48px;
+}
+.cb-auth .cb-actions {
+	justify-content: space-between;
+	gap: 8px;
+}
+.cb-operations.cb-auth .cb-notice {
+	justify-items: center;
+	text-align: center;
+}
+@media (max-width: 900px) {
+	.cb-auth::before,
+	.cb-auth::after {
+		height: 208px;
+		width: 60%;
+	}
+	.cb-operations.cb-auth {
+		padding-block: 152px 120px;
+		min-height: 736px;
+	}
+}

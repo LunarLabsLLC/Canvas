@@ -83,3 +83,10 @@
 		font-size: var(--cv-text-xs);
 	}
 }
+.cb-operations .cb-feedback {
+	color: var(--cv-color-success-fg);
+	font-weight: 500;
+}
+.cb-operations .cb-feedback[role="alert"] {
+	color: var(--cv-color-error-fg);
+}

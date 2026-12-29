@@ -8,7 +8,7 @@ export default defineConfig({
 		{ name: "icons", testMatch: "icons/*.pw.ts" },
 		{
 			name: "reference",
-			testMatch: "reference/*.pw.ts",
+			testMatch: "reference/**/*.pw.ts",
 			fullyParallel: true,
 			dependencies: ["icons"],
 		},

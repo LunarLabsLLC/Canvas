@@ -5,14 +5,18 @@ import "@fontsource/inter/latin-400.css";
 import "@fontsource/inter/latin-500.css";
 import "@fontsource/inter/latin-600.css";
 import "@fontsource/ibm-plex-mono/latin-400.css";
-import operations from "@lunarlabs/canvas-blocks/application/operations.css?inline";
+
+
 import base from "@lunarlabs/canvas-blocks/base.css?inline";
 import Live from "../../../components/blocks/Live";
 import blocks from "../../../generated/blocks.json";
+
+const helpers=import.meta.glob<string>("../../../../../../packages/blocks/src/*/*.css",{query:"?inline",import:"default"});
 export function getStaticPaths(){
  return blocks.map(block=>({params:{slug:block.slug},props:block}));
 }
-const {slug,category,title,section,html}=Astro.props;
+const {slug,category,title,section,html,shared}=Astro.props;
+const common=await Promise.all(shared.filter(path=>path.endsWith(".css")).map(path=>helpers[`../../../../../../packages/blocks/src/${path}`]()));
 const file=`${category}/${slug}`;
 const copies=import.meta.glob<string>("../../../../../../packages/blocks/src/*/*/index.html",{query:"?raw",import:"default"});
 const markup=html ? await copies[`../../../../../../packages/blocks/src/${file}/index.html`]() : undefined;
@@ -28,7 +32,7 @@ const css=await styles[`../../../../../../packages/blocks/src/${file}/style.css`
   <base target="_top"/>
   <title>{title} · Canvas Blocks</title>
   <link rel="icon" href="/favicon.svg"/>
-  <style is:inline set:html={base + (category==="application"? operations:"") + css}></style>
+  <style is:inline set:html={base + common.join("") + css}></style>
   <script is:inline>
    try {
     const theme=localStorage.getItem("canvas-theme");
@@ -37,7 +41,7 @@ const css=await styles[`../../../../../../packages/blocks/src/${file}/style.css`
   </script>
  </head>
  <body>
-  <main>{category==="marketing" && section!=="hero" && <h1 class="preview-title">{title}</h1>}{markup ? <Fragment set:html={markup}/> : <Live client:load file={file}/>}</main>
+  <main>{category==="marketing" && section!=="hero" && <h1 class="preview-title">{title}</h1>}{markup ? <Fragment set:html={markup}/> : <Live client:load file={file} monitoring={section==="monitoring"}/>}</main>
  </body>
 </html>
 <style>.preview-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style>

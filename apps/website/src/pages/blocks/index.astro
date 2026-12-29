@@ -4,7 +4,7 @@ import blocks from "../../generated/blocks.json";
 import Site from "../../layouts/Site.astro";
 
 const shots = import.meta.glob<string>("../../../../../packages/blocks/src/*/*/screenshots/*-1440.webp",{eager:true,query:"?url&no-inline",import:"default"});
-const sections = ["hero","features","pricing","faq","showcase","navigation","footer"];
+const sections = ["accounts","administration","monitoring","development","delivery","hero","features","pricing","faq","showcase","navigation","footer"];
 const groups = [
  ["marketing","Marketing"],
  ["application","Application"],
@@ -12,7 +12,7 @@ const groups = [
 ].map(([id,name])=>({id,name,entries:blocks.filter(block=>block.category===id)
  .sort((a,b)=>sections.indexOf(a.section)-sections.indexOf(b.section))})).filter(group=>group.entries.length);
 ---
-<Site title="Blocks" description="Browse responsive marketing sections and monitoring layouts. Preview the source in React or copy the HTML and CSS.">
+<Site title="Blocks" description="Browse responsive marketing, application and developer tool layouts. Preview the source in React or copy the HTML and CSS.">
  <header class="intro">
   <h1>Blocks</h1>
   <nav aria-label="Categories">{groups.map(({id,name})=><a class="cv-link" href={`#${id}`}>{name}</a>)}</nav>

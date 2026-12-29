@@ -1,0 +1,9 @@
+{
+	"title": "Sign in",
+	"section": "accounts",
+	"description": "Continue with an email address, sign in with a password or request a reset link. Connect the sign-in and reset callbacks to your service.",
+	"html": false,
+	"accessibility": [
+		"Enter submits each step. Back and Escape preserve the email. The password can be revealed and the mark follows the system motion preference."
+	]
+}

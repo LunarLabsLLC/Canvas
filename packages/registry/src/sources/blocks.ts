@@ -1,3 +1,4 @@
+import { posix } from "node:path";
 import { Glob } from "bun";
 import manifest from "../../../blocks/package.json";
 import { replaceImports } from "../imports";
@@ -55,13 +56,26 @@ export async function blockItems(
 		await file("base.css", "styles/blocks.css"),
 		"css/base",
 	);
+	const shared = new Map(
+		[...new Glob("*/*.tsx").scanSync(root)]
+			.sort()
+			.map((path) => [path.slice(0, -4), posix.basename(path, ".tsx")]),
+	);
 	function resolveImports(source: RegistryFile) {
 		const components = new Set<string>();
 		source.content = replaceImports(source.content, (specifier) => {
 			if (specifier === "react") return specifier;
-			if (specifier === "../operations") {
-				components.add("lib/operations");
-				return "@/components/canvas/blocks/operations";
+			if (specifier === "@lunarlabs/canvas-motion") {
+				components.add("motion/animate");
+				return "@/lib/canvas/motion/primitives/animate";
+			}
+			const folder = posix.dirname(
+				source.path.slice("packages/blocks/src/".length),
+			);
+			const helper = shared.get(posix.join(folder, specifier));
+			if (helper) {
+				components.add(`lib/${helper}`);
+				return `@/components/canvas/blocks/${helper}`;
 			}
 			const component = specifier.match(
 				/^@lunarlabs\/canvas-ui\/([\w-]+)$/,
@@ -74,33 +88,32 @@ export async function blockItems(
 
 		return [...components].sort();
 	}
-	const operations = await file(
-		"application/operations.tsx",
-		"blocks/operations.tsx",
-	);
-	items.push({
-		name: "lib/operations",
-		type: "registry:lib",
-		title: "Operations",
-		description: "Shared monitoring states and layout.",
-		categories: ["internals"],
-		dependencies: [],
-		registryDependencies: resolveImports(operations).map(
-			(name) => namespace + name,
-		),
-		files: [
-			operations,
-			await file("application/operations.css", "styles/blocks/operations.css"),
-		],
-		meta: {
-			type: "lib",
-			version: "",
-			frameworks: reactFrameworks,
-			accessibility: [],
-			css: { items: [], tokens: [] },
-			peerDependencies: manifest.peerDependencies,
-		},
-	});
+	for (const [path, name] of shared) {
+		const module = await file(`${path}.tsx`, `blocks/${name}.tsx`);
+		const files = [module];
+		if (await read(`${path}.css`).exists())
+			files.push(await file(`${path}.css`, `styles/blocks/${name}.css`));
+		items.push({
+			name: `lib/${name}`,
+			type: "registry:lib",
+			title: name,
+			description: `Shared ${name} for Canvas Blocks.`,
+			categories: ["internals"],
+			dependencies: [],
+			registryDependencies: resolveImports(module).map(
+				(item) => namespace + item,
+			),
+			files,
+			meta: {
+				type: "lib",
+				version: "",
+				frameworks: reactFrameworks,
+				accessibility: [],
+				css: { items: [], tokens: [] },
+				peerDependencies: manifest.peerDependencies,
+			},
+		});
+	}
 	for (const path of [...new Glob("*/*/block.json").scanSync(root)].sort()) {
 		const [category = "", slug = ""] = path.split("/");
 		const {

@@ -15,18 +15,27 @@ export function Operations({
 	onRetry,
 	empty,
 	sample,
+	className = "",
+	mark,
 	children,
 }: FeedProps & {
 	title: string;
-	sample: boolean;
+	sample: boolean | string;
+	className?: string;
+	mark?: ReactNode;
 	empty: string;
 	children: ReactNode;
 }) {
 	return (
-		<section className="cb-section cb-operations">
+		<section className={`cb-section cb-operations ${className}`}>
 			<header>
+				{mark}
 				<h1>{title}</h1>
-				{sample && <span className="cb-sample">Sample data · UTC</span>}
+				{sample && (
+					<span className="cb-sample">
+						{sample === true ? "Sample data · UTC" : sample}
+					</span>
+				)}
 			</header>
 			{state === "loading" ? (
 				<div className="cb-notice" aria-busy="true">

@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 import blocks from "../../src/generated/blocks.json" with { type: "json" };
 
-for (const { title, href, category } of blocks) {
-	if (category !== "application") continue;
+for (const { title, href, category, section } of blocks) {
+	if (category === "marketing") continue;
 	test(`${title} can show a pending, empty or failed feed and recover`, async ({
 		page,
 	}) => {
@@ -16,10 +16,14 @@ for (const { title, href, category } of blocks) {
 		await select.selectOption("error");
 		await expect(frame.getByRole("alert")).toContainText("Couldn’t load");
 		await frame.getByRole("button", { name: "Try again" }).click();
-		await expect(select).toHaveValue("degraded");
+		await expect(select).toHaveValue(
+			section === "monitoring" ? "degraded" : "ready",
+		);
 		await expect(frame.locator(".cb-notice")).toHaveCount(0);
 		await expect(
-			frame.getByRole("heading", { level: 2 }).first(),
+			frame
+				.getByRole("heading", { level: section === "monitoring" ? 2 : 1 })
+				.first(),
 		).toBeVisible();
 	});
 }
