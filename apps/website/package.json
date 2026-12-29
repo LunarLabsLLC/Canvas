@@ -6,6 +6,7 @@
 		"dev": "astro dev",
 		"build": "astro build",
 		"preview": "astro preview",
+		"test": "bun run --filter @lunarlabs/canvas-icons build && bun test",
 		"test:icons": "playwright test",
 		"typecheck": "tsc -p tsconfig.json"
 	},
