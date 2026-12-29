@@ -7,7 +7,11 @@ import { search } from "../../../website/src/lib/icons/search";
 import { themeLabel } from "../../../website/src/lib/themes/roles";
 import { catalog, type Tool } from "../config/catalog";
 
-const Icon = lazy(() => import("./Thumbnail"));
+const Icon = lazy(async () => {
+	const { load } = await import("../../../website/src/lib/icons/styles");
+	await load("linear");
+	return import("./Thumbnail");
+});
 const order = [
 	"foundations",
 	"forms",

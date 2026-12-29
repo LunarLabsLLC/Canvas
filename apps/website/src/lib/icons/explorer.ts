@@ -1,7 +1,6 @@
 import {
 	type IconName,
 	type IconVariant,
-	icons,
 	styles,
 } from "@lunarlabs/canvas-icons";
 import { element } from "../element";
@@ -14,6 +13,7 @@ import {
 } from "./export/selection";
 import { dismiss, inspect, preview, setStyle, style } from "./inspector";
 import { search, suggestions } from "./search";
+import { drawing, load } from "./styles";
 
 const grid = element("#icon-grid");
 const field = element<HTMLInputElement>("#icon-search");
@@ -34,6 +34,7 @@ const buttons = new Map(
 );
 const toggleSelection = setupSelection(buttons, sync);
 let current = grid.querySelector("button");
+let wanted: IconVariant = styles[0];
 
 function sync() {
 	const url = new URL(location.href);
@@ -41,7 +42,7 @@ function sync() {
 		q: field.value,
 		selected: [...selected].join(","),
 		category: category.value,
-		style: style === styles[0] ? "" : style,
+		style: wanted === styles[0] ? "" : wanted,
 	})) {
 		if (value) url.searchParams.set(key, value);
 		else url.searchParams.delete(key);
@@ -86,14 +87,26 @@ function changeCategory(value: string) {
 		button.setAttribute("aria-pressed", String(button.value === value));
 	filter();
 }
-function changeStyle(variant: IconVariant) {
-	if (style === variant) return;
+async function changeStyle(variant: IconVariant) {
+	wanted = variant;
+	try {
+		await load(variant);
+	} catch {
+		if (wanted !== variant) return;
+		wanted = style ?? styles[0];
+		for (const input of variants) input.checked = input.value === wanted;
+		count.textContent = `Could not load ${variant} icons`;
+		return;
+	}
+	if (wanted !== variant || style === variant) return;
+	const drawn = style ?? styles[0];
 	setStyle(variant);
 	renderTray();
-	for (const [name, button] of buttons) {
-		const drawing = button.querySelector("svg");
-		if (drawing) drawing.outerHTML = icons[name][variant];
-	}
+	if (drawn !== variant)
+		for (const [name, button] of buttons) {
+			const current = button.querySelector("svg");
+			if (current) current.outerHTML = drawing(name, variant);
+		}
 	sync();
 }
 

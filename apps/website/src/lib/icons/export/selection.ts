@@ -1,11 +1,8 @@
-import {
-	type IconName,
-	type IconVariant,
-	icons,
-} from "@lunarlabs/canvas-icons";
+import type { IconName, IconVariant } from "@lunarlabs/canvas-icons";
 import { element } from "../../element";
 import { download, png, svg } from "../drawing";
 import { settings, style } from "../inspector";
+import { drawing, load } from "../styles";
 import { zip } from "./zip";
 
 const toggle = element("#select-mode");
@@ -44,7 +41,7 @@ export function renderTray() {
 			button.title = `Remove ${name}`;
 			button.setAttribute("aria-label", button.title);
 			button.value = name;
-			button.innerHTML = icons[name][style];
+			if (style) button.innerHTML = drawing(name, style);
 			return button;
 		}),
 	);
@@ -139,8 +136,9 @@ save.onclick = async () => {
 	save.setAttribute("aria-busy", "true");
 	try {
 		for (const variant of variants) {
+			await load(variant);
 			for (const name of selected) {
-				const source = svg(name, variant, settings);
+				const source = svg(drawing(name, variant), settings);
 				if (format.value === "sprite") {
 					symbols.push(
 						source

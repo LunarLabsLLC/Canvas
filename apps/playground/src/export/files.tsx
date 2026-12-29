@@ -23,21 +23,24 @@ export async function file(config: Config, format: Format) {
 	if (tool === "Themes") return exportTheme(theme, format as ExportFormat);
 	const filename = `${name}.tsx`;
 	if (tool === "Icons") {
-		const { react, svg } = await import(
-			"../../../website/src/lib/icons/drawing"
-		);
-		const args = [
-			name as IconName,
-			values.style as IconVariant,
-			{
-				size: Number(values.size),
-				stroke: Number(values.stroke),
-				colour: String(values.colour),
-			},
-		] as const;
-		if (format === "svg")
-			return { filename: `${name}.svg`, content: svg(...args) };
-		const icon = react(...args);
+		const [{ react, svg }, { drawing, load }] = await Promise.all([
+			import("../../../website/src/lib/icons/drawing"),
+			import("../../../website/src/lib/icons/styles"),
+		]);
+		const style = values.style as IconVariant;
+		const settings = {
+			size: Number(values.size),
+			stroke: Number(values.stroke),
+			colour: String(values.colour),
+		};
+		if (format === "svg") {
+			await load(style);
+			return {
+				filename: `${name}.svg`,
+				content: svg(drawing(name as IconName, style), settings),
+			};
+		}
+		const icon = react(name as IconName, style, settings);
 		return {
 			filename,
 			content: `${icon.import}\n\nexport default function Example() {\n\treturn ${icon.jsx};\n}\n`,

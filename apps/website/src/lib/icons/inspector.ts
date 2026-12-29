@@ -1,11 +1,8 @@
-import {
-	type IconName,
-	type IconVariant,
-	styles,
-} from "@lunarlabs/canvas-icons";
+import type { IconName, IconVariant } from "@lunarlabs/canvas-icons";
 import manifest from "@lunarlabs/canvas-icons/manifest.json";
 import { element } from "../element";
 import { download, png, react, svg } from "./drawing";
+import { drawing } from "./styles";
 
 const panel = element("#inspector");
 const switcher = element("#explorer .styles");
@@ -27,7 +24,7 @@ const savePng = element<HTMLButtonElement>("#save-png");
 let sample: IconName = "layers";
 let active: HTMLButtonElement | undefined;
 let source = "";
-export let style: IconVariant = styles[0];
+export let style: IconVariant | undefined;
 export const settings = {
 	size: size.valueAsNumber,
 	stroke: stroke.valueAsNumber,
@@ -35,11 +32,13 @@ export const settings = {
 };
 
 function render() {
-	source = svg(sample, style, settings);
+	if (!style) return;
+	source = svg(drawing(sample, style), settings);
 	for (const stage of panel.querySelectorAll(".samples span")) {
 		stage.innerHTML = source;
 	}
 	if (!active) return;
+	details.hidden = false;
 	const code = react(sample, style, settings);
 	element('[aria-label="Copy SVG"]').dataset.copy = source;
 	element('[aria-label="Copy JSX"]').dataset.copy = code.jsx;
@@ -118,7 +117,7 @@ export function inspect(button: HTMLButtonElement) {
 	element("#tags").textContent = entry?.tags.join(", ") || "None";
 	element("#aliases").textContent = entry?.aliases.join(", ") || "None";
 	error.textContent = "";
-	details.hidden = add.hidden = close.hidden = false;
+	add.hidden = close.hidden = false;
 	render();
 	if (mobile.matches) {
 		element("#inspector .samples").before(switcher);

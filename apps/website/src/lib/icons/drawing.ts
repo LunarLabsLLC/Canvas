@@ -1,8 +1,4 @@
-import {
-	type IconName,
-	type IconVariant,
-	icons,
-} from "@lunarlabs/canvas-icons";
+import type { IconName, IconVariant } from "@lunarlabs/canvas-icons";
 
 export type Settings = {
 	size: number;
@@ -10,12 +6,8 @@ export type Settings = {
 	colour: string;
 };
 
-export function svg(
-	name: IconName,
-	style: IconVariant,
-	{ size, stroke, colour }: Settings,
-) {
-	return icons[name][style]
+export function svg(source: string, { size, stroke, colour }: Settings) {
+	return source
 		.replace("<svg ", `<svg width="${size}" height="${size}" `)
 		.replace(/stroke-width="[^"]+"/, `stroke-width="${stroke}"`)
 		.replaceAll("currentColor", colour);
