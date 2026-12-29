@@ -3,6 +3,10 @@ import { backgrounds } from "../../src/lib/motion/backgrounds";
 
 test.beforeEach(async ({ page }) => {
 	await page.addInitScript(() => {
+		Object.defineProperties(Navigator.prototype, {
+			hardwareConcurrency: { value: 8 },
+			deviceMemory: { value: 8 },
+		});
 		const clear = CanvasRenderingContext2D.prototype.clearRect;
 		CanvasRenderingContext2D.prototype.clearRect = function (...args) {
 			const canvas = this.canvas;
@@ -59,6 +63,29 @@ for (const slug of Object.keys(backgrounds)) {
 		await expect(canvas).not.toHaveCSS("background-color", before);
 	});
 }
+
+for (const [device, limit] of Object.entries({
+	"two cores": { hardwareConcurrency: 2 },
+	"two gigabytes of memory": { deviceMemory: 2 },
+}))
+	test(`a device with ${device} draws at half the resolution`, async ({
+		page,
+	}) => {
+		await page.addInitScript((values) => {
+			for (const [name, value] of Object.entries(values))
+				Object.defineProperty(navigator, name, { value });
+		}, limit);
+		await page.goto("/motion/aurora/");
+		await expect
+			.poll(() =>
+				page
+					.locator(".motion-background canvas")
+					.evaluate(
+						(canvas: HTMLCanvasElement) => canvas.width / canvas.clientWidth,
+					),
+			)
+			.toBeCloseTo(0.5, 2);
+	});
 
 test("backgrounds suspend off screen and on a hidden document", async ({
 	page,
