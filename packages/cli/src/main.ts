@@ -2,13 +2,17 @@
 import { parseArgs } from "node:util";
 import manifest from "../package.json";
 import { add } from "./commands/add";
+import { diff } from "./commands/diff";
 import { init } from "./commands/init";
 import type { Command, Options } from "./commands/options";
+import { update } from "./commands/update";
 import { bold, print } from "./terminal";
 
 const commands: Record<string, Command> = {
 	init,
 	add,
+	diff,
+	update,
 };
 
 const flags: Record<
