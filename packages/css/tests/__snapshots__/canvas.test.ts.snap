@@ -116,7 +116,7 @@ exports[`ships every component, variant and size 1`] = `
   "cv-sidebar-label",
   "cv-sidebar-list",
   "cv-skeleton",
-  "cv-slider",
+  "cv-slider vertical",
   "cv-slider-control",
   "cv-slider-fill",
   "cv-slider-thumb",

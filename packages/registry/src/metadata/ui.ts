@@ -275,9 +275,11 @@ export const uiMetadata: Record<string, Metadata> = {
 	},
 	slider: {
 		title: "Slider",
-		description: "Picks a number or a range by dragging or with the keyboard.",
+		description:
+			"Picks a number or a range by dragging or with the keyboard, along a row or a column.",
 		accessibility: [
 			"Arrow keys, Page Up, Page Down, Home and End move the thumb. Arrows follow the page direction.",
+			"A vertical slider sets aria-orientation. Up raises the value in either orientation.",
 			"Name each thumb of a range with thumbLabels.",
 		],
 	},

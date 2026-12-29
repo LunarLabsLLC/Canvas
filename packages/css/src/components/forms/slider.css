@@ -76,6 +76,42 @@
 	scale: 1.15;
 }
 
+.cv-slider--vertical {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	inline-size: fit-content;
+	block-size: 10rem;
+}
+
+.cv-slider--vertical > .cv-slider-value {
+	margin-block-start: 0;
+}
+
+.cv-slider--vertical > .cv-slider-control {
+	flex: 1;
+	justify-content: center;
+	align-items: stretch;
+	min-inline-size: var(--cv-density-control-sm);
+	padding-block: var(--cv-space-2);
+}
+
+.cv-slider--vertical .cv-slider-track {
+	inline-size: var(--cv-space-1);
+	block-size: auto;
+}
+
+.cv-slider--vertical .cv-slider-fill {
+	position: absolute;
+	inset-inline: 0;
+}
+
+.cv-slider--vertical .cv-slider-thumb {
+	inset-block-start: auto;
+	inset-inline-start: 50%;
+	margin-block-end: calc(var(--cv-space-2) * -1);
+}
+
 .cv-slider[data-disabled] :is(.cv-slider-fill, .cv-slider-track) {
 	background-color: var(--cv-color-disabled);
 }

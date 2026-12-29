@@ -64,3 +64,33 @@ test("a range names both thumbs and keeps them in order", async () => {
 	expect(now(screen.getByRole("slider", { name: "Highest" }))).toBe("22");
 	await expectAccessible();
 });
+
+test("a vertical slider reports its orientation and fills from the bottom", async () => {
+	document.documentElement.style.direction = "rtl";
+	render(
+		<Slider aria-label="Volume" orientation="vertical" defaultValue={50} />,
+	);
+	const thumb = screen.getByRole("slider", { name: "Volume" });
+	expect(thumb.getAttribute("aria-orientation")).toBe("vertical");
+	await userEvent.tab();
+	await userEvent.keyboard("{ArrowUp}{ArrowUp}{ArrowDown}");
+	expect(now(thumb)).toBe("51");
+	await userEvent.keyboard("{PageUp}");
+	expect(now(thumb)).toBe("61");
+	const [track, fill] = ["track", "fill"].map(
+		(part) => document.querySelector(`.cv-slider-${part}`) as HTMLElement,
+	);
+	expect(fill?.style.blockSize).toBe("61%");
+	Object.assign(track as HTMLElement, {
+		getBoundingClientRect: () => new DOMRect(0, 100, 4, 200),
+	});
+	Object.assign(HTMLElement.prototype, { setPointerCapture: () => {} });
+	await userEvent.pointer({
+		keys: "[MouseLeft]",
+		target: track as HTMLElement,
+		coords: { clientX: 2, clientY: 150 },
+	});
+	expect(now(thumb)).toBe("75");
+	await expectAccessible();
+	document.documentElement.removeAttribute("style");
+});

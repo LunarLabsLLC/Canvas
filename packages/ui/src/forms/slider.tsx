@@ -40,6 +40,7 @@ export type SliderProps<Value extends number | number[] = number> = Omit<
 	max?: number;
 	step?: number;
 	largeStep?: number;
+	orientation?: "horizontal" | "vertical";
 	minStepsBetweenThumbs?: number;
 	disabled?: boolean;
 	readOnly?: boolean;
@@ -62,6 +63,7 @@ export function Slider<Value extends number | number[] = number>({
 	max = 100,
 	step = 1,
 	largeStep = step * 10,
+	orientation = "horizontal",
 	minStepsBetweenThumbs = 0,
 	disabled: ownDisabled,
 	readOnly = false,
@@ -93,6 +95,7 @@ export function Slider<Value extends number | number[] = number>({
 	);
 	const values = [value].flat() as number[];
 	const single = values.length === 1;
+	const vertical = orientation === "vertical";
 	const scale = { min, max, step, gap: minStepsBetweenThumbs };
 	const pageLocale = usePageLocale();
 	const group = useFieldGroup({
@@ -129,12 +132,13 @@ export function Slider<Value extends number | number[] = number>({
 		if (change(shape(next), reason, event) && reason !== "drag")
 			onValueCommit?.(shape(next), { reason, event });
 	};
-	const valueAt = ({ clientX }: PointerEvent) => {
-		const { left, width } = (
-			track.current as HTMLElement
-		).getBoundingClientRect();
-		const along = (clientX - left) / (width || 1);
-		const reached = isRtl(track.current as HTMLElement) ? 1 - along : along;
+	const valueAt = ({ clientX, clientY }: PointerEvent) => {
+		const element = track.current as HTMLElement;
+		const { left, bottom, width, height } = element.getBoundingClientRect();
+		const along = vertical
+			? (bottom - clientY) / (height || 1)
+			: (clientX - left) / (width || 1);
+		const reached = !vertical && isRtl(element) ? 1 - along : along;
 		return min + reached * (max - min);
 	};
 
@@ -202,11 +206,12 @@ export function Slider<Value extends number | number[] = number>({
 	const percent = (amount: number) => `${fraction(amount, scale) * 100}%`;
 	const filled = fraction(values.at(-1) ?? min, scale);
 	const from = single ? 0 : fraction(values[0] ?? min, scale);
+	const [start, length] = [`${from * 100}%`, `${(filled - from) * 100}%`];
 	return (
 		<div
 			{...props}
 			ref={mergeRefs(root, ref)}
-			className={cx("cv-slider", className)}
+			className={cx("cv-slider", vertical && "cv-slider--vertical", className)}
 			data-disabled={disabled ? "" : undefined}
 			{...(!single && {
 				id: ownId,
@@ -223,10 +228,11 @@ export function Slider<Value extends number | number[] = number>({
 				<div ref={track} className="cv-slider-track">
 					<div
 						className="cv-slider-fill"
-						style={{
-							marginInlineStart: `${from * 100}%`,
-							inlineSize: `${(filled - from) * 100}%`,
-						}}
+						style={
+							vertical
+								? { insetBlockEnd: start, blockSize: length }
+								: { marginInlineStart: start, inlineSize: length }
+						}
 					/>
 					{[...values.keys()].map((index) => {
 						const amount = values[index] ?? min;
@@ -236,7 +242,10 @@ export function Slider<Value extends number | number[] = number>({
 								key={index}
 								className="cv-slider-thumb"
 								data-dragging={dragging === index ? "" : undefined}
-								style={{ insetInlineStart: percent(amount) }}
+								style={{
+									[vertical ? "insetBlockEnd" : "insetInlineStart"]:
+										percent(amount),
+								}}
 							>
 								<input
 									ref={(input) => {
@@ -249,6 +258,7 @@ export function Slider<Value extends number | number[] = number>({
 										thumbLabels?.[index] ?? (single ? label : undefined)
 									}
 									aria-labelledby={single ? labelledBy : undefined}
+									aria-orientation={vertical ? "vertical" : undefined}
 									aria-valuetext={format && text(amount)}
 									aria-readonly={readOnly || undefined}
 									disabled={disabled}

@@ -109,7 +109,7 @@ export const forms: Entry[] = [
   </div>
 </div>`,
 		usage:
-			"Canvas styles the parts. Your script sets the fill width and thumb position from the range input, and handles dragging along the control. Add data-disabled to the slider or data-dragging to the thumb to show those states.",
+			"Canvas styles the parts. Your script sets the fill width and thumb position from the range input, and handles dragging along the control. Add data-disabled to the slider or data-dragging to the thumb to show those states. For cv-slider--vertical, set block-size on the fill and inset-block-end on the thumb instead.",
 		access:
 			"Keep a native range input inside the thumb so the keyboard works and the focus ring shows. Give it a label.",
 	},

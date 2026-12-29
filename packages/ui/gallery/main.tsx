@@ -371,6 +371,27 @@ function Gallery() {
 						<FieldLabel>Reserved capacity</FieldLabel>
 						<Slider defaultValue={30} />
 					</Field>
+					<Inline gap={6}>
+						<Slider
+							orientation="vertical"
+							aria-label="Input gain"
+							defaultValue={70}
+							showValue
+						/>
+						<Slider
+							orientation="vertical"
+							aria-label="Temperature limits"
+							thumbLabels={["Lowest temperature", "Highest temperature"]}
+							defaultValue={[35, 80]}
+							showValue
+						/>
+						<Slider
+							orientation="vertical"
+							aria-label="Reserved gain"
+							defaultValue={40}
+							disabled
+						/>
+					</Inline>
 				</Grid>
 			</Section>
 
