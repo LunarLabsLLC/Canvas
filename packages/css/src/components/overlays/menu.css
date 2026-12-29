@@ -98,6 +98,10 @@
 	font-variant-numeric: tabular-nums;
 }
 
+.cv-menu-item:is([data-highlighted], :focus-visible) .cv-menu-shortcut {
+	color: var(--cv-color-text-secondary);
+}
+
 .cv-menu-separator {
 	block-size: 1px;
 	margin-block: var(--cv-space-1);
