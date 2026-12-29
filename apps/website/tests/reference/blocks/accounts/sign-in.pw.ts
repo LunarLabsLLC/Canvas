@@ -23,6 +23,7 @@ test("sign-in validates, preserves the address and accepts a reset request", asy
 	await password.press("Escape");
 	await expect(email).toHaveValue("demo@example.com");
 	await email.press("Enter");
+	await expect(password).toBeFocused();
 	await page.getByText("Forgot password?").press("Enter");
 	await page.getByText("Send reset link").press("Enter");
 	await expect(page.getByRole("status")).toContainText("demo@example.com");
