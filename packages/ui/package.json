@@ -59,6 +59,7 @@
 		"./slider": "./dist/forms/slider.js",
 		"./spinner": "./dist/foundations/spinner.js",
 		"./stepper": "./dist/navigation/stepper.js",
+		"./surface": "./dist/foundations/surface.js",
 		"./switch": "./dist/forms/switch.js",
 		"./table": "./dist/data/table.js",
 		"./tabs": "./dist/navigation/tabs.js",

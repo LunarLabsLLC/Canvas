@@ -79,6 +79,7 @@ import {
 	Spinner,
 	Stack,
 	Stepper,
+	Surface,
 	Switch,
 	Table,
 	Tabs,
@@ -99,7 +100,9 @@ export const Everything = () => (
 	<Container>
 		<Stack>
 			<Heading>Projects</Heading>
-			<Text>Ready</Text>
+			<Surface elevated padding={3} render={<section aria-label="Status" />}>
+				<Text>Ready</Text>
+			</Surface>
 			<Inline>
 				<Button loading>Publish</Button>
 				<Tooltip content="Add a file">

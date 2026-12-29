@@ -374,6 +374,14 @@ export const uiMetadata: Record<string, Metadata> = {
 			"In narrow containers only the current label shows. The others stay readable for assistive technology.",
 		],
 	},
+	surface: {
+		title: "Surface",
+		description: "A bordered box for related content, flat or raised.",
+		accessibility: [
+			"Renders a plain div. Use the render prop for an article, or for a section with a name.",
+			"The edge is a real border, so it stays visible in forced colours.",
+		],
+	},
 	switch: {
 		title: "Switch",
 		description: "Turns a setting on or off at once.",

@@ -10,3 +10,59 @@
 	background-color: var(--cv-color-surface-elevated);
 	box-shadow: var(--cv-shadow-md);
 }
+
+.cv-card--padding-0 {
+	padding: var(--cv-space-0);
+}
+
+.cv-card--padding-1 {
+	padding: var(--cv-space-1);
+}
+
+.cv-card--padding-2 {
+	padding: var(--cv-space-2);
+}
+
+.cv-card--padding-3 {
+	padding: var(--cv-space-3);
+}
+
+.cv-card--padding-4 {
+	padding: var(--cv-space-4);
+}
+
+.cv-card--padding-5 {
+	padding: var(--cv-space-5);
+}
+
+.cv-card--padding-6 {
+	padding: var(--cv-space-6);
+}
+
+.cv-card--padding-8 {
+	padding: var(--cv-space-8);
+}
+
+.cv-card--padding-10 {
+	padding: var(--cv-space-10);
+}
+
+.cv-card--padding-12 {
+	padding: var(--cv-space-12);
+}
+
+.cv-card--padding-16 {
+	padding: var(--cv-space-16);
+}
+
+.cv-card--padding-20 {
+	padding: var(--cv-space-20);
+}
+
+.cv-card--padding-24 {
+	padding: var(--cv-space-24);
+}
+
+.cv-card--padding-32 {
+	padding: var(--cv-space-32);
+}

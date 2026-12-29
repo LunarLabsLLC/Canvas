@@ -48,7 +48,7 @@ export const foundations: Entry[] = [
   <p>Sketches from the coast.</p>
 </article>`,
 		usage:
-			"Use cv-card alone for a flat surface. Add cv-card--elevated to raise it with a shadow. The active density sets the padding.",
+			"Use cv-card alone for a flat surface. Add cv-card--elevated to raise it with a shadow. The active density sets the padding. Add a class from cv-card--padding-0 to cv-card--padding-32 to use a spacing step.",
 		access:
 			"Use article for self-contained content. Match the heading level to the surrounding document and give any actions their own buttons or links.",
 	},

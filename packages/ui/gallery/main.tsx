@@ -65,6 +65,7 @@ import {
 	Slider,
 	Spinner,
 	Stack,
+	Surface,
 	Switch,
 	Tabs,
 	TabsList,
@@ -261,11 +262,11 @@ function Gallery() {
 			<Section name="Grid">
 				<Grid columns={3} gap={3}>
 					{["Regions", "Members", "Tokens", "Webhooks"].map((name) => (
-						<div key={name} className="cv-card">
+						<Surface key={name}>
 							<Text size="sm" weight="semibold">
 								{name}
 							</Text>
-						</div>
+						</Surface>
 					))}
 				</Grid>
 			</Section>

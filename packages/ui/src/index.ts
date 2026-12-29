@@ -34,6 +34,7 @@ export * from "./foundations/link.js";
 export * from "./foundations/progress.js";
 export * from "./foundations/skeleton.js";
 export * from "./foundations/spinner.js";
+export * from "./foundations/surface.js";
 export * from "./foundations/text.js";
 export * from "./navigation/breadcrumbs.js";
 export * from "./navigation/navigation-menu.js";

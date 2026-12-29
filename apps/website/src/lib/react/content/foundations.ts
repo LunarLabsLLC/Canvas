@@ -126,6 +126,19 @@ export const foundations: Record<string, Docs> = {
 			"Set width and height with style or className to match the content that is loading.",
 	},
 	spinner: { html: "spinner", parts: { Spinner: {} } },
+	surface: {
+		html: "card",
+		parts: {
+			Surface: {
+				elevated: ["Raises the surface with a shadow.", "false"],
+				padding:
+					"Space inside the edge, as a Canvas spacing step. Without it, the active density decides.",
+			},
+		},
+		variants: { elevated: "Elevated" },
+		usage:
+			"A surface fills the width it is given and adds no space around itself. Put it in a Stack or Grid to set the gaps. Reach for spacing or a Divider first, and avoid a surface inside another one.",
+	},
 	text: {
 		html: "text",
 		parts: {
