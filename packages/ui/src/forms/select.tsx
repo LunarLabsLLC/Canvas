@@ -6,6 +6,7 @@ import type { RovingOptions } from "../internal/focus/roving.js";
 import { createTypeahead } from "../internal/focus/typeahead.js";
 import { useFormEvent } from "../internal/form/events.js";
 import { useFieldControl, useFieldGroup } from "../internal/form/field.js";
+import { HiddenValues } from "../internal/form/hidden-values.js";
 import { Validator } from "../internal/form/validator.js";
 import { Listbox, useListbox } from "../internal/listbox/listbox.js";
 import {
@@ -227,17 +228,12 @@ export function Select<Multiple extends boolean | undefined = false>({
 					{shown.map((option) => option.label).join(", ") || placeholder}
 				</span>
 			</button>
-			{name &&
-				!disabled &&
-				values.map((selected) => (
-					<input
-						key={selected}
-						type="hidden"
-						name={name}
-						form={form}
-						value={selected}
-					/>
-				))}
+			<HiddenValues
+				name={name}
+				form={form}
+				disabled={disabled}
+				values={values}
+			/>
 			{(required || autoComplete) && !disabled && (
 				<Validator
 					form={form}

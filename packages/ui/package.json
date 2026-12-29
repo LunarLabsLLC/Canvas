@@ -56,6 +56,7 @@
 		"./switch": "./dist/forms/switch.js",
 		"./table": "./dist/data/table.js",
 		"./tabs": "./dist/navigation/tabs.js",
+		"./tags-input": "./dist/forms/tags-input.js",
 		"./text": "./dist/foundations/text.js",
 		"./textarea": "./dist/forms/textarea.js",
 		"./timeline": "./dist/data/timeline.js",

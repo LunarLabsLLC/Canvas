@@ -1,0 +1,82 @@
+.cv-tags {
+	display: contents;
+	padding: 0;
+	list-style: none;
+}
+
+.cv-tags ~ input {
+	min-inline-size: 2rem;
+}
+
+.cv-shell:has(> .cv-tags) {
+	padding-inline-start: 3px;
+}
+
+.cv-tag {
+	display: inline-flex;
+	align-items: center;
+	max-inline-size: 100%;
+	min-block-size: calc(var(--cv-density-control-md) - var(--cv-space-2));
+	padding-inline-start: 6px;
+	border: 1px solid var(--cv-color-border);
+	border-radius: var(--cv-radius-sm);
+	background-color: var(--cv-color-action-secondary);
+	color: var(--cv-color-text-primary);
+	font-size: var(--cv-text-xs);
+	font-weight: var(--cv-font-weight-medium);
+	line-height: var(--cv-text-xs-line-height);
+	cursor: default;
+}
+
+.cv-tag-text {
+	min-inline-size: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.cv-tag > button {
+	position: relative;
+	display: grid;
+	flex: none;
+	place-content: center;
+	align-self: stretch;
+	inline-size: var(--cv-space-5);
+	padding: 0;
+	border: 0;
+	border-radius: 3px;
+	background-color: transparent;
+	color: var(--cv-color-text-secondary);
+	cursor: pointer;
+}
+
+.cv-tag > button > .cv-glyph {
+	inline-size: 0.875rem;
+	block-size: 0.875rem;
+}
+
+.cv-tag > button::after {
+	content: "";
+	position: absolute;
+	inset: -3px;
+}
+
+@media (hover: hover) {
+	.cv-tag > button:hover {
+		color: var(--cv-color-text-primary);
+	}
+}
+
+.cv-tag:has(> button:focus-visible) {
+	border-color: var(--cv-color-focus-ring);
+	background-color: var(--cv-color-selected);
+}
+
+.cv-tag > button:focus-visible {
+	outline-offset: -1px;
+}
+
+.cv-tag-text:last-child {
+	padding-inline-end: 6px;
+	color: var(--cv-color-text-secondary);
+}

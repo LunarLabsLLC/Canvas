@@ -14,6 +14,7 @@ export * from "./forms/search-input.js";
 export * from "./forms/select.js";
 export * from "./forms/slider.js";
 export * from "./forms/switch.js";
+export * from "./forms/tags-input.js";
 export * from "./forms/textarea.js";
 export * from "./foundations/avatar.js";
 export * from "./foundations/badge.js";

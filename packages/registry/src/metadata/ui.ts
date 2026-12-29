@@ -337,6 +337,16 @@ export const uiMetadata: Record<string, Metadata> = {
 			"A disabled tab can take focus but never opens.",
 		],
 	},
+	"tags-input": {
+		title: "Tags Input",
+		description:
+			"Collects a list of short values, splits pasted lists and checks each value.",
+		accessibility: [
+			"Enter, a separator or leaving the field adds a tag. Backspace in the empty field removes the last one.",
+			"Left moves to the tags, where Delete or Enter removes one. Removals are announced.",
+			"A refused value stays in the field, sets aria-invalid and shows its message in FieldError.",
+		],
+	},
 	text: {
 		title: "Text",
 		description: "Text and Heading on the Canvas type scale.",

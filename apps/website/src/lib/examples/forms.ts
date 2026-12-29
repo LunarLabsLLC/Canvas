@@ -132,6 +132,39 @@ export const forms: Entry[] = [
 			"Use a single input so paste and autofill work. Hide the slots from screen readers and set aria-invalid on the input when the code is wrong.",
 	},
 	{
+		title: "Shell",
+		description: "Draw one input border around several controls.",
+		code: `<div class="cv-input cv-shell" role="group" aria-label="Port range">
+  <input type="text" inputmode="numeric" aria-label="First port" value="8000" />
+  <span aria-hidden="true">–</span>
+  <input type="text" inputmode="numeric" aria-label="Last port" value="8080" />
+</div>`,
+		usage:
+			"Add cv-shell beside cv-input on a wrapper and leave the inputs inside without a class. A cv-button placed last sits at the end of the first row.",
+		access:
+			"The wrapper draws the focus, invalid and disabled states of the inputs inside. Give the group and each input a name.",
+	},
+	{
+		title: "Tags",
+		classes: ["cv-tags", "cv-tag", "cv-tag-text"],
+		description: "Show several short values inside one input.",
+		code: `<div class="cv-input cv-shell">
+  <ul class="cv-tags">
+    <li class="cv-tag">
+      <span class="cv-tag-text">production</span>
+      <button type="button" tabindex="-1" aria-label="Remove production">
+        <span class="cv-glyph cv-glyph--close" aria-hidden="true"></span>
+      </button>
+    </li>
+  </ul>
+  <input type="text" aria-label="Labels" />
+</div>`,
+		usage:
+			"Put cv-input and cv-shell on a wrapper so the tags and a plain input share one border. Your script adds and removes the tags.",
+		access:
+			"Name each remove button after its tag. When the buttons leave the tab order, let Backspace and the arrow keys reach them from the input.",
+	},
+	{
 		title: "Affix",
 		description: "Place a glyph or a button inside a text field.",
 		code: `<div class="cv-affix">

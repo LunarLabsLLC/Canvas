@@ -1,0 +1,64 @@
+.cv-shell {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 3px var(--cv-space-1);
+	padding-block: 3px;
+	cursor: text;
+}
+
+.cv-shell > input {
+	flex: 1;
+	min-inline-size: 4rem;
+	padding: 0;
+	border: 0;
+	outline-color: transparent;
+	background-color: transparent;
+}
+
+.cv-shell > input::placeholder {
+	color: var(--cv-color-text-tertiary);
+	opacity: 1;
+}
+
+.cv-shell:has(> .cv-button) {
+	padding-inline-end: calc(var(--cv-density-control-md) + var(--cv-space-1));
+}
+
+.cv-shell > .cv-button {
+	--button-size: calc(var(--cv-density-control-md) - var(--cv-space-1));
+
+	position: absolute;
+	inset-block-start: 1px;
+	inset-inline-end: 1px;
+	border-radius: 6px;
+	color: var(--cv-color-text-secondary);
+}
+
+.cv-shell:has(> input:focus-visible) {
+	border-color: var(--cv-color-focus-ring);
+	outline: 2px solid var(--cv-color-focus-ring);
+}
+
+.cv-shell:has(> input[aria-invalid="true"]) {
+	border-color: var(--cv-color-error-fg);
+}
+
+.cv-shell:has(> input:disabled) {
+	border-color: var(--cv-color-border);
+	background-color: var(--cv-color-disabled);
+	color: var(--cv-color-text-disabled);
+	cursor: not-allowed;
+}
+
+.cv-shell > input:disabled::placeholder {
+	color: var(--cv-color-text-disabled);
+}
+
+@media (forced-colors: active) {
+	.cv-shell:has(> input:disabled) {
+		border-color: GrayText;
+		color: GrayText;
+	}
+}

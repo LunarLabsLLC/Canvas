@@ -211,6 +211,13 @@ export const cssMetadata: Record<string, Metadata> = {
 			'Set aria-current="page" on the link to the current page.',
 		],
 	},
+	shell: {
+		title: "Input shell styles",
+		description: "One input border around tags, several inputs or a button.",
+		accessibility: [
+			"The border shows focus, invalid and disabled states of the input inside. Name each input on its own.",
+		],
+	},
 	skeleton: {
 		title: "Skeleton styles",
 		description: "A pulsing placeholder that holds still with reduced motion.",
@@ -258,6 +265,13 @@ export const cssMetadata: Record<string, Metadata> = {
 		description: "Tab list, sliding indicator and panels in two orientations.",
 		accessibility: [
 			"Styles only. Tab roles and arrow keys need script or the Tabs component.",
+		],
+	},
+	tags: {
+		title: "Tag styles",
+		description: "Short removable values inside a grouped input.",
+		accessibility: [
+			"Give each remove button a name that includes its tag, such as Remove production.",
 		],
 	},
 	text: {
