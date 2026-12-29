@@ -1,0 +1,9 @@
+{
+	"title": "Instrument navigation",
+	"description": "A compact product bar with an inline documentation disclosure and repository shortcut.",
+	"section": "navigation",
+	"html": true,
+	"accessibility": [
+		"The Docs disclosure expands in the page flow. Enter or Space toggles it."
+	]
+}
