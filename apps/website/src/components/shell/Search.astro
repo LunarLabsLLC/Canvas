@@ -8,8 +8,8 @@ const searchIndex = index.map((entry) => ({
 	keywords: examples.find(({ href }) => href === entry.href)?.classes.join(" "),
 }));
 ---
-<button class="search-button" type="button" aria-label="Search Canvas" aria-haspopup="dialog" aria-keyshortcuts="Meta+k Control+k">
-	<Icon name="search" /> <span>Search</span><kbd class="cv-kbd">Ctrl K</kbd>
+<button class="search-button" type="button" aria-haspopup="dialog" aria-keyshortcuts="Meta+k Control+k">
+	<Icon name="search" /> <span>Search</span> <kbd class="cv-kbd">Ctrl K</kbd>
 </button>
 <dialog id="search" aria-label="Search Canvas">
 	<form method="dialog">
