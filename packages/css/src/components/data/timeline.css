@@ -1,0 +1,102 @@
+.cv-timeline,
+.cv-timeline ol {
+	min-inline-size: 0;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cv-timeline {
+	color: var(--cv-color-text-primary);
+	font-size: var(--cv-text-sm);
+	line-height: var(--cv-text-sm-line-height);
+}
+
+.cv-timeline-day {
+	margin-block-end: var(--cv-space-6);
+}
+
+.cv-timeline-day:last-child {
+	margin-block-end: 0;
+}
+
+.cv-timeline-heading {
+	margin-block-end: var(--cv-space-3);
+	font-weight: var(--cv-font-weight-semibold);
+}
+
+.cv-timeline-item {
+	position: relative;
+	display: grid;
+	grid-template-columns: var(--cv-space-5) minmax(0, 1fr) auto;
+	column-gap: var(--cv-space-3);
+	padding-block-end: var(--cv-space-5);
+}
+
+.cv-timeline-item:last-child {
+	padding-block-end: 0;
+}
+
+.cv-timeline-item:not(:last-child)::before {
+	content: "";
+	position: absolute;
+	inset-block: calc(var(--cv-space-5) + var(--cv-space-1))
+		calc(var(--cv-space-1) * -1 + 2px);
+	inset-inline-start: calc(var(--cv-space-5) / 2);
+	border-inline-start: 1px solid var(--cv-color-border);
+}
+
+.cv-timeline-marker {
+	display: grid;
+	grid-row: 1 / span 2;
+	place-content: center;
+	align-self: start;
+	block-size: var(--cv-space-5);
+	color: var(--cv-color-text-secondary);
+}
+
+.cv-timeline-marker:empty::before {
+	content: "";
+	inline-size: var(--cv-space-2);
+	block-size: var(--cv-space-2);
+	border: 1.5px solid var(--cv-color-border-strong);
+	border-radius: 50%;
+}
+
+.cv-timeline-marker--info {
+	color: var(--cv-color-info-fg);
+}
+
+.cv-timeline-marker--success {
+	color: var(--cv-color-success-fg);
+}
+
+.cv-timeline-marker--warning {
+	color: var(--cv-color-warning-fg);
+}
+
+.cv-timeline-marker--error {
+	color: var(--cv-color-error-fg);
+}
+
+.cv-timeline-title {
+	align-self: baseline;
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+}
+
+.cv-timeline-time {
+	align-self: baseline;
+	color: var(--cv-color-text-secondary);
+	font-size: var(--cv-text-xs);
+	font-variant-numeric: tabular-nums;
+	line-height: inherit;
+	white-space: nowrap;
+}
+
+.cv-timeline-description {
+	grid-column: 2 / -1;
+	margin-block-start: var(--cv-space-1);
+	color: var(--cv-color-text-secondary);
+	overflow-wrap: anywhere;
+}

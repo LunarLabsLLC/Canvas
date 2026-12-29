@@ -56,6 +56,7 @@
 		"./tabs": "./dist/navigation/tabs.js",
 		"./text": "./dist/foundations/text.js",
 		"./textarea": "./dist/forms/textarea.js",
+		"./timeline": "./dist/data/timeline.js",
 		"./toast": "./dist/overlays/toast.js",
 		"./tooltip": "./dist/overlays/tooltip.js",
 		"./tree-view": "./dist/data/tree-view.js",

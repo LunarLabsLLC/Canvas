@@ -262,6 +262,14 @@ export const cssMetadata: Record<string, Metadata> = {
 			"Styles only. Link it to its control with aria-describedby and show it on focus.",
 		],
 	},
+	timeline: {
+		title: "Timeline styles",
+		description:
+			"Dated entries joined by a line, with status markers and day headings.",
+		accessibility: [
+			"Styles only. Use an ordered list, a time element for each date and a name for each status marker.",
+		],
+	},
 	tree: {
 		title: "Tree styles",
 		description:

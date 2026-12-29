@@ -344,6 +344,16 @@ export const uiMetadata: Record<string, Metadata> = {
 			"Opens on keyboard focus, describes its control with aria-describedby and closes on Escape.",
 		],
 	},
+	timeline: {
+		title: "Timeline",
+		description:
+			"An activity feed with times and status markers, grouped by day or as one list.",
+		accessibility: [
+			"Renders ordered lists that read status, title, time and description in that order. Each day is a list named by its heading.",
+			"Status markers have a name, so color is never the only signal. Set labels to translate them.",
+			"Times are machine readable. Days and times follow the page language and the reader's time zone unless you set them.",
+		],
+	},
 	"tree-view": {
 		title: "Tree View",
 		description:

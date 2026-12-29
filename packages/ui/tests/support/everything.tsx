@@ -79,6 +79,7 @@ import {
 	TabsTab,
 	Text,
 	Textarea,
+	Timeline,
 	Toaster,
 	Tooltip,
 	TreeView,
@@ -208,6 +209,16 @@ export const Everything = () => (
 				getRowId={({ name }) => name}
 				defaultSelection={new Set(["fra-2"])}
 				selectable
+			/>
+			<Timeline
+				items={[
+					{
+						id: "live",
+						time: "2026-12-29T23:30:00Z",
+						title: "Live",
+						status: "success",
+					},
+				]}
 			/>
 			<TreeView
 				aria-label="Files"

@@ -1,4 +1,5 @@
 import { Badge, Stack, Table, type TableColumn } from "../src/index.js";
+import { History } from "./history.js";
 import { Requests } from "./requests.js";
 import { Section } from "./section.js";
 import { Trees } from "./trees.js";
@@ -119,6 +120,9 @@ export const DataSection = () => (
 		</Section>
 		<Section name="Data grid">
 			<Requests />
+		</Section>
+		<Section name="Timeline">
+			<History />
 		</Section>
 		<Section name="Tree view">
 			<Trees />

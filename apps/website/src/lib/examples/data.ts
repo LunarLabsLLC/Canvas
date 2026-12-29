@@ -85,6 +85,42 @@ export const data: Entry[] = [
 			"A grid role promises arrow keys between cells and a single tab stop. Use a table when people only read the data.",
 	},
 	{
+		title: "Timeline",
+		classes: [
+			"cv-timeline",
+			"cv-timeline-day",
+			"cv-timeline-heading",
+			"cv-timeline-item",
+			"cv-timeline-marker",
+			"cv-timeline-title",
+			"cv-timeline-time",
+			"cv-timeline-description",
+		],
+		description: "List what happened and when.",
+		code: `<ol class="cv-timeline" role="list" aria-label="Deployments">
+  <li class="cv-timeline-day">
+    <h3 class="cv-heading cv-timeline-heading" id="today">Tuesday 29 December</h3>
+    <ol role="list" aria-labelledby="today">
+      <li class="cv-timeline-item">
+        <span class="cv-timeline-marker cv-timeline-marker--success" role="img" aria-label="Success"><span class="cv-glyph cv-glyph--success"></span></span>
+        <div class="cv-timeline-title">edge-router went live</div>
+        <time class="cv-timeline-time" datetime="2026-12-29T09:42Z">09:42</time>
+        <div class="cv-timeline-description">Took 48 seconds to roll out.</div>
+      </li>
+      <li class="cv-timeline-item">
+        <span class="cv-timeline-marker" aria-hidden="true"></span>
+        <div class="cv-timeline-title">Request timeout changed</div>
+        <time class="cv-timeline-time" datetime="2026-12-29T09:12Z">09:12</time>
+      </li>
+    </ol>
+  </li>
+</ol>`,
+		usage:
+			"Leave a marker empty for a plain dot, or add --info, --success, --warning or --error with the matching glyph. Without days, put the items straight in cv-timeline.",
+		access:
+			"Name every status marker, and keep the title before the time so each entry reads as a sentence.",
+	},
+	{
 		title: "Tree",
 		classes: [
 			"cv-tree",
