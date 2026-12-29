@@ -90,9 +90,9 @@
 }
 
 .cv-command-palette-empty {
-	padding: var(--cv-space-6) var(--cv-space-4);
+	flex: 0 1 24rem;
+	padding: var(--cv-space-2) var(--cv-space-3);
 	color: var(--cv-color-text-secondary);
 	font-size: var(--cv-text-sm);
 	line-height: var(--cv-text-sm-line-height);
-	text-align: center;
 }
