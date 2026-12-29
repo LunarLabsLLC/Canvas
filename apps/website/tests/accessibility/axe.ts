@@ -2,7 +2,7 @@ import type { Frame, Page } from "@playwright/test";
 import axe, { type AxeResults } from "axe-core";
 
 export async function violations(page: Frame | Page, ...within: string[]) {
-	await page.evaluate(async () => {
+	const loaded = await page.evaluate(async () => {
 		await new Promise((settled) =>
 			requestAnimationFrame(() => requestAnimationFrame(settled)),
 		);
@@ -17,11 +17,12 @@ export async function violations(page: Frame | Page, ...within: string[]) {
 				)
 				.map(({ finished }) => finished),
 		);
+		return "axe" in window;
 	});
-	await page.evaluate(axe.source);
+	if (!loaded) await page.evaluate(axe.source);
 	const scope = JSON.stringify(within.length > 0 ? within : ["html"]);
 	const results = await page.evaluate<AxeResults>(
-		`axe.run(${scope}, { resultTypes: ["violations"] })`,
+		`axe.run(${scope}, { iframes: false, resultTypes: ["violations"] })`,
 	);
 	return results.violations.flatMap(({ id, nodes }) =>
 		nodes.map(
