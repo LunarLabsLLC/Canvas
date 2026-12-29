@@ -14,7 +14,7 @@ const active = path.startsWith(guides[0].href) && path !== guides[2].href ? guid
 			<img class="day" src={light} width="144" height="30" alt="Canvas" />
 			<img class="night" src={dark} width="144" height="30" alt="Canvas" />
 		</a>
-		<nav id="primary" aria-label="Main">
+		<nav id="primary" aria-label="Site">
 			{navigation.map(({href, title}) => (
 				<a href={href} aria-current={path === href ? "page" : active === href ? "location" : undefined}>{title}</a>
 			))}

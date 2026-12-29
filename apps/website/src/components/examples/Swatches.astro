@@ -8,14 +8,14 @@ const shades = [600, 500, 400, 300, 200, 100] as const;
 <figure class="fan" aria-label="Lagoon colour samples">
 	{shades.map((step, i) => (
 		<button type="button" data-copy={palette.primary[step].hex}
-			aria-label={`Copy Lagoon ${step} ${palette.primary[step].hex}`}
+			aria-label={`Copy ${step} Lagoon ${palette.primary[step].hex}`}
 			title={`Copy ${palette.primary[step].hex}`}
 			style={`--i:${i}; --swatch:var(--cv-color-primary-${step})`}>
 			<span class="sheet">
-				<span class="number">{step}</span>
+				<span class="number">{step}</span>{" "}
 				{i === 0 && <>
 					<img src={mark} width="112" height="112" alt="" />
-					<span class="label">Lagoon</span>
+					<span class="label">Lagoon</span>{" "}
 					<code>{palette.primary[step].hex} <Icon name="copy" size={20} /></code>
 				</>}
 			</span>
