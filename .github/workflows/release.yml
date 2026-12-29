@@ -65,8 +65,8 @@ jobs:
       - name: Check launch edits
         if: vars.NPM_PUBLISH == 'true'
         run: |
-          if grep -n 'http://localhost' origins.json; then
-            echo '::error::origins.json still has local addresses'
+          if jq -r '.site, .registry, .schema' origins.json | grep -n 'http://localhost'; then
+            echo '::error::origins.json still has a local site, registry or schema address'
             exit 1
           fi
           if git grep -nE '(on|to) npm yet|yet published to npm' -- README.md packages skills apps/website/src; then

@@ -77,7 +77,7 @@ const folders = [
 	<ol>
 		<li>Set the repository variable <code>NPM_PUBLISH</code> to <code>true</code>. No npm token is stored in GitHub.</li>
 		<li>Protect <code>main</code>. The release workflow only runs on a protected branch. It pushes only the version tag, never a commit, so branch rules need no exception for it.</li>
-		<li>Keep public HTTPS addresses in <code>origins.json</code>. The release stops and lists the lines while any are local, or while a page still says the packages are unpublished.</li>
+		<li>Keep public HTTPS addresses for the site, registry and schema in <code>origins.json</code>. The release stops and lists the lines while any of them is local, or while a page still says the packages are unpublished.</li>
 		<li>In the settings of each npm package, choose “Require two-factor authentication and disallow tokens”.</li>
 	</ol>
 
