@@ -1,0 +1,31 @@
+.cb-pipeline {
+	display: grid;
+	grid-template-columns: minmax(248px, 32%) minmax(0, 1fr);
+	gap: 32px;
+	padding-top: 8px;
+}
+.cb-pipeline li + li {
+	margin-top: 4px;
+}
+.cb-pipeline li .cv-button {
+	justify-content: space-between;
+	min-height: 44px;
+	width: 100%;
+	gap: 8px;
+	white-space: normal;
+	text-align: start;
+	overflow-wrap: anywhere;
+}
+.cb-pipeline [aria-pressed="true"] {
+	background: var(--cv-color-selected);
+	color: var(--cb-accent);
+}
+.cb-pipeline .cv-badge {
+	flex: none;
+}
+@media (max-width: 720px) {
+	.cb-pipeline {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 20px;
+	}
+}

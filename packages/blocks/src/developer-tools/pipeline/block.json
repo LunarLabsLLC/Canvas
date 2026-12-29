@@ -1,0 +1,9 @@
+{
+	"title": "CI/CD pipeline",
+	"section": "delivery",
+	"description": "Inspect a pipeline run and open any job to read its output. The first failure is selected automatically.",
+	"html": false,
+	"accessibility": [
+		"Each job names its status. Enter or Space selects a job. Output is paged in groups of 100 lines."
+	]
+}

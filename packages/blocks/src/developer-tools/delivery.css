@@ -1,0 +1,11 @@
+.cb-delivery .cv-pagination {
+	flex-wrap: wrap;
+	margin-block: 16px;
+}
+.cb-delivery .cb-ops-row .cv-input {
+	width: auto;
+	max-width: 100%;
+}
+.cb-delivery :where(code, strong, h2) {
+	overflow-wrap: anywhere;
+}
