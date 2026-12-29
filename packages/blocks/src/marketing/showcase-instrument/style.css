@@ -1,0 +1,68 @@
+.cb-showcase-instrument {
+	display: grid;
+	grid-template-columns: 2fr 3fr;
+	align-items: start;
+	gap: 64px;
+}
+.cb-showcase-instrument > div p {
+	margin-block: 20px;
+}
+.cb-showcase-instrument article {
+	border: 1px solid var(--cb-line);
+	border-radius: var(--cv-radius-lg);
+	font-size: var(--cv-text-sm);
+}
+.cb-showcase-instrument header,
+.cb-showcase-instrument li {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 16px 20px;
+}
+.cb-showcase-instrument header {
+	flex-wrap: wrap;
+	background: var(--cb-wash);
+	border-radius: inherit;
+}
+.cb-showcase-instrument label {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	cursor: pointer;
+	min-height: 32px;
+}
+.cb-showcase-instrument input {
+	accent-color: var(--cb-accent);
+	width: 16px;
+	height: 16px;
+}
+.cb-showcase-instrument strong {
+	margin-inline-end: auto;
+}
+.cb-showcase-instrument li {
+	justify-content: space-between;
+	border-top: 1px solid var(--cb-line);
+	font-weight: 500;
+}
+.cb-showcase-instrument li p {
+	font-size: var(--cv-text-xs);
+	font-weight: 400;
+}
+.cb-showcase-instrument article:has([name="compact"]:checked) li {
+	padding-block: 8px;
+}
+.cb-showcase-instrument article:has([name="compact"]:checked) li p,
+.cb-showcase-instrument
+	article:has([name="open"]:checked)
+	[data-closed="true"] {
+	display: none;
+}
+@media (max-width: 840px) {
+	.cb-showcase-instrument {
+		grid-template-columns: 1fr;
+		gap: 32px;
+	}
+	.cb-showcase-instrument strong {
+		flex-basis: 100%;
+	}
+}

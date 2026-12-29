@@ -1,0 +1,9 @@
+{
+	"title": "Instrument showcase",
+	"description": "A configurable issue list with a compact view and a filter for open work.",
+	"section": "showcase",
+	"html": true,
+	"accessibility": [
+		"The filters are native checkboxes. Every task has a text status."
+	]
+}
