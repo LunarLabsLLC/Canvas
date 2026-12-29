@@ -85,7 +85,8 @@
 }
 
 .cv-command-palette-list .cv-menu-item[data-highlighted] {
-	background-color: var(--cv-color-selected);
+	outline: 2px solid var(--cv-color-focus-ring);
+	outline-offset: -2px;
 }
 
 .cv-command-palette-empty {
