@@ -15,6 +15,50 @@ export const navigation: Record<string, Docs> = {
 			},
 		},
 	},
+	"navigation-menu": {
+		html: "navigation-menu",
+		pattern: {
+			name: "Disclosure navigation menu",
+			url: "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/",
+		},
+		keyboard: [
+			["Tab, Shift+Tab", "Moves through the buttons and links."],
+			["Enter, Space", "On a button, opens or closes its panel."],
+			["ArrowLeft, ArrowRight", "Moves along the bar."],
+			["ArrowDown", "On the button of an open panel, moves to its first link."],
+			["ArrowUp, ArrowDown", "In a panel, moves through its links."],
+			["Home, End", "Moves to the first or last item of the bar or panel."],
+			["Escape", "Closes the panel and returns focus to its button."],
+		],
+		parts: {
+			NavigationMenu: {
+				value: "Controlled value of the open item. null closes every panel.",
+				defaultValue: "Item that starts open when uncontrolled.",
+				onValueChange: "Called before the open item changes.",
+			},
+			NavigationMenuItem: {
+				value: "Names the item for value and onValueChange.",
+			},
+			NavigationMenuTrigger: {},
+			NavigationMenuPanel: {
+				side: [
+					"Side of the button it opens on. It flips when there is no room.",
+					'"bottom"',
+				],
+				align: "Alignment along that side.",
+				sideOffset: "Gap from the button, in pixels.",
+				alignOffset: ["Shift along the alignment axis, in pixels.", "0"],
+				collisionPadding: [
+					"Space kept from the viewport edge, in pixels.",
+					"8",
+				],
+			},
+			NavigationMenuLink: {
+				current: "Marks the link to the current page.",
+				description: "A line of text below the label.",
+			},
+		},
+	},
 	pagination: {
 		html: "pagination",
 		keyboard: [

@@ -1,4 +1,5 @@
-import { apg, type Docs, type PropText } from "./entry";
+import { apg, type Docs } from "./entry";
+import { menuContent, menuItem, menuItems, menuKeys, menuLoop } from "./menu";
 import {
 	modalContent,
 	offsets,
@@ -12,11 +13,6 @@ const modalKeys: [string, string][] = [
 	["Tab, Shift+Tab", "Moves through the controls and wraps inside."],
 	["Escape", "Closes it and returns focus to the trigger."],
 ];
-
-const item: Record<string, PropText> = {
-	label: "Text matched by typed letters, when the content is not plain text.",
-	disabled: ["Stops the item from being activated.", "false"],
-};
 
 export const overlays: Record<string, Docs> = {
 	"alert-dialog": {
@@ -35,6 +31,90 @@ export const overlays: Record<string, Docs> = {
 		usage:
 			"Give each AlertDialogClose a value and read details.returnValue in onOpenChange to tell which one was pressed.",
 	},
+	"command-palette": {
+		html: "command-palette",
+		pattern: apg("Combobox", "combobox"),
+		keyboard: [
+			["ArrowUp, ArrowDown", "Moves through the enabled commands and wraps."],
+			["Enter", "Runs the active command or opens its page."],
+			["Escape", "Goes back one page. On the first page, closes the palette."],
+			["Backspace", "In an empty field, goes back one page."],
+		],
+		parts: {
+			CommandPalette: { ...openState, ...outsidePress },
+			CommandPaletteTrigger: {},
+			CommandPaletteContent: {
+				items:
+					"Commands and groups. A command with its own items opens them as a page.",
+				placeholder: [
+					"Hint and accessible name of the field.",
+					'"Search commands"',
+				],
+				emptyMessage: ["Shown when nothing matches.", '"No matching commands"'],
+				backLabel: ["Accessible name of the back button.", '"Back"'],
+				recentLabel: ["Heading of the recent commands.", '"Recent"'],
+				getCountLabel: "Announces the number of matches. Use it to translate.",
+				recent: "Controlled ids of recent commands, newest first.",
+				defaultRecent: "Starting ids of recent commands when uncontrolled.",
+				onRecentChange:
+					"Called when a command runs, before it joins the recent ones. Save the ids here.",
+				recentLimit: "Most recent commands kept.",
+				"aria-label": "Accessible name of the dialog.",
+				finalFocus: modalContent.finalFocus ?? "",
+			},
+		},
+		usage:
+			'useCommandShortcut(run, shortcut) calls run when the shortcut is pressed anywhere on the page. The shortcut is "mod+k" unless you pass another: Command on Apple devices, Control elsewhere. A command takes id, label, keywords, shortcut, disabled, closeOnSelect, onSelect, items and placeholder.',
+	},
+	"context-menu": {
+		html: "menu",
+		pattern: apg("Menu", "menubar"),
+		keyboard: [
+			["Shift+F10, ContextMenu", "Opens the menu for the focused element."],
+			...menuKeys,
+			["ArrowRight", "On a submenu item, opens the submenu."],
+			["ArrowLeft", "In a submenu, closes it."],
+			["Escape", "Closes the menu and returns focus."],
+		],
+		parts: {
+			ContextMenu: {
+				children: openState.children ?? "",
+				onOpenChange: openState.onOpenChange ?? "",
+				dismissible: openState.dismissible ?? "",
+				...outsidePress,
+				...menuLoop,
+			},
+			ContextMenuTrigger: {},
+			ContextMenuContent: {
+				"aria-label":
+					"Accessible name of the menu, unless aria-labelledby is set.",
+				"aria-labelledby": "Id of the element that names the menu.",
+				side: [
+					"Side of the pointer it opens on. It flips when there is no room.",
+					'"bottom"',
+				],
+				align: ["Alignment along that side.", '"start"'],
+				sideOffset: "Gap from the pointer, in pixels.",
+				...offsets,
+				alignOffset: "Shift along the alignment axis, in pixels.",
+				...menuContent,
+			},
+			...menuItems("ContextMenu"),
+			ContextMenuSub: { children: "A ContextMenuSubTrigger and its content." },
+			ContextMenuSubTrigger: menuItem,
+			ContextMenuSubContent: {
+				side: "Side of the item it opens on. It flips when there is no room.",
+				align: ["Alignment along that side.", '"start"'],
+				sideOffset: ["Gap from the item, in pixels.", "4"],
+				...offsets,
+				alignOffset: "Shift along the alignment axis, in pixels.",
+				...menuContent,
+			},
+		},
+		variants: { choices: "Checkbox and radio items" },
+		usage:
+			"The trigger is the area that answers to a right click. It needs something inside that takes focus, so the menu can open from the keyboard.",
+	},
 	dialog: {
 		html: "dialog",
 		pattern: apg("Dialog (modal)", "dialog-modal"),
@@ -51,6 +131,46 @@ export const overlays: Record<string, Docs> = {
 		},
 		variants: { sizes: "Sizes" },
 	},
+	drawer: {
+		html: "drawer",
+		pattern: apg("Dialog (modal)", "dialog-modal"),
+		keyboard: [
+			...modalKeys,
+			["ArrowUp, ArrowDown", "On the handle, moves between snap points."],
+			["Enter, Space", "On the handle, moves to the next snap point."],
+		],
+		parts: {
+			Drawer: {
+				...openState,
+				dismissible:
+					"Whether Escape, a press outside and a swipe can close it.",
+				closeOnOutsidePress: "Whether a press outside closes it.",
+				modal:
+					"Dims the page and holds focus. Set it to false to keep the page usable.",
+				snapPoints:
+					"Heights a bottom sheet can rest at, as fractions of the screen height.",
+				snapPoint: "Controlled snap point.",
+				defaultSnapPoint:
+					"Starting snap point when uncontrolled. The lowest one when omitted.",
+				onSnapPointChange: "Called before the snap point changes.",
+			},
+			DrawerTrigger: {},
+			DrawerClose: {},
+			DrawerTitle: {},
+			DrawerDescription: {},
+			DrawerContent: {
+				...modalContent,
+				side: "Side of the screen it slides in from.",
+			},
+			DrawerHandle: {},
+			DrawerHeader: {},
+			DrawerBody: {},
+			DrawerActions: {},
+		},
+		variants: { sheet: "Bottom sheet", beside: "Beside the page" },
+		usage:
+			"Swiping it away works by touch and pen. In a bottom sheet, swipe from the handle or the header, because the body scrolls.",
+	},
 	"dropdown-menu": {
 		html: "menu",
 		pattern: apg("Menu button", "menu-button"),
@@ -60,10 +180,7 @@ export const overlays: Record<string, Docs> = {
 				"On the trigger, opens the menu on the first item.",
 			],
 			["ArrowUp", "On the trigger, opens the menu on the last item."],
-			["ArrowUp, ArrowDown", "In the menu, moves between items."],
-			["Home, End", "Moves to the first or last item."],
-			["Letters", "Moves to a matching item."],
-			["Enter, Space", "Activates the focused item."],
+			...menuKeys,
 			["Escape", "Closes the menu and returns focus to the trigger."],
 			["Tab", "Closes the menu and moves on."],
 		],
@@ -71,7 +188,7 @@ export const overlays: Record<string, Docs> = {
 			DropdownMenu: {
 				...openState,
 				...outsidePress,
-				loop: "Wraps arrow movement from the last item to the first.",
+				...menuLoop,
 			},
 			DropdownMenuTrigger: {},
 			DropdownMenuContent: {
@@ -82,42 +199,37 @@ export const overlays: Record<string, Docs> = {
 				align: "Alignment along that side.",
 				sideOffset: ["Gap from the trigger, in pixels.", "4"],
 				...offsets,
-				finalFocus: ["Where focus goes on close.", '"trigger"'],
-				keepMounted: "Keeps the menu in the DOM while closed.",
+				...menuContent,
 			},
-			DropdownMenuItem: {
-				...item,
-				closeOnSelect: ["Whether activating it closes the menu.", "true"],
-				value: "Written to data-value on the item.",
-				destructive: "Colours the item as a risky action.",
-				shortcut: 'Shows a key hint such as "mod+k". It does not bind the key.',
-				onSelect:
-					"Called when activated. event.preventDefault() keeps the menu open.",
-			},
-			DropdownMenuCheckboxItem: {
-				...item,
-				closeOnSelect: ["Whether activating it closes the menu.", "false"],
-				value: "Identifies the item's state within the menu.",
-				checked: "Controlled state.",
-				defaultChecked: "Starting state when uncontrolled.",
-				onCheckedChange: "Called before the state changes.",
-			},
-			DropdownMenuRadioGroup: {
-				name: "Identifies the group's state within the menu.",
-				value: "Controlled selection.",
-				defaultValue: "Starting selection when uncontrolled.",
-				onValueChange: "Called before the selection changes.",
-			},
-			DropdownMenuRadioItem: {
-				...item,
-				closeOnSelect: ["Whether activating it closes the menu.", "false"],
-				value: "Value this item stands for.",
-			},
-			DropdownMenuGroup: {},
-			DropdownMenuLabel: {},
-			DropdownMenuSeparator: {},
+			...menuItems("DropdownMenu"),
 		},
 		variants: { choices: "Checkbox and radio items" },
+	},
+	"hover-card": {
+		html: "popover",
+		pattern: apg("Tooltip", "tooltip"),
+		keyboard: [
+			["Tab", "Focusing the link opens the card. Tab again moves into it."],
+			["Escape", "Closes the card."],
+		],
+		parts: {
+			HoverCard: {
+				children: openState.children ?? "",
+				open: openState.open ?? "",
+				defaultOpen: openState.defaultOpen ?? "",
+				onOpenChange: openState.onOpenChange ?? "",
+				delay: "Wait before opening, in milliseconds.",
+				closeDelay: "Wait before closing, in milliseconds.",
+			},
+			HoverCardTrigger: {},
+			HoverCardContent: {
+				...placement('"bottom"', '"center"'),
+				sideOffset: "Gap from the link, in pixels.",
+				...offsets,
+			},
+		},
+		usage:
+			"Place HoverCardContent right after its trigger, so Tab reaches the links inside. It renders a div. Inside a paragraph, pass render with a span.",
 	},
 	popover: {
 		html: "popover",
