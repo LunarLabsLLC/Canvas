@@ -1,0 +1,5 @@
+{
+	"category": "infrastructure",
+	"tags": ["data", "sql"],
+	"aliases": ["db"]
+}

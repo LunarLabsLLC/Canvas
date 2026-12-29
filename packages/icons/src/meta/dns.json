@@ -1,0 +1,5 @@
+{
+	"category": "infrastructure",
+	"tags": ["domain", "resolver"],
+	"aliases": ["domain-name"]
+}

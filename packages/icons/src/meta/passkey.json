@@ -1,0 +1,5 @@
+{
+	"category": "authentication",
+	"tags": ["authentication", "login"],
+	"aliases": ["passwordless"]
+}
