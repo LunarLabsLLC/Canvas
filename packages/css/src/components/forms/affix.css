@@ -33,7 +33,7 @@
 }
 
 .cv-affix > .cv-input[type="search"]::-webkit-search-cancel-button {
-	appearance: none;
+	display: none;
 }
 
 .cv-affix > .cv-button[aria-pressed="true"] > .cv-glyph--show {
