@@ -122,7 +122,7 @@ function Control({
 				onValueChange={(text) => {
 					if (accepts(field, text)) {
 						setInvalid(undefined);
-						change(text);
+						change(text || (field.initial === undefined ? undefined : ""));
 					} else setInvalid(text);
 				}}
 			/>

@@ -23,6 +23,8 @@ const ranges: Record<string, number[]> = {
 	"Progress.value": [0, 100, 1],
 	"Slider.step": [1, 10, 1],
 	"TimePicker.step": [1, 30, 1],
+	"TrendChart.height": [96, 320, 8],
+	"BarChart.height": [96, 320, 8],
 };
 const text = new Set([
 	"placeholder",
@@ -43,6 +45,7 @@ const skip = new Set([
 	"collapsed",
 	"current",
 	"keepMounted",
+	"tableShown",
 	"defaultOpen",
 	"dismissible",
 	"closeOnOutsidePress",
@@ -81,12 +84,11 @@ function control(
 	else if (type === "boolean" || name === "defaultChecked")
 		field.initial ??= false;
 	else if (
-		text.has(name) &&
-		(type === "string" || typeof field.initial === "string") &&
-		(name !== "defaultValue" || /^(Input|SearchInput|Textarea)$/.test(part))
+		(!text.has(name) && !(literal && (name === "label" || name === "title"))) ||
+		(type !== "string" && typeof field.initial !== "string") ||
+		(name === "defaultValue" && !/^(Input|SearchInput|Textarea)$/.test(part))
 	)
-		field.initial ??= "";
-	else return;
+		return;
 	return field;
 }
 
@@ -103,6 +105,11 @@ export async function studioComponents(
 		for (const { name, title, category, parts } of reference) {
 			const path = `${directory}/${category}/${name}.tsx`;
 			let source = await Bun.file(path).text();
+			if (name === "sparkline")
+				source = source.replace(
+					/(const columns:.+?)(export default function Demo\(\) \{)/s,
+					"$2\n$1",
+				);
 			const { sourceFile } = await api.createSourceFile(path, source);
 			const seen = new Set<string>();
 			const fields: Field[] = [];
@@ -199,7 +206,7 @@ export async function studioComponents(
 			if (!fields.length) throw new Error(`No Studio controls for ${name}`);
 			const types = fields.map(
 				({ key, choices, initial }) =>
-					`"${key}"${initial === undefined ? "?" : ""}: ${choices?.map((value) => JSON.stringify(value)).join(" | ") ?? typeof initial}`,
+					`"${key}"${initial === undefined ? "?" : ""}: ${choices?.map((value) => JSON.stringify(value)).join(" | ") ?? typeof (initial ?? "")}`,
 			);
 			source = source.replace(
 				"function Demo()",

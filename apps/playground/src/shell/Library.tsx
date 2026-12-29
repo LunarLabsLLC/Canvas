@@ -15,6 +15,7 @@ const order = [
 	"navigation",
 	"overlays",
 	"data",
+	"charts",
 ];
 
 export default function Library({

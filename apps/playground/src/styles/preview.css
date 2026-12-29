@@ -34,8 +34,11 @@ main
 	) {
 	width: min(100%, 320px);
 }
-main > :is(.cv-code, .cv-grid, .cv-table-frame, .cv-scroll-edges) {
+main > :is(.cv-chart, .cv-code, .cv-grid, .cv-table-frame, .cv-scroll-edges) {
 	width: min(100%, 840px);
+}
+main:has(> .cv-chart) {
+	padding-block: 4px;
 }
 main > .sample {
 	width: min(100%, 464px);
