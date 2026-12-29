@@ -42,35 +42,76 @@ test("reads relative paths, absolute paths and file URLs", async () => {
 		expect(await names(root, location, "a")).toEqual(["a"]);
 });
 
+function serve(answer: (url: URL) => Response) {
+	return spyOn(globalThis, "fetch").mockImplementation((async (url: URL) =>
+		answer(url)) as unknown as typeof fetch);
+}
+
+const redirect = (location: string) =>
+	new Response(null, { status: 302, headers: { location } });
+
 test("reads https and refuses everything else", async () => {
 	const root = project({});
 	const folder = registry(`${root}/registry`, item("a", file("a")));
-	let landing = "https:";
-	const fetched = spyOn(globalThis, "fetch").mockImplementation((async (
-		url: URL,
-	) => {
-		const local = Bun.file(`${folder}/${url.pathname.split("/").pop()}`);
-		const response = new Response(local);
-		Object.defineProperty(response, "url", {
-			value: url.href.replace("https:", landing),
-		});
-		return response;
-	}) as unknown as typeof fetch);
-
+	const local = ({ pathname }: URL) =>
+		new Response(Bun.file(`${folder}/${pathname.split("/").pop()}`));
+	const fetched = serve(local);
 	expect(await names(root, "https://canvas.test/r", "a")).toEqual(["a"]);
 	expect(fetched.mock.calls.map(([url]) => String(url))).toEqual([
 		"https://canvas.test/r/index.json",
 		"https://canvas.test/r/a.json",
 	]);
 
-	landing = "http:";
-	await expect(names(root, "https://canvas.test/r", "a")).rejects.toThrow(
-		"redirected to an insecure address",
+	serve((url) =>
+		url.host === "canvas.test"
+			? redirect(`https://files.test${url.pathname}`)
+			: local(url),
 	);
+	expect(await names(root, "https://canvas.test/r", "a")).toEqual(["a"]);
+
 	for (const location of ["http://canvas.test/r", "ftp://canvas.test"])
 		expect(() => openSource(root, location)).toThrow(
 			"must be a local path, a file: URL or an https: URL",
 		);
+});
+
+test("refuses an insecure step in a redirect, a loop and a huge answer", async () => {
+	const root = project({});
+	const read = () => names(root, "https://canvas.test/r", "a");
+	const requested: string[] = [];
+	serve((url) => {
+		requested.push(url.protocol);
+		return redirect(
+			url.protocol === "https:"
+				? "http://canvas.test/index.json"
+				: "https://canvas.test/index.json",
+		);
+	});
+	await expect(read()).rejects.toThrow("redirected to an insecure address");
+	expect(requested).toEqual(["https:"]);
+
+	let loops = 0;
+	serve(() => {
+		loops++;
+		return redirect("/r/index.json");
+	});
+	await expect(read()).rejects.toThrow("too many redirects");
+	expect(loops).toBe(6);
+
+	let sent = 0;
+	serve(
+		() =>
+			new Response(
+				new ReadableStream({
+					pull(controller) {
+						sent++;
+						controller.enqueue(new Uint8Array(1_000_000));
+					},
+				}),
+			),
+	);
+	await expect(read()).rejects.toThrow("is over 8 MB");
+	expect(sent).toBeLessThan(12);
 });
 
 test("rejects unknown names and items that break the schema", async () => {

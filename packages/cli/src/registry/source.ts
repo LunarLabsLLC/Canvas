@@ -19,12 +19,31 @@ const ajv = new Ajv();
 const validIndex = ajv.compile<RegistryIndex>(indexSchema);
 const validItem = ajv.compile<RegistryItem>(itemSchema);
 
-async function download(url: URL) {
-	const response = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+const maxSize = 8_000_000;
+
+async function download(url: URL, redirects = 5): Promise<string> {
+	const response = await fetch(url, {
+		redirect: "manual",
+		signal: AbortSignal.timeout(30_000),
+	});
+	const location = response.headers.get("location");
+	if (location && response.status >= 300 && response.status < 400) {
+		const next = new URL(location, url);
+		if (next.protocol !== "https:")
+			throw new Error(`${url} redirected to an insecure address`);
+		if (redirects === 0) throw new Error("There were too many redirects");
+		return download(next, redirects - 1);
+	}
 	if (!response.ok) throw new Error(`${url} answered ${response.status}`);
-	if (!response.url.startsWith("https:"))
-		throw new Error(`${url} redirected to an insecure address`);
-	return response.text();
+	const chunks: Uint8Array[] = [];
+	let size = 0;
+	for await (const chunk of response.body ?? []) {
+		size += chunk.length;
+		if (size > maxSize)
+			throw new Error(`${url} is over ${maxSize / 1_000_000} MB`);
+		chunks.push(chunk);
+	}
+	return Buffer.concat(chunks).toString("utf8");
 }
 
 export function openSource(root: string, location?: string): Source {
