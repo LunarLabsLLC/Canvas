@@ -82,7 +82,7 @@ export const forms: Entry[] = [
   <div class="cv-menu-item" role="option" tabindex="-1" aria-selected="false">Grace Hopper</div>
 </div>`,
 		usage:
-			"Combine cv-input and cv-select on a button, with the value as its first child. Canvas draws the chevron and styles the list, while your script sets the value. Add data-placeholder to the button when nothing is chosen.",
+			"Combine cv-input and cv-select on a button, with the value as its first child. Canvas draws the chevron and styles the list, while your script sets the value. Add data-placeholder to the button when nothing is chosen. The example places the panel with position-area, which needs Chrome 129, Firefox 147 or Safari 26. Position the panel with script in older browsers.",
 		access:
 			"A custom listbox needs arrow keys, Enter and focus return, as the preview does. If you don’t need a custom list, put cv-input on a native select.",
 	},

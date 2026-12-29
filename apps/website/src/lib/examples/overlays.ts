@@ -27,7 +27,7 @@ export const overlays: Entry[] = [
   </div>
 </div>`,
 		usage:
-			"Canvas styles the panel and rows but doesn’t position them. Use the native popover attribute or your own positioning. Mark the active row with data-highlighted, or let focus do it. Use cv-menu-status for a line such as “No matches” in a list of options. Put cv-menu-area on content with a context menu and set data-pressing while a finger holds it.",
+			"Canvas styles the panel and rows but doesn’t position them. Use the native popover attribute or your own positioning. The example places the panel with position-area, which needs Chrome 129, Firefox 147 or Safari 26. Position the panel with script in older browsers. Mark the active row with data-highlighted, or let focus do it. Use cv-menu-status for a line such as “No matches” in a list of options. Put cv-menu-area on content with a context menu and set data-pressing while a finger holds it.",
 		access:
 			"A menu role promises arrow-key movement, Enter to choose and Escape to close. Return focus to the button. Plain navigation links don’t need menu roles.",
 	},
@@ -41,7 +41,7 @@ export const overlays: Entry[] = [
   <p class="cv-popover-description">Files stay on this device until you sync.</p>
 </div>`,
 		usage:
-			"The popover attribute opens and dismisses the panel without script. Canvas doesn’t position it, so use CSS anchor positioning or your own.",
+			"The popover attribute opens and dismisses the panel without script. Canvas doesn’t position it, so use CSS anchor positioning or your own. The example places the panel with position-area, which needs Chrome 129, Firefox 147 or Safari 26. Position the panel with script in older browsers.",
 		access:
 			"Give the panel a name. Keep essential information on the page instead of only inside a popover.",
 	},
@@ -81,7 +81,7 @@ export const overlays: Entry[] = [
   </form>
 </dialog>`,
 		usage:
-			"Open a native dialog with showModal or the command attributes. Choose cv-dialog--sm or cv-dialog--lg to change the width. A modal dialog dims the page itself. Use a cv-backdrop element only when your overlay isn’t a modal dialog.",
+			"Open a native dialog with showModal or the command attributes. The command attributes need Chrome 135, Firefox 144 or Safari 26.2. Call showModal and close from a click handler in older browsers. Choose cv-dialog--sm or cv-dialog--lg to change the width. A modal dialog dims the page itself. Use a cv-backdrop element only when your overlay isn’t a modal dialog.",
 		access:
 			"A modal dialog traps focus and closes on Escape. Name it with its title, and put the safest action first.",
 	},
@@ -109,7 +109,7 @@ export const overlays: Entry[] = [
   </div>
 </dialog>`,
 		usage:
-			"Set data-side to start, end, top or bottom. Change --drawer-size for a wider side drawer. The body scrolls, and the header and actions stay in place. Put a cv-drawer-handle first in a bottom sheet.",
+			"Set data-side to start, end, top or bottom. Change --drawer-size for a wider side drawer. The body scrolls, and the header and actions stay in place. Put a cv-drawer-handle first in a bottom sheet. The command attributes need Chrome 135, Firefox 144 or Safari 26.2. Call showModal and close from a click handler in older browsers.",
 		access:
 			"Name it with its title and keep a close button inside. Opening it with showModal holds focus and closes on Escape.",
 	},
@@ -145,7 +145,7 @@ export const overlays: Entry[] = [
   </div>
 </dialog>`,
 		usage:
-			"Add cv-command-palette to a cv-dialog and build the rows from menu items. Your script filters the rows and marks the active one with data-highlighted. Use cv-command-palette-page for the name of a nested page and cv-command-palette-empty when nothing matches.",
+			"Add cv-command-palette to a cv-dialog and build the rows from menu items. Your script filters the rows and marks the active one with data-highlighted. Use cv-command-palette-page for the name of a nested page and cv-command-palette-empty when nothing matches. The command attributes need Chrome 135, Firefox 144 or Safari 26.2. Call showModal and close from a click handler in older browsers.",
 		access:
 			"Keep focus in the field and point aria-activedescendant at the active row. Announce how many rows match, and run the active row on Enter.",
 	},

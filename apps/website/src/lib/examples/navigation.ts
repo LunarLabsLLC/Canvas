@@ -63,7 +63,7 @@ export const navigation: Entry[] = [
   </ul>
 </nav>`,
 		usage:
-			"Put cv-popover and cv-navigation-panel together on a panel after its button. The popover attribute opens and dismisses it without script. Two lists in a panel sit side by side when there is room.",
+			"Put cv-popover and cv-navigation-panel together on a panel after its button. The popover attribute opens and dismisses it without script. Two lists in a panel sit side by side when there is room. The example places the panel with position-area, which needs Chrome 129, Firefox 147 or Safari 26. Position the panel with script in older browsers.",
 		access:
 			'Use lists, links and buttons, not menu roles. Set aria-current="page" on the current link, and don’t open panels on hover alone.',
 	},
