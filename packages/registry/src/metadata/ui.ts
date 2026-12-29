@@ -402,6 +402,16 @@ export const uiMetadata: Record<string, Metadata> = {
 			"Needs a visible label. Inside Field the label, description and error are linked for you.",
 		],
 	},
+	"time-picker": {
+		title: "Time Picker",
+		description:
+			"Takes a typed time or one from a list, in the 12 or 24 hour clock of the locale.",
+		accessibility: [
+			"An editable combobox. Down opens the list of times, Enter picks one and Escape closes it.",
+			"Typed times such as 1430, 2:30 pm or 9 are read when you press Enter or leave the field.",
+			"A time that cannot be used stays in the field, sets aria-invalid and shows its message in FieldError.",
+		],
+	},
 	toast: {
 		title: "Toast",
 		description: "Short messages that appear over the page and leave on time.",

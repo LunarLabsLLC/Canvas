@@ -10,6 +10,7 @@ import {
 	Inline,
 	Stack,
 	Text,
+	TimePicker,
 } from "../../src/index.js";
 
 const weekend = (date: string) =>
@@ -72,6 +73,17 @@ export const Dates = () => (
 				<DateRangePicker
 					defaultValue={{ start: "2026-12-08", end: "2026-12-17" }}
 				/>
+				<FieldError />
+			</Field>
+			<Field>
+				<FieldLabel>Start time</FieldLabel>
+				<TimePicker defaultValue="09:30" min="08:00" max="18:00" step={15} />
+				<FieldError />
+				<FieldDescription>Between 8 AM and 6 PM.</FieldDescription>
+			</Field>
+			<Field>
+				<FieldLabel>Backup time</FieldLabel>
+				<TimePicker locale="de-DE" defaultValue="23:45" />
 				<FieldError />
 			</Field>
 			<Field disabled>

@@ -87,6 +87,7 @@ import {
 	Text,
 	Textarea,
 	Timeline,
+	TimePicker,
 	Toaster,
 	Tooltip,
 	TreeView,
@@ -126,6 +127,7 @@ export const Everything = () => (
 				<Calendar aria-label="Start date" />
 				<DatePicker aria-label="Renewal" defaultValue="2026-12-29" />
 				<DateRangePicker aria-label="Stay" />
+				<TimePicker aria-label="Start" defaultValue="14:30" />
 				<Combobox aria-label="Zone" items={["a", "b"]} defaultValue="a" />
 				<MultiSelect
 					aria-label="Replicas"
