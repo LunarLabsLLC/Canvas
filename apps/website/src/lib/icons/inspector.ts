@@ -8,6 +8,7 @@ import { element } from "../element";
 import { download, png, react, svg } from "./drawing";
 
 const panel = element("#inspector");
+const switcher = element("#explorer .styles");
 const sheet = element<HTMLDialogElement>("#mobile-inspector");
 const mobile = matchMedia("(max-width: 800px)");
 const heading = element("#icon-title");
@@ -62,6 +63,7 @@ export function setStyle(variant: IconVariant) {
 function configure() {
 	settings.size = size.valueAsNumber;
 	settings.stroke = stroke.valueAsNumber;
+	colour.toggleAttribute("data-auto", settings.colour === "currentColor");
 	element("output[for=icon-size]").textContent = `${settings.size} px`;
 	element("output[for=icon-stroke]").textContent = stroke.value;
 	element(".colour span").textContent =
@@ -90,6 +92,7 @@ export function dismiss(restore = true) {
 	active.setAttribute("aria-expanded", "false");
 	if (sheet.open) {
 		sheet.close();
+		element("#explorer .results").prepend(switcher);
 		element("#preview").append(panel);
 		document.body.append(feedback);
 	}
@@ -118,8 +121,10 @@ export function inspect(button: HTMLButtonElement) {
 	details.hidden = add.hidden = close.hidden = false;
 	render();
 	if (mobile.matches) {
+		element("#inspector .samples").before(switcher);
 		sheet.append(panel, feedback);
 		sheet.showModal();
+		sheet.scrollTop = 0;
 	}
 	panel.scrollTop = 0;
 	heading.focus({ preventScroll: true });

@@ -98,7 +98,10 @@ function changeStyle(variant: IconVariant) {
 }
 
 for (const button of categories)
-	button.onclick = () => changeCategory(button.value);
+	button.onclick = () => {
+		changeCategory(button.value);
+		field.scrollIntoView({ block: "nearest" });
+	};
 category.onchange = () => changeCategory(category.value);
 for (const input of variants)
 	input.onchange = () => changeStyle(input.value as IconVariant);
@@ -137,22 +140,25 @@ grid.onkeydown = (event) => {
 		else inspect(event.target);
 		return;
 	}
-	const columns = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
-	const index = Array.prototype.indexOf.call(grid.children, event.target);
-	const last = grid.childElementCount - 1;
+	const cells = Array.from(grid.querySelectorAll("button"));
+	const index = cells.indexOf(event.target);
+	const top = cells[0]?.offsetTop;
+	const columns = Math.max(
+		0,
+		cells.findIndex((cell) => cell.offsetTop !== top),
+	);
 	const positions: Record<string, number> = {
 		ArrowLeft: index - 1,
 		ArrowRight: index + 1,
 		ArrowDown: index + columns,
 		ArrowUp: index - columns,
 		Home: 0,
-		End: last,
+		End: cells.length - 1,
 	};
 	const next = positions[event.key];
 	if (next === undefined) return;
 	event.preventDefault();
-	const target = grid.children.item(Math.max(0, Math.min(last, next)));
-	if (target instanceof HTMLButtonElement) target.focus();
+	cells[next]?.focus();
 };
 
 document.addEventListener("keydown", (event) => {

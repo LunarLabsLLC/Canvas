@@ -19,14 +19,14 @@ import Icon from "../shell/Icon.astro";
 		</div>
 		<div class="settings">
 			<label for="icon-size">Size</label>
-			<input id="icon-size" type="range" value="32" min="16" max="64" step="1" />
+			<input id="icon-size" name="size" type="range" value="32" min="16" max="64" step="1" />
 			<output for="icon-size">32 px</output>
 			<label for="icon-stroke">Stroke</label>
-			<input id="icon-stroke" type="range" value="1.5" min="0.5" max="3" step="0.25" />
+			<input id="icon-stroke" name="stroke" type="range" value="1.5" min="0.5" max="3" step="0.25" />
 			<output for="icon-stroke">1.5</output>
 			<label for="icon-colour">Colour</label>
 			<label class="colour">
-				<input type="color" id="icon-colour" value="#192c30" />
+				<input type="color" id="icon-colour" name="colour" data-auto value="#192c30" />
 				<span>Auto</span>
 			</label>
 			<button id="reset-icon" type="button">Reset</button>
@@ -62,7 +62,7 @@ import Icon from "../shell/Icon.astro";
 	.heading {display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:48px; margin-bottom:8px;}
 	h2 {font-size:var(--cv-text-lg); letter-spacing:-.02em;}
 	#select-icon {margin-inline-start:auto;}
-	#select-icon[aria-pressed=true] {color:var(--accent); background:var(--cv-color-selected);}
+	#select-icon[aria-pressed=true] {color:var(--selected-text); background:var(--cv-color-selected);}
 	#select-icon[aria-pressed=true] :global(svg:first-child), #select-icon[aria-pressed=false] :global(svg:last-child), .heading button[hidden] {display:none;}
 	.samples {display:grid; grid-template-columns:1fr 1fr; overflow:hidden; border-radius:var(--cv-radius-lg);}
 	.samples div {display:grid; justify-items:center; align-items:center; grid-template-rows:1fr auto; height:144px; padding:12px; background:var(--wash);}
@@ -74,10 +74,12 @@ import Icon from "../shell/Icon.astro";
 	output, #reset-icon {text-align:end;}
 	.colour {display:flex; gap:8px; align-items:center; cursor:pointer; height:40px; font-size:var(--cv-text-xs);}
 	#icon-colour {flex:none; width:24px; height:24px; border:1px solid var(--line); border-radius:var(--cv-radius-sm); padding:0; background:none; cursor:pointer;}
+	#icon-colour[data-auto] {background:var(--cv-color-text-primary);}
+	#icon-colour[data-auto]::-webkit-color-swatch {opacity:0;}
+	#icon-colour[data-auto]::-moz-color-swatch {opacity:0;}
 	#icon-colour::-webkit-color-swatch-wrapper {padding:0;}
 	#icon-colour::-webkit-color-swatch {border:0; border-radius:var(--cv-radius-sm);}
 	#reset-icon {min-height:36px; color:var(--muted);}
-	#reset-icon:hover, summary:hover {text-decoration:underline;}
 	#details {border-top:1px solid var(--line); padding-block:16px;}
 	.copy-actions {display:grid; gap:4px;}
 	#details :global(.copy) {justify-content:start; min-height:36px;}
@@ -89,10 +91,17 @@ import Icon from "../shell/Icon.astro";
 	dd {overflow-wrap:anywhere;}
 	details {margin-top:12px; font-size:var(--cv-text-xs);}
 	summary {cursor:pointer; padding-block:8px;}
+	#reset-icon:hover, summary:hover {text-decoration:underline;}
 	code {display:block; overflow-wrap:anywhere; margin-block:4px 8px; font-size:inherit;}
 	#mobile-inspector {margin:auto auto 0; width:min(100%,480px); max-width:100%; max-height:90dvh; padding:12px 20px max(12px,env(safe-area-inset-bottom)); border-radius:var(--cv-radius-lg) var(--cv-radius-lg) 0 0; overscroll-behavior:contain;}
 	@media(min-width:801px) {
-		#inspector {max-height:calc(100dvh - 112px); overflow:auto; scrollbar-width:thin; padding-inline:4px;}
+		#inspector {max-height:calc(100dvh - 208px); overflow:auto; scrollbar-width:thin; padding-inline:4px;}
+	}
+	@media(min-width:801px) and (max-height:840px) {
+		.samples div {height:120px;}
+		.settings {margin-block:8px;}
+		#details {padding-block:8px;}
+		.downloads {margin-block:8px;}
 	}
 	@media(max-width:800px) {
 		#preview {display:none;}

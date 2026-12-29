@@ -14,11 +14,11 @@ const categories = ["", ...new Set(manifest.map((icon) => icon.category).sort())
 		<h1>Icons</h1>
 		<div class="cv-affix">
 			<Icon name="search" />
-			<input id="icon-search" class="cv-input" type="search" aria-label="Search icons" aria-keyshortcuts="/" placeholder="Search by name, tag or alias…" autocomplete="off" spellcheck="false" maxlength="100" />
+			<input id="icon-search" name="q" class="cv-input" type="search" aria-label="Search icons" aria-keyshortcuts="/" placeholder="Search by name or tag…" autocomplete="off" spellcheck="false" maxlength="100" />
 			<kbd class="cv-kbd">/</kbd>
 		</div>
 		<div class="actions">
-			<a class="source" href={`${repository}/tree/main/packages/icons`}>View source <Icon name="external" size={16} /></a>
+			<a class="source" aria-label="View source" href={`${repository}/tree/main/packages/icons`}><span>View source</span> <Icon name="external" size={16} /></a>
 			<button type="button" class="cv-button cv-button--secondary" id="select-mode" aria-pressed="false"><Icon name="check" /><span>Select</span></button>
 		</div>
 		<nav aria-label="Icon categories">
@@ -30,14 +30,14 @@ const categories = ["", ...new Set(manifest.map((icon) => icon.category).sort())
 			))}
 		</nav>
 		<div class="results">
-			<div class="styles" role="group" aria-label="Icon style">
+			<fieldset class="styles" aria-label="Icon style">
 				{styles.map(variant => (
 					<label>
 						<input class="visually-hidden" name="variant" type="radio" checked={variant === "linear"} value={variant} />
 						<Icon name="layers" variant={variant} size={20} />{variant}
 					</label>
 				))}
-			</div>
+			</fieldset>
 			<div class="summary">
 				<select aria-label="Category" id="category">
 					{categories.map(category => <option value={category}>{category || "All icons"}</option>)}
@@ -45,14 +45,14 @@ const categories = ["", ...new Set(manifest.map((icon) => icon.category).sort())
 				<output id="result-count" aria-live="polite">{manifest.length} icons</output>
 				<small id="shortcuts"><kbd class="cv-kbd">↑↓←→</kbd> Move <kbd class="cv-kbd">Enter</kbd> Details <kbd class="cv-kbd">Space</kbd> Select</small>
 			</div>
-			<div id="icon-grid" role="group" aria-label="Icons" aria-describedby="shortcuts">
+			<fieldset id="icon-grid" aria-label="Icons" aria-describedby="shortcuts">
 				{manifest.map(({name}, index) => (
-					<button type="button" value={name} tabindex={index === 0 ? 0 : -1} aria-pressed="false" aria-controls="inspector" aria-expanded="false">
+					<button type="button" value={name} tabindex={index === 0 ? 0 : -1} aria-pressed="false" aria-controls="inspector" aria-expanded="false" aria-keyshortcuts="Enter Space">
 						<Icon name={name as IconName} variant="linear" size={32} />
 						<span>{name}</span>
 					</button>
 				))}
-			</div>
+			</fieldset>
 			<section id="no-results" hidden>
 				<h2>No matching icons</h2>
 				<p>Try another search or choose an alias.</p>
@@ -67,37 +67,37 @@ const categories = ["", ...new Set(manifest.map((icon) => icon.category).sort())
 <script src="../lib/icons/explorer.ts"></script>
 <style>
 	#explorer {
+		--selected-text:color-mix(in srgb,var(--accent) 88%,var(--cv-color-text-primary));
 		display:grid;
 		grid-template-columns:184px minmax(0,1fr) 280px;
 		gap:32px;
 		align-items:start;
-		padding-block:40px 80px;
+		padding-block:40px 16px;
 		font-size:var(--cv-text-sm);
 		font-variant-numeric:tabular-nums;
 	}
+	fieldset {min-width:0; padding:0; border:none;}
 	h1 {font-size:var(--cv-text-4xl); line-height:48px;}
+	small, kbd {font-size:var(--cv-text-xs);}
 	.cv-affix :global(svg), .cv-affix kbd {grid-area:1/1; z-index:1; color:var(--muted); pointer-events:none; margin-inline:16px;}
 	.cv-affix kbd {justify-self:end;}
 	.cv-input {min-height:48px; padding-inline:48px 16px; border-color:var(--line); background:var(--wash); font-size:var(--cv-text-base);}
 	.cv-input::placeholder {color:var(--muted);}
+	small kbd:not(:first-child) {margin-inline-start:8px;}
 	.cv-input:not(:placeholder-shown) + kbd {display:none;}
 	.actions, .source, .styles, .styles label, .summary, small, nav button {display:flex; align-items:center; gap:8px;}
 	.actions {justify-content:flex-end; gap:24px; min-height:48px;}
 	.source {color:var(--muted); font-weight:500;}
 	#select-mode {min-height:40px;}
-	#select-mode[aria-pressed=true], #icon-grid button[aria-pressed=true] {background:var(--cv-color-selected); color:var(--accent);}
-	#icon-grid button[aria-pressed=true] span {color:inherit; font-weight:600;}
-	#icon-grid button[aria-pressed=true]::after {content:""; position:absolute; inset:4px 4px auto auto; width:16px; height:16px; mask:var(--cv-glyph-check) center / contain no-repeat; background:currentColor;}
-	#explorer:has(#selection:not([hidden])) {padding-bottom:144px;}
 	.source:hover {text-decoration:underline;}
-	nav {position:sticky; top:96px; max-height:calc(100dvh - 112px); overflow:auto; scrollbar-width:thin;}
+	nav {position:sticky; top:96px; max-height:calc(100dvh - 208px); overflow:auto; scrollbar-width:thin;}
 	nav h2 {font:600 var(--cv-text-sm)/48px var(--cv-font-body); letter-spacing:normal; padding-inline:12px; margin-bottom:8px;}
 	nav button {width:100%; min-height:40px; justify-content:space-between; padding-inline:12px; border-radius:var(--cv-radius-md); text-transform:capitalize; color:var(--muted);}
 	nav button:first-of-type {text-transform:none;}
 	nav button:focus-visible {outline-offset:-2px;}
 	nav span {font-size:var(--cv-text-xs);}
-	nav button:hover, #icon-grid button:hover {background:var(--wash);}
-	nav button[aria-pressed=true] {color:var(--accent); background:var(--cv-color-selected); font-weight:600;}
+	nav button:hover {background:var(--wash);}
+	nav button[aria-pressed=true] {color:var(--selected-text); background:var(--cv-color-selected); font-weight:600;}
 	.styles {gap:clamp(16px,2vw,32px); border-bottom:1px solid var(--line);}
 	.styles label {min-height:48px; justify-content:center; color:var(--muted); text-transform:capitalize; cursor:pointer; font-weight:500;}
 	.styles label:hover {color:inherit;}
@@ -105,14 +105,17 @@ const categories = ["", ...new Set(manifest.map((icon) => icon.category).sort())
 	.styles label:has(:focus-visible) {outline:2px solid var(--cv-color-focus-ring); outline-offset:2px;}
 	.summary {justify-content:space-between; min-height:64px; color:var(--muted);}
 	#category {display:none; border:none; background:var(--cv-color-background); min-height:44px; text-transform:capitalize; font-weight:600; color:var(--cv-color-text-primary);}
-	small, kbd {font-size:var(--cv-text-xs);}
-	small kbd:not(:first-child) {margin-inline-start:8px;}
 	#icon-grid {display:grid; grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); gap:4px;}
 	#icon-grid button {position:relative; scroll-margin-bottom:144px; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:12px; padding:16px 4px 8px; min-height:96px; min-width:0; border-radius:var(--cv-radius-md); font-size:var(--cv-text-xs); letter-spacing:-.01em;}
+	#icon-grid button:hover {background:var(--wash);}
 	#icon-grid button :global(svg) {width:var(--icon-size,32px); height:var(--icon-size,32px); color:var(--icon-colour, currentColor); stroke-width:var(--icon-stroke,1.5);}
 	#icon-grid button span {color:var(--muted); max-width:100%; overflow-wrap:anywhere;}
+	#select-mode[aria-pressed=true], #icon-grid button[aria-pressed=true] {background:var(--cv-color-selected); color:var(--selected-text);}
+	#icon-grid button[aria-pressed=true] span {color:inherit; font-weight:600;}
+	#icon-grid button[aria-pressed=true]::after {content:""; position:absolute; inset:4px 4px auto auto; width:16px; height:16px; mask:var(--cv-glyph-check) center / contain no-repeat; background:currentColor;}
 	#icon-grid button[aria-expanded=true] {box-shadow:inset 0 0 0 1px var(--accent); color:var(--accent);}
 	#no-results {padding-block:64px; text-align:center;}
+	#clear-filters {min-height:40px;}
 	#no-results h2 {font-size:var(--cv-text-xl);}
 	#no-results p {margin-top:8px; color:var(--muted);}
 	#no-results div {display:flex; flex-wrap:wrap; gap:16px; justify-content:center; margin-block:12px 24px;}
@@ -131,16 +134,18 @@ const categories = ["", ...new Set(manifest.map((icon) => icon.category).sort())
 		#category {display:block;}
 	}
 	@media(max-width:800px) {
-		#explorer {grid-template-columns:auto 1fr; gap:16px; padding-block:24px 64px;}
+		#explorer {grid-template-columns:auto 1fr; gap:16px; padding-block:24px 16px;}
 		h1 {font-size:var(--cv-text-3xl); line-height:40px;}
 		.actions {gap:16px; min-height:40px;}
 		.cv-affix, .results {grid-column:1/-1;}
+		:global(#mobile-inspector) .styles {margin-bottom:12px;}
 		.styles label {flex:1; flex-direction:column; font-size:var(--cv-text-xs); min-height:60px; padding-bottom:8px;}
 		.summary {min-height:56px;}
 	}
 	@media(max-width:360px) {
 		.actions {gap:8px;}
-		.source {font-size:var(--cv-text-xs);}
+		.source {justify-content:center; width:40px; height:40px;}
+		.source span {display:none;}
 	}
 	@media(max-width:600px) {
 		.cv-affix kbd {display:none;}

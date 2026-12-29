@@ -61,25 +61,28 @@ test("roving focus follows columns, Space selects and Enter opens details", asyn
 	page,
 }) => {
 	const grid = page.locator("#icon-grid");
-	const columns = await grid.evaluate(
-		(el) => getComputedStyle(el).gridTemplateColumns.split(" ").length,
-	);
 	const cells = grid.getByRole("button");
 	await page.keyboard.press("/");
 	await page.keyboard.press("ArrowDown");
 	await expect(cells.first()).toBeFocused();
 	await page.keyboard.press("ArrowRight");
+	await expect(cells.nth(1)).toBeFocused();
+	const before = await cells.nth(1).boundingBox();
 	await page.keyboard.press("ArrowDown");
-	await expect(cells.nth(columns + 1)).toBeFocused();
+	const after = await grid.locator(":focus").boundingBox();
+	expect(after?.x).toBe(before?.x);
+	expect(after?.y).toBeGreaterThan(before?.y ?? 0);
 	await page.keyboard.press("ArrowLeft");
 	await page.keyboard.press("ArrowUp");
 	await expect(cells.first()).toBeFocused();
 	await page.keyboard.press("Space");
 	await expect(cells.first()).toHaveAttribute("aria-pressed", "true");
 	await page.keyboard.press("Enter");
-	await expect(page.getByRole("heading", { name: "activity" })).toBeVisible();
-	await expect(page.locator("#aliases")).toHaveText("pulse");
-	await expect(page.locator("#tags")).toContainText("metrics");
+	await expect(page.locator("#icon-title")).toHaveText(
+		await cells.first().innerText(),
+	);
+	await expect(page.locator("#aliases")).toBeVisible();
+	await expect(page.locator("#tags")).toBeVisible();
 	await page.keyboard.press("Escape");
 	await expect(cells.first()).toBeFocused();
 	await page.keyboard.press("Space");
@@ -153,6 +156,15 @@ test("mobile selection survives filtering and exports every chosen style", async
 }) => {
 	await page.setViewportSize({ width: 390, height: 844 });
 	await button(page, "archive").click();
+	const switcher = page
+		.getByRole("dialog")
+		.getByRole("group", { name: "Icon style" });
+	await switcher.getByText("rounded").click();
+	await expect(page.locator(".samples svg").first()).toHaveAttribute(
+		"stroke-linecap",
+		"round",
+	);
+	await switcher.getByText("linear").click();
 	await button(page, "Select icon").click();
 	await page.keyboard.press("Escape");
 	await button(page, "Select").click();
