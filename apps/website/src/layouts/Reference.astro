@@ -100,7 +100,7 @@ const groups = [
 	.reader :global(.workbench) {margin-top:32px;}
 	.reader :global(p:not(.lead,.stage p)) {color:var(--muted); line-height:1.7; margin-block:12px;}
 	.reader :global(p code) {color:var(--cv-color-text-primary); overflow-wrap:anywhere;}
-	.siblings {display:flex; justify-content:space-between; gap:16px; padding-top:24px; border-top:1px solid var(--line); margin-top:48px;}
+	.siblings {display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; padding-top:24px; border-top:1px solid var(--line); margin-top:48px;}
 	.siblings a[rel="next"] {margin-left:auto; text-align:right;}
 	.siblings small {display:block; color:var(--muted); margin-bottom:4px;}
 	.siblings span {display:flex; align-items:center; gap:8px; color:var(--accent); font-weight:600;}

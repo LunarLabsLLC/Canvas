@@ -99,7 +99,7 @@ export const data: Record<string, Docs> = {
 		},
 		variants: { menu: "Column menu" },
 		usage:
-			"The grid draws only the rows near the view, and you keep the rows. Give it a height with maxBlockSize in style. A column takes the same fields as a table column plus width, minWidth, maxWidth, pinned, filterable and editable. Add getValue when the text to edit differs from row[id]. The column named by rowHeader cannot be hidden, because it names the rows. Once a column is hidden, every column menu offers to show all columns.",
+			"The grid draws only the rows near the view, and you keep the rows. Give it a height with maxBlockSize in style. A column takes the same fields as a table column plus width, minWidth, maxWidth, pinned, filterable and editable. Add getValue when the text to edit differs from row[id]. The column named by rowHeader cannot be hidden, because it names the rows. Once a column is hidden, every column menu offers to show all columns. Text too long for its column ends in an ellipsis, and the cell shows all of it while it has focus.",
 	},
 	"tree-view": {
 		html: "tree",

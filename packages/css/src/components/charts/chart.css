@@ -365,6 +365,16 @@
 	}
 }
 
+@container (max-width: 20rem) {
+	.cv-chart-plot[data-kind="line"] ~ .cv-chart-axis > span {
+		max-inline-size: 50%;
+	}
+
+	.cv-chart-plot[data-kind="line"] ~ .cv-chart-axis > span:not([data-edge]) {
+		display: none;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.cv-chart-bar {
 		transition: none;

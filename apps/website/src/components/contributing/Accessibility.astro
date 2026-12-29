@@ -38,6 +38,9 @@ const components = reference as unknown as Component[];
 	<h2 id="forced-colours">Forced colours</h2>
 	<p>In <code>forced-colors: active</code>, selection, checked, disabled and busy states must stay visible without theme fills. Use system colours such as <code>Highlight</code>, <code>ButtonText</code> and <code>GrayText</code>. A browser test covers the loading button and highlighted code lines in Chromium's emulation. Everything else needs a manual look.</p>
 
+	<h2 id="text-spacing">Text spacing</h2>
+	<p>With line height at 1.5, paragraph spacing at 2, letter spacing at 0.12 and word spacing at 0.16 times the font size, no text may be lost. Where one line has to be cut, as in a data grid cell, the whole value shows while the cell has focus. A browser test applies the spacing to the data grid, a narrow trend chart and the links between reference pages in Chromium. Everything else needs a manual look.</p>
+
 	<h2 id="right-to-left">Right to left</h2>
 	<p>Layout uses logical properties. Horizontal arrow keys and placement follow the computed direction. File names, code and colour values keep their own left to right order. A test rejects physical properties, and some component tests cover arrow keys in right to left. Visual mirroring needs a manual look.</p>
 

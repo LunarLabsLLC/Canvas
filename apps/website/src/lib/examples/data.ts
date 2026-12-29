@@ -81,7 +81,7 @@ export const data: Entry[] = [
   </div>
 </div>`,
 		usage:
-			"Set --grid-columns to the column tracks and --grid-width to their total. Rows sit at their own block offset, so a script can keep only the visible ones in the page. Add cv-data-grid-resizer to a header, cv-data-grid-menu to a small icon button in a header, cv-data-grid-input to a cell being edited or filtered, and cv-data-grid-status below an empty body.",
+			"Set --grid-columns to the column tracks and --grid-width to their total. Rows sit at their own block offset, so a script can keep only the visible ones in the page. Add cv-data-grid-resizer to a header, cv-data-grid-menu to a small icon button in a header, cv-data-grid-input to a cell being edited or filtered, and cv-data-grid-status below an empty body. A body cell cuts long text with an ellipsis and shows all of it while it has focus.",
 		access:
 			"A grid role promises arrow keys between cells and a single tab stop. Use a table when people only read the data.",
 	},

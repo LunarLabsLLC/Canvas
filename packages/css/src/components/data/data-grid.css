@@ -228,6 +228,18 @@
 	background-color: var(--cv-color-background);
 }
 
+.cv-data-grid-body .cv-data-grid-cell:focus {
+	z-index: 1;
+	inline-size: max-content;
+	min-inline-size: 100%;
+	background-color: var(--cv-color-background);
+	background-image: linear-gradient(var(--row-tint), var(--row-tint));
+}
+
+.cv-data-grid-body .cv-data-grid-cell[data-align="end"]:focus {
+	justify-self: end;
+}
+
 .cv-data-grid-status {
 	position: sticky;
 	inset-inline-start: 0;
