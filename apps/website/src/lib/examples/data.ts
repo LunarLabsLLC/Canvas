@@ -133,7 +133,7 @@ export const data: Entry[] = [
 		description: "List what happened and when.",
 		code: `<ol class="cv-timeline" role="list" aria-label="Deployments">
   <li class="cv-timeline-day">
-    <h3 class="cv-heading cv-timeline-heading" id="today">Tuesday 29 December</h3>
+    <h3 class="cv-heading cv-text--sm cv-timeline-heading" id="today">Tuesday 29 December</h3>
     <ol role="list" aria-labelledby="today">
       <li class="cv-timeline-item">
         <span class="cv-timeline-marker cv-timeline-marker--success" role="img" aria-label="Success"><span class="cv-glyph cv-glyph--success"></span></span>
