@@ -14,8 +14,16 @@ export default defineConfig({
 			dependencies: ["icons"],
 		},
 		{
+			name: "gallery",
+			testMatch: "accessibility/gallery.pw.ts",
+			fullyParallel: true,
+			use: { trace: "off" },
+			dependencies: ["icons"],
+		},
+		{
 			name: "accessibility",
 			testMatch: "accessibility/*.pw.ts",
+			testIgnore: "accessibility/gallery.pw.ts",
 			fullyParallel: true,
 			use: { trace: "off" },
 			dependencies: ["icons"],
