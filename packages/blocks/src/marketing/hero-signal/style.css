@@ -1,0 +1,24 @@
+.cb-hero-signal h1 {
+	font-size: clamp(4rem, 9vw, 8rem);
+	line-height: 0.98;
+	max-width: 8ch;
+}
+.cb-hero-signal p {
+	max-width: min(36ch, 52%);
+	margin-block: 28px 32px;
+}
+.cb-hero-signal::before {
+	clip-path: polygon(43% 100%, 78% 0, 100% 0, 100% 100%);
+}
+.cb-hero-signal::after {
+	clip-path: polygon(43% 100%, 89% 50%, 78% 0, 100% 0, 100% 100%);
+}
+@media (max-width: 760px) {
+	.cb-hero-signal p {
+		max-width: 100%;
+	}
+	.cb-hero-signal::after,
+	.cb-hero-signal::before {
+		height: 96px;
+	}
+}

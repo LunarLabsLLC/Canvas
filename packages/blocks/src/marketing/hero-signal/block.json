@@ -1,0 +1,9 @@
+{
+	"title": "Signal hero",
+	"description": "A folded Lagoon field with a compact call to action for the theme collection.",
+	"section": "hero",
+	"html": true,
+	"accessibility": [
+		"Links remain in reading order when the section stacks on small screens."
+	]
+}
