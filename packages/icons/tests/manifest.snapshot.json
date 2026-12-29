@@ -28,6 +28,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "area",
+		"category": "charts",
+		"tags": ["series", "trend", "stacked"],
+		"aliases": ["area-chart"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "arrow-down",
 		"category": "navigation",
 		"tags": ["down", "direction"],
@@ -119,6 +126,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "briefcase",
+		"category": "productivity",
+		"tags": ["work", "project", "portfolio"],
+		"aliases": ["work-bag"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "broadcast",
 		"category": "communication",
 		"tags": ["radio", "live", "stream"],
@@ -154,10 +168,31 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "calendar-add",
+		"category": "productivity",
+		"tags": ["create", "schedule"],
+		"aliases": ["new-event"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "calendar-check",
+		"category": "productivity",
+		"tags": ["confirmed", "appointment"],
+		"aliases": ["scheduled"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "call",
 		"category": "communication",
 		"tags": ["voice", "telephone", "contact"],
 		"aliases": ["handset"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "candlestick",
+		"category": "charts",
+		"tags": ["market", "trading", "price"],
+		"aliases": ["ohlc"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -189,6 +224,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "checklist",
+		"category": "productivity",
+		"tags": ["tasks", "todo", "list"],
+		"aliases": ["task-list"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "chevron-down",
 		"category": "navigation",
 		"tags": ["down", "expand"],
@@ -214,6 +256,13 @@
 		"category": "navigation",
 		"tags": ["up", "expand"],
 		"aliases": ["caret-up"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "clipboard",
+		"category": "productivity",
+		"tags": ["paste", "copy", "notes"],
+		"aliases": ["paste"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -364,6 +413,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "contrast",
+		"category": "settings",
+		"tags": ["appearance", "accessibility", "theme"],
+		"aliases": ["light-dark"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "copy",
 		"category": "actions",
 		"tags": ["duplicate", "clipboard"],
@@ -459,6 +515,13 @@
 		"category": "infrastructure",
 		"tags": ["domain", "resolver"],
 		"aliases": ["domain-name"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "donut",
+		"category": "charts",
+		"tags": ["distribution", "proportion"],
+		"aliases": ["ring-chart"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -581,6 +644,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "flag",
+		"category": "productivity",
+		"tags": ["mark", "milestone", "priority"],
+		"aliases": ["milestone"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "folder",
 		"category": "files",
 		"tags": ["directory", "collection"],
@@ -592,6 +662,20 @@
 		"category": "communication",
 		"tags": ["message", "redirect"],
 		"aliases": ["share-message"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "funnel",
+		"category": "charts",
+		"tags": ["conversion", "stages", "analytics"],
+		"aliases": ["conversion-funnel"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "gantt",
+		"category": "charts",
+		"tags": ["schedule", "timeline", "planning"],
+		"aliases": ["gantt-chart"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -651,10 +735,31 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "heatmap",
+		"category": "charts",
+		"tags": ["matrix", "density", "usage"],
+		"aliases": ["heat-grid"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "histogram",
+		"category": "charts",
+		"tags": ["frequency", "bins", "distribution"],
+		"aliases": ["distribution-chart"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "home",
 		"category": "general",
 		"tags": ["start", "dashboard"],
 		"aliases": ["house"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "hourglass",
+		"category": "productivity",
+		"tags": ["wait", "pending", "duration"],
+		"aliases": ["sand-timer"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -700,6 +805,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "kanban",
+		"category": "productivity",
+		"tags": ["board", "project", "workflow"],
+		"aliases": ["board"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "key",
 		"category": "security",
 		"tags": ["access", "secret"],
@@ -707,10 +819,24 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "keyboard",
+		"category": "settings",
+		"tags": ["input", "shortcuts", "keys"],
+		"aliases": ["hotkeys"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "keyhole",
 		"category": "security",
 		"tags": ["private", "permission", "access"],
 		"aliases": ["privacy"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "language",
+		"category": "settings",
+		"tags": ["translation", "locale", "international"],
+		"aliases": ["translate"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -889,10 +1015,31 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "note",
+		"category": "productivity",
+		"tags": ["memo", "sticky", "reminder"],
+		"aliases": ["sticky-note"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "package",
 		"category": "development",
 		"tags": ["box", "distribution"],
 		"aliases": ["parcel"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "panel-bottom",
+		"category": "settings",
+		"tags": ["console", "layout", "drawer"],
+		"aliases": ["bottom-panel"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "panel-left",
+		"category": "settings",
+		"tags": ["sidebar", "layout", "navigation"],
+		"aliases": ["left-sidebar"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -928,6 +1075,13 @@
 		"category": "charts",
 		"tags": ["chart", "proportion"],
 		"aliases": ["pie-chart"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "pin",
+		"category": "productivity",
+		"tags": ["attach", "fixed"],
+		"aliases": ["pushpin"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -970,6 +1124,13 @@
 		"category": "networking",
 		"tags": ["socket", "tcp", "udp"],
 		"aliases": ["network-port"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "power",
+		"category": "settings",
+		"tags": ["shutdown", "start"],
+		"aliases": ["power-button"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -1043,6 +1204,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "report",
+		"category": "charts",
+		"tags": ["analytics", "metrics", "summary"],
+		"aliases": ["statistics"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "rollout",
 		"category": "containers",
 		"tags": ["release", "deploy", "progressive"],
@@ -1068,6 +1236,13 @@
 		"category": "actions",
 		"tags": ["store", "write"],
 		"aliases": ["floppy"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "scatter",
+		"category": "charts",
+		"tags": ["points", "correlation", "data"],
+		"aliases": ["scatterplot"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -1267,10 +1442,45 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "task",
+		"category": "productivity",
+		"tags": ["complete", "done"],
+		"aliases": ["checkbox"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "terminal",
 		"category": "development",
 		"tags": ["command", "shell"],
 		"aliases": ["console"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "timeline",
+		"category": "charts",
+		"tags": ["events", "history", "time"],
+		"aliases": ["event-stream"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "timer",
+		"category": "productivity",
+		"tags": ["stopwatch", "duration", "time"],
+		"aliases": ["stopwatch"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "toggle-off",
+		"category": "settings",
+		"tags": ["disabled", "control"],
+		"aliases": ["switch-off"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "toggle-on",
+		"category": "settings",
+		"tags": ["enabled", "control"],
+		"aliases": ["switch-on"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
