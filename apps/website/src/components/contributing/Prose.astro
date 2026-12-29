@@ -1,0 +1,14 @@
+<div class="prose"><slot /></div>
+<style is:global>
+	.prose h3 {margin:24px 0 12px; font-size:var(--cv-text-lg); line-height:1.4;}
+	.prose :is(ul,ol) {margin:12px 0; padding-left:20px; color:var(--muted); line-height:1.7;}
+	.prose li + li {margin-top:8px;}
+	.prose code {color:var(--cv-color-text-primary); overflow-wrap:anywhere;}
+	.prose table {width:100%; table-layout:fixed; margin:16px 0; border-collapse:collapse; font-size:var(--cv-text-sm); line-height:1.6;}
+	.prose :is(th,td) {text-align:left; vertical-align:top; padding:12px 16px 12px 0; border-bottom:1px solid var(--line); overflow-wrap:anywhere;}
+	.prose :is(th,td):last-child {padding-right:0;}
+	.prose thead th {color:var(--muted); font-weight:500; padding-block:8px;}
+	.prose tbody th {font-weight:500;}
+	.prose td {color:var(--muted);}
+	.prose table code {font-size:0.8125rem;}
+</style>

@@ -1,0 +1,112 @@
+---
+import Code from "../examples/Code.astro";
+import Prose from "./Prose.astro";
+
+const files = `packages/ui/src/<category>/<name>.tsx
+packages/ui/src/internal/<concern>/
+packages/ui/tests/<category>/<name>.test.tsx
+packages/css/src/components/<group>/<sheet>.css
+packages/registry/src/metadata/ui.ts
+apps/website/src/lib/react/content/
+apps/website/src/components/react/demos/<category>/<name>.tsx`;
+---
+<Prose>
+	<h2 id="file-layout">File layout</h2>
+	<Code lang="sh" code={files} label="Copy paths" />
+	<p>Categories are <code>data</code>, <code>dates</code>, <code>forms</code>, <code>foundations</code>, <code>navigation</code> and <code>overlays</code>. One file per component holds all of its parts. Export it from <code>src/index.ts</code> and give it its own entry in the package <code>exports</code> map.</p>
+
+	<h2 id="css-and-react">CSS and React</h2>
+	<ul>
+		<li>Looks live in <code>packages/css</code>. React adds behaviour, state and ARIA, and applies <code>cv-</code> classes. The same stylesheet works without React.</li>
+		<li>Name classes <code>cv-block</code>, <code>cv-block-part</code> and <code>cv-block--modifier</code>. State is read from attributes such as <code>aria-busy</code>, <code>aria-disabled</code>, <code>aria-invalid</code> and <code>data-state</code>, not from extra classes.</li>
+		<li>Use logical properties so the layout follows the reading direction.</li>
+		<li>Start interactive modules with <code>"use client"</code>. Presentational ones leave it out.</li>
+		<li>Import inside <code>ui</code> with relative paths ending in <code>.js</code>. The registry rewrites them when it copies the source into a project.</li>
+		<li>A source file imports only React, its own package, the token names the registry can copy, and dependencies listed in the manifest.</li>
+	</ul>
+
+	<h2 id="shared-behaviour">Shared behaviour</h2>
+	<p>Search <code>packages/ui/src/internal</code> before writing keyboard, focus, dismissal, positioning or form code. Prefer a native element or platform feature. Do not add a headless UI dependency.</p>
+	<table aria-label="Shared behaviour">
+		<thead><tr><th scope="col">Need</th><th scope="col">Folder</th></tr></thead>
+		<tbody>
+			<tr><th scope="row">Arrow keys, typeahead, focus trap</th><td><code>focus</code></td></tr>
+			<tr><th scope="row">Escape and outside presses</th><td><code>dismiss</code></td></tr>
+			<tr><th scope="row">Floating placement</th><td><code>position</code>, <code>overlay</code></td></tr>
+			<tr><th scope="row">Controlled and uncontrolled state</th><td><code>state</code></td></tr>
+			<tr><th scope="row">Native form values, validation, reset</th><td><code>form</code></td></tr>
+			<tr><th scope="row">Menus, listboxes, grids, trees</th><td><code>menu</code>, <code>listbox</code>, <code>grid</code>, <code>tree</code></td></tr>
+			<tr><th scope="row">Screen reader announcements</th><td><code>live</code></td></tr>
+			<tr><th scope="row">Scroll locking and reveal</th><td><code>scroll</code></td></tr>
+			<tr><th scope="row">Replacing the rendered element</th><td><code>render</code></td></tr>
+		</tbody>
+	</table>
+
+	<h2 id="naming-and-props">Naming and props</h2>
+	<ul>
+		<li>Components are PascalCase, files and registry names kebab-case. Compound parts repeat the root name: <code>Dialog</code>, <code>DialogTrigger</code>, <code>DialogContent</code>.</li>
+		<li>Extend the element's own props so native attributes and <code>ref</code> pass through. Append <code>className</code> after the Canvas classes.</li>
+		<li>A value is controlled with <code>value</code> and uncontrolled with <code>defaultValue</code>. Follow the same pair for <code>open</code>, <code>checked</code> and others.</li>
+		<li>Changes report through <code>onValueChange</code>, <code>onOpenChange</code> or <code>onCheckedChange</code>. Most receive the value and details with a <code>reason</code> and a <code>cancel()</code>.</li>
+		<li>Shared names keep one meaning: <code>size</code> is <code>sm</code>, <code>md</code> or <code>lg</code> (layout adds <code>xl</code>, <code>Text</code> takes the type scale); <code>variant</code> picks a look; <code>tone</code> states a status; <code>orientation</code> is <code>horizontal</code> or <code>vertical</code>.</li>
+		<li><code>render</code> swaps the element and merges the props onto it.</li>
+		<li>Require <code>aria-label</code> or <code>aria-labelledby</code> in the type when a part has no visible text.</li>
+		<li>A part used outside its root throws and names the root.</li>
+	</ul>
+
+	<h2 id="states">States</h2>
+	<p>Design and test every state a component can be in.</p>
+	<table aria-label="Component states">
+		<thead><tr><th scope="col">State</th><th scope="col">Rule</th></tr></thead>
+		<tbody>
+			<tr><th scope="row">Hover</th><td>Inside <code>@media (hover: hover)</code>. Nothing is reachable by hover alone.</td></tr>
+			<tr><th scope="row">Focus</th><td>The global <code>:focus-visible</code> ring. Never remove an outline without drawing it elsewhere.</td></tr>
+			<tr><th scope="row">Active</th><td>A pressed fill or a small scale, with the scale dropped under reduced motion.</td></tr>
+			<tr><th scope="row">Disabled</th><td><code>disabled</code> on native controls, <code>aria-disabled</code> where the element must stay focusable or is not a form control.</td></tr>
+			<tr><th scope="row">Loading</th><td>Keeps its name and focus, sets <code>aria-busy</code> and ignores repeat presses.</td></tr>
+			<tr><th scope="row">Error</th><td><code>aria-invalid</code> or <code>:user-invalid</code>, with a message in text. Colour is never the only signal.</td></tr>
+		</tbody>
+	</table>
+
+	<h2 id="keyboard-and-aria">Keyboard and ARIA</h2>
+	<ul>
+		<li>Use the native element first. Add a role only when no element does the job, and then supply all of its keys, states and names.</li>
+		<li>Follow the WAI-ARIA pattern the component names, and list every key on its docs page. The <a class="cv-link" href="/docs/contributing/accessibility/">accessibility baseline</a> holds the focus rules.</li>
+	</ul>
+
+	<h2 id="theming">Theming</h2>
+	<p>Colour, type, space, radius, shadow and motion come from <code>--cv-*</code> variables. Add a token when one is missing. The exception is a value that is data, such as the hue track of the colour picker. Density comes from the <code>--cv-density-*</code> variables, so a component follows its theme without a prop.</p>
+
+	<h2 id="tests">Tests</h2>
+	<ul>
+		<li>Keyboard paths, pointer paths, focus movement and native form behaviour that the component claims.</li>
+		<li>An axe check of each state with <code>expectAccessible</code>.</li>
+		<li>Add the component to <code>tests/support/everything.tsx</code> so it is server rendered and hydrated.</li>
+		<li>Right to left, if arrows or placement depend on direction.</li>
+	</ul>
+	<p>The package tests also fail when an entry point is missing or a <code>cv-</code> class has no style. The stylesheet tests fail on a physical property, an unset variable, unguarded motion or a changed class list.</p>
+
+	<h2 id="registry-metadata">Registry metadata</h2>
+	<p>Add a <code>title</code>, <code>description</code> and <code>accessibility</code> notes in <code>packages/registry/src/metadata/ui.ts</code>. A new stylesheet needs its own metadata too. Files, dependencies and styles are read from the source. A missing or stale record fails the build.</p>
+
+	<h2 id="docs-data">Docs data</h2>
+	<ul>
+		<li>Add descriptions, variants, keyboard rows and the pattern link in the category file under <code>lib/react/content</code>. Prop names, types and source defaults are extracted from the code.</li>
+		<li>Add a preview demo, plus one file per variant.</li>
+		<li>A new CSS base class needs a CSS reference entry in <code>lib/examples</code>.</li>
+		<li>Only document what is implemented and tested. The build fails on a prop without a description or a description without a prop.</li>
+	</ul>
+
+	<h2 id="size">Size</h2>
+	<p>Report the minified and gzipped size of each entry and of the stylesheet with the command below, and put the change in the pull request. No size limit is set or enforced.</p>
+	<Code code={"bun run --filter './packages/*' build\nbun run --filter @lunarlabs/canvas-ui size"} />
+
+	<h2 id="definition-of-done">Definition of done</h2>
+	<ol>
+		<li>Every state above works with keyboard, pointer and touch.</li>
+		<li>Light, dark and both high contrast themes look right, as do forced colours, reduced motion and right to left.</li>
+		<li>Tests, registry metadata, docs data and demos are in place.</li>
+		<li><code>bun run lint</code>, <code>bun run typecheck</code>, <code>bun run test</code> and <code>bun run build</code> pass.</li>
+		<li>The <a class="cv-link" href="/docs/contributing/accessibility/#manual-review">manual review</a> is done.</li>
+	</ol>
+</Prose>

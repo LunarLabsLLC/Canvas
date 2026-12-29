@@ -1,0 +1,79 @@
+---
+import reference from "../../generated/reference.json";
+import type { Component } from "../../lib/react/types";
+import Prose from "./Prose.astro";
+
+const components = reference as unknown as Component[];
+---
+<Prose>
+	<h2 id="targets">Targets</h2>
+	<p>Components, the website and Studio aim for <a class="cv-link" href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> level AA. This is the bar for review, not a conformance claim: no outside audit has been done.</p>
+	<ul>
+		<li>Pointer targets are at least 24 × 24 CSS pixels (2.5.8). The smallest control token is 24px, and the checkbox extends its hit area past the box.</li>
+		<li>Text inputs use 16px or more on touch screens.</li>
+		<li>Pages reflow at 320px width without sideways scrolling, apart from tables and code that scroll inside their own frame.</li>
+	</ul>
+
+	<h2 id="contrast">Contrast</h2>
+	<ul>
+		<li>Text meets 4.5:1. Focus rings and strong borders meet 3:1.</li>
+		<li>The high contrast themes meet 7:1 for text and 4.5:1 for those interface parts.</li>
+		<li>Disabled text and fills, decorative borders and status borders are exempt, so none of them may carry meaning alone.</li>
+	</ul>
+	<p>The theme tests measure these pairs in every built-in theme and in themes generated from custom accents. They do not measure colours a component mixes itself, or text over images.</p>
+
+	<h2 id="keyboard-and-focus">Keyboard and focus</h2>
+	<ul>
+		<li>Everything a pointer can do has a keyboard path, including drag, resize and swipe.</li>
+		<li>A composite widget is one tab stop, and arrow keys move inside it.</li>
+		<li>Focus is always visible: a 2px <code>focus-ring</code> outline, offset 2px.</li>
+		<li>Modal layers trap focus. Escape closes the top layer and focus returns to the control that opened it.</li>
+		<li>Opening or closing content never drops focus to the page body.</li>
+	</ul>
+
+	<h2 id="motion">Motion</h2>
+	<p>Under <code>prefers-reduced-motion: reduce</code>, remove movement, scaling and size changes. A colour or opacity change may stay. A stylesheet test fails when an animation or a moving transition has no rule for it. Nothing flashes more than three times a second.</p>
+
+	<h2 id="forced-colours">Forced colours</h2>
+	<p>In <code>forced-colors: active</code>, selection, checked, disabled and busy states must stay visible without theme fills. Use system colours such as <code>Highlight</code>, <code>ButtonText</code> and <code>GrayText</code>. This is not covered by any automated test.</p>
+
+	<h2 id="right-to-left">Right to left</h2>
+	<p>Layout uses logical properties. Horizontal arrow keys and placement follow the computed direction. File names, code and colour values keep their own left to right order. A test rejects physical properties, and some component tests cover arrow keys in right to left. Visual mirroring needs a manual look.</p>
+
+	<h2 id="patterns">Patterns</h2>
+	<p>Each component page lists its keys and notes. Where a <a class="cv-link" href="https://www.w3.org/WAI/ARIA/apg/patterns/">WAI-ARIA pattern</a> is named, follow it. Where none is named, the keys and notes on the component page are the contract.</p>
+	<table aria-label="Pattern by component">
+		<thead><tr><th scope="col">Component</th><th scope="col">APG pattern</th></tr></thead>
+		<tbody>
+			{components.map(({ name, title, pattern }) => (
+				<tr>
+					<th scope="row"><a class="cv-link" href={`/docs/react/${name}/#accessibility`}>{title}</a></th>
+					<td>{pattern ? <a class="cv-link" href={pattern.url}>{pattern.name}</a> : "None named"}</td>
+				</tr>
+			))}
+		</tbody>
+	</table>
+
+	<h2 id="automated-checks">Automated checks</h2>
+	<table aria-label="Automated checks">
+		<thead><tr><th scope="col">Check</th><th scope="col">Limit</th></tr></thead>
+		<tbody>
+			<tr><th scope="row">axe in component tests and on the server rendered set</th><td>Runs in happy-dom. The colour contrast and landmark region rules are off.</td></tr>
+			<tr><th scope="row">Theme contrast suite</th><td>Token pairs only, not rendered pixels.</td></tr>
+			<tr><th scope="row">Stylesheet tests</th><td>Read the source for focus outlines, reduced motion and logical properties.</td></tr>
+			<tr><th scope="row">Keyboard and focus tests</th><td>Simulated events, not a real browser.</td></tr>
+			<tr><th scope="row">Playwright suite for the website</th><td>Chromium only, run by hand.</td></tr>
+		</tbody>
+	</table>
+
+	<h2 id="manual-review">Manual review</h2>
+	<p>No screen reader or Safari testing has been recorded yet. For each new or changed component, check the following and write what you used in the pull request.</p>
+	<ol>
+		<li>Keyboard only: reach, operate and leave every part, with focus visible throughout.</li>
+		<li>Screen reader: name, role, state and announcements with NVDA on Windows and VoiceOver on macOS or iOS.</li>
+		<li>Safari and Firefox: layout, popovers, dialogs and form controls.</li>
+		<li>Touch: targets, gestures and the on-screen keyboard on a phone.</li>
+		<li>200% and 400% zoom, 320px width and larger text spacing.</li>
+		<li>Reduced motion, forced colours, right to left and each theme.</li>
+	</ol>
+</Prose>

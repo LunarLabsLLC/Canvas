@@ -1,4 +1,7 @@
 ---
+import Accessibility from "../components/contributing/Accessibility.astro";
+import Architecture from "../components/contributing/Architecture.astro";
+import Components from "../components/contributing/Components.astro";
 import Component from "../components/reference/Component.astro";
 import Installation from "../components/reference/Installation.astro";
 import ReactComponent from "../components/reference/React.astro";
@@ -20,7 +23,9 @@ const component =
 	"name" in page
 		? (reference as unknown as ReferenceData[]).find(({ name }) => name === page.name)
 		: undefined;
-const headings = component
+const headings = "headings" in page
+	? page.headings
+	: component
 	? [
 			"Preview",
 			...(component.examples.length > 1 ? ["Variants"] : []),
@@ -38,7 +43,10 @@ const headings = component
 				: ["Appearance", "Presets", "Custom theme"];
 ---
 <Reference page={page} index={index} headings={headings} title={component && `${page.title} for React`}>
-	{component ? <ReactComponent component={component} />
+	{page.href === "/docs/contributing/architecture/" ? <Architecture />
+		: page.href === "/docs/contributing/components/" ? <Components />
+		: page.href === "/docs/contributing/accessibility/" ? <Accessibility />
+		: component ? <ReactComponent component={component} />
 		: "code" in page ? <Component example={page} />
 		: page.title === "Installation" ? <Installation />
 		: page.title === "Tokens" ? <Tokens /> : <Themes />}

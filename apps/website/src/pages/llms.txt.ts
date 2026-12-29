@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { components, guides, repository } from "../lib/catalog";
+import { components, contributing, guides, repository } from "../lib/catalog";
 import { examples } from "../lib/examples";
 
 export const GET: APIRoute = ({ site }) => {
@@ -8,6 +8,7 @@ export const GET: APIRoute = ({ site }) => {
 		Documentation: guides,
 		"React components": components,
 		"CSS components": examples,
+		Contributing: contributing,
 	};
 	return new Response(
 		[

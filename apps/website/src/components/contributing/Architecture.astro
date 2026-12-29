@@ -1,0 +1,89 @@
+---
+import { rules, short } from "../../lib/contributing/architecture";
+import Code from "../examples/Code.astro";
+import Prose from "./Prose.astro";
+
+interface Manifest {
+	name: string;
+	bin?: Record<string, string>;
+	exports?: Record<string, string | { default: string }>;
+}
+
+const manifests = Object.values(
+	import.meta.glob<Manifest>("../../../../../packages/*/package.json", { import: "default", eager: true }),
+);
+const order = Object.keys(rules);
+const packages = manifests.sort((a, b) => order.indexOf(short(a.name)) - order.indexOf(short(b.name)));
+const entries = packages.flatMap(({ name, bin, exports }) => [
+	...Object.entries(bin ?? {}).map(([command, file]) => ({ from: `${command} (command of ${name})`, to: file, name })),
+	...Object.entries(exports ?? {}).map(([key, target]) => ({
+		from: `${name}${key.slice(1)}`,
+		to: typeof target === "string" ? target : target.default,
+		name,
+	})),
+]).filter(({ from }) => !from.endsWith("/package.json"));
+---
+<Prose>
+	<h2 id="dependency-direction">Dependency direction</h2>
+	<p>A package may only reach the packages in its row. Runtime means <code>dependencies</code> or <code>peerDependencies</code>. Build and tests means the code that generates or checks the output.</p>
+	<table aria-label="Dependency rules">
+		<thead><tr><th scope="col">Package</th><th scope="col">Runtime</th><th scope="col">Build and tests</th></tr></thead>
+		<tbody>
+			{Object.entries(rules).map(([name, { runtime, build }]) => (
+				<tr>
+					<th scope="row"><code>{name}</code></th>
+					<td>{runtime.join(", ") || "none"}</td>
+					<td>{build.join(", ") || "none"}</td>
+				</tr>
+			))}
+		</tbody>
+	</table>
+	<ul>
+		<li>In <code>tokens</code>, <code>icons</code>, <code>themes</code> and <code>ui</code>, which ship their modules, <code>src</code> imports runtime dependencies only.</li>
+		<li>No package imports from <code>apps/</code>. Apps may use any package.</li>
+		<li><code>tokens</code> also reads <code>brand/palette.json</code> and <code>brand/typography.json</code>.</li>
+		<li>A new package needs a row before its tests pass.</li>
+	</ul>
+	<p>The website tests read every package manifest and every TypeScript import under <code>packages/</code>, and fail on anything outside this table. To run the check alone, from <code>apps/website</code>:</p>
+	<Code code="bun scripts/architecture.ts" />
+
+	<h2 id="package-names">Package names</h2>
+	<p>Packages are scoped <code>@lunarlabs/canvas-*</code>. The command line tool is <code>@lunarlabs/canvas</code>. None is published to npm yet.</p>
+
+	<h2 id="entry-points">Entry points</h2>
+	<p>This table is built from each <code>exports</code> and <code>bin</code> map. Paths are relative to the package. A <code>*</code> stands for a file name. Run <code>bun run --filter './packages/*' build</code> to produce <code>dist</code>.</p>
+	<table aria-label="Package entry points">
+		<thead><tr><th scope="col">Import</th><th scope="col">Resolves to</th></tr></thead>
+		<tbody>
+			{entries.map(({ from, to }) => (
+				<tr><th scope="row"><code>{from}</code></th><td><code>{to}</code></td></tr>
+			))}
+		</tbody>
+	</table>
+	<p>Each package also exports its <code>package.json</code>, except <code>icons</code>.</p>
+
+	<h2 id="runtimes">Runtimes</h2>
+	<table aria-label="Runtimes">
+		<thead><tr><th scope="col">Runtime</th><th scope="col">Status</th></tr></thead>
+		<tbody>
+			<tr><th scope="row">Bun 1.4.4</th><td>Tested. Pinned in <code>packageManager</code>; CI builds and tests with it on Ubuntu 24.04.</td></tr>
+			<tr><th scope="row">React 19.3</th><td>Tested. <code>ui</code> asks for 19 or newer and <code>icons</code> for 18 or newer. No test runs an older release.</td></tr>
+			<tr><th scope="row">TypeScript 7.1</th><td>Tested. No test compiles the published types with an earlier release.</td></tr>
+			<tr><th scope="row">Tailwind CSS 4.3 and 3.4</th><td>Tested against the token theme and preset.</td></tr>
+			<tr><th scope="row">Node.js</th><td>Untested. The command line tool is built for Node 22.13 or newer, but its tests run it under Bun.</td></tr>
+			<tr><th scope="row">Deno</th><td>Untested.</td></tr>
+		</tbody>
+	</table>
+
+	<h2 id="browsers">Browsers</h2>
+	<table aria-label="Browsers">
+		<thead><tr><th scope="col">Browser</th><th scope="col">Status</th></tr></thead>
+		<tbody>
+			<tr><th scope="row">Chromium</th><td>The website's Playwright suite runs in it. That suite is run by hand, not in CI.</td></tr>
+			<tr><th scope="row">Firefox</th><td>Untested.</td></tr>
+			<tr><th scope="row">Safari on macOS and iOS</th><td>Untested.</td></tr>
+			<tr><th scope="row">Edge and Chrome on Android</th><td>Untested.</td></tr>
+		</tbody>
+	</table>
+	<p>Component unit tests run in happy-dom, which does no layout or painting. No minimum browser version is claimed. The code relies on cascade layers, <code>:has()</code>, <code>:dir()</code>, <code>:user-invalid</code>, the Popover API, <code>dialog</code>, <code>inert</code> and <code>Intl</code>, so check those first when choosing a support floor. The HTML overlay examples also use <code>commandfor</code> and <code>position-area</code>; checking them in Firefox and Safari is tracked in <a class="cv-link" href="https://github.com/LunarLabsLLC/Canvas/issues/52">issue 52</a>.</p>
+</Prose>

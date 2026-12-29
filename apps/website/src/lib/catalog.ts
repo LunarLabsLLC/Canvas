@@ -64,6 +64,59 @@ export const guides = [
 	},
 ] as const;
 
+export const contributing = [
+	{
+		title: "Architecture",
+		href: "/docs/contributing/architecture/",
+		description:
+			"How the packages depend on each other, what they export and where they are tested.",
+		headings: [
+			"Dependency direction",
+			"Package names",
+			"Entry points",
+			"Runtimes",
+			"Browsers",
+		],
+	},
+	{
+		title: "Component standard",
+		href: "/docs/contributing/components/",
+		description:
+			"The files, props, states, tests and docs every Canvas component needs.",
+		headings: [
+			"File layout",
+			"CSS and React",
+			"Shared behaviour",
+			"Naming and props",
+			"States",
+			"Keyboard and ARIA",
+			"Theming",
+			"Tests",
+			"Registry metadata",
+			"Docs data",
+			"Size",
+			"Definition of done",
+		],
+	},
+	{
+		title: "Accessibility baseline",
+		href: "/docs/contributing/accessibility/",
+		description:
+			"The accessibility bar for components and apps, and how each part is checked.",
+		headings: [
+			"Targets",
+			"Contrast",
+			"Keyboard and focus",
+			"Motion",
+			"Forced colours",
+			"Right to left",
+			"Patterns",
+			"Automated checks",
+			"Manual review",
+		],
+	},
+];
+
 export const navigation = [
 	...sections.slice(0, 3),
 	guides[2],
@@ -71,7 +124,7 @@ export const navigation = [
 	{ title: "Docs", href: "/docs/" },
 ];
 
-export const pages = [...guides, ...components, ...examples];
+export const pages = [...guides, ...components, ...examples, ...contributing];
 export const searchIndex = [...pages, ...sections];
 export const install =
 	"bun link @lunarlabs/canvas-tokens\nbun link @lunarlabs/canvas-themes\nbun link @lunarlabs/canvas-css";
