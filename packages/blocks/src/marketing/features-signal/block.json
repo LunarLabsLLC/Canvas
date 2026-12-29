@@ -1,0 +1,9 @@
+{
+	"title": "Signal features",
+	"description": "A featured theme collection above two contrasting resource bands.",
+	"section": "features",
+	"html": true,
+	"accessibility": [
+		"Links remain in reading order when the section stacks on small screens."
+	]
+}

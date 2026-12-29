@@ -1,0 +1,39 @@
+.cb-features-signal {
+	padding-block-end: 0;
+}
+.cb-features-signal h2 {
+	max-width: 12ch;
+}
+.cb-features-signal p {
+	max-width: min(48%, 40ch);
+	margin-block: 20px 24px;
+}
+.cb-features-signal > div {
+	display: flex;
+	margin-top: 56px;
+}
+.cb-features-signal > div a {
+	flex: 1;
+	padding: 24px;
+	background: var(--cv-color-primary-100);
+	font-weight: 600;
+	color: var(--cv-color-primary-950);
+}
+.cb-features-signal > div a + a {
+	background: var(--cv-color-primary-300);
+}
+@media (max-width: 760px) {
+	.cb-features-signal > div {
+		display: grid;
+		margin-top: 32px;
+	}
+	.cb-features-signal > div a {
+		padding: 16px;
+	}
+	.cb-features-signal p {
+		max-width: none;
+	}
+	.cb-features-signal {
+		padding-block-end: 96px;
+	}
+}
