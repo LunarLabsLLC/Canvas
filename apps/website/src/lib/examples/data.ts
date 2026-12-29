@@ -106,7 +106,7 @@ export const data: Entry[] = [
     </div>
   </div>
   <div class="cv-code-frame cv-scroll-edges" dir="ltr" style="--gutter: 3ch">
-    <pre class="cv-code-view"><code><span class="cv-code-line" data-gutter="1  ">const server = serve({
+    <pre class="cv-code-view" role="group" aria-label="server.ts" tabindex="0"><code><span class="cv-code-line" data-gutter="1  ">const server = serve({
 </span><del class="cv-code-line" data-gutter="2 -">  port: 8080,
 </del><ins class="cv-code-line" data-gutter="2 +">  port: Number(process.env.PORT),
 </ins><span class="cv-code-line" data-gutter="3  ">});
@@ -116,7 +116,7 @@ export const data: Entry[] = [
 		usage:
 			"Put each line in its own element and end it with a line break. data-gutter holds the number and sign, and --gutter is its width in characters. Use mark for a marked line. Add data-wrap to cv-code to wrap long lines. Token colors are custom properties set on cv-code.",
 		access:
-			"Use ins and del for changed lines so the change is announced. Make the view focusable and name it when it scrolls.",
+			"Use ins and del for changed lines so the change is announced. Keep the view focusable and named so arrow keys can scroll it.",
 	},
 	{
 		title: "Timeline",

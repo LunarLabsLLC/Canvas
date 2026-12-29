@@ -55,7 +55,7 @@ export const uiMetadata: Record<string, Metadata> = {
 		description:
 			"Code with copy, line numbers, marked lines, diffs, file tabs and a wrap toggle. Bring any highlighter.",
 		accessibility: [
-			"Code that scrolls is a named region with a tab stop. Several files follow the ARIA tabs pattern.",
+			"Code that scrolls is a named group with a tab stop. Several files follow the ARIA tabs pattern.",
 			"Added and removed lines are ins and del elements with plus and minus signs, so color is never the only signal.",
 			"Copying is announced. If the clipboard is blocked, the code is selected instead.",
 			"Line numbers are not selected, copied or read out.",

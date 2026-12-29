@@ -130,7 +130,7 @@ export function CodeView({
 				ref={mergeRefs(view, ref)}
 				className="cv-code-view"
 				{...((focusable || scrolls) && {
-					role: "region",
+					role: "group",
 					tabIndex: 0,
 					"aria-label": name,
 				})}

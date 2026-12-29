@@ -112,7 +112,7 @@ test("files are tabs, and copy follows the open one", async () => {
 	const panel = screen.getByRole("tabpanel", { name: "notes.md" });
 	expect(panel.textContent).toBe("# Notes\n");
 	expect(panel.hasAttribute("tabindex")).toBe(false);
-	expect(screen.getByRole("region", { name: "notes.md" }).tabIndex).toBe(0);
+	expect(screen.getByRole("group", { name: "notes.md" }).tabIndex).toBe(0);
 	await userEvent.click(copy());
 	expect(await pasted()).toBe("# Notes");
 });

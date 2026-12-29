@@ -61,7 +61,7 @@ export const cssMetadata: Record<string, Metadata> = {
 		description:
 			"A code frame with a header, line numbers, marked and changed lines, and syntax colors.",
 		accessibility: [
-			"Give code that scrolls a tab stop, a region role and a name.",
+			"Give code that scrolls a tab stop, a group role and a name.",
 			"Use ins, del and mark for changed and marked lines, and put the sign in data-gutter.",
 		],
 	},
