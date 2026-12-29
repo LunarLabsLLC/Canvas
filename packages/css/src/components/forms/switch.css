@@ -1,0 +1,95 @@
+.cv-switch {
+	--switch-travel: var(--cv-space-3);
+
+	position: relative;
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	inline-size: var(--cv-space-8);
+	block-size: var(--cv-space-5);
+	padding: 2px;
+	border: 1px solid var(--cv-color-border-strong);
+	border-radius: var(--cv-radius-full);
+	background-color: var(--cv-color-action-secondary);
+	appearance: none;
+	cursor: pointer;
+	transition:
+		background-color var(--cv-duration-fast) var(--cv-ease-standard),
+		border-color var(--cv-duration-fast) var(--cv-ease-standard);
+}
+
+.cv-switch:dir(rtl) {
+	--switch-travel: calc(var(--cv-space-3) * -1);
+}
+
+.cv-switch::before {
+	content: "";
+	inline-size: 14px;
+	block-size: 14px;
+	border-radius: inherit;
+	background-color: var(--cv-color-text-secondary);
+	transition:
+		background-color var(--cv-duration-fast) var(--cv-ease-standard),
+		translate var(--cv-spring-snappy-duration) var(--cv-spring-snappy);
+}
+
+.cv-switch::after {
+	content: "";
+	position: absolute;
+	inset: -3px;
+}
+
+@media (hover: hover) {
+	.cv-switch:hover {
+		border-color: var(--cv-color-text-secondary);
+	}
+}
+
+.cv-switch:is(:checked, [aria-checked="true"]) {
+	border-color: var(--cv-color-action-primary);
+	background-color: var(--cv-color-action-primary);
+}
+
+.cv-switch:is(:checked, [aria-checked="true"])::before {
+	background-color: var(--cv-color-on-action-primary);
+	translate: var(--switch-travel) 0;
+}
+
+.cv-switch:is(:user-invalid, [aria-invalid="true"]) {
+	border-color: var(--cv-color-error-fg);
+}
+
+.cv-switch:is(:disabled, [aria-disabled="true"]) {
+	border-color: var(--cv-color-border);
+	background-color: var(--cv-color-disabled);
+	cursor: not-allowed;
+}
+
+.cv-switch:is(:disabled, [aria-disabled="true"])::before {
+	background-color: var(--cv-color-text-disabled);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cv-switch,
+	.cv-switch::before {
+		transition: none;
+	}
+}
+
+@media (forced-colors: active) {
+	.cv-switch::before {
+		background-color: ButtonText;
+	}
+
+	.cv-switch:is(:checked, [aria-checked="true"])::before {
+		background-color: Highlight;
+	}
+
+	.cv-switch:is(:disabled, [aria-disabled="true"]) {
+		border-color: GrayText;
+	}
+
+	.cv-switch:is(:disabled, [aria-disabled="true"])::before {
+		background-color: GrayText;
+	}
+}

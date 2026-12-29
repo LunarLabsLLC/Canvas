@@ -1,0 +1,99 @@
+.cv-slider {
+	display: grid;
+	gap: var(--cv-space-1);
+	inline-size: 100%;
+}
+
+.cv-slider-value {
+	justify-self: end;
+	color: var(--cv-color-text-secondary);
+	font-size: var(--cv-text-xs);
+	font-variant-numeric: tabular-nums;
+	line-height: var(--cv-text-xs-line-height);
+}
+
+:where(.cv-field-label + .cv-slider) > .cv-slider-value {
+	margin-block-start: calc(var(--cv-space-6) * -1);
+}
+
+.cv-slider-control {
+	display: flex;
+	align-items: center;
+	min-block-size: var(--cv-density-control-sm);
+	cursor: pointer;
+	touch-action: none;
+	user-select: none;
+}
+
+.cv-slider-track {
+	position: relative;
+	inline-size: 100%;
+	block-size: var(--cv-space-1);
+	border-radius: var(--cv-radius-full);
+	background-color: var(--cv-color-action-secondary-active);
+}
+
+.cv-slider-fill {
+	block-size: 100%;
+	border-radius: inherit;
+	background-color: var(--cv-color-action-primary);
+}
+
+.cv-slider-thumb {
+	inline-size: var(--cv-space-4);
+	block-size: var(--cv-space-4);
+	border: 2px solid var(--cv-color-action-primary);
+	border-radius: var(--cv-radius-full);
+	background-color: var(--cv-color-background);
+	box-shadow: var(--cv-shadow-xs);
+	transition: scale var(--cv-spring-snappy-duration) var(--cv-spring-snappy);
+}
+
+.cv-slider-thumb::after {
+	content: "";
+	position: absolute;
+	inset: -6px;
+}
+
+.cv-slider-thumb:has(:focus-visible) {
+	outline: 2px solid var(--cv-color-focus-ring);
+	outline-offset: 2px;
+}
+
+.cv-slider-thumb[data-dragging] {
+	scale: 1.15;
+}
+
+.cv-slider[data-disabled] :is(.cv-slider-fill, .cv-slider-track) {
+	background-color: var(--cv-color-disabled);
+}
+
+.cv-slider[data-disabled] .cv-slider-thumb {
+	border-color: var(--cv-color-text-disabled);
+	box-shadow: none;
+}
+
+.cv-slider[data-disabled] .cv-slider-control {
+	cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cv-slider-thumb {
+		transition: none;
+	}
+}
+
+@media (forced-colors: active) {
+	.cv-slider-track {
+		outline: 1px solid CanvasText;
+	}
+
+	.cv-slider-fill {
+		background-color: Highlight;
+	}
+
+	.cv-slider[data-disabled] :is(.cv-slider-fill, .cv-slider-thumb) {
+		border-color: GrayText;
+		background-color: GrayText;
+	}
+}

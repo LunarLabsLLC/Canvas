@@ -1,0 +1,72 @@
+.cv-field {
+	display: flex;
+	flex-direction: column;
+	gap: var(--cv-space-1);
+	min-inline-size: 0;
+}
+
+.cv-field-label {
+	align-self: flex-start;
+	font-size: var(--cv-text-sm);
+	font-weight: var(--cv-font-weight-medium);
+	line-height: var(--cv-text-sm-line-height);
+}
+
+.cv-field-label[data-required]::after {
+	content: " *" / "";
+	color: var(--cv-color-error-fg);
+}
+
+.cv-field-label[data-disabled] {
+	color: var(--cv-color-text-disabled);
+}
+
+.cv-field-description {
+	color: var(--cv-color-text-secondary);
+	font-size: var(--cv-text-xs);
+	line-height: var(--cv-text-xs-line-height);
+}
+
+.cv-field-error {
+	color: var(--cv-color-error-fg);
+	font-size: var(--cv-text-xs);
+	font-weight: var(--cv-font-weight-medium);
+	line-height: var(--cv-text-xs-line-height);
+}
+
+.cv-choice {
+	display: inline-flex;
+	align-self: flex-start;
+	align-items: flex-start;
+	gap: var(--cv-space-2);
+	font-size: var(--cv-text-sm);
+	line-height: var(--cv-text-sm-line-height);
+	cursor: pointer;
+}
+
+.cv-choice > :is(.cv-checkbox, .cv-radio) {
+	margin-block-start: 2px;
+}
+
+.cv-choice:has(:is(:disabled, [aria-disabled="true"])) {
+	color: var(--cv-color-text-disabled);
+	cursor: not-allowed;
+}
+
+.cv-choices {
+	display: flex;
+	flex-direction: column;
+	gap: var(--cv-density-gap);
+}
+
+.cv-choices--horizontal {
+	flex-flow: row wrap;
+	gap: var(--cv-density-gap) var(--cv-space-5);
+}
+
+@media (forced-colors: active) {
+	.cv-field-label[data-disabled],
+	.cv-choice:has(:is(:disabled, [aria-disabled="true"])) {
+		color: GrayText;
+	}
+}

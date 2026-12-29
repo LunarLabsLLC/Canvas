@@ -1,0 +1,46 @@
+.cv-select {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--cv-space-2);
+	text-align: start;
+	cursor: pointer;
+	user-select: none;
+}
+
+.cv-select > :first-child {
+	flex: 1;
+	min-inline-size: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.cv-select::after {
+	content: "";
+	flex: none;
+	inline-size: var(--cv-space-4);
+	block-size: var(--cv-space-4);
+	margin-inline-end: calc(var(--cv-space-1) * -1);
+	background-color: var(--cv-color-text-secondary);
+	mask: center / contain no-repeat;
+	mask-image: var(--cv-glyph-down);
+}
+
+.cv-select[data-placeholder]:not(:disabled) {
+	color: var(--cv-color-text-tertiary);
+}
+
+.cv-select[aria-expanded="true"] {
+	border-color: var(--cv-color-focus-ring);
+}
+
+.cv-select:disabled::after {
+	background-color: var(--cv-color-text-disabled);
+}
+
+@media (forced-colors: active) {
+	.cv-select::after {
+		background-color: ButtonText;
+	}
+}
