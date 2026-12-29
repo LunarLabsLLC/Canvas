@@ -94,7 +94,9 @@ export const foundations: Record<string, Docs> = {
 			},
 			Container: { size: "Maximum width of the content." },
 		},
-		variants: { grid: "Grid" },
+		variants: { grid: "Grid", responsive: "Available width" },
+		usage:
+			"There are no breakpoint props. The primitives answer to the room they get, not to the window, so they work the same in a sidebar and on a full page. Stack is always one column. Inline wraps unless wrap is false. Grid fits up to columns in a row and drops one before any gets narrower than 12rem. Set --grid-item in style or a class to change that width. Container keeps a 1rem gutter on both sides and stops growing at 40, 48, 64 or 80rem for sm, md, lg and xl.",
 	},
 	link: {
 		html: "link",
