@@ -1,0 +1,9 @@
+{
+	"title": "Editorial navigation",
+	"description": "A masthead with a large home link and a ruled chapter index.",
+	"section": "navigation",
+	"html": true,
+	"accessibility": [
+		"Links remain in reading order when the section stacks on small screens."
+	]
+}
