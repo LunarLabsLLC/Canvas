@@ -1,0 +1,92 @@
+---
+import { type IconName, styles } from "@lunarlabs/canvas-icons";
+import manifest from "@lunarlabs/canvas-icons/manifest.json";
+import Icon from "../shell/Icon.astro";
+
+const sample: IconName[] = [
+	"planet", "headphones", "camera", "sun", "bicycle", "bookmark", "compass", "music",
+	"bell", "layers", "heart", "gift", "calendar", "cloud", "globe", "key",
+];
+const total = (manifest.length * styles.length).toLocaleString("en-US");
+---
+<section id="icons">
+	<div class="heading">
+		<h2><a href="/icons/">{total} icons <Icon name="arrow-right" size={24} /></a></h2>
+		<select aria-label="Icon style" name="style" form="find-icon">
+			{styles.map(style => <option value={style} selected={style === "duotone"}>{style}</option>)}
+		</select>
+	</div>
+	<form id="find-icon" class="cv-affix" action="/icons/">
+		<span aria-hidden="true" class="cv-glyph cv-glyph--search"></span>
+		<input class="cv-input" type="search" name="q" aria-label="Search icons" placeholder="Search by name or tag…" maxlength="100" spellcheck="false" autocomplete="off" />
+	</form>
+	<div class="glyphs">
+		{sample.map(name => <button type="button" value={name} aria-label={`Copy ${name} SVG`} title={`Copy ${name} SVG`}><Icon name={name} variant="duotone" size={36} /></button>)}
+	</div>
+	<output aria-live="polite">{manifest.length} designs in {styles.length} styles</output>
+	<button type="submit" form="find-icon" class="cv-link" hidden>View all matches</button>
+</section>
+<script>
+	import type { IconName, IconVariant } from "@lunarlabs/canvas-icons";
+	import { element } from "../../lib/element";
+	import { drawing, load } from "../../lib/icons/styles";
+
+	const field = element<HTMLInputElement>("#find-icon input");
+	const style = element<HTMLSelectElement>("#icons select");
+	const status = element<HTMLOutputElement>("#icons output");
+	const more = element<HTMLButtonElement>('#icons [type="submit"]');
+	const cells = [...document.querySelectorAll<HTMLButtonElement>(".glyphs button")];
+	const sample = cells.map(button => button.value as IconName);
+	const summary = status.textContent;
+	for (const button of cells) button.dataset.copy = button.innerHTML;
+
+	let loaded: IconVariant | undefined;
+	async function render() {
+		const variant = style.value as IconVariant;
+		status.textContent = "Loading icons…";
+		try {
+			const [{ search }] = await Promise.all([
+				import("../../lib/icons/search"),
+				loaded === variant ? undefined : load(variant),
+			]);
+			if (style.value !== variant) return;
+			loaded = variant;
+			const query = field.value.trim();
+			const names = query ? search(query, "") : sample;
+			cells.forEach((button, i) => {
+				const name = names[i];
+				button.hidden = !name;
+				if (!name) return;
+				button.ariaLabel = button.title = `Copy ${name} SVG`;
+				button.dataset.copy = drawing(name, variant);
+				button.innerHTML = button.dataset.copy;
+			});
+			more.hidden = names.length <= cells.length;
+			if (!query) status.textContent = summary;
+			else if (names.length) status.textContent = `${names.length} matching ${names.length === 1 ? "design" : "designs"}`;
+			else status.textContent = "No matches. Try another name or tag.";
+		} catch {
+			status.textContent = "Couldn’t load icons. Press Enter to search the library.";
+		}
+	}
+	field.oninput = style.onchange = render;
+</script>
+<style>
+	.cv-input {min-height:40px; background:var(--wash); border-color:var(--line); font-size:1rem;}
+	.cv-input::placeholder {color:var(--muted);}
+	select {background:var(--cv-color-background); border:0; text-transform:capitalize; color:var(--muted); font-size:var(--cv-text-sm); min-height:40px;}
+	.glyphs {display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:8px; margin-block:20px; min-height:136px; align-content:start;}
+	.glyphs button {height:64px; border-radius:var(--cv-radius-md); color:var(--accent);}
+	.glyphs button:hover {background:var(--cv-color-selected);}
+	.glyphs :global(svg) {width:36px; height:36px; margin:auto;}
+	.cv-link {margin-left:12px; font-size:var(--cv-text-sm);}
+	output {font-size:var(--cv-text-sm); color:var(--muted);}
+	@media(max-width:1040px) {
+		.glyphs {gap:4px;}
+		.glyphs :global(svg) {width:28px; height:28px;}
+	}
+	@media(max-width:520px) {
+		.glyphs {grid-template-columns:repeat(4,minmax(0,1fr)); min-height:220px;}
+		.glyphs button {height:52px;}
+	}
+</style>

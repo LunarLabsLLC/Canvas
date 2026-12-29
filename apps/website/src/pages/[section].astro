@@ -1,22 +1,25 @@
 ---
+import Preview from "../components/examples/Preview.astro";
 import Icon from "../components/shell/Icon.astro";
 import Site from "../layouts/Site.astro";
-import { components, repository, sections } from "../lib/catalog";
+import { sections } from "../lib/catalog";
+import { examples } from "../lib/examples";
+
 export function getStaticPaths() {
 	return sections
-		.filter((section) => !["icons","motion","blocks","studio"].includes(section.slug))
+		.filter((section) => section.slug === "components")
 		.map((section) => ({ params: { section: section.slug }, props: section }));
 }
-const { title, description, slug } = Astro.props;
-const [target, label] = {
-	components: [components[0]?.href, "Browse React components"],
-}[slug] ?? ["/#components", "Browse CSS components"];
+const { title, description } = Astro.props;
 ---
 <Site title={title} description={description}>
-	<section class="message">
-		<h1>{title} <span class="cv-badge">In progress</span></h1>
-		<p>{description}</p>
-		<a class="cv-button" href={target}>{label} <Icon name="arrow-right" /></a>
-		<a class="cv-link" href={`${repository}/milestone/2`}>GitHub milestone <Icon name="external" size={16} /></a>
-	</section>
+	<header>
+		<h1>{title}</h1>
+		<a class="cv-button" href="/docs/react/button/">Browse React components <Icon name="arrow-right" /></a>
+	</header>
+	<Preview items={examples} />
 </Site>
+<style>
+	header {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; padding-block:48px 32px;}
+	:global(.workbench) {border-top:1px solid var(--line); padding-block:32px 64px;}
+</style>

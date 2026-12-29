@@ -1,0 +1,57 @@
+---
+import mark from "../../../../../brand/mark/currentColor.svg?url";
+
+const layers = [200, 300, 400, 500, 600];
+---
+<button class="fold" type="button" aria-label="Replay the Canvas spring animation" style={`--mark:url("${mark}")`}>
+	{layers.map((shade, i) => (
+		<span style={`--i:${i};--edge:var(--cv-color-primary-${shade});--depth:var(--cv-color-primary-${shade+300})`}></span>
+	))}
+</button>
+<script>
+	import { animate } from "@lunarlabs/canvas-motion";
+	import { element } from "../../lib/element";
+
+	const fold = element<HTMLButtonElement>(".fold");
+	const preference = matchMedia("(prefers-reduced-motion: reduce)");
+	const update = () => { fold.disabled = preference.matches; };
+	preference.addEventListener("change", update);
+	update();
+	const unfold = () => {
+		const sheets = fold.querySelectorAll("span");
+		sheets.forEach((sheet, i) => {
+			const distance = sheets.length - i - 1;
+			animate(sheet, { translate: [`${-distance*10}% ${distance*3}%`, "none"] }, { spring: "bouncy", delay: distance * 40 });
+		});
+	};
+	fold.onclick = unfold;
+	unfold();
+</script>
+<style>
+	.fold {position:relative; width:100%; aspect-ratio:1.16; isolation:isolate;}
+	.fold span {
+		position:absolute;
+		width:72%;
+		aspect-ratio:1;
+		left:calc(28% - var(--i) * 7%);
+		top:calc(4% + var(--i) * 1.45%);
+		transform:skewY(-10deg) scaleX(.96);
+		mask:var(--mark) center/contain no-repeat;
+		background:linear-gradient(153deg, var(--edge) 12%, var(--depth) 74%);
+	}
+	.fold span:not(:last-child) {clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 68%,55% 68%,55% 31%,0 31%);}
+	.fold span:last-child {
+		background:
+			linear-gradient(155deg, var(--cv-color-primary-300) 4%, var(--cv-color-primary-500) 36%, var(--cv-color-primary-700) 64%, var(--cv-color-primary-900));
+	}
+	.fold span:last-child::before, .fold span:last-child::after {content:""; position:absolute; inset:0;}
+	.fold span:last-child::before {clip-path:polygon(69% 2%,98% 31%,69% 31%); background:linear-gradient(45deg, var(--cv-color-primary-600) 65%,var(--cv-color-primary-300) 86%);}
+	.fold span:last-child::after {clip-path:polygon(2% 64%,35% 38%,35% 68%,67% 68%,35% 98%,23% 98%);background:linear-gradient(135deg,var(--cv-color-primary-100) 18%,var(--cv-color-primary-400) 46%,var(--cv-color-primary-700) 72%);}
+	@media (prefers-reduced-motion:no-preference) {
+		.fold span {transition:transform var(--cv-spring-smooth-duration) var(--cv-spring-smooth);}
+		.fold:is(:hover,:focus-visible) span {transform:skewY(-10deg) scaleX(.96) translateX(calc((2 - var(--i)) * 2%));}
+	}
+	@media (prefers-reduced-motion:reduce) {
+		.fold {cursor:default;}
+	}
+</style>

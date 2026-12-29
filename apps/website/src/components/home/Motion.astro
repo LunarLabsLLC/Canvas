@@ -1,0 +1,58 @@
+---
+import Swatches from "../examples/Swatches.astro";
+import Icon from "../shell/Icon.astro";
+---
+<section id="motion" class="row">
+	<div>
+		<h2><a href="/motion/">Motion <Icon name="arrow-right" size={24} /></a></h2>
+		<p>Layer a <a class="cv-link" href="/motion/stagger/">staggered spring</a> over an animated background.</p>
+		<div class="controls">
+			<select aria-label="Motion background" name="background">
+				<option value="grid">Animated grid</option>
+				<option value="particles">Particle field</option>
+			</select>
+			<button type="button" class="cv-button cv-button--secondary" id="pause">Pause</button>
+			<button type="button" class="cv-button" id="replay">Replay spring</button>
+		</div>
+	</div>
+	<div class="scene"><Swatches /></div>
+</section>
+<script>
+	import { animatedGrid, particleField, stagger } from "@lunarlabs/canvas-motion";
+	import { element } from "../../lib/element";
+
+	const scene = element(".scene");
+	const choice = element<HTMLSelectElement>("#motion select");
+	const pause = element<HTMLButtonElement>("#pause");
+	const replay = element<HTMLButtonElement>("#replay");
+	let paused = false;
+	let background = animatedGrid(scene);
+	choice.onchange = () => {
+		background();
+		background = (choice.value === "grid" ? animatedGrid : particleField)(scene, { paused });
+	};
+	pause.onclick = () => {
+		paused = !paused;
+		background.setPaused(paused);
+		pause.textContent = paused ? "Play" : "Pause";
+	};
+	replay.onclick = () => {
+		stagger(scene.querySelectorAll(".sheet"), {transform: ["translateY(48px) rotate(-24deg)", "none"]}, {spring:"bouncy", interval:60});
+	};
+</script>
+<style>
+	#motion {display:grid; grid-template-columns:2fr 3fr; align-items:center; gap:40px;}
+	p {max-width:34ch; margin-block:16px 24px; font-size:var(--cv-text-lg); color:var(--muted);}
+	.controls {display:flex; flex-wrap:wrap; align-items:center; gap:8px;}
+	select {color:inherit; background:var(--wash); padding:8px; border-radius:var(--cv-radius-md); border:0; font-size:var(--cv-text-sm);}
+	.controls > * {min-height:40px;}
+	.scene {display:grid; justify-items:center; padding-block:16px;}
+	.scene :global(.fan) {width:min(100%,384px);}
+	@media(max-width:800px) {
+		#motion {grid-template-columns:1fr; gap:24px;}
+		p {font-size:1rem; margin-block:12px 16px;}
+	}
+	@media(prefers-reduced-motion:reduce) {
+		.controls button {display:none;}
+	}
+</style>

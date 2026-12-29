@@ -1,0 +1,135 @@
+---
+import { presets } from "@lunarlabs/canvas-themes";
+import { palette } from "@lunarlabs/canvas-tokens";
+import { Progress } from "@lunarlabs/canvas-ui";
+import { encode, select } from "../../../../playground/src/config/share";
+import { themeLabel } from "../../lib/themes/roles";
+import Icon from "../shell/Icon.astro";
+
+const progress = select("Components", "progress");
+progress.values["Progress.variant"] = "circular";
+const value = Number(progress.values["Progress.value"]);
+---
+<div class="row pair">
+	<section id="themes">
+		<div class="heading">
+			<h2><a href="/themes/">Theme editor <Icon name="arrow-right" size={24} /></a></h2>
+			<label class="accent">Accent <input type="color" name="accent" value={palette.primary[600].hex} /></label>
+		</div>
+		<fieldset aria-label="Theme preset">
+			{presets.map(({name, accent}, i) => (
+				<label style={`--colour:${accent ?? palette.primary[600].hex}`}>
+					<input class="visually-hidden" name="preset" type="radio" value={name} checked={i === 0} />{themeLabel(name)}
+				</label>
+			))}
+		</fieldset>
+		<div class="ramp">
+			{Object.values(palette.primary).map(({hex}) => <button type="button" style={`background:${hex}`} title={`Copy ${hex}`} aria-label={`Copy ${hex}`} data-copy={hex}></button>)}
+		</div>
+		<a class="cv-link" href="/themes/"><span>Edit in theme editor</span> <Icon name="arrow-right" size={16} /></a>
+	</section>
+	<section id="studio">
+		<h2><a href="/studio/">Studio <Icon name="arrow-right" size={24} /></a></h2>
+		<div class="config">
+			<div>
+				<div class="setting"><label for="progress">Progress</label><output for="progress">{value}%</output></div>
+				<input type="range" name="value" id="progress" value={value} />
+				<code>&lt;Progress aria-label="Uploading assets" variant="circular" <b>value=&#123;<span>{value}</span>&#125;</b> /&gt;</code>
+			</div>
+			<div class="ring">
+				<Progress value={value} variant="circular" aria-label="Uploading assets" />
+			</div>
+		</div>
+		<a class="cv-link" href={`/studio/#${encode(progress)}`}>Open in Studio <Icon name="arrow-right" size={16} /></a>
+	</section>
+</div>
+<script>
+	import { encode } from "../../../../playground/src/config/encode";
+	import type { Config } from "../../../../playground/src/config/share";
+	import { element } from "../../lib/element";
+
+	const accent = element<HTMLInputElement>("#themes input[type=color]");
+	const edit = element<HTMLAnchorElement>("#themes .cv-link");
+	const editLabel = element("#themes .cv-link span");
+	const swatches = document.querySelectorAll<HTMLButtonElement>(".ramp button");
+	const radios = document.querySelectorAll<HTMLInputElement>("#themes input[type=radio]");
+	const original = accent.value;
+	element("#themes").oninput = async ({ target }) => {
+		if (target === accent) {
+			for (const preset of radios) preset.checked = false;
+		}
+		editLabel.textContent = "Updating theme…";
+		try {
+			const [{ createTheme, presets }, { encodeTheme }] = await Promise.all([
+				import("@lunarlabs/canvas-themes"),
+				import("../../lib/themes/share"),
+			]);
+			const selected = document.querySelector<HTMLInputElement>("#themes input:checked");
+			const settings = presets.find(preset => preset.name === selected?.value) ?? { name: "custom", accent: accent.value };
+			accent.value = settings.accent ?? original;
+			const ramp = Object.values(createTheme(settings).palette.primary);
+			swatches.forEach((button, index) => {
+				const hex = ramp[index]?.hex;
+				if (!hex) return;
+				button.style.background = hex;
+				button.dataset.copy = hex;
+				button.ariaLabel = button.title = `Copy ${hex}`;
+			});
+			edit.search = `?theme=${encodeTheme(settings)}`;
+			editLabel.textContent = "Edit in theme editor";
+		} catch {
+			edit.href = "/themes/";
+			editLabel.textContent = "Open the full editor to change colours";
+		}
+	};
+
+	const field = element<HTMLInputElement>("#progress");
+	const ring = element("#studio .cv-progress");
+	const link = element<HTMLAnchorElement>("#studio .cv-link");
+	const config: Config = JSON.parse(decodeURIComponent(link.hash.slice(1)));
+	field.oninput = () => {
+		const value = field.value;
+		element("#studio output").textContent = `${value}%`;
+		element("#studio code span").textContent = value;
+		ring.style.setProperty("--progress", value);
+		ring.setAttribute("aria-valuenow", value);
+		config.values["Progress.value"] = field.valueAsNumber;
+		link.hash = encode(config);
+	};
+</script>
+<style>
+	.accent {color:var(--muted); font-weight:500;}
+	.accent input {width:40px; height:36px; padding:4px; border:none; background:none; cursor:pointer;}
+	.accent input::-webkit-color-swatch {border:none; border-radius:var(--cv-radius-sm);}
+	.accent input::-moz-color-swatch {border:none; border-radius:var(--cv-radius-sm);}
+	fieldset {display:flex; gap:8px 16px; border:0; padding:0; flex-wrap:wrap; margin-block:16px;}
+	label, .cv-link {display:inline-flex; align-items:center; gap:8px; font-size:var(--cv-text-sm); font-weight:600; min-height:40px;}
+	fieldset label {color:var(--muted); cursor:pointer;}
+	fieldset label::before {content:""; width:20px; height:20px; border-radius:var(--cv-radius-sm); background:var(--colour);}
+	fieldset label:has(:checked) {color:var(--cv-color-text-primary);}
+	fieldset label:has(:checked)::before {outline:2px solid; outline-offset:2px;}
+	fieldset label:has(:focus-visible) {outline:2px solid var(--cv-color-focus-ring); outline-offset:4px;}
+	.ramp {display:flex; height:96px; border-radius:var(--cv-radius-md);}
+	.ramp button {flex:1; min-width:0;}
+	.ramp button:first-child {border-radius:var(--cv-radius-md) 0 0 var(--cv-radius-md);}
+	.ramp button:last-child {border-radius:0 var(--cv-radius-md) var(--cv-radius-md) 0;}
+	.cv-link {margin-top:12px;}
+	.config {display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:168px;}
+	.config > div:first-child {display:grid; gap:8px; flex:1; max-width:352px;}
+	.setting {display:flex; align-items:center; justify-content:space-between;}
+	.config code {font-size:var(--cv-text-sm); color:var(--muted); line-height:1.6;}
+	code b {white-space:nowrap; font-weight:inherit;}
+	output, code span {color:var(--accent); font-variant-numeric:tabular-nums;}
+	.ring :global(.cv-progress) {--progress-size:clamp(80px,10vw,128px); display:block;}
+	#progress {min-height:32px; width:100%; cursor:pointer; accent-color:var(--cv-color-action-primary);}
+	@media(max-width:560px) {
+		fieldset {display:grid; grid-template-columns:repeat(5,1fr); gap:4px;}
+		fieldset label {flex-direction:column; font-size:var(--cv-text-xs); padding-block:8px;}
+		.config {gap:16px;}
+		.config code {font-size:var(--cv-text-xs);}
+	}
+	@media(prefers-reduced-motion:no-preference) {
+		.ramp button {transition:flex var(--cv-spring-snappy-duration) var(--cv-spring-snappy);}
+		.ramp button:is(:hover,:focus-visible) {flex:1.5;}
+	}
+</style>

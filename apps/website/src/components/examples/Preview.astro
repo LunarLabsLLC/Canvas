@@ -7,13 +7,14 @@ import ThemeSelect from "./ThemeSelect.astro";
 
 interface Props {
 	items: Example[];
+	compact?: boolean;
 }
-const { items } = Astro.props;
+const { items, compact } = Astro.props;
 const browse = items.length > 1;
 ---
-<div class="workbench">
+<div class:list={["workbench", {compact}]}>
 	<div class="tools">
-		{browse ? <h2>CSS components</h2> : <h2 id="preview">Preview</h2>}
+		<slot>{browse ? <h2>CSS components</h2> : <h2 id="preview">Preview</h2>}</slot>
 		<ThemeSelect />
 	</div>
 	<div class:list={[{browser: browse}]}>
@@ -30,7 +31,7 @@ const browse = items.length > 1;
 						{title === "Button" && <output aria-live="polite"></output>}
 					</Stage>
 					{!browse && <h2 id="html">HTML</h2>}
-					<Code lang="html" code={code} />
+					{!compact && <Code lang="html" code={code} />}
 					{browse && <a class="details" href={href}>{title} reference <Icon name="arrow-right" size={16} /></a>}
 				</div>
 			))}
@@ -73,6 +74,15 @@ const browse = items.length > 1;
 	output {position:absolute; bottom:16px; font-size:var(--cv-text-sm); color:var(--muted);}
 	.details {gap:8px; width:fit-content; margin-top:16px; font-weight:600; color:var(--accent); font-size:var(--cv-text-sm);}
 	.details:hover {text-decoration:underline;}
+	.compact .browser {display:block;}
+	.compact .picker {display:flex; flex-wrap:wrap; gap:4px; margin:0 0 12px; padding:0; overflow:visible;}
+	.compact .picker button {width:auto;}
+	.compact .picker :global(svg) {display:none;}
+	.compact .example :global(.stage) {min-height:164px; margin-bottom:0;}
+	@media(max-width:960px) {
+		.compact .tools :global(label svg) {display:none;}
+		.compact .tools :global(select) {max-width:112px;}
+	}
 	@media(max-width:800px) {
 		.browser {display:block;}
 		.picker {display:flex; max-height:none; gap:4px; overflow-x:auto; margin:0 -4px 8px; padding:4px; scrollbar-width:thin;}

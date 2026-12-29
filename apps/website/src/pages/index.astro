@@ -1,55 +1,116 @@
 ---
+import "@lunarlabs/canvas-blocks/base.css";
+import "@lunarlabs/canvas-blocks/marketing/faq-editorial/style.css";
+import faq from "@lunarlabs/canvas-blocks/marketing/faq-editorial/index.html?raw";
 import Code from "../components/examples/Code.astro";
+import Copy from "../components/examples/Copy.astro";
 import Preview from "../components/examples/Preview.astro";
-import Swatches from "../components/examples/Swatches.astro";
+import Fold from "../components/home/Fold.astro";
+import Icons from "../components/home/Icons.astro";
+import Motion from "../components/home/Motion.astro";
+import Tools from "../components/home/Tools.astro";
 import Icon from "../components/shell/Icon.astro";
 import Site from "../layouts/Site.astro";
-import { install } from "../lib/catalog";
+import { checkout, linkCli } from "../lib/catalog";
 import { examples } from "../lib/examples";
+import { cli } from "../lib/markdown/install";
+
+const sample = examples.filter(({title}) => ["Button", "Input", "Switch", "Slider"].includes(title));
+const add = cli("button").replace("\n", " && ");
 ---
-<Site title="Design system" description="Explore Canvas by LunarLabs. Try framework-free CSS components, copy Lagoon colour tokens and preview built-in themes.">
+<Site title="Open-source components, icons and motion" description="Build with free React and CSS components, SVG icons, motion effects, themes and page blocks. Try them in Canvas Studio or add the source to your project.">
 	<section class="intro">
 		<div>
 			<h1>Everything you need to build something <em>beautiful.</em></h1>
-			<p>Canvas by LunarLabs is a set of design tokens, themes and CSS components for any framework.</p>
-			<div class="actions">
+			<p>Free, open-source React and CSS components, icons, motion, themes and blocks for your next project.</p>
+			<div class="start">
 				<a class="cv-button cv-button--lg" href="/docs/">Get started <Icon name="arrow-right" /></a>
-				<a class="cv-button cv-button--lg cv-button--secondary" href="#components">Browse components</a>
+				<div class="command">
+					<code>{add}</code>
+					<Copy text={add} label="Copy canvas add command" compact />
+				</div>
 			</div>
+			<details class="install">
+				<summary>Canvas isn’t on npm yet. <span>Install from source <Icon name="chevron-down" size={16} /></span></summary>
+				<Code code={`${checkout}\n${linkCli}`} label="Copy install command" />
+				<p>Run <code>canvas init</code> once in your React project, then add the components you want.</p>
+			</details>
 		</div>
-		<Swatches />
+		<Fold />
 	</section>
-	<section id="components">
-		<Preview items={examples} />
-	</section>
-	<section class="install">
-		<div>
-			<h2>Install locally</h2>
-			<p>These packages aren’t on npm yet. <a class="cv-link" href="/docs/">Build them from source</a> before linking.</p>
+	<div class="row pair">
+		<section id="components">
+			<Preview items={sample} compact>
+				<h2><a href="/components/">Components <Icon name="arrow-right" size={24} /></a></h2>
+			</Preview>
+		</section>
+		<Icons />
+	</div>
+	<Motion />
+	<Tools />
+	<section class="row" id="blocks">
+		<div class="heading">
+			<h2><a href="/blocks/">Blocks <Icon name="arrow-right" size={24} /></a></h2>
+			<a class="cv-link" href="/blocks/faq-editorial/">Get the FAQ block <Icon name="arrow-right" size={16} /></a>
 		</div>
-		<Code code={install} label="Copy install command" />
+		<Fragment set:html={faq} />
 	</section>
 </Site>
 <style>
-	.intro {display:grid; grid-template-columns:1.12fr 1fr; gap:32px; align-items:center; padding-block:56px 80px;}
-	h1 {font-size:clamp(3rem,4.65vw,4.25rem);line-height:1.08;letter-spacing:-.048em; text-wrap:initial;}
+	.intro {display:grid; grid-template-columns:1.2fr 1fr; align-items:center; gap:40px; padding-block:64px;}
+	.intro > div {min-width:0;}
+	h1 {font-size:clamp(3rem,4.72vw,4.25rem); line-height:1.06; text-wrap:initial;}
 	em {font-style:normal; color:var(--accent);}
-	p {margin-top:24px; font-size:var(--cv-text-lg); color:var(--muted); max-width:48ch; line-height:1.6;}
-	.actions {display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-top:32px;}
-	#components, .install {border-top:1px solid var(--line); padding-block:40px 64px;}
-	.install {display:grid; grid-template-columns:1fr 1.5fr; align-items:center; gap:48px;}
-	.install p {font-size:1rem; margin-top:12px;}
-	@media(max-width:1040px) {
-		.intro {grid-template-columns:1.15fr 1fr; gap:16px;}
-		.actions a {font-size:var(--cv-text-sm); padding-inline:12px;}
+	.intro p {margin-top:24px; max-width:48ch; font-size:var(--cv-text-lg); color:var(--muted); line-height:1.6; text-wrap:pretty;}
+	.start,.command,summary,.heading .cv-link {display:flex; align-items:center; gap:8px;}
+	.start {margin-top:32px; gap:12px; flex-wrap:wrap;}
+	.start a {min-height:48px; padding-inline:20px;}
+	.command {background:var(--wash); border-radius:var(--cv-radius-md); padding:4px 4px 4px 16px; gap:16px;}
+	.command code,.install,.heading .cv-link {font-size:var(--cv-text-sm);}
+	.install {margin-top:12px; color:var(--muted);}
+	summary {width:fit-content; flex-wrap:wrap; min-height:36px; cursor:pointer; list-style:none;}
+	summary span {display:inline-flex; align-items:center; gap:8px; color:var(--accent); font-weight:600;}
+	summary:hover span {text-decoration:underline; text-underline-offset:4px;}
+	details[open] summary :global(svg) {rotate:180deg;}
+	details[open] summary {margin-bottom:8px;}
+	.intro .install p {margin-top:12px; font-size:1em;}
+	:global(.row) {border-top:1px solid var(--line); padding-block:48px;}
+	:global(.pair) {display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:clamp(48px,6vw,96px);}
+	:global(.row .heading) {display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:16px;}
+	:global(.row h2 a) {display:inline-flex; gap:12px; align-items:center; font-size:clamp(1.75rem,2.5vw,2.25rem); line-height:1.12;}
+	:global(.row h2 a:hover),:global(.row h2 a svg) {color:var(--accent);}
+	#blocks :global(.cb-section) {padding:32px 0 8px;}
+	@media(prefers-reduced-motion:no-preference) {
+		:global(.row h2 a svg) {transition:translate var(--cv-spring-snappy-duration) var(--cv-spring-snappy);}
+		:global(.row h2 a:hover svg) {translate:4px;}
 	}
-	@media(max-width:840px) {
-		.intro, .install {display:flex; flex-direction:column; align-items:stretch; padding-block:40px; gap:24px;}
-		.intro {max-width:560px; margin-inline:auto;}
-		h1 {font-size:clamp(2.25rem,9.4vw,3.5rem);}
-		p {font-size:1rem; margin-top:16px;}
-		.actions {margin-top:24px; gap:8px;}
-		.actions a {min-height:44px;}
-		#components {padding-block:24px 40px;}
+	@media(max-width:1100px) {
+		.intro {gap:24px; padding-block:48px;}
+		.command {gap:4px; padding-left:12px;}
+		.command code {font-size:var(--cv-text-xs);}
+		.start a {padding-inline:12px;}
+	}
+	@media(min-width:801px) and (max-width:920px) {
+		.intro {grid-template-columns:1.4fr 1fr;}
+		h1 {font-size:5vw;}
+		.intro p {font-size:1rem;}
+		.start {gap:8px;}
+		.start a :global(svg) {display:none;}
+	}
+	@media(max-width:800px) {
+		.intro {grid-template-columns:1fr; max-width:560px; margin-inline:auto; padding-block:40px; gap:32px;}
+		h1 {font-size:clamp(2rem,9.4vw,3.5rem);}
+		.intro p {font-size:1rem; margin-top:16px;}
+		.start {gap:12px; margin-top:20px;}
+		.intro :global(.fold) {width:min(100%,360px); justify-self:center;}
+		:global(.row) {padding-block:32px;}
+		:global(.pair) {grid-template-columns:1fr; gap:32px;}
+		:global(.pair > section + section) {border-top:1px solid var(--line); padding-top:32px;}
+	}
+	@media(max-width:520px) {
+		.start > * {width:100%; justify-content:center;}
+		.command {justify-content:space-between; padding-left:16px;}
+		.command code {font-size:clamp(.75rem,3.55vw,.875rem);}
+		summary {gap:0 8px;}
 	}
 </style>
