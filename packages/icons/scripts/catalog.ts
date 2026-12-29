@@ -15,6 +15,10 @@ export const names = readdirSync(`${import.meta.dir}/../src/meta`)
 	.map((file) => file.slice(0, -5))
 	.sort();
 
+export function componentName(name: string) {
+	return name.replace(/(^|-)([a-z])/g, (_, __, letter) => letter.toUpperCase());
+}
+
 export function pixels(source: string, size: number) {
 	return new Resvg(source, {
 		font: { loadSystemFonts: false },

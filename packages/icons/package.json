@@ -18,8 +18,9 @@
 		"./*.svg": "./dist/*.svg"
 	},
 	"scripts": {
-		"build": "bun scripts/build.ts && tsc -p tsconfig.lib.json",
-		"typecheck": "bun run build && tsc --noEmit",
+		"types": "bun scripts/types.ts && tsc -p tsconfig.lib.json --emitDeclarationOnly",
+		"build": "bun scripts/types.ts && bun scripts/build.ts && tsc -p tsconfig.lib.json",
+		"typecheck": "bun run types && tsc --noEmit",
 		"sheets": "bun scripts/sheets.ts",
 		"test": "bun test"
 	},

@@ -9,7 +9,7 @@
 		"preview": "astro preview",
 		"test": "bun run --filter @lunarlabs/canvas-icons build && bun run reference && bun test",
 		"test:icons": "playwright test",
-		"typecheck": "bun run reference && tsc -p tsconfig.json"
+		"typecheck": "bun run --filter @lunarlabs/canvas-icons types && bun run reference && tsc -p tsconfig.json"
 	},
 	"dependencies": {
 		"@astrojs/react": "7.1.11",
