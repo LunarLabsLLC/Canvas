@@ -77,6 +77,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "backpack",
+		"category": "education",
+		"tags": ["school", "travel", "student"],
+		"aliases": ["schoolbag"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "backup",
 		"category": "storage",
 		"tags": ["restore", "recovery", "history"],
@@ -133,6 +140,27 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "bicycle",
+		"category": "transport",
+		"tags": ["cycling", "ride", "wheels"],
+		"aliases": ["bike"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "book",
+		"category": "education",
+		"tags": ["reading", "guide", "documentation"],
+		"aliases": ["manual"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "book-open",
+		"category": "education",
+		"tags": ["library", "reference", "docs"],
+		"aliases": ["read"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "bookmark",
 		"category": "general",
 		"tags": ["save", "reading"],
@@ -179,6 +207,13 @@
 		"category": "development",
 		"tags": ["issue", "debug"],
 		"aliases": ["beetle"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "bus",
+		"category": "transport",
+		"tags": ["transit", "coach", "public"],
+		"aliases": ["shuttle"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -242,6 +277,13 @@
 		"category": "media",
 		"tags": ["subtitle", "video", "accessibility"],
 		"aliases": ["closed-captions"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "car",
+		"category": "transport",
+		"tags": ["vehicle", "drive", "road"],
+		"aliases": ["automobile"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -431,6 +473,13 @@
 		"category": "communication",
 		"tags": ["feedback", "discussion", "text"],
 		"aliases": ["annotation"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "compass",
+		"category": "transport",
+		"tags": ["navigation", "direction", "north"],
+		"aliases": ["orientation"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -630,6 +679,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "droplet",
+		"category": "science",
+		"tags": ["water", "liquid", "humidity"],
+		"aliases": ["drop"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "edit",
 		"category": "actions",
 		"tags": ["modify", "write"],
@@ -669,6 +725,13 @@
 		"category": "networking",
 		"tags": ["lan", "wired", "socket"],
 		"aliases": ["rj45"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "exam",
+		"category": "education",
+		"tags": ["test", "grade", "assignment"],
+		"aliases": ["quiz"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -756,6 +819,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "flask",
+		"category": "science",
+		"tags": ["experiment", "chemistry", "lab"],
+		"aliases": ["erlenmeyer"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "folder",
 		"category": "files",
 		"tags": ["directory", "collection"],
@@ -833,6 +903,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "graduation",
+		"category": "education",
+		"tags": ["degree", "course", "school"],
+		"aliases": ["graduation-cap"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "grid",
 		"category": "interfaces",
 		"tags": ["apps", "layout"],
@@ -900,6 +977,13 @@
 		"category": "files",
 		"tags": ["photo", "picture"],
 		"aliases": ["landscape"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "infinity",
+		"category": "science",
+		"tags": ["unlimited", "math", "continuous"],
+		"aliases": ["unbounded"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -987,6 +1071,20 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "library",
+		"category": "education",
+		"tags": ["books", "resources", "reference"],
+		"aliases": ["bookshelf"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "lightbulb",
+		"category": "education",
+		"tags": ["tip", "hint", "insight"],
+		"aliases": ["idea"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "line",
 		"category": "charts",
 		"tags": ["chart", "series"],
@@ -1029,6 +1127,20 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "luggage",
+		"category": "transport",
+		"tags": ["travel", "baggage", "trip"],
+		"aliases": ["suitcase"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "magnet",
+		"category": "science",
+		"tags": ["physics", "attraction", "field"],
+		"aliases": ["magnetism"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "mail",
 		"category": "communication",
 		"tags": ["message", "inbox"],
@@ -1047,6 +1159,13 @@
 		"category": "communication",
 		"tags": ["post", "incoming", "delivery"],
 		"aliases": ["letterbox"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "map",
+		"category": "transport",
+		"tags": ["navigation", "location", "folded"],
+		"aliases": ["atlas"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -1085,6 +1204,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "microscope",
+		"category": "science",
+		"tags": ["research", "optics", "laboratory"],
+		"aliases": ["microscopy"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "minimize",
 		"category": "interfaces",
 		"tags": ["window", "size"],
@@ -1096,6 +1222,13 @@
 		"category": "general",
 		"tags": ["remove", "subtract"],
 		"aliases": ["dash"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "molecule",
+		"category": "science",
+		"tags": ["chemical", "structure", "compound"],
+		"aliases": ["bond"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -1239,6 +1372,20 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "plane",
+		"category": "transport",
+		"tags": ["flight", "airport", "travel"],
+		"aliases": ["airplane"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "planet",
+		"category": "science",
+		"tags": ["space", "astronomy", "orbit"],
+		"aliases": ["saturn"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "play",
 		"category": "media",
 		"tags": ["start", "playback"],
@@ -1278,6 +1425,13 @@
 		"category": "settings",
 		"tags": ["shutdown", "start"],
 		"aliases": ["power-button"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "presentation",
+		"category": "education",
+		"tags": ["lecture", "slide", "lesson"],
+		"aliases": ["whiteboard"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -1365,6 +1519,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "road",
+		"category": "transport",
+		"tags": ["highway", "route", "traffic"],
+		"aliases": ["motorway"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "rollout",
 		"category": "containers",
 		"tags": ["release", "deploy", "progressive"],
@@ -1383,6 +1544,13 @@
 		"category": "infrastructure",
 		"tags": ["internet", "gateway"],
 		"aliases": ["modem"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "ruler",
+		"category": "education",
+		"tags": ["distance", "length", "scale"],
+		"aliases": ["measure"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -1505,10 +1673,24 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "ship",
+		"category": "transport",
+		"tags": ["sea", "freight", "boat"],
+		"aliases": ["vessel"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "shopping-bag",
 		"category": "commerce",
 		"tags": ["checkout", "purchase", "retail"],
 		"aliases": ["bag"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "sigma",
+		"category": "science",
+		"tags": ["sum", "math", "formula"],
+		"aliases": ["summation"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -1551,6 +1733,13 @@
 		"category": "interfaces",
 		"tags": ["order", "descending"],
 		"aliases": ["sort-down"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "spiral-notebook",
+		"category": "education",
+		"tags": ["notes", "writing", "class"],
+		"aliases": ["journal"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -1652,6 +1841,20 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "test-tube",
+		"category": "science",
+		"tags": ["sample", "experiment", "lab"],
+		"aliases": ["vial"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "thermometer",
+		"category": "science",
+		"tags": ["measurement", "climate", "heat"],
+		"aliases": ["temperature"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "timeline",
 		"category": "charts",
 		"tags": ["events", "history", "time"],
@@ -1684,6 +1887,13 @@
 		"category": "authentication",
 		"tags": ["api", "access", "bearer"],
 		"aliases": ["access-token"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "train",
+		"category": "transport",
+		"tags": ["rail", "transit", "metro"],
+		"aliases": ["subway"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
