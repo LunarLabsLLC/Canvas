@@ -82,7 +82,7 @@ export const data: Record<string, Docs> = {
 				defaultColumnWidths: "Starting widths when uncontrolled.",
 				onColumnWidthsChange: "Called before a column changes width.",
 				columnMenu:
-					"Adds a menu to every header to sort, pin, move and hide its column. It is the way to move a column on touch.",
+					"Adds a menu to every header to sort, pin, move and hide its column. It is the way to move a column on touch. Its code loads only when this is on.",
 				columnPins:
 					"Controlled pins by column id, as start, end or null for not pinned. They win over pinned on the column.",
 				defaultColumnPins: "Starting pins when uncontrolled.",

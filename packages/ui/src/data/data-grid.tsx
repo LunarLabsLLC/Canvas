@@ -5,6 +5,7 @@ import {
 	type KeyboardEvent,
 	type MouseEvent,
 	type ReactNode,
+	useEffect,
 	useId,
 	useLayoutEffect,
 	useMemo,
@@ -14,9 +15,10 @@ import {
 import { Skeleton } from "../foundations/skeleton.js";
 import { isRtl } from "../internal/focus/roving.js";
 import { focusables } from "../internal/focus/tabbable.js";
-import {
+import type {
 	ColumnMenu,
-	type ColumnMenuLabels,
+	ColumnMenuSpot,
+	ColumnMenuWords,
 } from "../internal/grid/column-menu.js";
 import { HeaderCell } from "../internal/grid/header.js";
 import { focusTarget, nextSpot, spotOf } from "../internal/grid/keyboard.js";
@@ -29,7 +31,6 @@ import {
 	type GridColumn,
 	measureColumns,
 	moveColumn,
-	type Pinned,
 	pinStyle,
 	rowAt,
 } from "../internal/grid/layout.js";
@@ -39,7 +40,6 @@ import {
 	type RowActions,
 	textOf,
 } from "../internal/grid/row.js";
-import { useMenuState } from "../internal/menu/state.js";
 import { useOverflow } from "../internal/scroll/overflow.js";
 import {
 	type ChangeDetails,
@@ -73,16 +73,14 @@ export interface DataGridEdit<Row> {
 	value: string;
 }
 
-interface Words extends ColumnMenuLabels {
+interface Words {
 	loading: string;
 	select: string;
 	selectAll: string;
 	filter: string;
 	moved(header: string, position: number, count: number): string;
 	resized(header: string, width: number): string;
-	pinned(header: string, side?: "left" | "right"): string;
-	hidden(header: string): string;
-	shown: string;
+	columnMenu(header: string): string;
 }
 
 const words: Words = {
@@ -93,19 +91,7 @@ const words: Words = {
 	moved: (header, position, count) =>
 		`${header}, column ${position} of ${count}`,
 	resized: (header, width) => `${header}, ${width} pixels wide`,
-	pinned: (header, side) =>
-		side ? `${header}, pinned ${side}` : `${header}, not pinned`,
-	hidden: (header) => `${header}, hidden`,
-	shown: "All columns shown",
 	columnMenu: (header) => `${header} column menu`,
-	sortAscending: "Sort ascending",
-	sortDescending: "Sort descending",
-	pinLeft: "Pin left",
-	pinRight: "Pin right",
-	moveLeft: "Move left",
-	moveRight: "Move right",
-	hideColumn: "Hide column",
-	showColumns: "Show all columns",
 };
 
 type LayoutReason = "drag" | "step-key";
@@ -151,7 +137,7 @@ export type DataGridProps<Row> = Omit<PartProps<"div">, "children" | "role"> & {
 	) => void;
 	loading?: boolean;
 	empty?: ReactNode;
-	labels?: Partial<Words>;
+	labels?: Partial<Words & ColumnMenuWords>;
 };
 
 interface Active {
@@ -247,8 +233,19 @@ export function DataGrid<Row>({
 		defaultHiddenColumns,
 		onHiddenColumnsChange,
 	);
-	const menu = useMenuState({});
-	const [menuOn, setMenuOn] = useState<{ column: string; rtl: boolean }>();
+	const [Menu, setMenu] = useState<typeof ColumnMenu | null>();
+	const [menuSpot, setMenuSpot] = useState<ColumnMenuSpot>();
+
+	useEffect(() => {
+		if (!columnMenu) return;
+		import("../internal/grid/column-menu.js").then(
+			({ ColumnMenu }) => setMenu(() => ColumnMenu),
+			(problem) => {
+				setMenu(null);
+				reportError(problem);
+			},
+		);
+	}, [columnMenu]);
 
 	useOverflow(grid);
 	const { size, span, refresh } = useVirtualRows(grid, header);
@@ -472,79 +469,22 @@ export function DataGrid<Row>({
 		if (view && x > view.right - edge) grid.current?.scrollBy(nudge, 0);
 	};
 
+	const menuId = `${id}-menu`;
+	const menuColumn = arranged.find(({ id }) => id === menuSpot?.column);
+	const menuOpen = menuSpot?.open ? menuColumn : undefined;
+
 	const toggleMenu = (
-		column: string,
-		{ currentTarget, nativeEvent }: MouseEvent<HTMLButtonElement>,
+		column: DataGridColumn<Row>,
+		{ currentTarget: trigger, nativeEvent: event }: MouseEvent<HTMLElement>,
 	) => {
-		if (menu.open && menuOn?.column === column) {
-			menu.change(false, "trigger-press", nativeEvent);
-			return;
-		}
-		menu.trigger.current = currentTarget;
-		setMenuOn({ column, rtl: isRtl(currentTarget) });
-		setActive({ row: 0, column });
-		menu.change(true, "trigger-press", nativeEvent);
-	};
-
-	const pinColumn = (
-		{ id, header }: DataGridColumn<Row>,
-		pinned: Pinned | undefined,
-		event?: Event,
-	) => {
-		const next = { ...pins, [id]: pinned ?? null };
-		if (!changePins(next, "item-press", event)) return;
-		setMenuOn(undefined);
-		const left = (pinned === "start") !== menuOn?.rtl;
-		announce(text.pinned(header, pinned && (left ? "left" : "right")));
-	};
-
-	const hideColumn = ({ id, header }: DataGridColumn<Row>, event: Event) => {
-		const index = arranged.findIndex((column) => column.id === id);
-		const next = arranged[index + 1] ?? arranged[index - 1];
-		if (!changeHidden([...hidden, id], "item-press", event)) return;
-		setMenuOn(undefined);
-		setActive({ row: 0, column: next?.id });
-		announce(text.hidden(header));
-	};
-
-	const columnMenuFor = (column: DataGridColumn<Row> | undefined) => {
-		if (!column || !menuOn) return;
-		const index = arranged.indexOf(column);
-		return (
-			<ColumnMenu
-				menu={menu}
-				column={column}
-				rtl={menuOn.rtl}
-				labels={text}
-				sort={sort?.column === column.id ? sort.direction : undefined}
-				canMove={(step) =>
-					moveColumn(arranged, index, index + step) !== undefined
-				}
-				canHide={column.id !== rowHeader}
-				canShow={hidden.length > 0}
-				landing={() => {
-					const cell = latestCell.current();
-					cell?.scrollIntoView({ block: "nearest", inline: "nearest" });
-					return cell && focusTarget(cell);
-				}}
-				onSort={(direction, event) =>
-					changeSort(
-						direction ? { column: column.id, direction } : null,
-						"item-press",
-						event,
-					)
-				}
-				onPin={(pinned, event) => pinColumn(column, pinned, event)}
-				onMove={(step, event) => {
-					if (stepColumn(index, step, "item-press", event))
-						setMenuOn(undefined);
-				}}
-				onHide={(event) => hideColumn(column, event)}
-				onShow={(event) => {
-					if (changeHidden([], "item-press", event)) announce(text.shown);
-				}}
-			/>
-		);
+		setMenuSpot({
+			column: column.id,
+			rtl: isRtl(trigger),
+			open: menuOpen !== column,
+			trigger,
+			event,
+		});
+		setActive({ row: 0, column: column.id });
 	};
 
 	const status = rows.length === 0 && (
@@ -625,15 +565,12 @@ export function DataGrid<Row>({
 										: undefined
 								}
 								menu={
-									columnMenu
+									columnMenu && Menu !== null
 										? {
 												label: text.columnMenu(column.header),
-												open: menu.open && menuOn?.column === column.id,
-												controls:
-													menuOn?.column === column.id
-														? menu.ids("content")
-														: undefined,
-												onToggle: (event) => toggleMenu(column.id, event),
+												open: menuOpen === column,
+												controls: menuOpen === column ? menuId : undefined,
+												onToggle: (event) => toggleMenu(column, event),
 											}
 										: undefined
 								}
@@ -723,8 +660,32 @@ export function DataGrid<Row>({
 				</div>
 				{status}
 			</div>
-			{columnMenu &&
-				columnMenuFor(arranged.find(({ id }) => id === menuOn?.column))}
+			{columnMenu && Menu && menuSpot && menuColumn && (
+				<Menu
+					id={menuId}
+					label={text.columnMenu(menuColumn.header)}
+					spot={menuSpot}
+					columns={arranged}
+					rowHeader={rowHeader}
+					labels={labels}
+					sort={sort}
+					pins={pins}
+					hidden={hidden}
+					changeSort={changeSort}
+					changePins={changePins}
+					changeHidden={changeHidden}
+					step={(from, by, event) => stepColumn(from, by, "item-press", event)}
+					activate={(column) => setActive({ row: 0, column })}
+					landing={() => {
+						const cell = latestCell.current();
+						cell?.scrollIntoView({ block: "nearest", inline: "nearest" });
+						return cell && focusTarget(cell);
+					}}
+					announce={announce}
+					onOpenChange={(open) => setMenuSpot((now) => now && { ...now, open })}
+					onLeave={() => setMenuSpot(undefined)}
+				/>
+			)}
 		</TableFrame>
 	);
 }
