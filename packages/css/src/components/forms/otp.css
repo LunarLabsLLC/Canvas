@@ -1,5 +1,23 @@
 .cv-otp {
+	position: relative;
 	inline-size: fit-content;
+}
+
+.cv-otp > input {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	inline-size: 100%;
+	padding: 0;
+	border: 0;
+	outline-color: transparent;
+	background-color: transparent;
+	color: transparent;
+	caret-color: transparent;
+	font-family: monospace;
+	font-size: 16px;
+	letter-spacing: -0.5em;
+	appearance: none;
 }
 
 .cv-otp-slots {

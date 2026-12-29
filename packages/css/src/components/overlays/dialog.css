@@ -4,6 +4,7 @@
 	position: fixed;
 	inset: 0 0 var(--keyboard-inset, 0px);
 	inline-size: min(var(--dialog-size), 100vi - var(--cv-space-8));
+	max-inline-size: none;
 	block-size: fit-content;
 	max-block-size: calc(100dvb - var(--keyboard-inset, 0px) - var(--cv-space-8));
 	margin: auto;
@@ -73,6 +74,10 @@
 		var(--cv-color-neutral-950) 56%,
 		transparent
 	);
+}
+
+.cv-backdrop + .cv-dialog::backdrop {
+	background-color: transparent;
 }
 
 .cv-backdrop {

@@ -1,4 +1,5 @@
 .cv-tooltip {
+	overflow: visible;
 	max-inline-size: 16rem;
 	padding-block: var(--cv-space-1);
 	padding-inline: var(--cv-space-2);
@@ -15,6 +16,13 @@
 	transition:
 		opacity var(--cv-duration-fast) var(--cv-ease-standard),
 		scale var(--cv-spring-snappy-duration) var(--cv-spring-snappy);
+}
+
+.cv-tooltip::before {
+	content: "";
+	position: absolute;
+	inset: -6px;
+	z-index: -1;
 }
 
 .cv-tooltip:is([data-starting-style], [data-ending-style]) {

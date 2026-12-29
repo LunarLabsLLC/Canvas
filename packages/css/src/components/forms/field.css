@@ -12,7 +12,8 @@
 	line-height: var(--cv-text-sm-line-height);
 }
 
-.cv-field-label[data-required]::after {
+.cv-field-label[data-required]::after,
+.cv-field:has(:required) > .cv-field-label::after {
 	content: " *" / "";
 	color: var(--cv-color-error-fg);
 }

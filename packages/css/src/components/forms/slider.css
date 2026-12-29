@@ -40,8 +40,11 @@
 }
 
 .cv-slider-thumb {
+	position: absolute;
+	inset-block-start: calc(50% - var(--cv-space-2));
 	inline-size: var(--cv-space-4);
 	block-size: var(--cv-space-4);
+	margin-inline-start: calc(var(--cv-space-2) * -1);
 	border: 2px solid var(--cv-color-action-primary);
 	border-radius: var(--cv-radius-full);
 	background-color: var(--cv-color-background);
@@ -53,6 +56,15 @@
 	content: "";
 	position: absolute;
 	inset: -6px;
+}
+
+.cv-slider-thumb > input {
+	position: absolute;
+	inset: 0;
+	inline-size: 100%;
+	block-size: 100%;
+	opacity: 0;
+	pointer-events: none;
 }
 
 .cv-slider-thumb:has(:focus-visible) {

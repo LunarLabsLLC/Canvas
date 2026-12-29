@@ -69,6 +69,7 @@
 		scale var(--cv-spring-smooth-duration) var(--cv-spring-smooth),
 		opacity var(--cv-duration-base) var(--cv-ease-standard),
 		block-size var(--cv-duration-base) var(--cv-ease-standard);
+	touch-action: none;
 	user-select: none;
 }
 
