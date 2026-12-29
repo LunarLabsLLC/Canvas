@@ -127,17 +127,6 @@ export default function Editor() {
 			.find(({ theme }) => theme.base === name)
 			?.results.filter(({ passes }) => !passes).length ?? 0;
 
-	const fix = () => {
-		const colors = Object.fromEntries(
-			measured.flatMap(({ theme }) => {
-				const own = present.colors?.[theme.base];
-				const merged = { ...own, ...fixContrast(theme) };
-				return Object.keys(merged).length > 0 ? [[theme.base, merged]] : [];
-			}),
-		);
-		edit("fix", { colors: { ...present.colors, ...colors } });
-	};
-
 	const copyLink = async () => {
 		if (!link) {
 			setNotice({
@@ -271,20 +260,45 @@ export default function Editor() {
 						))}
 					</div>
 				</div>
-				<div className="theme-controls" id="controls" tabIndex={-1}>
-					<ColorControls settings={present} edit={edit} />
-					<ShapeControls settings={present} edit={edit} />
-					<FontControls settings={present} edit={edit} />
-					<RoleControls
-						themes={measured.map(({ theme }) => theme)}
-						colors={present.colors}
-						edit={edit}
-					/>
-					<ContrastReport measured={measured} onFix={fix} />
-					<VariantControls settings={present} edit={edit} />
-				</div>
+				<ThemeControls present={present} edit={edit} measured={measured} />
 			</div>
 			<ExportPanel settings={settings} name={present.name} edit={edit} />
 		</>
+	);
+}
+
+export function ThemeControls({
+	present,
+	edit,
+	measured,
+}: {
+	present: ThemeSettings;
+	edit: Edit;
+	measured: ReturnType<typeof measureThemes>;
+}) {
+	const fix = () => {
+		const colors = Object.fromEntries(
+			measured.flatMap(({ theme }) => {
+				const own = present.colors?.[theme.base];
+				const merged = { ...own, ...fixContrast(theme) };
+				return Object.keys(merged).length > 0 ? [[theme.base, merged]] : [];
+			}),
+		);
+		edit("fix", { colors: { ...present.colors, ...colors } });
+	};
+
+	return (
+		<div className="theme-controls" id="controls" tabIndex={-1}>
+			<ColorControls settings={present} edit={edit} />
+			<ShapeControls settings={present} edit={edit} />
+			<FontControls settings={present} edit={edit} />
+			<RoleControls
+				themes={measured.map(({ theme }) => theme)}
+				colors={present.colors}
+				edit={edit}
+			/>
+			<ContrastReport measured={measured} onFix={fix} />
+			<VariantControls settings={present} edit={edit} />
+		</div>
 	);
 }

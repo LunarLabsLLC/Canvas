@@ -1,0 +1,52 @@
+:root {
+	--accent: var(--cv-color-text-accent);
+	--line: var(--cv-color-border);
+	--muted: var(--cv-color-text-secondary);
+	--wash: var(--cv-color-surface);
+}
+body {
+	background-image: radial-gradient(
+		color-mix(in srgb, var(--line) 80%, transparent) 0.8px,
+		transparent 1px
+	);
+	background-size: 16px 16px;
+	background-position: center;
+}
+main {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-height: 100dvh;
+	padding: 32px 16px;
+}
+main
+	> :is(
+		.cv-affix,
+		.cv-field,
+		.cv-input,
+		.cv-select,
+		.cv-progress:not(.cv-progress--circular),
+		.cv-slider,
+		.cv-stack,
+		.cv-tabs,
+		.cv-timeline,
+		.cv-tree
+	) {
+	width: min(100%, 320px);
+}
+main > :is(.cv-code, .cv-grid, .cv-table-frame, .cv-scroll-edges) {
+	width: min(100%, 840px);
+}
+main > .sample {
+	width: min(100%, 464px);
+	background: var(--cv-color-background);
+	border: 1px solid var(--line);
+	border-radius: var(--cv-radius-lg);
+	padding: 24px;
+}
+main:has(.motion-demo[data-background]) {
+	padding: 0;
+}
+.motion-background {
+	min-height: 100dvh;
+}

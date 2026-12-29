@@ -1,0 +1,55 @@
+.sample {
+	display: grid;
+	gap: 20px;
+	padding: 24px 24px 40px;
+	font-size: var(--cv-text-sm);
+	line-height: var(--cv-text-sm-line-height);
+}
+.sample h1 {
+	font-size: var(--cv-text-3xl);
+	line-height: 1.2;
+}
+.sample h2 {
+	font-size: var(--cv-text-xl);
+	line-height: 1.4;
+}
+.sample p {
+	color: var(--cv-color-text-secondary);
+}
+.sample form,
+.sample section {
+	display: grid;
+	gap: var(--cv-density-inset);
+}
+.sample section {
+	gap: 12px;
+	justify-items: start;
+	padding-top: 24px;
+	border-top: 1px solid var(--cv-color-border);
+}
+.sample-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--cv-density-gap);
+}
+.sample-members {
+	padding: 0;
+	list-style: none;
+}
+.sample-members li {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding-block: var(--cv-density-gap);
+	border-bottom: 1px solid var(--cv-color-border);
+}
+.sample-members li > :last-child {
+	margin-left: auto;
+}
+.sample-members small {
+	display: block;
+	color: var(--cv-color-text-tertiary);
+}
+.cb-section {
+	border-top: 1px solid var(--cv-color-border);
+}

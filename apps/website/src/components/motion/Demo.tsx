@@ -18,7 +18,7 @@ export default function Demo({ page }: { page: Effect }) {
 			: ["Distance", "Size", "Radius"].includes(control.label)
 				? " px"
 				: "";
-	const Example = demos[`./demos/${effect}.tsx`];
+
 	const [quality, setQuality] = useState<Settings["quality"]>("high");
 	const [reduced, setReduced] = useState(false);
 	const [index, setIndex] = useState(
@@ -30,30 +30,21 @@ export default function Demo({ page }: { page: Effect }) {
 	const [scale, setScale] = useState(1);
 	const [count, setCount] = useState(0);
 	const value = control.values[index];
-	if ((!Example && !background) || value === undefined)
+	if (value === undefined)
 		throw new Error(`Missing motion example for ${effect}`);
 	return (
 		<div className="motion-demo" data-background={background ? "" : undefined}>
-			<div className="motion-scene">
-				<MotionConfig
-					key={`${run}-${index}-${quality}-${reduced}`}
-					quality={quality}
-					reducedMotion={reduced ? "always" : "system"}
-				>
-					{background ? (
-						<Background
-							name={background}
-							speed={Number(value)}
-							paused={paused}
-							fps={fps || undefined}
-							resolutionScale={scale}
-							count={count || undefined}
-						/>
-					) : (
-						Example && <Example value={value} />
-					)}
-				</MotionConfig>
-			</div>
+			<Scene
+				page={page}
+				key={`${run}-${index}-${quality}-${reduced}`}
+				value={value}
+				quality={quality}
+				reduced={reduced}
+				paused={paused}
+				fps={fps}
+				count={count}
+				scale={scale}
+			/>
 			<div className="motion-controls">
 				<label className="motion-field">
 					{control.label}
@@ -158,6 +149,51 @@ export default function Demo({ page }: { page: Effect }) {
 					Replay
 				</button>
 			</div>
+		</div>
+	);
+}
+
+export function Scene({
+	page: { effect, background },
+	value,
+	quality,
+	reduced,
+	paused = false,
+	fps,
+	count,
+	scale = 1,
+}: {
+	page: Effect;
+	value: string | number;
+	quality: Settings["quality"];
+	reduced: boolean;
+	paused?: boolean;
+	fps?: number;
+	count?: number;
+	scale?: number;
+}) {
+	const Example = demos[`./demos/${effect}.tsx`];
+	if (!Example && !background)
+		throw new Error(`Missing motion example for ${effect}`);
+	return (
+		<div className="motion-scene">
+			<MotionConfig
+				quality={quality}
+				reducedMotion={reduced ? "always" : "system"}
+			>
+				{background ? (
+					<Background
+						name={background}
+						speed={Number(value)}
+						paused={paused}
+						fps={fps || undefined}
+						resolutionScale={scale}
+						count={count || undefined}
+					/>
+				) : (
+					Example && <Example value={value} />
+				)}
+			</MotionConfig>
 		</div>
 	);
 }

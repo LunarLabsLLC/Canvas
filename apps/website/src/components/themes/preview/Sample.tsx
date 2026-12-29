@@ -37,7 +37,7 @@ const members = [
 	{ name: "Mary Jackson", role: "Viewer", state: "Blocked", tone: "error" },
 ] as const;
 
-function Settings() {
+export function Settings() {
 	return (
 		<form onSubmit={(event) => event.preventDefault()}>
 			<Field name="project">

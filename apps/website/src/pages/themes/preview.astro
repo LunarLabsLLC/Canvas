@@ -1,26 +1,10 @@
 ---
 import "@lunarlabs/canvas-css/canvas.css";
-import "@fontsource/manrope/latin-400.css";
-import "@fontsource/manrope/latin-500.css";
-import "@fontsource/manrope/latin-600.css";
-import "@fontsource/manrope/latin-800.css";
-import "@fontsource/inter/latin-400.css";
-import "@fontsource/inter/latin-500.css";
-import "@fontsource/inter/latin-600.css";
-import "@fontsource/inter/latin-800.css";
-import "@fontsource/ibm-plex-sans/latin-400.css";
-import "@fontsource/ibm-plex-sans/latin-500.css";
-import "@fontsource/ibm-plex-sans/latin-600.css";
-import "@fontsource/ibm-plex-sans/latin-700.css";
-import "@fontsource/source-serif-4/latin-400.css";
-import "@fontsource/source-serif-4/latin-500.css";
-import "@fontsource/source-serif-4/latin-600.css";
-import "@fontsource/source-serif-4/latin-800.css";
-import "@fontsource/ibm-plex-mono/latin-400.css";
-import "@fontsource/jetbrains-mono/latin-400.css";
+import "../../lib/themes/preview-fonts";
 import "@lunarlabs/canvas-blocks/base.css";
 import "@lunarlabs/canvas-blocks/application/operations.css";
 import "@lunarlabs/canvas-blocks/application/service-monitor/style.css";
+import "../../styles/sample.css";
 import Sample from "../../components/themes/preview/Sample";
 ---
 <!doctype html>
@@ -37,17 +21,3 @@ import Sample from "../../components/themes/preview/Sample";
 		<main><Sample client:load /></main>
 	</body>
 </html>
-<style is:global>
-	.sample {display:grid; gap:20px; padding:24px 24px 40px; font-size:var(--cv-text-sm); line-height:var(--cv-text-sm-line-height);}
-	.sample h1 {font-size:var(--cv-text-3xl); line-height:1.2;}
-	.sample h2 {font-size:var(--cv-text-xl); line-height:1.4;}
-	.sample p {color:var(--cv-color-text-secondary);}
-	.sample form, .sample section {display:grid; gap:var(--cv-density-inset);}
-	.sample section {gap:12px; justify-items:start; padding-top:24px; border-top:1px solid var(--cv-color-border);}
-	.sample-row {display:flex; flex-wrap:wrap; gap:var(--cv-density-gap);}
-	.sample-members {padding:0; list-style:none;}
-	.sample-members li {display:flex; align-items:center; gap:12px; padding-block:var(--cv-density-gap); border-bottom:1px solid var(--cv-color-border);}
-	.sample-members li > :last-child {margin-left:auto;}
-	.sample-members small {display:block; color:var(--cv-color-text-tertiary);}
-	.cb-section {border-top:1px solid var(--cv-color-border);}
-</style>

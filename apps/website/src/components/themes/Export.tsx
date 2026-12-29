@@ -20,7 +20,7 @@ import {
 import { useMemo, useState } from "react";
 import type { Edit } from "./controls/Controls";
 
-const formats: Record<ExportFormat, { label: string; usage: string }> = {
+export const formats: Record<ExportFormat, { label: string; usage: string }> = {
 	css: { label: "CSS", usage: "Load it after the Canvas stylesheet." },
 	"design-tokens": {
 		label: "Design tokens",
