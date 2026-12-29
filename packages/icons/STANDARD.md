@@ -19,6 +19,8 @@ Design at 24 px. Keep strokes on the centre axes at x = 12 or y = 12 to preserve
 
 Leave at least 1.5 units of clear space between independent strokes and through cutouts. Allow 2.25 around small isolated marks when space permits. Join crossing parts cleanly. Remove a detail before reducing the stroke. Match the spacing of siblings such as arrows, chart axes and device frames.
 
+Draw node rings at radius 3, measured to the stroke centre. Use 6 × 6 squares for sharp nodes. End connectors at the ring and keep the centre clear. Solid nodes follow the 7.5-unit outer diameter. The three load-balancer outputs use filled 6-unit shapes to leave 1.5 units between them.
+
 ## Optical balance
 
 Round shapes can reach the full live area. Pull broad square faces inward and shorten the arms of crosses to compensate for their density. Centre a triangle by its visual mass, shifting a right-facing point slightly right. Balance a handle or tail by moving the main body away from it. Align repeated marks by their centres. Mirror directional pairs about the same axis and check the outside of projecting caps and acute joins.
