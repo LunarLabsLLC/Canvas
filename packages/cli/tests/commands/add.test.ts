@@ -2,6 +2,7 @@ import { expect, test } from "bun:test";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { Glob } from "bun";
+import origins from "../../../../origins.json";
 import { astro, html, next, vite } from "../support/fixtures";
 import {
 	canvas,
@@ -131,6 +132,9 @@ test("init prints the plan, asks first and never runs twice", async () => {
 	expect(accepted.code).toBe(0);
 	expect(accepted.screen).toContain(
 		'<link rel="stylesheet" href="canvas/canvas.css">',
+	);
+	expect(JSON.parse(await read(root, "canvas.json")).$schema).toBe(
+		`${origins.schema}/canvas.json`,
 	);
 	expect((await canvas(root, ...args, "--yes")).error).toContain(
 		"canvas.json already exists",

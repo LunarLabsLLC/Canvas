@@ -1,5 +1,6 @@
 import type { IconName, IconVariant } from "@lunarlabs/canvas-icons";
 import manifest from "@lunarlabs/canvas-icons/manifest.json";
+import origins from "../../../../../origins.json";
 import { element } from "../element";
 import { download, png, react, svg } from "./drawing";
 import { drawing } from "./styles";
@@ -44,7 +45,7 @@ function render() {
 	element('[aria-label="Copy JSX"]').dataset.copy = code.jsx;
 	element('[aria-label="Copy import"]').dataset.copy = code.import;
 	element('[aria-label="Copy CDN URL pattern"]').dataset.copy =
-		`https://cdn.lunarlabs.gg/canvas/icons/<version>/${style}/${sample}.svg`;
+		`${origins.cdn}/<version>/icons/${style}/${sample}.svg`;
 }
 
 export function preview(name: IconName) {

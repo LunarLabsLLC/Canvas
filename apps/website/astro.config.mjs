@@ -1,9 +1,10 @@
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
+import origins from "../../origins.json" with { type: "json" };
 
 export default defineConfig({
-	site: process.env.SITE_URL || "http://localhost:4321",
+	site: origins.site,
 	output: "static",
 	integrations: [react(), sitemap()],
 });

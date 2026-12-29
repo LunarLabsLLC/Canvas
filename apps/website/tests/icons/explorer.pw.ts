@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { expect, type Page, test } from "@playwright/test";
 import sharp from "sharp";
+import origins from "../../../../origins.json" with { type: "json" };
 
 function button(page: Page, name: string) {
 	return page.getByRole("button", { name, exact: true });
@@ -89,7 +90,7 @@ test("roving focus follows columns, Space selects and Enter opens details", asyn
 	await expect(page.getByLabel("Selection", { exact: true })).toBeHidden();
 });
 
-test("copy and download use the preview settings, with a planned CDN pattern", async ({
+test("copy and download use the preview settings, with the CDN pattern", async ({
 	page,
 	context,
 }) => {
@@ -138,9 +139,9 @@ test("copy and download use the preview settings, with a planned CDN pattern", a
 		});
 		expect((await bitmap.stats()).channels[3]?.max).toBeGreaterThan(0);
 	}
-	await page.getByText("CDN · planned, not live yet").click();
+	await page.getByText(/^CDN/).click();
 	expect(await copy("Copy CDN URL pattern")).toBe(
-		"https://cdn.lunarlabs.gg/canvas/icons/<version>/linear/arrow-left.svg",
+		`${origins.cdn}/<version>/icons/linear/arrow-left.svg`,
 	);
 	await page
 		.getByRole("group", { name: "Icon style" })

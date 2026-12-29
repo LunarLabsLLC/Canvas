@@ -1,0 +1,6 @@
+{
+	"site": "http://localhost:4321",
+	"registry": "http://localhost:4321/r",
+	"schema": "http://localhost:4321/schema",
+	"cdn": "http://localhost:4321/cdn"
+}

@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import origins from "../../../../origins.json";
 import { components, contributing, guides, repository } from "../lib/catalog";
 import { examples } from "../lib/examples";
 import { effects } from "../lib/motion";
@@ -34,6 +35,9 @@ export const GET: APIRoute = ({ site }) => {
 			]),
 			"## Icons",
 			`- [Icons](${new URL("/icons/", site)})`,
+			"",
+			"## Registry",
+			`- [Item index](${origins.registry}/index.json): Every component, style, icon set, theme and block.`,
 			"",
 		].join("\n"),
 		{ headers: { "Content-Type": "text/plain; charset=utf-8" } },

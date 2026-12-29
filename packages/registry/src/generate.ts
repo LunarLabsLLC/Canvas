@@ -1,4 +1,5 @@
 import { fileURLToPath } from "node:url";
+import origins from "../../../origins.json";
 import motionManifest from "../../motion/package.json";
 import uiManifest from "../../ui/package.json";
 import manifest from "../package.json";
@@ -44,7 +45,7 @@ export async function generateItems(): Promise<RegistryItem[]> {
 
 export const indexOf = (items: RegistryItem[]): RegistryIndex => ({
 	name: "canvas",
-	homepage: "https://github.com/LunarLabsLLC/Canvas",
+	homepage: origins.site,
 	items: items.map((item) => ({
 		...item,
 		files: item.files.map(({ content: _content, ...file }) => file),

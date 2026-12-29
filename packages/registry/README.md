@@ -18,7 +18,7 @@ Add its source to `packages/ui` or `packages/css`, then its title, description a
 
 ## Use with shadcn
 
-Items follow the [shadcn item schema](https://ui.shadcn.com/schema/registry-item.json). To install them with shadcn, serve `dist/registry` and add the namespace to `components.json`:
+Items follow the [shadcn item schema](https://ui.shadcn.com/schema/registry-item.json). The website serves them under `/r`, at the `registry` address in `origins.json`. To install them with shadcn, add the namespace to `components.json` with the address of that site or of your own copy of `dist/registry`:
 
 ```json
 {

@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import Ajv from "ajv";
 import { Glob } from "bun";
+import origins from "../../../origins.json";
 import { canvasCss } from "../../css/scripts/assemble";
 import uiManifest from "../../ui/package.json";
 import indexSchema from "../schema/index.json";
@@ -67,6 +68,7 @@ test("items match the Canvas schema and the published shadcn schema", () => {
 	}
 	const index = new Ajv().compile(indexSchema);
 	expect(index(indexOf(items)), JSON.stringify(index.errors)).toBe(true);
+	expect(indexOf(items).homepage).toBe(origins.site);
 	expect(JSON.stringify(indexOf(items))).not.toContain('"content"');
 });
 

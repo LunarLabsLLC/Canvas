@@ -1,9 +1,19 @@
-import { generateItems } from "../../../packages/registry/src/generate";
+import { rm } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { writeRegistry } from "../../../packages/registry/src/generate";
 import { studioComponents } from "../../playground/scripts/components";
 import { effects } from "../src/lib/motion";
 import { buildReference, closure, demoRoot } from "./reference/build";
 
-const registry = await generateItems();
+const served = fileURLToPath(new URL("../public", import.meta.url));
+await rm(`${served}/r`, { recursive: true, force: true });
+const registry = await writeRegistry(`${served}/r`);
+await Bun.write(
+	`${served}/schema/canvas.json`,
+	Bun.file(
+		new URL("../../../packages/cli/schema/canvas.json", import.meta.url),
+	),
+);
 const byName = new Map(registry.map((item) => [item.name, item]));
 const blocks = registry
 	.filter((item) => item.name.startsWith("block/"))

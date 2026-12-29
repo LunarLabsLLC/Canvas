@@ -12,7 +12,7 @@
 		"typecheck": "bun run --filter '*' typecheck && tsc -p tests",
 		"lint": "biome check .",
 		"format": "biome format --write .",
-		"test": "bun run --filter '*' test",
+		"test": "bun run --filter '*' test && bun test ./tests/source",
 		"test:packages": "bun test ./tests/packages.test.ts"
 	},
 	"devDependencies": {

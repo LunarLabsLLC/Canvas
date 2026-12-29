@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import origins from "../../../../origins.json";
 import { entryPath } from "../files/stylesheet";
 import { applyPlan } from "../install/apply";
 import { planInstall, reportPlan } from "../install/plan";
@@ -8,8 +9,6 @@ import { detectConfig, frameworkNames } from "../project/detect";
 import { writeJson } from "../project/json";
 import { bold, confirm, interactive, print } from "../terminal";
 import type { Command } from "./options";
-
-const schemaUrl = "https://unpkg.com/@lunarlabs/canvas/schema/canvas.json";
 
 function describe(config: Config) {
 	const { framework, typescript, tailwind, packageManager, aliases } = config;
@@ -45,7 +44,7 @@ export const init: Command = {
 				`${configFile} already exists. Run canvas doctor to check it.`,
 			);
 		const config: Config = {
-			$schema: schemaUrl,
+			$schema: `${origins.schema}/canvas.json`,
 			...detectConfig(root),
 			...(options.registry && { registry: options.registry }),
 		};

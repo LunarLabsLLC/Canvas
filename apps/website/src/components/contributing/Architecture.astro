@@ -1,4 +1,5 @@
 ---
+import { repository } from "../../lib/catalog";
 import { rules, short } from "../../lib/contributing/architecture";
 import Code from "../examples/Code.astro";
 import Prose from "./Prose.astro";
@@ -85,5 +86,5 @@ const entries = packages.flatMap(({ name, bin, exports }) => [
 			<tr><th scope="row">Edge and Chrome on Android</th><td>Untested.</td></tr>
 		</tbody>
 	</table>
-	<p>Component unit tests run in happy-dom, which does no layout or painting. No minimum browser version is claimed. The code relies on cascade layers, <code>:has()</code>, <code>:dir()</code>, <code>:user-invalid</code>, the Popover API, <code>dialog</code>, <code>inert</code> and <code>Intl</code>, so check those first when choosing a support floor. The HTML overlay examples also use <code>commandfor</code> and <code>position-area</code>; checking them in Firefox and Safari is tracked in <a class="cv-link" href="https://github.com/LunarLabsLLC/Canvas/issues/52">issue 52</a>.</p>
+	<p>Component unit tests run in happy-dom, which does no layout or painting. No minimum browser version is claimed. The code relies on cascade layers, <code>:has()</code>, <code>:dir()</code>, <code>:user-invalid</code>, the Popover API, <code>dialog</code>, <code>inert</code> and <code>Intl</code>, so check those first when choosing a support floor. The HTML overlay examples also use <code>commandfor</code> and <code>position-area</code>; checking them in Firefox and Safari is tracked in <a class="cv-link" href={`${repository}/issues/52`}>issue 52</a>.</p>
 </Prose>
