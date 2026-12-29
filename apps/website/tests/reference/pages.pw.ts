@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import reference from "../../src/generated/reference.json" with {
 	type: "json",
 };
+import { allowClipboard } from "../clipboard";
 import { openLive } from "../hydration";
 
 const phone = { width: 390, height: 844 };
@@ -66,7 +67,7 @@ test("copy actions carry the source and the props", async ({
 	context,
 	page,
 }) => {
-	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+	await allowClipboard(context);
 	await page.goto("/docs/react/checkbox/");
 	await page.getByRole("button", { name: "Copy Markdown" }).click();
 	const text = await page.evaluate(() => navigator.clipboard.readText());

@@ -1,11 +1,12 @@
 import { expect, test } from "@playwright/test";
+import { allowClipboard } from "../../../clipboard";
 import { openLive } from "../../../hydration";
 
 test("the API playground only echoes requests through its preview handler", async ({
 	page,
 	context,
 }) => {
-	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+	await allowClipboard(context);
 	const requests: string[] = [];
 	await openLive(page, "/blocks/preview/api-playground/");
 	page.on("request", (request) => requests.push(request.url()));

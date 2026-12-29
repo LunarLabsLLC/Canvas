@@ -13,7 +13,9 @@ export async function violations(page: Frame | Page, ...within: string[]) {
 					({ effect, playState, timeline }) =>
 						playState === "running" &&
 						timeline === document.timeline &&
-						effect?.getComputedTiming().iterations !== Number.POSITIVE_INFINITY,
+						effect instanceof KeyframeEffect &&
+						effect.target?.checkVisibility() &&
+						effect.getComputedTiming().iterations !== Number.POSITIVE_INFINITY,
 				)
 				.map(({ finished }) => finished),
 		);

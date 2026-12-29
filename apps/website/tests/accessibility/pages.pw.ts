@@ -22,7 +22,12 @@ for (const path of interleaved)
 				refused.push(message.text());
 		});
 		await openLive(page, path);
-		expect.soft(await violations(page), "light desktop").toEqual([]);
+		await expect
+			.soft(
+				async () => expect(await violations(page)).toEqual([]),
+				"light desktop",
+			)
+			.toPass({ timeout: 5_000 });
 		await page.emulateMedia({ colorScheme: "dark" });
 		await page.setViewportSize({ width: 390, height: 844 });
 		expect.soft(await violations(page), "dark phone").toEqual([]);

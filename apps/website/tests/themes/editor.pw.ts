@@ -7,6 +7,7 @@ import {
 	MAX_SHARED_LENGTH,
 } from "../../src/lib/themes/share";
 import { violations } from "../accessibility/axe";
+import { allowClipboard } from "../clipboard";
 
 const faint = {
 	name: "faint",
@@ -174,10 +175,8 @@ test("failing pairs name their ratio and one click fixes them", async ({
 test("every format downloads the generated file and copies its text", async ({
 	page,
 	context,
-	browserName,
 }) => {
-	if (browserName === "chromium")
-		await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+	await allowClipboard(context);
 	await open(page, encodeTheme(faint));
 	const tabs = page.getByRole("tablist", { name: "Format" }).getByRole("tab");
 	await expect(tabs).toHaveCount(exportFormats.length);
@@ -189,7 +188,6 @@ test("every format downloads the generated file and copies its text", async ({
 		const download = await downloading;
 		expect(download.suggestedFilename()).toBe(filename);
 		expect(await readFile(await download.path(), "utf8")).toBe(content);
-		if (browserName !== "chromium") continue;
 		await page.getByRole("button", { name: "Copy code" }).click();
 		await expect
 			.poll(() => page.evaluate(() => navigator.clipboard.readText()))
