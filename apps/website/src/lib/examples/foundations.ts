@@ -1,4 +1,6 @@
-export const examples = [
+import type { Entry } from "./entry";
+
+export const foundations: Entry[] = [
 	{
 		title: "Button",
 		description:
@@ -104,9 +106,58 @@ export const examples = [
 		access:
 			"Mark the loading region as busy. Replace the placeholder with content and clear aria-busy when loading finishes.",
 	},
-].map((example) => ({
-	...example,
-	href: `/docs/css/${example.title.toLowerCase()}/`,
-}));
-
-export type Example = (typeof examples)[number];
+	{
+		title: "Text",
+		classes: ["cv-text", "cv-heading"],
+		description: "Set body copy and headings from the type scale.",
+		code: `<div>
+  <h3 class="cv-heading cv-text--2xl">Release notes</h3>
+  <p class="cv-text cv-text--sm cv-text--secondary">Three changes since the last version.</p>
+</div>`,
+		usage:
+			"Use cv-heading for headings and cv-text for everything else. Sizes run from cv-text--xs to cv-text--6xl. Weight, colour, cv-text--numeric and cv-text--truncate are separate modifiers.",
+		access:
+			"Choose the heading element by its place in the document outline, then pick the size. Colour alone shouldn’t carry success, warning or error meaning.",
+	},
+	{
+		title: "Glyph",
+		description: "Draw the small interface symbols used inside components.",
+		code: `<span class="cv-glyph cv-glyph--search" role="img" aria-label="Search"></span>
+<span class="cv-glyph cv-glyph--success" role="img" aria-label="Success"></span>
+<span class="cv-glyph cv-glyph--warning" role="img" aria-label="Warning"></span>
+<span class="cv-glyph cv-glyph--error" role="img" aria-label="Error"></span>`,
+		usage:
+			"Choose the symbol with cv-glyph--check, cv-glyph--close, cv-glyph--down, cv-glyph--forward, cv-glyph--back, cv-glyph--search, cv-glyph--show, cv-glyph--hide, cv-glyph--info, cv-glyph--success, cv-glyph--warning or cv-glyph--error. A glyph takes the current text colour. Forward and back mirror in right-to-left text.",
+		access:
+			'Hide a decorative glyph with aria-hidden="true". A glyph that stands alone needs role="img" and a label.',
+	},
+	{
+		title: "Avatar",
+		description: "Show a person as an image or their initials.",
+		code: `<span class="cv-avatar cv-avatar--sm" role="img" aria-label="Ada Byron">AB</span>
+<span class="cv-avatar" role="img" aria-label="Grace Hopper">GH</span>
+<span class="cv-avatar cv-avatar--lg" role="img" aria-label="Alan Turing">AT</span>`,
+		usage:
+			"Put initials inside the avatar. Add an img after them to cover the initials once it loads, and remove it if loading fails. Choose cv-avatar--sm or cv-avatar--lg to change the size.",
+		access:
+			'Name the person on the avatar with role="img" and aria-label, and give the inner image an empty alt. Hide the avatar when the name is written beside it.',
+	},
+	{
+		title: "Progress",
+		classes: ["cv-progress", "cv-progress-fill"],
+		description: "Show how far a task has got, as a bar or a ring.",
+		code: `<div class="cv-progress" role="progressbar" aria-label="Upload" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" style="--progress: 60">
+  <span class="cv-progress-fill"></span>
+</div>
+<div class="cv-progress cv-progress--circular" role="progressbar" aria-label="Sync" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75" style="--progress: 75">
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <circle cx="16" cy="16" r="14" pathLength="100" />
+    <circle cx="16" cy="16" r="14" pathLength="100" />
+  </svg>
+</div>`,
+		usage:
+			"Set the progress custom property from 0 to 100 and keep aria-valuenow in step. Leave out aria-valuenow for work of unknown length, and the bar or ring animates on its own.",
+		access:
+			"Name each progress bar. Announce completion in text, since a changing value isn’t read out by itself.",
+	},
+];

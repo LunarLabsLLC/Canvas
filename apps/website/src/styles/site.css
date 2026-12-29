@@ -20,9 +20,7 @@ main {
 	width: min(1248px, 100% - 96px);
 	margin-inline: auto;
 }
-h1,
-h2,
-h3 {
+:is(h1, h2, h3):not(:where(.stage *)) {
 	font-weight: 800;
 	letter-spacing: -0.04em;
 }
@@ -67,7 +65,7 @@ h1 {
 footer a {
 	margin-left: auto;
 }
-dialog :where(a, p):not([hidden]) {
+#search :where(a, p):not([hidden]) {
 	display: grid;
 	gap: 4px;
 	padding: 12px;
@@ -100,7 +98,7 @@ nav:where(#primary) a,
 footer .wrap,
 .icon-button,
 .search-button,
-dialog form,
+#search form,
 .message .cv-link {
 	display: flex;
 	align-items: center;
@@ -177,14 +175,14 @@ nav:where(#primary) a:is(:hover, [aria-current]) {
 }
 .search-button:hover,
 .icon-button:hover,
-dialog a:hover,
-dialog a:focus {
+#search a:hover,
+#search a:focus {
 	background: var(--cv-color-action-secondary-hover);
 }
-body:has(dialog[open]) {
+body:has(#search[open]) {
 	overflow: hidden;
 }
-dialog {
+#search {
 	margin: 12dvh auto 0;
 	width: min(560px, 100% - 32px);
 	padding: 0;
@@ -194,10 +192,10 @@ dialog {
 	background: var(--cv-color-background);
 	box-shadow: var(--cv-shadow-lg);
 }
-dialog::backdrop {
+#search::backdrop {
 	background: color-mix(in srgb, var(--cv-color-neutral-950) 48%, transparent);
 }
-dialog form {
+#search form {
 	padding: 8px 12px 8px 20px;
 	gap: 12px;
 	border-bottom: 1px solid var(--line);
@@ -211,16 +209,16 @@ dialog form {
 	outline: none;
 	font-size: 1rem;
 }
-dialog form:focus-within {
+#search form:focus-within {
 	border-color: var(--cv-color-focus-ring);
 }
-dialog nav {
+#search nav {
 	padding: 8px;
 	max-height: 60dvh;
 	overflow: auto;
 	overscroll-behavior: contain;
 }
-dialog small {
+#search small {
 	color: var(--muted);
 }
 footer {

@@ -1,0 +1,22 @@
+import { forms } from "./forms";
+import { foundations } from "./foundations";
+import { layout } from "./layout";
+import { navigation } from "./navigation";
+import { overlays } from "./overlays";
+
+export const examples = [
+	...foundations,
+	...forms,
+	...navigation,
+	...overlays,
+	...layout,
+].map((example) => {
+	const slug = example.title.toLowerCase();
+	return {
+		...example,
+		classes: example.classes ?? [`cv-${slug}`],
+		href: `/docs/css/${slug}/`,
+	};
+});
+
+export type Example = (typeof examples)[number];

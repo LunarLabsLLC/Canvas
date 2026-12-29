@@ -1,6 +1,12 @@
 ---
-import { searchIndex } from "../../lib/catalog";
+import { searchIndex as index } from "../../lib/catalog";
+import { examples } from "../../lib/examples";
 import Icon from "./Icon.astro";
+
+const searchIndex = index.map((entry) => ({
+	...entry,
+	keywords: examples.find(({ href }) => href === entry.href)?.classes.join(" "),
+}));
 ---
 <button class="search-button" type="button" aria-label="Search Canvas" aria-haspopup="dialog" aria-keyshortcuts="Meta+k Control+k">
 	<Icon name="search" /> <span>Search</span><kbd class="cv-kbd">Ctrl K</kbd>
@@ -13,8 +19,8 @@ import Icon from "./Icon.astro";
 	</form>
 	<p class="visually-hidden" aria-live="polite"></p>
 	<nav aria-label="Search results">
-		{searchIndex.map(({title, description, href}) => (
-			<a href={href} data-keywords={href.includes("/css/") ? `cv-${title.toLowerCase()}` : undefined}><strong>{title}</strong><small>{description}</small></a>
+		{searchIndex.map(({title, description, href, keywords}) => (
+			<a href={href} data-keywords={keywords}><strong>{title}</strong><small>{description}</small></a>
 		))}
 		<p hidden>No results. Try “button” or “tokens”.</p>
 	</nav>

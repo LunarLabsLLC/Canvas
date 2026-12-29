@@ -44,6 +44,7 @@ const browse = items.length > 1;
 	</div>
 </div>
 <script>
+	import {wireDemos} from "../../lib/demos";
 	import {element} from "../../lib/element";
 
 	const stages = document.querySelectorAll<HTMLElement>(".stage");
@@ -63,10 +64,15 @@ const browse = items.length > 1;
 			else delete stage.dataset.theme;
 		}
 	};
-	for (const button of document.querySelectorAll<HTMLButtonElement>(".stage button")) {
-		button.onclick = () => {
-			element(".stage output").textContent = `${button.textContent} pressed`;
-		};
+	for (const stage of stages) {
+		wireDemos(stage);
+		const output = stage.querySelector("output");
+		if (!output) continue;
+		for (const button of stage.querySelectorAll("button")) {
+			button.onclick = () => {
+				output.textContent = `${button.textContent} pressed`;
+			};
+		}
 	}
 </script>
 <style>
@@ -75,19 +81,21 @@ const browse = items.length > 1;
 	.tools label {color:var(--muted); gap:8px; font-size:var(--cv-text-sm);}
 	select {background:var(--cv-color-background); border:0; min-height:40px; max-width:160px; text-transform:capitalize;}
 	.browser {display:grid; grid-template-columns:200px minmax(0,1fr); gap:48px;}
+	.picker {align-self:start; max-height:560px; overflow-y:auto; scrollbar-width:thin;}
 	.picker button {width:100%; justify-content:space-between; padding:0 12px; min-height:40px; border-radius:var(--cv-radius-md); font-size:var(--cv-text-sm); font-weight:500;}
 	.picker button:hover {background:var(--hover);}
 	.picker button[aria-pressed=true] {background:var(--cv-color-selected); color:var(--accent); font-weight:600;}
 	.picker button[aria-pressed=false] :global(svg) {visibility:hidden;}
 	.stage {position:relative; min-height:208px; padding:48px 20px; justify-content:center; flex-wrap:wrap; gap:12px; border:1px solid var(--line); border-radius:var(--cv-radius-lg); color:var(--cv-color-text-primary); background-color:var(--cv-color-background); background-image:radial-gradient(var(--line) .8px, transparent 1px); background-size:16px 16px; margin-bottom:16px;}
-	.stage :global(label) {display:grid; gap:8px; font-size:var(--cv-text-sm); font-weight:500; width:min(100%,280px);}
+	.stage :global(label:not([class])) {display:grid; gap:8px; font-size:var(--cv-text-sm); font-weight:500; width:min(100%,280px);}
 	.stage :global(.cv-divider) {margin-block:12px;}
+	.stage > :global(:is(.cv-affix, .cv-field, .cv-progress:not(.cv-progress--circular), .cv-slider, .cv-stack, .cv-tabs)) {width:min(100%,320px);}
 	output {position:absolute; bottom:16px; font-size:var(--cv-text-sm); color:var(--muted);}
 	.details {gap:8px; width:fit-content; margin-top:16px; font-weight:600; color:var(--accent); font-size:var(--cv-text-sm);}
 	.details:hover {text-decoration:underline;}
 	@media(max-width:800px) {
 		.browser {display:block;}
-		.picker {display:flex; gap:4px; overflow-x:auto; margin:0 -4px 8px; padding:4px; scrollbar-width:thin;}
+		.picker {display:flex; max-height:none; gap:4px; overflow-x:auto; margin:0 -4px 8px; padding:4px; scrollbar-width:thin;}
 		.picker button {width:auto;}
 		.picker button :global(svg) {display:none;}
 		.tools {margin-bottom:8px;}

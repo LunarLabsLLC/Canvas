@@ -1,0 +1,152 @@
+import type { Entry } from "./entry";
+
+export const forms: Entry[] = [
+	{
+		title: "Field",
+		classes: [
+			"cv-field",
+			"cv-field-label",
+			"cv-field-description",
+			"cv-field-error",
+		],
+		description: "Stack a label, control, hint and error message.",
+		code: `<div class="cv-field">
+  <label class="cv-field-label" for="handle" data-required>Handle</label>
+  <input class="cv-input" id="handle" required aria-invalid="true" aria-describedby="handle-hint handle-error" value="a b" />
+  <span class="cv-field-description" id="handle-hint">Used in your profile address.</span>
+  <span class="cv-field-error" id="handle-error">Remove the space.</span>
+</div>`,
+		usage:
+			"Wrap one control in cv-field. Add data-required to the label to show a marker, or data-disabled to dim it.",
+		access:
+			"Connect the label with for, and the hint and error with aria-describedby. The required marker is visual only, so set required on the control.",
+	},
+	{
+		title: "Checkbox",
+		classes: ["cv-checkbox", "cv-choice"],
+		description: "Turn independent options on or off.",
+		code: `<label class="cv-choice">
+  <input class="cv-checkbox" type="checkbox" checked />
+  <span>Email me about replies</span>
+</label>
+<label class="cv-choice">
+  <input class="cv-checkbox" type="checkbox" disabled />
+  <span>Email me about mentions</span>
+</label>`,
+		usage:
+			"Apply cv-checkbox to a native checkbox. Wrap it and its text in cv-choice. Set the indeterminate property from script to show a mixed state.",
+		access:
+			"Keep the text inside the label so it names the box and extends the click target. Group related boxes in a fieldset with a legend.",
+	},
+	{
+		title: "Radio",
+		classes: ["cv-radio", "cv-choices"],
+		description: "Pick exactly one option from a short list.",
+		code: `<fieldset class="cv-choices" style="border: 0; padding: 0">
+  <legend>Visibility</legend>
+  <label class="cv-choice">
+    <input class="cv-radio" type="radio" name="visibility" checked />
+    <span>Private</span>
+  </label>
+  <label class="cv-choice">
+    <input class="cv-radio" type="radio" name="visibility" />
+    <span>Public</span>
+  </label>
+</fieldset>`,
+		usage:
+			"Apply cv-radio to native radio buttons that share a name. cv-choices stacks them. Add cv-choices--horizontal to place them in a row.",
+		access:
+			"Name the group with a legend. Native radios move with the arrow keys and take one tab stop.",
+	},
+	{
+		title: "Switch",
+		description: "Change a setting that takes effect immediately.",
+		code: `<label class="cv-choice">
+  <input class="cv-switch" type="checkbox" role="switch" checked />
+  <span>Show line numbers</span>
+</label>`,
+		usage:
+			"Apply cv-switch to a checkbox with the switch role. Use a checkbox instead when the change waits for a submit button.",
+		access:
+			"Keep the label the same in both states. The switch role already announces on and off.",
+	},
+	{
+		title: "Select",
+		description: "Style the button that opens a list of choices.",
+		code: `<span id="assignee-label">Assignee</span>
+<button class="cv-input cv-select" type="button" popovertarget="assignee" aria-haspopup="listbox" aria-labelledby="assignee-label assignee-value" style="width: 14rem">
+  <span id="assignee-value">Ada Byron</span>
+</button>
+<div class="cv-menu" popover id="assignee" role="listbox" aria-labelledby="assignee-label" style="position-area: block-end; margin: 4px">
+  <div class="cv-menu-item" role="option" tabindex="-1" aria-selected="true">Ada Byron</div>
+  <div class="cv-menu-item" role="option" tabindex="-1" aria-selected="false">Grace Hopper</div>
+</div>`,
+		usage:
+			"Combine cv-input and cv-select on a button, with the value as its first child. Canvas draws the chevron and styles the list, while your script sets the value. Add data-placeholder to the button when nothing is chosen.",
+		access:
+			"A custom listbox needs arrow keys, Enter and focus return, as the preview does. If you don’t need a custom list, put cv-input on a native select.",
+	},
+	{
+		title: "Slider",
+		classes: [
+			"cv-slider",
+			"cv-slider-value",
+			"cv-slider-control",
+			"cv-slider-track",
+			"cv-slider-fill",
+			"cv-slider-thumb",
+		],
+		description: "Choose a number by moving a thumb along a track.",
+		code: `<div class="cv-slider">
+  <span class="cv-slider-value">40</span>
+  <div class="cv-slider-control">
+    <div class="cv-slider-track">
+      <div class="cv-slider-fill" style="width: 40%"></div>
+      <div class="cv-slider-thumb" style="position: absolute; top: 50%; left: 40%; translate: -50% -50%">
+        <input type="range" aria-label="Volume" value="40" style="position: absolute; width: 100%; opacity: 0" />
+      </div>
+    </div>
+  </div>
+</div>`,
+		usage:
+			"Canvas styles the parts. Your script sets the fill width and thumb position from the range input, and handles dragging along the control. Add data-disabled to the slider or data-dragging to the thumb to show those states.",
+		access:
+			"Keep a native range input inside the thumb so the keyboard works and the focus ring shows. Give it a label.",
+	},
+	{
+		title: "OTP",
+		classes: ["cv-otp", "cv-otp-slots", "cv-otp-slot"],
+		description: "Show a one-time code as separate character boxes.",
+		code: `<div class="cv-otp" style="position: relative">
+  <input aria-label="Verification code" inputmode="numeric" autocomplete="one-time-code" maxlength="4" style="position: absolute; inset: 0; width: 100%; opacity: 0; z-index: 1" />
+  <div class="cv-otp-slots" aria-hidden="true">
+    <div class="cv-otp-slot"></div>
+    <div class="cv-otp-slot"></div>
+    <div class="cv-otp-slot"></div>
+    <div class="cv-otp-slot"></div>
+  </div>
+</div>`,
+		usage:
+			"Lay one real input over the slots. Your script copies each character into a slot and marks the current one with data-active. Add data-fake-caret to an empty active slot, or data-disabled to cv-otp.",
+		access:
+			"Use a single input so paste and autofill work. Hide the slots from screen readers and set aria-invalid on the input when the code is wrong.",
+	},
+	{
+		title: "Affix",
+		description: "Place a glyph or a button inside a text field.",
+		code: `<div class="cv-affix">
+  <span class="cv-glyph cv-glyph--search" aria-hidden="true"></span>
+  <input class="cv-input" type="search" aria-label="Search notes" placeholder="Search notes…" />
+</div>
+<div class="cv-affix">
+  <input class="cv-input" type="password" aria-label="Password" value="lagoon-tide" />
+  <button class="cv-button cv-button--ghost cv-button--icon" type="button" aria-label="Show password" aria-pressed="false">
+    <span class="cv-glyph cv-glyph--show" aria-hidden="true"></span>
+  </button>
+</div>`,
+		usage:
+			"Put a leading cv-glyph before the cv-input, or a cv-button icon after it. A pressed button swaps the show glyph for hide. Your script changes the input type.",
+		access:
+			"Label the input itself. Give the button a fixed name and report its state with aria-pressed.",
+	},
+];

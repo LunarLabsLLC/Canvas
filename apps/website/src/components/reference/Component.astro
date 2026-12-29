@@ -8,7 +8,7 @@ interface Props {
 	example: Example;
 }
 const { example } = Astro.props;
-const { title, description, code, usage, access } = example;
+const { title, description, code, usage, access, classes } = example;
 const command = "bun link @lunarlabs/canvas-css";
 const markdown = `# ${title}
 
@@ -21,6 +21,8 @@ ${code}
 ## Usage
 
 ${usage}
+
+Classes: ${classes.map((name) => `\`${name}\``).join(", ")}
 
 ## Accessibility
 
@@ -46,6 +48,7 @@ const prompt = `Use the Canvas CSS ${title.toLowerCase()} in my project. Keep th
 <Preview items={[example]} />
 <h2 id="usage">Usage</h2>
 <p>{usage}</p>
+<p class="classes">Classes: {classes.map(name => <code>{name}</code>)}</p>
 <h2 id="accessibility">Accessibility</h2>
 <p>{access}</p>
 <h2 id="installation">Installation</h2>
@@ -54,4 +57,5 @@ const prompt = `Use the Canvas CSS ${title.toLowerCase()} in my project. Keep th
 <style>
 	.actions {display:flex; flex-wrap:wrap; gap:4px; margin-left:-12px; color:var(--muted);}
 	.actions :global(button) {padding-inline:12px; color:inherit;}
+	.classes {display:flex; flex-wrap:wrap; gap:4px 12px;}
 </style>
