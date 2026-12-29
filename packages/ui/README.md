@@ -39,6 +39,31 @@ import {
 } from "@lunarlabs/canvas-ui/dialog";
 ```
 
+## Large data grids
+
+`DataGrid` draws only the rows near the view, and leaves sorting, filtering and the rows themselves to you. Give it a height, and keep `columns`, `rows` and `getRowId` stable between renders so scrolling stays cheap.
+
+```tsx
+<DataGrid
+	aria-label="Requests"
+	columns={columns}
+	rows={rows}
+	getRowId={getRowId}
+	sort={sort}
+	onSortChange={setSort}
+	selectable
+	style={{ maxBlockSize: "70vh" }}
+/>;
+```
+
+It is tested with 100,000 rows. Browsers cap how tall an element can be, which sets the highest row count for each density:
+
+| Density       | Chromium 161 | Firefox 162 |
+| ------------- | ------------ | ----------- |
+| `compact`     | 1,198,372    | 639,132     |
+| `comfortable` | 838,861      | 447,392     |
+| `spacious`    | 699,051      | 372,827     |
+
 ## Exports
 
 | Path               | Contents                                                          |

@@ -1,4 +1,5 @@
 import { Badge, Stack, Table, type TableColumn } from "../src/index.js";
+import { Requests } from "./requests.js";
 import { Section } from "./section.js";
 
 interface Deployment {
@@ -78,40 +79,45 @@ const columns: TableColumn<Deployment>[] = [
 const getRowId = ({ id }: Deployment) => id;
 
 export const DataSection = () => (
-	<Section name="Table">
-		<Stack gap={8}>
-			<Table
-				caption="Deployments"
-				columns={columns}
-				rows={deployments}
-				getRowId={getRowId}
-				selectable
-				defaultSelection={new Set(["dep_7fe1"])}
-				defaultSort={{ column: "requests", direction: "descending" }}
-				style={{ maxBlockSize: 220 }}
-			/>
-			<Table
-				aria-label="Refreshing deployments"
-				columns={columns}
-				rows={deployments.slice(0, 3)}
-				getRowId={getRowId}
-				loading
-				data-density="comfortable"
-			/>
-			<Table
-				aria-label="New deployments"
-				columns={columns}
-				rows={[]}
-				getRowId={getRowId}
-				loading
-			/>
-			<Table
-				aria-label="Failed deployments"
-				columns={columns}
-				rows={[]}
-				getRowId={getRowId}
-				empty="No failed deployments today"
-			/>
-		</Stack>
-	</Section>
+	<>
+		<Section name="Table">
+			<Stack gap={8}>
+				<Table
+					caption="Deployments"
+					columns={columns}
+					rows={deployments}
+					getRowId={getRowId}
+					selectable
+					defaultSelection={new Set(["dep_7fe1"])}
+					defaultSort={{ column: "requests", direction: "descending" }}
+					style={{ maxBlockSize: 220 }}
+				/>
+				<Table
+					aria-label="Refreshing deployments"
+					columns={columns}
+					rows={deployments.slice(0, 3)}
+					getRowId={getRowId}
+					loading
+					data-density="comfortable"
+				/>
+				<Table
+					aria-label="New deployments"
+					columns={columns}
+					rows={[]}
+					getRowId={getRowId}
+					loading
+				/>
+				<Table
+					aria-label="Failed deployments"
+					columns={columns}
+					rows={[]}
+					getRowId={getRowId}
+					empty="No failed deployments today"
+				/>
+			</Stack>
+		</Section>
+		<Section name="Data grid">
+			<Requests />
+		</Section>
+	</>
 );

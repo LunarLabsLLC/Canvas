@@ -70,6 +70,18 @@ export const uiMetadata: Record<string, Metadata> = {
 			"Name the menu with aria-label or aria-labelledby, and offer the same actions somewhere else on the page.",
 		],
 	},
+	"data-grid": {
+		title: "Data Grid",
+		description:
+			"A virtualized grid with cell navigation, editing, filters, row selection, and columns that resize, move and pin.",
+		accessibility: [
+			"Follows the ARIA grid pattern with one tab stop. Arrow keys, Home, End, Page Up, Page Down, Control+Home and Control+End move between cells.",
+			"Enter or F2 edits a cell or enters its filter. Enter saves, Escape returns to the cell.",
+			"On a column header, Alt with an arrow key resizes and Shift with an arrow key moves the column. Both are announced.",
+			"Shift+Space selects the current row and Control+A every row. Give controls inside cells tabIndex -1, then Enter reaches the first one.",
+			"Only rows near the view are in the page, so the browser's find cannot see the rest. Offer filters for long lists.",
+		],
+	},
 	dialog: {
 		title: "Dialog",
 		description: "A modal window for a focused task.",

@@ -63,6 +63,14 @@ export const cssMetadata: Record<string, Metadata> = {
 			"Styles only. Searching, arrow keys and the active option need script or the Command Palette component.",
 		],
 	},
+	"data-grid": {
+		title: "Data grid styles",
+		description:
+			"Grid rows with pinned cells, column resizers, filters and cell editors.",
+		accessibility: [
+			"Styles only. Grid roles, cell focus and editing need script or the Data Grid component.",
+		],
+	},
 	dialog: {
 		title: "Dialog styles",
 		description: "A centred modal surface and its backdrop.",

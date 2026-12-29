@@ -17,6 +17,7 @@ import {
 	ContextMenuContent,
 	ContextMenuItem,
 	ContextMenuTrigger,
+	DataGrid,
 	Dialog,
 	DialogContent,
 	DialogTitle,
@@ -197,6 +198,16 @@ export const Everything = () => (
 			</SidebarProvider>
 			<Pagination pageCount={3} />
 			<Stepper steps={[{ label: "Account" }, { label: "Review" }]} />
+			<DataGrid
+				aria-label="Nodes"
+				columns={[
+					{ id: "name", header: "Node", sortable: true, filterable: true },
+				]}
+				rows={[{ name: "fra-2" }, { name: "iad-1" }]}
+				getRowId={({ name }) => name}
+				defaultSelection={new Set(["fra-2"])}
+				selectable
+			/>
 			<Table
 				caption="Regions"
 				columns={[{ id: "name", header: "Name", sortable: true }]}
