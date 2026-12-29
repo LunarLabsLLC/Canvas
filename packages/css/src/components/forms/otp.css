@@ -1,6 +1,7 @@
 .cv-otp {
 	position: relative;
 	inline-size: fit-content;
+	direction: ltr;
 }
 
 .cv-otp > input {
@@ -18,6 +19,11 @@
 	font-size: 16px;
 	letter-spacing: -0.5em;
 	appearance: none;
+}
+
+.cv-otp > input::selection {
+	background-color: transparent;
+	color: transparent;
 }
 
 .cv-otp-slots {
