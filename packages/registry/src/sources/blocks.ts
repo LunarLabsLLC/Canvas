@@ -55,6 +55,52 @@ export async function blockItems(
 		await file("base.css", "styles/blocks.css"),
 		"css/base",
 	);
+	function resolveImports(source: RegistryFile) {
+		const components = new Set<string>();
+		source.content = replaceImports(source.content, (specifier) => {
+			if (specifier === "react") return specifier;
+			if (specifier === "../operations") {
+				components.add("lib/operations");
+				return "@/components/canvas/blocks/operations";
+			}
+			const component = specifier.match(
+				/^@lunarlabs\/canvas-ui\/([\w-]+)$/,
+			)?.[1];
+			if (!component)
+				throw new Error(`${source.path} imports unsupported ${specifier}`);
+			components.add(component);
+			return `@/components/canvas/${component}`;
+		});
+
+		return [...components].sort();
+	}
+	const operations = await file(
+		"application/operations.tsx",
+		"blocks/operations.tsx",
+	);
+	items.push({
+		name: "lib/operations",
+		type: "registry:lib",
+		title: "Operations",
+		description: "Shared monitoring states and layout.",
+		categories: ["internals"],
+		dependencies: [],
+		registryDependencies: resolveImports(operations).map(
+			(name) => namespace + name,
+		),
+		files: [
+			operations,
+			await file("application/operations.css", "styles/blocks/operations.css"),
+		],
+		meta: {
+			type: "lib",
+			version: "",
+			frameworks: reactFrameworks,
+			accessibility: [],
+			css: { items: [], tokens: [] },
+			peerDependencies: manifest.peerDependencies,
+		},
+	});
 	for (const path of [...new Glob("*/*/block.json").scanSync(root)].sort()) {
 		const [category = "", slug = ""] = path.split("/");
 		const {
@@ -73,17 +119,7 @@ export async function blockItems(
 			"lib/blocks",
 		);
 		const source = await file(`${folder}/index.tsx`, `blocks/${slug}.tsx`);
-		const components = new Set<string>();
-		source.content = replaceImports(source.content, (specifier) => {
-			if (specifier === "react") return specifier;
-			const component = specifier.match(
-				/^@lunarlabs\/canvas-ui\/([\w-]+)$/,
-			)?.[1];
-			if (!component)
-				throw new Error(`${path} imports unsupported ${specifier}`);
-			components.add(component);
-			return `@/components/canvas/${component}`;
-		});
+		const components = resolveImports(source);
 		const entry = (
 			name: string,
 			source: RegistryFile,
@@ -109,7 +145,7 @@ export async function blockItems(
 				peerDependencies: react ? manifest.peerDependencies : {},
 			},
 		});
-		items.push(entry(`block/${slug}`, source, [...components].sort(), true));
+		items.push(entry(`block/${slug}`, source, components, true));
 		if (html) {
 			const markup = await file(`${folder}/index.html`, `blocks/${slug}.html`);
 			items.push(

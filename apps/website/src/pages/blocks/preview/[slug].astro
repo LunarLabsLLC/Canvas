@@ -5,13 +5,16 @@ import "@fontsource/inter/latin-400.css";
 import "@fontsource/inter/latin-500.css";
 import "@fontsource/inter/latin-600.css";
 import "@fontsource/ibm-plex-mono/latin-400.css";
+import operations from "@lunarlabs/canvas-blocks/application/operations.css?inline";
 import base from "@lunarlabs/canvas-blocks/base.css?inline";
-import blocks from "../../../generated/blocks.json";
 import Live from "../../../components/blocks/Live";
+import blocks from "../../../generated/blocks.json";
 export function getStaticPaths(){
  return blocks.map(block=>({params:{slug:block.slug},props:block}));
 }
 const {slug,category,title,section}=Astro.props;
+const copies=import.meta.glob<string>("../../../../../../packages/blocks/src/marketing/*/index.html",{query:"?raw",import:"default"});
+const html=category==="marketing" ? await copies[`../../../../../../packages/blocks/src/marketing/${slug}/index.html`]() : undefined;
 const styles=import.meta.glob<string>("../../../../../../packages/blocks/src/*/*/style.css",{query:"?inline",import:"default"});
 const css=await styles[`../../../../../../packages/blocks/src/${category}/${slug}/style.css`]();
 ---
@@ -24,7 +27,7 @@ const css=await styles[`../../../../../../packages/blocks/src/${category}/${slug
   <base target="_top"/>
   <title>{title} · Canvas Blocks</title>
   <link rel="icon" href="/favicon.svg"/>
-  <style is:inline set:html={base + css}></style>
+  <style is:inline set:html={base + (category==="application"? operations:"") + css}></style>
   <script is:inline>
    try {
     const theme=localStorage.getItem("canvas-theme");
@@ -33,7 +36,7 @@ const css=await styles[`../../../../../../packages/blocks/src/${category}/${slug
   </script>
  </head>
  <body>
-  <main>{category==="marketing" && section!=="hero" && <h1 class="preview-title">{title}</h1>}<Live client:only="react" path={`${category}/${slug}`}/></main>
+  <main>{category==="marketing" && section!=="hero" && <h1 class="preview-title">{title}</h1>}{html ? <Fragment set:html={html}/> : <Live client:load slug={slug}/>}</main>
  </body>
 </html>
 <style>.preview-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style>

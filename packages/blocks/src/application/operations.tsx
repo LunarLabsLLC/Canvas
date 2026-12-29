@@ -1,0 +1,55 @@
+"use client";
+
+import { Button } from "@lunarlabs/canvas-ui/button";
+import { Skeleton } from "@lunarlabs/canvas-ui/skeleton";
+import type { ReactNode } from "react";
+
+export interface FeedProps {
+	state?: "loading" | "empty" | "error" | "degraded";
+	onRetry?: () => void;
+}
+
+export function Operations({
+	title,
+	state,
+	onRetry,
+	empty,
+	sample,
+	children,
+}: FeedProps & {
+	title: string;
+	sample: boolean;
+	empty: string;
+	children: ReactNode;
+}) {
+	return (
+		<section className="cb-section cb-operations">
+			<header>
+				<h1>{title}</h1>
+				{sample && <span className="cb-sample">Sample data · UTC</span>}
+			</header>
+			{state === "loading" ? (
+				<div className="cb-notice" aria-busy="true">
+					<p>Loading {title.toLowerCase()}…</p>
+					<Skeleton />
+					<Skeleton />
+				</div>
+			) : state === "error" ? (
+				<div className="cb-notice">
+					<p role="alert">Couldn’t load {title.toLowerCase()}.</p>
+					{onRetry && (
+						<Button variant="secondary" onClick={onRetry}>
+							Try again
+						</Button>
+					)}
+				</div>
+			) : state === "empty" ? (
+				<p className="cb-notice" role="status">
+					{empty}
+				</p>
+			) : (
+				children
+			)}
+		</section>
+	);
+}

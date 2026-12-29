@@ -1,0 +1,72 @@
+.cb-triage {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	flex-wrap: wrap;
+	padding-block: 32px;
+	border-bottom: 1px solid var(--cb-line);
+}
+.cb-operations .cb-triage h2 {
+	font-size: clamp(1.5rem, 3vw, 2rem);
+	margin-block: 12px 8px;
+}
+.cb-triage p {
+	max-width: 68ch;
+}
+.cb-dashboard {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(264px, 1fr);
+	gap: 48px;
+}
+.cb-dashboard button[aria-pressed="true"] {
+	background: var(--cv-color-selected);
+	color: var(--cb-accent);
+}
+.cb-dashboard dl > div {
+	position: relative;
+	padding-block: 12px;
+}
+.cb-dashboard dt {
+	position: absolute;
+	inset-inline-start: 0;
+	font-weight: 500;
+}
+.cb-dashboard dd {
+	text-align: end;
+	color: var(--cb-quiet);
+}
+.cb-dashboard meter {
+	display: block;
+	margin-top: 8px;
+	width: 100%;
+	height: 16px;
+	accent-color: var(--cb-accent);
+}
+.cb-dashboard meter::-webkit-meter-bar {
+	background: var(--cv-color-action-secondary);
+	border: none;
+	border-radius: 2px;
+}
+.cb-dashboard meter::-webkit-meter-optimum-value {
+	background: var(--cb-accent);
+}
+.cb-dashboard meter::-webkit-meter-suboptimum-value,
+.cb-dashboard meter::-webkit-meter-even-less-good-value {
+	background: var(--cv-color-warning-fg);
+}
+@media (max-width: 900px) {
+	.cb-dashboard {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 8px;
+	}
+	.cb-triage {
+		padding-block: 24px;
+	}
+}
+@media (max-width: 520px) {
+	.cb-dashboard .cv-table :is(th, td) {
+		padding-inline: 4px;
+		font-size: var(--cv-text-xs);
+	}
+}

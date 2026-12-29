@@ -39,7 +39,7 @@ const url=`/blocks/preview/${slug}/`;
   const height=frame.contentDocument?.querySelector("main")?.offsetHeight || 480;
   frame.style.height=`${height}px`;
   frame.style.transform=`translateX(-50%) scale(${scale})`;
-  stage.style.height=`${Math.ceil(height*scale)}px`;
+  stage.style.height=`${Math.ceil(height*scale)+2}px`;
  };
  const syncTheme=()=>{
   const root=frame.contentDocument?.documentElement;
@@ -57,7 +57,14 @@ const url=`/blocks/preview/${slug}/`;
   syncTheme();
   resize();
  };
- frame.addEventListener("load",connect);
+ frame.addEventListener("load",()=>{
+  const url=frame.contentDocument?.URL;
+  if(state && url && url!=="about:blank"){
+   state.value=new URL(url).searchParams.get("state")??"degraded";
+   full.href=url;
+  }
+  connect();
+ });
  new MutationObserver(syncTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
  width.onchange=resize;
  if(state)state.onchange=()=>{

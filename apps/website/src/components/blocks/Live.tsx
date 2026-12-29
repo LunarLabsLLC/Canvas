@@ -1,16 +1,21 @@
-import { type ComponentType, lazy, Suspense } from "react";
+import { type ComponentType, useEffect, useState } from "react";
 
 const sources = import.meta.glob<{
-	default: ComponentType<{ state?: string }>;
-}>("../../../../../packages/blocks/src/*/*/index.tsx");
-export default function Live({ path }: { path: string }) {
-	const load = sources[`../../../../../packages/blocks/src/${path}/index.tsx`];
-	if (!load) throw new Error(`Missing block ${path}`);
-	const Block = lazy(load);
-	const state = new URLSearchParams(location.search).get("state") ?? undefined;
+	default: ComponentType<{ state?: string; onRetry: () => void }>;
+}>("../../../../../packages/blocks/src/application/*/index.tsx", {
+	eager: true,
+});
+
+export default function Live({ slug }: { slug: string }) {
+	const Block =
+		sources[`../../../../../packages/blocks/src/application/${slug}/index.tsx`]
+			?.default;
+	const [state, setState] = useState("degraded");
+	useEffect(() => {
+		setState(new URLSearchParams(location.search).get("state") ?? "degraded");
+	}, []);
+	if (!Block) throw new Error(`Missing block ${slug}`);
 	return (
-		<Suspense fallback={<p>Loading preview…</p>}>
-			<Block state={state} />
-		</Suspense>
+		<Block state={state} onRetry={() => location.replace(location.pathname)} />
 	);
 }

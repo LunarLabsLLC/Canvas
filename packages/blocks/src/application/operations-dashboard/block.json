@@ -1,0 +1,9 @@
+{
+	"title": "Operations dashboard",
+	"section": "monitoring",
+	"description": "Triage a production alert, filter affected services and compare worker capacity.",
+	"html": false,
+	"accessibility": [
+		"Each status includes a text label. The table can be sorted by response time, and the incident decision is announced."
+	]
+}

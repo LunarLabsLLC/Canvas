@@ -215,7 +215,7 @@ for (const [prefix, fixture, folder, extension] of [
 			const slug = name.split("/")[1];
 			expect(
 				await read(root, `${folder}/blocks/${slug}.${extension}`),
-			).toContain("cb-section");
+			).toContain(prefix === "block" ? "export default" : "cb-section");
 			expect(css).toContain(`./styles/blocks/${slug}.css`);
 		}
 		if (prefix === "block") await expectResolvedImports(root);
