@@ -42,6 +42,7 @@ const folders = [
 	<h2 id="release-files">Release files</h2>
 	<p>A GitHub release holds one tarball per package, the CDN files, an SBOM as CycloneDX and SPDX, and <code>SHA256SUMS</code>, which is signed with Sigstore. npm gets the same tarballs after their signature is checked again. To verify a download:</p>
 	<Code code={verify} />
+	<p>The command and the MCP server contain code from other projects and list its licenses in <code>dist/THIRD_PARTY_LICENSES</code>. This website lists the <a href="/third-party-licenses.txt">licenses of its code and fonts</a>. The build stops if any of that code is GPL, LGPL or MPL.</p>
 
 	<h2 id="cdn-files">CDN files</h2>
 	<p>{cdnLive ? "Each release has its own folder, which never changes." : "The CDN isn’t live yet. Each release will have its own folder, which never changes."} The address is <code>{`${origins.cdn}/<version>/`}</code>.</p>

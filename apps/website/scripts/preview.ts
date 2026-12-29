@@ -17,6 +17,7 @@ const outdir = "public/studio/preview";
 const options = {
 	target: "browser",
 	minify: true,
+	metafile: true,
 	define: { "process.env.NODE_ENV": '"production"' },
 } as const;
 const build = await Bun.build({
@@ -39,6 +40,15 @@ const examples = await Bun.build({
 });
 for (const { success, logs } of [build, examples])
 	if (!success) throw new AggregateError(logs, "Studio preview failed");
+type Bundled = { metafile?: { inputs: object } };
+await Bun.write(
+	"src/generated/preview-inputs.json",
+	JSON.stringify(
+		[build, examples].flatMap((output) =>
+			Object.keys((output as Bundled).metafile?.inputs ?? {}),
+		),
+	),
+);
 const components = await Promise.all(
 	examples.outputs.map(async (output) => {
 		const name = basename(output.path, ".js");

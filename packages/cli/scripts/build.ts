@@ -20,6 +20,6 @@ await chmod(`${dist}/canvas.js`, 0o755);
 await writeRegistry(`${dist}/registry`);
 await Bun.write(
 	`${dist}/THIRD_PARTY_LICENSES`,
-	await bundleLicenses(Object.keys(metafile.inputs)),
+	bundleLicenses(Object.keys(metafile.inputs)),
 );
 await cp(new URL("../../LICENSE", root), `${dist}/LICENSE`);

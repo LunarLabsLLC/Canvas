@@ -20,7 +20,7 @@ export async function build(dist: string, data: Data) {
 	await Bun.write(`${dist}/data.json`, JSON.stringify(data));
 	await Bun.write(
 		`${dist}/THIRD_PARTY_LICENSES`,
-		await bundleLicenses(Object.keys(metafile.inputs)),
+		bundleLicenses(Object.keys(metafile.inputs)),
 	);
 	await cp(new URL("../../LICENSE", root), `${dist}/LICENSE`);
 }
