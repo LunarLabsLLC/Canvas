@@ -1,0 +1,111 @@
+---
+import Icon from "../components/shell/Icon.astro";
+import { guides, pages } from "../lib/catalog";
+import { examples } from "../lib/examples";
+import Site from "./Site.astro";
+
+interface Props {
+	page: (typeof pages)[number];
+	index: number;
+	headings: string[];
+}
+const { page, index, headings } = Astro.props;
+const previous = pages[index - 1];
+const next = pages[index + 1];
+const groups = [
+	{ title: "Getting started", items: guides },
+	{ title: "CSS components", items: examples },
+];
+---
+<Site title={page.title} description={page.description}>
+	<div class="reference">
+		<nav class="side" aria-label="Documentation">
+			<button type="button" aria-expanded="false" aria-controls="guides"><Icon name="menu" size={16} /> Documentation</button>
+			<div id="guides">
+				{groups.map(({title, items}) => (
+					<div>
+						<strong>{title}</strong>
+						{items.map(({title, href}) => <a href={href} aria-current={href === page.href ? "page" : undefined}>{title}</a>)}
+					</div>
+				))}
+			</div>
+		</nav>
+		<nav class="contents" aria-label="On this page">
+			<button type="button" aria-expanded="false" aria-controls="contents">On this page <Icon name="chevron-down" size={16} /></button>
+			<div id="contents">
+				<strong>On this page</strong>
+				{headings.map(text => <a href={`#${text.toLowerCase().replaceAll(" ","-")}`}>{text}</a>)}
+			</div>
+		</nav>
+		<article class="reader">
+			<h1>{page.title}</h1>
+			<p class="lead">{page.description}</p>
+			<slot />
+			<nav class="siblings" aria-label="Adjacent pages">
+				{previous && <a rel="prev" href={previous.href}><small>Previous</small><span><Icon name="arrow-left" size={16} />{previous.title}</span></a>}
+				{next && <a rel="next" href={next.href}><small>Next</small><span>{next.title}<Icon name="arrow-right" size={16} /></span></a>}
+			</nav>
+		</article>
+	</div>
+</Site>
+<script>
+	const buttons = document.querySelectorAll<HTMLButtonElement>(".reference nav > button");
+	function close() {
+		for (const button of buttons) button.setAttribute("aria-expanded","false");
+	}
+	for (const button of buttons) {
+		button.onclick = () => {
+			const open = button.getAttribute("aria-expanded") === "true";
+			close();
+			if (!open) button.setAttribute("aria-expanded","true");
+		};
+	}
+	document.addEventListener("click", e => {
+		if (e.target instanceof Element && !e.target.closest(".reference nav > button")) close();
+	});
+	document.addEventListener("keydown", e => {
+		if (e.key !== "Escape") return;
+		for (const button of buttons) if (button.getAttribute("aria-expanded") === "true") button.focus();
+		close();
+	});
+</script>
+<style>
+	.reference {display:grid; grid-template-columns:200px minmax(0,1fr) 176px; gap:clamp(32px,5vw,80px); align-items:start; padding-block:56px 80px;}
+	.side,.contents {position:sticky; top:112px; max-height:calc(100dvh - 136px); overflow:auto; scrollbar-width:thin; font-size:var(--cv-text-sm);}
+	.contents {grid-column:3;}
+	.reader {grid-area:1 / 2; min-width:0;}
+	nav button {display:none;}
+	.side a, .contents a {display:block; color:var(--muted); padding:8px 12px; line-height:1.45; border-radius:var(--cv-radius-md);}
+	.side a:hover,.contents a:hover {color:var(--cv-color-text-primary); background:var(--hover);}
+	.side [aria-current] {color:var(--accent); background:var(--cv-color-selected); font-weight:600;}
+	nav strong {display:block; font-weight:600; margin:4px 12px 8px;}
+	#guides>div+div {margin-top:28px;}
+	.lead {margin:16px 0 24px; font-size:var(--cv-text-lg); line-height:1.55; color:var(--muted);}
+	.reader :global(h2) {margin:40px 0 12px; font-size:var(--cv-text-2xl); line-height:1.35; letter-spacing:-.03em;}
+	.reader :global(.tools h2) {margin:0;}
+	.reader :global(.workbench) {margin-top:32px;}
+	.reader :global(p:not(.lead,.stage p)) {color:var(--muted); line-height:1.7; margin-block:12px;}
+	.reader :global(p code) {color:var(--cv-color-text-primary); overflow-wrap:anywhere;}
+	.siblings {display:flex; justify-content:space-between; gap:16px; padding-top:24px; border-top:1px solid var(--line); margin-top:48px;}
+	.siblings a[rel="next"] {margin-left:auto; text-align:right;}
+	.siblings small {display:block; color:var(--muted); margin-bottom:4px;}
+	.siblings span {display:flex; align-items:center; gap:8px; color:var(--accent); font-weight:600;}
+	.siblings a:hover span {text-decoration:underline;}
+	@media(max-width:1080px) {
+		.reference {grid-template-columns:minmax(0,1fr) auto; padding-top:16px; gap:0;}
+		.reader {grid-area:2 / 1 / 3 / -1; width:min(100%,760px); margin:32px auto 0;}
+		.contents {grid-column:2; justify-items:end;}
+		.side,.contents {position:static; overflow:visible; max-height:none; border-bottom:1px solid var(--line);}
+		nav button {display:flex; align-items:center; gap:8px; min-height:48px; font-weight:500;}
+		nav button[aria-expanded=true] {color:var(--accent);}
+		nav button[aria-expanded=false]+div, #contents strong {display:none;}
+		#guides,#contents {position:absolute; z-index:var(--cv-z-index-dropdown); max-height:65dvh; overflow:auto; padding:16px; background:var(--cv-color-background); border:1px solid var(--line); border-radius:var(--cv-radius-lg); box-shadow:var(--cv-shadow-lg); width:min(300px,85vw);}
+		#contents {right:32px;}
+	}
+	@media(max-width:600px) {
+		.reference {padding-block:0 48px;}
+		.lead {font-size:1rem;}
+		#contents {right:20px;}
+		.reader :global(h2) {margin-top:32px;}
+	}
+</style>

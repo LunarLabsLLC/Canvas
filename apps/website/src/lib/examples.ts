@@ -18,7 +18,7 @@ export const examples = [
 			"Style text fields and multi-line text areas with the same class.",
 		code: `<label>
   Project name
-  <input class="cv-input" type="text" placeholder="Sketchbook" />
+  <input class="cv-input" type="text" name="project" placeholder="Sketchbook…" />
 </label>`,
 		usage:
 			"Use cv-input on an input or textarea. The field fills its container. A disabled field and an invalid field each have a distinct border treatment.",

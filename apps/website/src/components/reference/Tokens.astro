@@ -1,0 +1,124 @@
+---
+import {
+	type DensityName,
+	density,
+	densityDeclarations,
+	palette,
+	steps,
+	tokensCss,
+} from "@lunarlabs/canvas-tokens";
+import Code from "../examples/Code.astro";
+import Icon from "../shell/Icon.astro";
+
+const entries = Array.from(
+	tokensCss().matchAll(/(--cv-[\w-]+): ([^;]+);/g),
+	([, name, value]) => ({ name, value }),
+);
+const primitive = (group: string) =>
+	entries.filter(({ name }) => name?.startsWith(`--cv-${group}-`));
+const ramps = Object.keys(palette);
+const groups = [
+	{
+		title: "Colours",
+		intro:
+			"Choose a swatch to copy its CSS variable. Semantic colours follow the theme. The table shows the light defaults.",
+		tables: [
+			{
+				title: "Semantic colours",
+				rows: primitive("color").filter(
+					({ name }) =>
+						!ramps.some((ramp) => name?.startsWith(`--cv-color-${ramp}-`)),
+				),
+			},
+			...ramps.map((key) => ({ title: key, rows: primitive(`color-${key}`) })),
+		],
+	},
+	{
+		title: "Typography",
+		intro:
+			"Each type size includes a line height, tracking, weight and font family.",
+		tables: ["font", "text"].map((key) => ({
+			title: key,
+			rows: primitive(key),
+		})),
+	},
+	{
+		title: "Layout",
+		intro:
+			"Spacing and breakpoints use rem. Choose compact, comfortable or spacious controls with the data-density attribute.",
+		tables: [
+			...["space", "radius", "breakpoint", "shadow", "z-index"].map((key) => ({
+				title: key,
+				rows: primitive(key),
+			})),
+			...Object.keys(density).map((key) => ({
+				title: `Density · ${key}`,
+				rows: densityDeclarations(key as DensityName).map((line) => {
+					const [name, value] = line.slice(0, -1).split(": ");
+					return { name, value };
+				}),
+			})),
+		],
+	},
+	{
+		title: "Motion",
+		intro:
+			"Pair each spring with its matching duration. Apply movement only when the user allows motion.",
+		tables: ["duration", "ease", "spring"].map((key) => ({
+			title: key,
+			rows: primitive(key),
+		})),
+	},
+];
+---
+<h2 id="variables">Variables</h2>
+<p>Import the token stylesheet once if you aren’t using Canvas CSS. Use a semantic variable for a role that changes between themes.</p>
+<Code code={'@import "@lunarlabs/canvas-tokens/tokens.css";\n\n.note {\n  color: var(--cv-color-text-primary);\n  padding: var(--cv-space-4);\n  border-radius: var(--cv-radius-md);\n}'} />
+{groups.map(({title, intro, tables}) => (
+	<section>
+		<h2 id={title.toLowerCase()}>{title}</h2>
+		<p>{intro}</p>
+		{title === "Colours" && <div class="ramps">
+			{ramps.map(ramp => <div class="ramp">
+				<strong>{ramp}</strong>
+				{steps.map(step => {
+					const token = `var(--cv-color-${ramp}-${step})`;
+					return <button type="button" aria-label={`Copy ${token}`} data-copy={token} title={token} style={`background:${token}`}></button>;
+				})}
+			</div>)}
+		</div>}
+		{tables.map(({title,rows}) => (
+			<details>
+				<summary>{title}<Icon name="chevron-down" size={16} /></summary>
+				<table aria-label={title}>
+					<thead><tr><th scope="col">Variable</th><th scope="col">Value</th></tr></thead>
+					<tbody>{rows.map(({name,value}) => <tr>
+						<th scope="row"><code>{name}</code></th>
+						<td><code>{value}</code></td>
+					</tr>)}</tbody>
+				</table>
+			</details>
+		))}
+	</section>
+))}
+<style>
+	.ramps {margin-block:24px;}
+	.ramp {display:grid; grid-template-columns:88px repeat(11,1fr); align-items:center; margin-block:4px;}
+	.ramp button {min-height:32px;}
+	.ramp button:is(:hover,:focus-visible) {z-index:1; outline:2px solid var(--cv-color-text-primary);}
+	strong, summary {font-weight:600; text-transform:capitalize; font-size:var(--cv-text-sm);}
+	details {border-bottom:1px solid var(--line);}
+	summary {display:flex; align-items:center; justify-content:space-between; min-height:48px; cursor:pointer;}
+	summary::-webkit-details-marker {display:none;}
+	summary:hover {color:var(--accent);}
+	details[open] summary :global(svg) {rotate:180deg;}
+	table {width:100%; table-layout:fixed; margin-bottom:16px;}
+	th,td {text-align:left; padding:8px; overflow-wrap:anywhere; vertical-align:top;}
+	th {font-weight:400;}
+	thead th {font-size:var(--cv-text-sm); font-weight:600;}
+	tbody tr:nth-child(odd) {background:var(--wash);}
+	@media(max-width:600px) {
+		.ramp {grid-template-columns:repeat(11,1fr); margin-block:12px;}
+		strong {grid-column:1/-1;margin-bottom:4px;}
+	}
+</style>

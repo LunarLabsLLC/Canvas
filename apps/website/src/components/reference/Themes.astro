@@ -1,0 +1,40 @@
+---
+import { themes } from "@lunarlabs/canvas-themes";
+import "@lunarlabs/canvas-themes/themes.css";
+import Code from "../examples/Code.astro";
+
+const custom = `import { createTheme, themeCss } from "@lunarlabs/canvas-themes";
+
+const studio = createTheme({
+  name: "studio",
+  base: "dark",
+  accent: "#ff0055",
+  density: "compact",
+  radiusScale: 0.5
+});
+
+const css = themeCss(studio);`;
+---
+<h2 id="appearance">Appearance</h2>
+<p>Canvas CSS follows the device’s light or dark preference. Set <code>data-theme</code> on the root or a section to override it. Remove the root attribute to return to the system setting.</p>
+<Code code={'<section data-theme="dark">\n  <span class="cv-badge cv-badge--success">Published</span>\n</section>'} />
+<h2 id="presets">Presets</h2>
+<p>Import the full theme sheet after Canvas CSS to include the OLED and high-contrast presets. Only <code>oled-true-black</code> has a pure black background.</p>
+<Code code={'@import "@lunarlabs/canvas-css/canvas.css";\n@import "@lunarlabs/canvas-themes/themes.css";'} />
+<div class="presets">
+	{Object.keys(themes).map(name => (
+		<div data-theme={name}>
+			<code>{name}</code>
+			<span class="cv-badge cv-badge--success">Published</span>
+		</div>
+	))}
+</div>
+<h2 id="custom-theme">Custom theme</h2>
+<p>Generate a stylesheet from a built-in base. Choose a lowercase name and use an opaque hex or OKLCH accent. A radius scale of 0.5 halves the standard corner radii.</p>
+<Code code={custom} />
+<p>Load the returned CSS after Canvas CSS and set <code>data-theme="studio"</code> on the target element.</p>
+<style>
+	.presets {margin-top:20px; border:1px solid var(--line); border-radius:var(--cv-radius-lg); overflow:hidden;}
+	.presets div {display:flex; align-items:center; justify-content:space-between; padding:20px; gap:8px; flex-wrap:wrap;}
+	@media(max-width:420px) {.presets div {padding:16px 12px;}}
+</style>

@@ -1,0 +1,27 @@
+---
+import { install, repository } from "../../lib/catalog";
+import Code from "../examples/Code.astro";
+
+const build = `git clone ${repository}.git
+cd Canvas
+bun install --frozen-lockfile --ignore-scripts
+bun run --filter './packages/*' build
+for pkg in tokens themes css; do
+  (cd packages/$pkg && bun link)
+done`;
+---
+<p>The packages aren’t published to npm yet. You’ll need Git, Node.js and Bun.</p>
+<h2 id="build">Build</h2>
+<p>Clone the repository and register the three packages with Bun.</p>
+<Code code={build} />
+<h2 id="link">Link</h2>
+<p>Run this in the project that will use Canvas. Keep the Canvas checkout in place while the packages are linked.</p>
+<Code code={install} label="Copy install command" />
+<h2 id="stylesheet">Stylesheet</h2>
+<p>Import the stylesheet at the top of your CSS with a bundler that resolves package imports. It includes the reset, design tokens, light and dark themes, and all nine CSS components.</p>
+<Code code={'@import "@lunarlabs/canvas-css/canvas.css";'} />
+<p>Use the component classes directly in HTML.</p>
+<Code code={'<button class="cv-button" type="button">Save</button>'} />
+<h2 id="packages">Packages</h2>
+<p>For <a class="cv-link" href="/docs/tokens/">tokens</a> without component styles, import <code>@lunarlabs/canvas-tokens/tokens.css</code>. Add <code>@lunarlabs/canvas-themes/themes.css</code> for all six <a class="cv-link" href="/docs/themes/">themes</a>.</p>
+<p>Canvas uses Manrope for headings, Inter for body text and IBM Plex Mono for code. Supply the fonts in your project or use the fallback stacks.</p>

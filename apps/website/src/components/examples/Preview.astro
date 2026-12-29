@@ -35,7 +35,7 @@ const browse = items.length > 1;
 						<Fragment set:html={code} />
 						{title === "Button" && <output aria-live="polite"></output>}
 					</div>
-					{!browse && <h2 id="code">HTML</h2>}
+					{!browse && <h2 id="html">HTML</h2>}
 					<Code code={code} />
 					{browse && <a class="details" href={href}>{title} reference <Icon name="arrow-right" size={16} /></a>}
 				</div>
@@ -49,7 +49,7 @@ const browse = items.length > 1;
 	const examples = document.querySelectorAll<HTMLElement>(".example");
 	picker.forEach((button, index) => {
 		button.onclick = () => {
-			picker.forEach((item,i) => item.setAttribute("aria-pressed",String(i === index)));
+			picker.forEach((item,i) => { item.setAttribute("aria-pressed",String(i === index)); });
 			examples.forEach((item,i) => { item.hidden = index !== i; });
 			button.scrollIntoView({block:"nearest", inline:"nearest"});
 		};

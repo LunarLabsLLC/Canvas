@@ -1,0 +1,29 @@
+---
+import Component from "../components/reference/Component.astro";
+import Installation from "../components/reference/Installation.astro";
+import Themes from "../components/reference/Themes.astro";
+import Tokens from "../components/reference/Tokens.astro";
+import Reference from "../layouts/Reference.astro";
+import { pages } from "../lib/catalog";
+
+export function getStaticPaths() {
+	return pages.map((page, index) => ({
+		params: { guide: page.href.slice(1, -1) },
+		props: { page, index },
+	}));
+}
+const { page, index } = Astro.props;
+const headings =
+	"code" in page
+		? ["Preview", "HTML", "Usage", "Accessibility", "Installation"]
+		: page.title === "Installation"
+			? ["Build", "Link", "Stylesheet", "Packages"]
+			: page.title === "Tokens"
+				? ["Variables", "Colours", "Typography", "Layout", "Motion"]
+				: ["Appearance", "Presets", "Custom theme"];
+---
+<Reference page={page} index={index} headings={headings}>
+	{"code" in page ? <Component example={page} />
+		: page.title === "Installation" ? <Installation />
+		: page.title === "Tokens" ? <Tokens /> : <Themes />}
+</Reference>
