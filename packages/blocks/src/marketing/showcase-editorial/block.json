@@ -1,0 +1,9 @@
+{
+	"title": "Editorial showcase",
+	"description": "A type specimen with an oversized letter pair and captions for both font families.",
+	"section": "showcase",
+	"html": true,
+	"accessibility": [
+		"The decorative letter pair is hidden from assistive technology. Each specimen has a text caption."
+	]
+}

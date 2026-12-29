@@ -1,0 +1,40 @@
+.cb-showcase-editorial {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	align-items: end;
+	gap: 64px;
+}
+.cb-showcase-editorial figure span {
+	display: block;
+	font: 800 clamp(7rem, 23vw, 20rem) / 1 var(--cv-font-heading);
+	letter-spacing: -0.08em;
+	color: var(--cb-accent);
+}
+.cb-showcase-editorial figcaption {
+	border-top: 1px solid var(--cb-line);
+	padding-top: 12px;
+	color: var(--cb-quiet);
+	font-size: var(--cv-text-sm);
+	margin-top: 24px;
+}
+.cb-showcase-editorial h2 {
+	font-size: clamp(2.25rem, 4vw, 3.5rem);
+}
+.cb-showcase-editorial blockquote {
+	margin-top: 24px;
+	max-width: 35ch;
+	font-size: var(--cv-text-xl);
+}
+.cb-showcase-editorial a {
+	display: inline-block;
+	margin-top: 32px;
+}
+@media (max-width: 820px) {
+	.cb-showcase-editorial {
+		grid-template-columns: 1fr;
+		gap: 32px;
+	}
+	.cb-showcase-editorial figure span {
+		font-size: 38vw;
+	}
+}
