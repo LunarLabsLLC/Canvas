@@ -37,6 +37,11 @@
 	block-size: 1rem;
 }
 
+.cv-button > kbd {
+	min-inline-size: var(--cv-space-5);
+	min-block-size: var(--cv-space-5);
+}
+
 .cv-button--secondary {
 	--button-fill: var(--cv-color-action-secondary);
 	--button-fill-hover: var(--cv-color-action-secondary-hover);
