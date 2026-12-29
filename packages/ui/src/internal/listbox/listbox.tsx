@@ -55,6 +55,10 @@ export function useListbox({
 	const active = option ? options.indexOf(option) : -1;
 
 	useLayoutEffect(() => {
+		const chosen = popup.current?.querySelector("[aria-selected=true]");
+		if (open && chosen) reveal(popup.current as HTMLElement, chosen);
+	}, [open]);
+	useLayoutEffect(() => {
 		const row = popup.current?.querySelectorAll("[role=option]")[active];
 		if (open && row && modality === "keyboard")
 			reveal(popup.current as HTMLElement, row);

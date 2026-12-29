@@ -1,4 +1,4 @@
-import { expect, mock, test } from "bun:test";
+import { expect, mock, spyOn, test } from "bun:test";
 import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createRef, useState } from "react";
@@ -171,6 +171,20 @@ function deferred() {
 		});
 	return { calls, load };
 }
+
+test("opening the list scrolls to the chosen option", async () => {
+	const box = spyOn(
+		Element.prototype,
+		"getBoundingClientRect",
+	).mockImplementation(function (this: Element) {
+		const chosen = this.getAttribute("aria-selected") === "true";
+		return new DOMRect(0, chosen ? 500 : 0, 100, chosen ? 20 : 100);
+	});
+	render(<Combobox aria-label="Region" items={regions} defaultValue="iad" />);
+	await userEvent.click(screen.getByRole("button", { name: "Show options" }));
+	expect(document.querySelector(".cv-menu")?.scrollTop).toBe(420);
+	box.mockRestore();
+});
 
 test("loads options, drops answers to old queries and reports failures", async () => {
 	const { calls, load } = deferred();
