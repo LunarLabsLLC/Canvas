@@ -4,7 +4,14 @@ const baseURL = "http://localhost:4321";
 
 export default defineConfig({
 	testDir: "./tests",
-	testMatch: "**/*.pw.ts",
+	projects: [
+		{ name: "icons", testMatch: "icons/*.pw.ts" },
+		{
+			name: "reference",
+			testMatch: "reference/*.pw.ts",
+			dependencies: ["icons"],
+		},
+	],
 	outputDir: "./.astro/test-results",
 	use: {
 		baseURL,
