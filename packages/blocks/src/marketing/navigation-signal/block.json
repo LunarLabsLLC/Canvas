@@ -1,0 +1,9 @@
+{
+	"title": "Signal navigation",
+	"description": "A colour-blocked navigation bar with a folded home panel and an installation action.",
+	"section": "navigation",
+	"html": true,
+	"accessibility": [
+		"Links remain in reading order when the section stacks on small screens."
+	]
+}
