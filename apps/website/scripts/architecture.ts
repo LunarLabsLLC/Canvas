@@ -25,16 +25,14 @@ const canvas = /^@lunarlabs\/canvas(-[a-z]+)?(?=\/|$)/;
 
 export async function readWorkspace(): Promise<Workspace> {
 	const manifests: Workspace["manifests"] = {};
-	for (const path of new Glob(
-		"{packages/*,apps/playground}/package.json",
-	).scanSync(root))
-		manifests[path.split("/")[1] ?? ""] = await Bun.file(root + path).json();
 	const sources: Workspace["sources"] = {};
-	for (const path of new Glob(
-		"{packages/*,apps/playground}/**/*.{ts,tsx}",
-	).scanSync(root))
-		if (!/\/(node_modules|dist)\//.test(path))
-			sources[path] = await Bun.file(root + path).text();
+	for (const directory of ["packages/*", "apps/playground"]) {
+		for (const path of new Glob(`${directory}/package.json`).scanSync(root))
+			manifests[path.split("/")[1] ?? ""] = await Bun.file(root + path).json();
+		for (const path of new Glob(`${directory}/**/*.{ts,tsx}`).scanSync(root))
+			if (!/\/(node_modules|dist)\//.test(path))
+				sources[path] = await Bun.file(root + path).text();
+	}
 	return { manifests, sources };
 }
 
