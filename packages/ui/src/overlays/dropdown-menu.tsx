@@ -35,6 +35,14 @@ export {
 	MenuSeparator as DropdownMenuSeparator,
 	type MenuSeparatorProps as DropdownMenuSeparatorProps,
 } from "../internal/menu/items.js";
+export {
+	MenuSub as DropdownMenuSub,
+	MenuSubContent as DropdownMenuSubContent,
+	type MenuSubContentProps as DropdownMenuSubContentProps,
+	type MenuSubProps as DropdownMenuSubProps,
+	MenuSubTrigger as DropdownMenuSubTrigger,
+	type MenuSubTriggerProps as DropdownMenuSubTriggerProps,
+} from "../internal/menu/sub.js";
 
 export interface DropdownMenuProps extends MenuOptions {
 	children?: ReactNode;

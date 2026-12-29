@@ -33,6 +33,9 @@ import {
 	DropdownMenuRadioGroup,
 	DropdownMenuRadioItem,
 	DropdownMenuSeparator,
+	DropdownMenuSub,
+	DropdownMenuSubContent,
+	DropdownMenuSubTrigger,
 	DropdownMenuTrigger,
 	Field,
 	FieldDescription,
@@ -506,8 +509,15 @@ function Gallery() {
 							<DropdownMenuItem value="duplicate" shortcut="mod+d">
 								Duplicate
 							</DropdownMenuItem>
-							<DropdownMenuItem value="move" disabled>
-								Move to team
+							<DropdownMenuSub>
+								<DropdownMenuSubTrigger>Move to</DropdownMenuSubTrigger>
+								<DropdownMenuSubContent>
+									<DropdownMenuItem value="platform">Platform</DropdownMenuItem>
+									<DropdownMenuItem value="growth">Growth</DropdownMenuItem>
+								</DropdownMenuSubContent>
+							</DropdownMenuSub>
+							<DropdownMenuItem value="export" disabled>
+								Export
 							</DropdownMenuItem>
 							<DropdownMenuSeparator />
 							<DropdownMenuCheckboxItem value="pinned" defaultChecked>

@@ -1,5 +1,11 @@
 import { apg, type Docs } from "./entry";
-import { menuContent, menuItem, menuItems, menuKeys, menuLoop } from "./menu";
+import {
+	menuContent,
+	menuItems,
+	menuKeys,
+	menuLoop,
+	submenuKeys,
+} from "./menu";
 import {
 	modalContent,
 	offsets,
@@ -72,8 +78,7 @@ export const overlays: Record<string, Docs> = {
 		keyboard: [
 			["Shift+F10, ContextMenu", "Opens the menu for the focused element."],
 			...menuKeys,
-			["ArrowRight", "On a submenu item, opens the submenu."],
-			["ArrowLeft", "In a submenu, closes it."],
+			...submenuKeys,
 			["Escape", "Closes the menu and returns focus."],
 		],
 		parts: {
@@ -100,16 +105,6 @@ export const overlays: Record<string, Docs> = {
 				...menuContent,
 			},
 			...menuItems("ContextMenu"),
-			ContextMenuSub: { children: "A ContextMenuSubTrigger and its content." },
-			ContextMenuSubTrigger: menuItem,
-			ContextMenuSubContent: {
-				side: "Side of the item it opens on. It flips when there is no room.",
-				align: ["Alignment along that side.", '"start"'],
-				sideOffset: ["Gap from the item, in pixels.", "4"],
-				...offsets,
-				alignOffset: "Shift along the alignment axis, in pixels.",
-				...menuContent,
-			},
 		},
 		variants: { choices: "Checkbox and radio items" },
 		usage:
@@ -181,6 +176,7 @@ export const overlays: Record<string, Docs> = {
 			],
 			["ArrowUp", "On the trigger, opens the menu on the last item."],
 			...menuKeys,
+			...submenuKeys,
 			["Escape", "Closes the menu and returns focus to the trigger."],
 			["Tab", "Closes the menu and moves on."],
 		],
@@ -203,7 +199,7 @@ export const overlays: Record<string, Docs> = {
 			},
 			...menuItems("DropdownMenu"),
 		},
-		variants: { choices: "Checkbox and radio items" },
+		variants: { choices: "Checkbox and radio items", submenu: "Submenu" },
 	},
 	"hover-card": {
 		html: "popover",

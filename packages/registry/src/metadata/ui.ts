@@ -171,9 +171,10 @@ export const uiMetadata: Record<string, Metadata> = {
 	"dropdown-menu": {
 		title: "Dropdown Menu",
 		description:
-			"Actions behind a button, with checkbox items, radio items and shortcuts.",
+			"Actions behind a button, with submenus, checkbox items, radio items and shortcuts.",
 		accessibility: [
 			"Arrow keys, Home, End and typed letters move through the items. Enter activates one.",
+			"The forward arrow opens a submenu and the back arrow closes it. They swap in right-to-left text.",
 			"Checkbox and radio items expose their checked state.",
 		],
 	},

@@ -12,6 +12,9 @@ import {
 	DropdownMenuRadioGroup,
 	DropdownMenuRadioItem,
 	DropdownMenuSeparator,
+	DropdownMenuSub,
+	DropdownMenuSubContent,
+	DropdownMenuSubTrigger,
 	DropdownMenuTrigger,
 } from "../../src/overlays/dropdown-menu";
 import { expectAccessible } from "../support/axe";
@@ -96,4 +99,83 @@ test("checkbox and radio items carry their state", async () => {
 	expect(edited?.getAttribute("aria-checked")).toBe("false");
 	await userEvent.click(edited as Element);
 	expect(edited?.getAttribute("aria-checked")).toBe("true");
+});
+
+const Move = ({ onPick }: { onPick?: (name: string) => void }) => (
+	<DropdownMenu>
+		<DropdownMenuTrigger render={<Button />}>Options</DropdownMenuTrigger>
+		<DropdownMenuContent>
+			<DropdownMenuItem>Open</DropdownMenuItem>
+			<DropdownMenuSub>
+				<DropdownMenuSubTrigger>Move to</DropdownMenuSubTrigger>
+				<DropdownMenuSubContent>
+					<DropdownMenuItem onSelect={() => onPick?.("drafts")}>
+						Drafts
+					</DropdownMenuItem>
+					<DropdownMenuItem>Archive</DropdownMenuItem>
+				</DropdownMenuSubContent>
+			</DropdownMenuSub>
+		</DropdownMenuContent>
+	</DropdownMenu>
+);
+
+test.each([
+	["ltr", "{ArrowRight}", "{ArrowLeft}"],
+	["rtl", "{ArrowLeft}", "{ArrowRight}"],
+] as const)(
+	"in %s, %s opens a submenu and %s closes it",
+	async (direction, forward, back) => {
+		const pick = mock();
+		render(
+			<div style={{ direction }}>
+				<Move onPick={pick} />
+			</div>,
+		);
+		const trigger = screen.getByRole("button", { name: "Options" });
+		await userEvent.tab();
+		await userEvent.keyboard("{Enter}");
+		await waitFor(() => expect(active()).toBe("Open"));
+		await userEvent.keyboard(`{ArrowDown}${back}`);
+		const item = screen.getByRole("menuitem", { name: "Move to" });
+		expect(document.activeElement).toBe(item);
+		expect(item.getAttribute("aria-expanded")).toBe("false");
+		await userEvent.keyboard(forward);
+		const submenu = await screen.findByRole("menu", { name: "Move to" });
+		expect(item.getAttribute("aria-expanded")).toBe("true");
+		expect(item.getAttribute("aria-controls")).toBe(submenu.id);
+		await waitFor(() => expect(active()).toBe("Drafts"));
+		await expectAccessible();
+		await userEvent.keyboard(back);
+		await waitFor(() => expect(screen.getAllByRole("menu")).toHaveLength(1));
+		expect(document.activeElement).toBe(item);
+		await userEvent.keyboard(forward);
+		await waitFor(() => expect(active()).toBe("Drafts"));
+		await userEvent.keyboard("{Enter}");
+		await gone("menu");
+		expect(pick.mock.calls).toEqual([["drafts"]]);
+		expect(document.activeElement).toBe(trigger);
+	},
+);
+
+test("a press opens a submenu and Escape closes one menu at a time", async () => {
+	render(<Move />);
+	const trigger = screen.getByRole("button", { name: "Options" });
+	await userEvent.click(trigger);
+	await userEvent.click(
+		await screen.findByRole("menuitem", { name: "Move to" }),
+	);
+	await userEvent.click(
+		await screen.findByRole("menuitem", { name: "Archive" }),
+	);
+	await gone("menu");
+	await userEvent.click(trigger);
+	await userEvent.click(
+		await screen.findByRole("menuitem", { name: "Move to" }),
+	);
+	await screen.findByRole("menu", { name: "Move to" });
+	await userEvent.keyboard("{Escape}");
+	await waitFor(() => expect(screen.getAllByRole("menu")).toHaveLength(1));
+	await userEvent.keyboard("{Escape}");
+	await gone("menu");
+	expect(document.activeElement).toBe(trigger);
 });

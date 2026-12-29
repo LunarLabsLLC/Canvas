@@ -1,4 +1,5 @@
 import type { PropText } from "./entry";
+import { offsets } from "./overlay";
 
 export const menuItem: Record<string, PropText> = {
 	label: "Text matched by typed letters, when the content is not plain text.",
@@ -10,6 +11,11 @@ export const menuKeys: [string, string][] = [
 	["Home, End", "Moves to the first or last item."],
 	["Letters", "Moves to a matching item."],
 	["Enter, Space", "Activates the focused item."],
+];
+
+export const submenuKeys: [string, string][] = [
+	["ArrowRight", "On a submenu item, opens the submenu."],
+	["ArrowLeft", "In a submenu, closes it."],
 ];
 
 export const menuContent: Record<string, PropText> = {
@@ -55,4 +61,14 @@ export const menuItems = (
 	[`${prefix}Group`]: {},
 	[`${prefix}Label`]: {},
 	[`${prefix}Separator`]: {},
+	[`${prefix}Sub`]: { children: `A ${prefix}SubTrigger and its content.` },
+	[`${prefix}SubTrigger`]: menuItem,
+	[`${prefix}SubContent`]: {
+		side: "Side of the item it opens on. It flips when there is no room.",
+		align: ["Alignment along that side.", '"start"'],
+		sideOffset: ["Gap from the item, in pixels.", "4"],
+		...offsets,
+		alignOffset: "Shift along the alignment axis, in pixels.",
+		...menuContent,
+	},
 });
