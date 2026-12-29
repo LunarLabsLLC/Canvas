@@ -5,6 +5,7 @@ export const overlays: Entry[] = [
 		title: "Menu",
 		classes: [
 			"cv-menu",
+			"cv-menu-area",
 			"cv-menu-item",
 			"cv-menu-item-text",
 			"cv-menu-label",
@@ -26,7 +27,7 @@ export const overlays: Entry[] = [
   </div>
 </div>`,
 		usage:
-			"Canvas styles the panel and rows but doesn’t position them. Use the native popover attribute or your own positioning. Mark the active row with data-highlighted, or let focus do it. Use cv-menu-status for a line such as “No matches” in a list of options.",
+			"Canvas styles the panel and rows but doesn’t position them. Use the native popover attribute or your own positioning. Mark the active row with data-highlighted, or let focus do it. Use cv-menu-status for a line such as “No matches” in a list of options. Put cv-menu-area on content with a context menu and set data-pressing while a finger holds it.",
 		access:
 			"A menu role promises arrow-key movement, Enter to choose and Escape to close. Return focus to the button. Plain navigation links don’t need menu roles.",
 	},

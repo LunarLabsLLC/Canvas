@@ -1,5 +1,11 @@
 import { expect, mock, test } from "bun:test";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+	act,
+	fireEvent,
+	render,
+	screen,
+	waitFor,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {
 	ContextMenu,
@@ -197,4 +203,91 @@ test("choices at both levels survive a reopen", async () => {
 	await screen.findByRole("menuitemradio", { name: "next" });
 	expect(checked("next")).toBe("true");
 	expect(checked("main")).toBe("false");
+});
+
+const hold = (ms: number) => act(() => Bun.sleep(ms));
+const touch = (pointerId = 1, clientX = 40, clientY = 30) => ({
+	pointerId,
+	pointerType: "touch",
+	isPrimary: pointerId === 1,
+	button: 0,
+	clientX,
+	clientY,
+});
+
+test("a long press opens it once and swallows the release", async () => {
+	const change = mock();
+	render(<Files onOpenChange={change} />);
+	const area = screen.getByTestId("area");
+	const file = screen.getByRole("button", { name: "worker.ts" });
+	fireEvent.pointerDown(file, touch());
+	expect(area.hasAttribute("data-pressing")).toBeTrue();
+	fireEvent.pointerMove(file, touch(1, 46, 34));
+	await hold(300);
+	expect(menus()).toHaveLength(0);
+	await hold(250);
+	const menu = screen.getByRole("menu", { name: "worker.ts" });
+	expect(document.activeElement).toBe(menu);
+	expect(area.hasAttribute("data-pressing")).toBeFalse();
+	expect(fireEvent.contextMenu(file, touch())).toBeFalse();
+	await hold(20);
+	expect(screen.getByRole("menu")).toBe(menu);
+	await expectAccessible();
+	fireEvent.pointerDown(document.body, touch());
+	fireEvent.pointerUp(document.body, touch());
+	await gone("menu");
+	fireEvent.contextMenu(area, { clientX: 10, clientY: 10, button: 2 });
+	await screen.findByRole("menu");
+	expect(change.mock.calls.flat()).toEqual([true, false, true]);
+});
+
+test("lifting a finger after a long press presses nothing", async () => {
+	render(<Files />);
+	const file = screen.getByRole("button", { name: "worker.ts" });
+	fireEvent.pointerDown(file, touch());
+	fireEvent.pointerUp(file, touch());
+	expect(fireEvent.touchEnd(file)).toBeTrue();
+	fireEvent.pointerDown(file, touch());
+	await hold(520);
+	fireEvent.pointerUp(file, touch());
+	expect(fireEvent.touchEnd(file)).toBeFalse();
+	expect(menus()).toHaveLength(1);
+});
+
+test("moving, lifting, scrolling or a second finger cancels a long press", async () => {
+	render(<Files />);
+	const area = screen.getByTestId("area");
+	for (const cancel of [
+		() => fireEvent.pointerMove(area, touch(1, 40, 41)),
+		() => fireEvent.pointerUp(area, touch()),
+		() => fireEvent.pointerCancel(area, touch()),
+		() => fireEvent.pointerDown(area, touch(2, 90, 90)),
+	]) {
+		fireEvent.pointerDown(area, touch());
+		cancel();
+		expect(area.hasAttribute("data-pressing")).toBeFalse();
+	}
+	fireEvent.pointerDown(area, { ...touch(), pointerType: "mouse" });
+	await hold(550);
+	expect(menus()).toHaveLength(0);
+});
+
+test("the innermost area answers a long press", async () => {
+	render(
+		<ContextMenu>
+			<ContextMenuTrigger>
+				<Files />
+			</ContextMenuTrigger>
+			<ContextMenuContent aria-label="Folder">
+				<ContextMenuItem>New file</ContextMenuItem>
+			</ContextMenuContent>
+		</ContextMenu>,
+	);
+	fireEvent.pointerDown(
+		screen.getByRole("button", { name: "worker.ts" }),
+		touch(),
+	);
+	await hold(550);
+	expect(menus()).toHaveLength(1);
+	expect(screen.getByRole("menu", { name: "worker.ts" })).toBeTruthy();
 });

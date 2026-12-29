@@ -14,7 +14,7 @@ export default function Demo() {
 	return (
 		<ContextMenu>
 			<ContextMenuTrigger>
-				Right click <Link href="#preview">Release notes</Link>
+				Right click or hold <Link href="#preview">Release notes</Link>
 			</ContextMenuTrigger>
 			<ContextMenuContent aria-label="Actions for Release notes">
 				<ContextMenuItem shortcut="f2">Rename</ContextMenuItem>

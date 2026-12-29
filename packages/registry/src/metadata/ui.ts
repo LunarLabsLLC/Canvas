@@ -107,6 +107,7 @@ export const uiMetadata: Record<string, Metadata> = {
 			"Actions for the thing under the pointer, with submenus, checkbox items and radio items.",
 		accessibility: [
 			"Opens on right click, Shift+F10 and the context menu key. The area needs something that takes focus.",
+			"On touch, holding the area for half a second opens it. Moving or lifting the finger first cancels, so scrolling still works.",
 			"Arrow keys, Home, End and typed letters move through the items. The forward arrow opens a submenu and the back arrow closes it.",
 			"Name the menu with aria-label or aria-labelledby, and offer the same actions somewhere else on the page.",
 		],

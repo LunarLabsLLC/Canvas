@@ -19,6 +19,7 @@ import {
 	useMenu,
 	useMenuState,
 } from "../internal/menu/state.js";
+import { useLongPress } from "../internal/pointer/long-press.js";
 import type { Spot } from "../internal/position/anchor.js";
 import {
 	mergeProps,
@@ -97,11 +98,18 @@ export function ContextMenuTrigger({
 		aim.at({ area, x: x - left, y: y - top });
 		change(true, "trigger-press", event);
 	};
+	const longPress = useLongPress((area, press) =>
+		show(area, press.clientX, press.clientY, press),
+	);
 	const own = {
+		...longPress.area,
+		className: "cv-menu-area",
 		onContextMenu: (event: MouseEvent<HTMLElement>) => {
 			const { currentTarget, clientX, clientY, nativeEvent } = event;
-			if (!nativeEvent.defaultPrevented)
-				show(currentTarget, clientX, clientY, nativeEvent);
+			if (nativeEvent.defaultPrevented) return;
+			longPress.stop();
+			if (longPress.tookOver()) event.preventDefault();
+			else show(currentTarget, clientX, clientY, nativeEvent);
 		},
 		onKeyDown: (event: KeyboardEvent<HTMLElement>) => {
 			const { key, shiftKey, target, currentTarget, nativeEvent } = event;

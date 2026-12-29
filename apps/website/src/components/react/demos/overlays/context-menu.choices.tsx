@@ -15,7 +15,7 @@ export default function Demo() {
 	return (
 		<ContextMenu>
 			<ContextMenuTrigger>
-				Right click <Link href="#variants">Pages</Link>
+				Right click or hold <Link href="#variants">Pages</Link>
 			</ContextMenuTrigger>
 			<ContextMenuContent aria-label="View options">
 				<ContextMenuCheckboxItem value="archived" defaultChecked>

@@ -95,6 +95,7 @@ exports[`ships every component, variant and size 1`] = `
   "cv-kbd",
   "cv-link",
   "cv-menu",
+  "cv-menu-area",
   "cv-menu-item danger",
   "cv-menu-item-text",
   "cv-menu-label",

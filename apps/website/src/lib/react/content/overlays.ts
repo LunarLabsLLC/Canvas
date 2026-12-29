@@ -108,7 +108,7 @@ export const overlays: Record<string, Docs> = {
 		},
 		variants: { choices: "Checkbox and radio items" },
 		usage:
-			"The trigger is the area that answers to a right click. It needs something inside that takes focus, so the menu can open from the keyboard.",
+			"The trigger is the area that answers to a right click, or to a long press on touch. It needs something inside that takes focus, so the menu can open from the keyboard. A held area gets data-pressing, which tints it. Text inside cannot be selected on touch screens, because the same gesture opens the menu.",
 	},
 	dialog: {
 		html: "dialog",
