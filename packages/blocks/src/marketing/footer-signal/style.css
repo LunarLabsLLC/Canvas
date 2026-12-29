@@ -1,0 +1,29 @@
+.cb-footer-signal {
+	padding-block-end: 24px;
+}
+.cb-footer-signal h2 {
+	max-width: 13ch;
+	margin-bottom: 24px;
+}
+.cb-footer-signal nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 24px;
+	margin-top: 72px;
+	border-block-start: 1px solid var(--cb-line);
+	padding-top: 12px;
+	max-width: 48%;
+	font-size: var(--cv-text-sm);
+}
+.cb-footer-signal nav a {
+	padding-block: 8px;
+}
+@media (max-width: 760px) {
+	.cb-footer-signal nav {
+		max-width: none;
+		margin-top: 40px;
+	}
+	.cb-footer-signal {
+		padding-bottom: 96px;
+	}
+}
