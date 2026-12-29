@@ -1,0 +1,142 @@
+import { apg, type Docs, type PropText } from "./entry";
+
+const type: Record<string, PropText> = {
+	size: "Step on the Canvas type scale.",
+	weight: "Font weight token.",
+	tone: "Semantic text colour.",
+	truncate: ["Cuts overflowing text to one line with an ellipsis.", "false"],
+};
+
+const layout: Record<string, PropText> = {
+	gap: "Space between children, as a Canvas spacing step.",
+	align: "Cross-axis alignment of the children.",
+};
+
+const flex: Record<string, PropText> = {
+	...layout,
+	justify: "Main-axis distribution of the children.",
+};
+
+const press: [string, string][] = [
+	["Enter", "Activates the button."],
+	["Space", "Activates the button."],
+];
+
+export const foundations: Record<string, Docs> = {
+	avatar: {
+		html: "avatar",
+		parts: {
+			Avatar: {
+				name: "Name of the person or team. Used as the accessible name and for the initials.",
+				src: "Image address. Initials show while it is missing or broken.",
+				size: "Diameter.",
+			},
+		},
+		variants: { sizes: "Sizes" },
+	},
+	badge: {
+		html: "badge",
+		parts: {
+			Badge: { tone: "Status colour. Pair it with text that says the status." },
+		},
+	},
+	button: {
+		html: "button",
+		pattern: apg("Button", "button"),
+		keyboard: press,
+		parts: {
+			Button: {
+				variant: "Visual weight. Use one primary button per view.",
+				size: "Height and text size.",
+				loading: "Shows a spinner, sets aria-busy and ignores presses.",
+				disabled: "Stops the button from being pressed.",
+			},
+		},
+		variants: { sizes: "Sizes", loading: "Loading" },
+	},
+	divider: {
+		html: "divider",
+		parts: {
+			Divider: {
+				orientation:
+					"Direction of the rule. A vertical rule needs a row parent.",
+			},
+		},
+		variants: { vertical: "Vertical" },
+	},
+	"icon-button": {
+		html: "button",
+		pattern: apg("Button", "button"),
+		keyboard: press,
+		parts: {
+			IconButton: {
+				"aria-label":
+					"Name of the action. Required because the icon has no text.",
+				variant: "Visual weight.",
+				size: "Width and height.",
+				loading: [
+					"Shows a spinner, sets aria-busy and ignores presses.",
+					"false",
+				],
+			},
+		},
+	},
+	kbd: { html: "kbd", parts: { Kbd: {} } },
+	layout: {
+		html: "layout",
+		parts: {
+			Stack: flex,
+			Inline: { ...flex, wrap: "Lets children move to a new line." },
+			Grid: {
+				...layout,
+				columns:
+					"Most columns in a row. A column never gets narrower than 12rem.",
+			},
+			Container: { size: "Maximum width of the content." },
+		},
+		variants: { grid: "Grid" },
+	},
+	link: {
+		html: "link",
+		pattern: apg("Link", "link"),
+		keyboard: [["Enter", "Follows the link."]],
+		parts: { Link: {} },
+		usage: "Pass a router link to render to keep client-side navigation.",
+	},
+	progress: {
+		html: "progress",
+		parts: {
+			Progress: {
+				"aria-label":
+					"Name of the task. Required unless aria-labelledby is set.",
+				"aria-labelledby":
+					"Id of the element that names the task. Required unless aria-label is set.",
+				value:
+					"Completed amount. Omit it or pass null while the amount is unknown.",
+				max: "Value that means done.",
+				variant: "Bar or ring.",
+			},
+		},
+		variants: { circular: "Circular" },
+	},
+	skeleton: {
+		html: "skeleton",
+		parts: { Skeleton: {} },
+		usage:
+			"Set width and height with style or className to match the content that is loading.",
+	},
+	spinner: { html: "spinner", parts: { Spinner: {} } },
+	text: {
+		html: "text",
+		parts: {
+			Text: {
+				...type,
+				numeric: ["Uses tabular figures so digits line up.", "false"],
+			},
+			Heading: {
+				...type,
+				level: "Heading element from h1 to h6. It does not change the size.",
+			},
+		},
+	},
+};

@@ -2,11 +2,14 @@
 	"extends": "../../tsconfig.base.json",
 	"compilerOptions": {
 		"noEmit": true,
-		"types": ["astro/client", "bun"],
+		"types": ["astro/client", "bun", "react", "react-dom"],
 		"paths": {
 			"@lunarlabs/canvas-tokens": ["../../packages/tokens/src/index.ts"],
-			"@lunarlabs/canvas-themes": ["../../packages/themes/src/index.ts"]
-		}
+			"@lunarlabs/canvas-themes": ["../../packages/themes/src/index.ts"],
+			"@lunarlabs/canvas-ui": ["../../packages/ui/src/index.ts"]
+		},
+		"jsx": "react-jsx",
+		"lib": ["ES2024", "DOM", "DOM.Iterable"]
 	},
-	"include": ["src", "tests"]
+	"include": ["src", "tests", "scripts"]
 }
