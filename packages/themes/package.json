@@ -30,5 +30,10 @@
 	},
 	"dependencies": {
 		"@lunarlabs/canvas-tokens": "workspace:*"
+	},
+	"devDependencies": {
+		"postcss": "8.5.35",
+		"tailwindcss": "4.3.5",
+		"tailwindcss-v3": "npm:tailwindcss@3.4.19"
 	}
 }

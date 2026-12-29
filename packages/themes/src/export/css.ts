@@ -12,6 +12,7 @@ import {
 	rootSelector,
 	semanticDeclarations,
 } from "@lunarlabs/canvas-tokens";
+import type { ThemeFamily } from "../create/create.js";
 import { type Theme, type ThemeName, themes } from "../themes.js";
 
 export interface CssRule {
@@ -98,3 +99,27 @@ export const themeCss = (theme: Theme, selector = selectorFor(theme.name)) =>
 export const systemCss = () => printCss(systemRules(themes));
 
 export const themesCss = () => printCss(themeRules(themes));
+
+export function customRules(custom: ThemeFamily): CssRule[] {
+	const [shared] = custom;
+	const schemes = Object.fromEntries(
+		custom.map(({ name, base, scheme, colors }) => [
+			base,
+			{ name, base, scheme, colors, palette },
+		]),
+	) as ThemeSet;
+	return [
+		{
+			selector: rootSelector,
+			declarations: [
+				...paletteDeclarations(shared.palette),
+				...radiusDeclarations(shared),
+				...(shared.density ? densityDeclarations(shared.density) : []),
+				...fontDeclarations(fontsFor(shared)),
+			],
+		},
+		...themeRules(schemes),
+	];
+}
+
+export const customCss = (custom: ThemeFamily) => printCss(customRules(custom));

@@ -17,6 +17,13 @@ export {
 } from "./create/settings.js";
 export { systemCss, themeCss, themesCss } from "./export/css.js";
 export {
+	type ExportedTheme,
+	type ExportFormat,
+	exportFormats,
+	exportTheme,
+} from "./export/export.js";
+export { type ImportedTheme, importTheme } from "./export/json.js";
+export {
 	type FontStacks,
 	type Theme,
 	type ThemeName,
