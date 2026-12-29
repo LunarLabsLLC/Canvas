@@ -8,6 +8,7 @@ import {
 } from "../../src/lib/themes/share";
 import { violations } from "../accessibility/axe";
 import { allowClipboard } from "../clipboard";
+import { hydrated } from "../hydration";
 
 const faint = {
 	name: "faint",
@@ -18,7 +19,7 @@ const open = async (page: Page, shared?: string) => {
 	await page.goto(
 		shared === undefined ? "/themes/" : `/themes/?theme=${shared}`,
 	);
-	await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
+	await hydrated(page);
 	for (const title of ["Light", "Dark"])
 		await expect(
 			page.frameLocator(`iframe[title="${title} preview"]`).locator("html"),
