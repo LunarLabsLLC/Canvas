@@ -20,6 +20,7 @@ import {
 	exportTheme,
 } from "../../src/export/export";
 import { importTheme } from "../../src/export/json";
+import { presets } from "../../src/presets";
 import type { Theme } from "../../src/themes";
 import { readRules, resolveVariable } from "./read-css";
 
@@ -33,7 +34,7 @@ const studio: ThemeSettings = {
 	variants: ["oled", "high-contrast-light"],
 	colors: { dark: { "text-tertiary": "#b0a8a4", hover: "oklch(1 0 0 / 0.1)" } },
 };
-const settings: ThemeSettings[] = [studio, { name: "plain" }];
+const settings = [studio, ...presets];
 const roles = Object.keys(semantic);
 const resolved = ({ colors, palette }: Theme) =>
 	Object.fromEntries(

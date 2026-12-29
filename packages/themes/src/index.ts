@@ -23,6 +23,7 @@ export {
 	exportTheme,
 } from "./export/export.js";
 export { type ImportedTheme, importTheme } from "./export/json.js";
+export { presets } from "./presets.js";
 export {
 	type FontStacks,
 	type Theme,

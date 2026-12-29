@@ -10,6 +10,7 @@ import { checkContrast } from "../../src/contrast/check";
 import { fixContrast } from "../../src/contrast/fix";
 import { exempt } from "../../src/contrast/pairs";
 import { createTheme, createThemes } from "../../src/create/create";
+import { presets } from "../../src/presets";
 import { type Theme, themeNames, themes } from "../../src/themes";
 
 const failures = (theme: Theme) =>
@@ -111,6 +112,14 @@ describe("generated themes", () => {
 						`${theme.name} at ${hue} and ${strength}`,
 					).toEqual([]);
 	});
+
+	test.each(presets.map((preset) => [preset.name, preset] as const))(
+		"the %s preset is readable in every variant",
+		(_, preset) => {
+			for (const theme of createThemes({ ...preset, variants: themeNames }))
+				expect(failures(theme), theme.name).toEqual([]);
+		},
+	);
 });
 
 describe("fixing contrast", () => {
