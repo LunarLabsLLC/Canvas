@@ -3,6 +3,7 @@ import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createToaster, Toaster } from "../../src/overlays/toast";
 import { expectAccessible } from "../support/axe";
+import { swipe } from "../support/swipe";
 
 const toaster = createToaster({ duration: 250 });
 const wait = (ms: number) => act(() => Bun.sleep(ms));
@@ -81,4 +82,22 @@ test("queues past three, runs the action and dismisses", async () => {
 		screen.getAllByRole("button", { name: "Close" })[0] as Element,
 	);
 	await waitFor(() => expect(titles()).toEqual(["Two", "One"]));
+});
+
+test("a flick sideways or towards its edge dismisses a toast", async () => {
+	render(<Toaster toaster={toaster} />);
+	const show = async () => {
+		act(() => {
+			toaster("Saved", { duration: Number.POSITIVE_INFINITY });
+		});
+		await waitFor(() => expect(titles()).toEqual(["Saved"]));
+		return document.querySelector(".cv-toast") as HTMLElement;
+	};
+	const toast = await show();
+	swipe(toast, 0, -60);
+	expect(toast.dataset.endingStyle).toBeUndefined();
+	swipe(toast, 0, 60);
+	await waitFor(() => expect(titles()).toEqual([]));
+	swipe(await show(), -60, 0);
+	await waitFor(() => expect(titles()).toEqual([]));
 });

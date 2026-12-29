@@ -6,11 +6,18 @@ import {
 	useMemo,
 	useRef,
 } from "react";
+import { createSwipe, flick, still } from "../pointer/swipe.js";
 import { afterAnimations, playEntrance } from "../presence/presence.js";
 import { useLatest } from "../state/latest.js";
-import { createSwipe } from "./swipe.js";
 import { Countdown } from "./timer.js";
 import type { Toast, ToastQueue } from "./toaster.js";
+
+const swipeDistance = 40;
+
+const paintSwipe = ({ style }: HTMLElement, { x, y }: typeof still) => {
+	style.setProperty("--toast-swipe-x", `${x}px`);
+	style.setProperty("--toast-swipe-y", `${y}px`);
+};
 
 export interface ToastItemProps {
 	toast: Toast;
@@ -47,7 +54,21 @@ export function ToastItem({
 	const item = useRef<HTMLLIElement>(null);
 	const latest = useLatest({ onMeasure, onLeave, onGone });
 	const swipe = useMemo(
-		() => createSwipe(side, (event) => toaster.close(id, "swipe", event)),
+		() =>
+			createSwipe({
+				starts: ({ button, target }) =>
+					button === 0 && !(target as Element).closest("a, button"),
+				travel: ({ x, y }) => ({
+					x,
+					y: side === "bottom" ? Math.max(0, y) : Math.min(0, y),
+				}),
+				paint: paintSwipe,
+				release: ({ currentTarget, nativeEvent }, by, speed) => {
+					if (Math.abs(by) > swipeDistance || Math.abs(speed) > flick)
+						toaster.close(id, "swipe", nativeEvent);
+					else paintSwipe(currentTarget, still);
+				},
+			}),
 		[side, toaster, id],
 	);
 
