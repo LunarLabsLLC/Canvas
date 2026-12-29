@@ -12,13 +12,13 @@ import type { DismissReason } from "../internal/dismiss/layers.js";
 import { byKeyboard, watchModality } from "../internal/focus/modality.js";
 import { usePart } from "../internal/id/parts.js";
 import { floating, useFloating } from "../internal/overlay/floating.js";
+import { useIntent } from "../internal/pointer/intent.js";
 import type { PlacementProps } from "../internal/position/compute.js";
 import {
 	mergeProps,
 	renderElement,
 } from "../internal/render/render-element.js";
 import { type ChangeHandler, useControlled } from "../internal/state/change.js";
-import { useLatest } from "../internal/state/latest.js";
 import { cx, type PartProps } from "../lib/props.js";
 
 type TooltipReason =
@@ -73,41 +73,24 @@ export function Tooltip({
 	const open = wanted && !disabled;
 	const trigger = useRef<HTMLElement>(null);
 	const popup = useRef<HTMLDivElement>(null);
-	const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 	const [instant, setInstant] = useState(false);
 	const [unnamed, setUnnamed] = useState(false);
-	const latest = useLatest(change);
+	const { cancel, now, later } = useIntent(change);
 	const labels = type ? type === "label" : unnamed;
 
-	const turn = (
-		next: boolean,
-		reason: TooltipReason,
-		event: Event,
-		wait = 0,
-	) => {
-		clearTimeout(timer.current);
-		const run = () => latest.current(next, reason, event);
-		if (wait > 0) timer.current = setTimeout(run, wait);
-		else run();
-	};
 	const show = (reason: TooltipReason, event: Event, wait = 0) => {
 		if (disabled) return;
 		const warm = performance.now() < warmUntil;
 		setInstant(warm);
-		turn(true, reason, event, warm ? 0 : wait);
+		if (warm || wait <= 0) now(true, reason, event);
+		else later(true, reason, event, wait);
 	};
-	const leave = ({ nativeEvent }: React.PointerEvent) => {
-		clearTimeout(timer.current);
-		timer.current = setTimeout(
-			() => latest.current(false, "trigger-hover", nativeEvent),
-			closeDelay,
-		);
-	};
+	const leave = ({ nativeEvent }: React.PointerEvent) =>
+		later(false, "trigger-hover", nativeEvent, closeDelay);
 
 	useEffect(() => {
 		watchModality();
 		if (trigger.current) setUnnamed(isUnnamed(trigger.current));
-		return () => clearTimeout(timer.current);
 	}, []);
 
 	useLayoutEffect(() => {
@@ -119,7 +102,7 @@ export function Tooltip({
 	}, [open]);
 
 	const mounted = useFloating(
-		{ open, trigger, dismiss: (reason, event) => turn(false, reason, event) },
+		{ open, trigger, dismiss: (reason, event) => now(false, reason, event) },
 		popup,
 		{ side, align, sideOffset, alignOffset, collisionPadding },
 	);
@@ -135,14 +118,14 @@ export function Tooltip({
 		},
 		onPointerLeave: leave,
 		onPointerDown: ({ nativeEvent }: React.PointerEvent) =>
-			turn(false, "trigger-press", nativeEvent),
+			now(false, "trigger-press", nativeEvent),
 		onClick: ({ nativeEvent }: React.MouseEvent) =>
-			turn(false, "trigger-press", nativeEvent),
+			now(false, "trigger-press", nativeEvent),
 		onFocus: ({ nativeEvent }: React.FocusEvent) => {
 			if (byKeyboard()) show("trigger-focus", nativeEvent);
 		},
 		onBlur: ({ nativeEvent }: React.FocusEvent) =>
-			turn(false, "focus-out", nativeEvent),
+			now(false, "focus-out", nativeEvent),
 	};
 	const tooltip = {
 		ref: popup,
@@ -153,7 +136,7 @@ export function Tooltip({
 		"data-instant": instant ? "" : undefined,
 		"data-ending-style": open ? undefined : "",
 		style: { ...floating, ...style },
-		onPointerEnter: () => clearTimeout(timer.current),
+		onPointerEnter: cancel,
 		onPointerLeave: leave,
 		children: content,
 	};
