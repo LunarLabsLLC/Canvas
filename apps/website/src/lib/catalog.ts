@@ -1,4 +1,12 @@
+import reference from "../generated/reference.json";
 import { examples } from "./examples";
+
+export const components = reference.map(({ name, title, description }) => ({
+	name,
+	title,
+	description,
+	href: `/docs/react/${name}/`,
+}));
 
 export const repository = "https://github.com/LunarLabsLLC/Canvas";
 
@@ -7,7 +15,7 @@ export const sections = [
 		title: "Components",
 		slug: "components",
 		description:
-			"Canvas UI for React is still in development. The framework-free CSS components are ready to try.",
+			"Canvas UI for React and framework-free CSS components. Neither is on npm yet.",
 	},
 	{
 		title: "Icons",
@@ -63,7 +71,7 @@ export const navigation = [
 	{ title: "Docs", href: "/docs/" },
 ];
 
-export const pages = [...guides, ...examples];
+export const pages = [...guides, ...components, ...examples];
 export const searchIndex = [...pages, ...sections];
 export const install =
 	"bun link @lunarlabs/canvas-tokens\nbun link @lunarlabs/canvas-themes\nbun link @lunarlabs/canvas-css";

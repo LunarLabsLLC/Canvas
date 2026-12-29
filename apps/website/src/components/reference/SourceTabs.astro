@@ -1,0 +1,34 @@
+---
+import Code from "../examples/Code.astro";
+
+interface Props {
+	tsx: string;
+	html?: { code: string; item: string } | undefined;
+}
+const { tsx, html } = Astro.props;
+---
+{html ? (
+	<div class="cv-tabs source-tabs">
+		<div class="cv-tabs-list" role="tablist" aria-label="Source">
+			<button class="cv-tabs-tab" type="button" role="tab" id="tab-tsx" aria-controls="panel-tsx" aria-selected="true">React</button>
+			<button class="cv-tabs-tab" type="button" role="tab" id="tab-html" aria-controls="panel-html" aria-selected="false" tabindex="-1">HTML and CSS</button>
+			<span class="cv-tabs-indicator" data-visible aria-hidden="true"></span>
+		</div>
+		<div class="cv-tabs-panel" role="tabpanel" id="panel-tsx" aria-labelledby="tab-tsx">
+			<Code lang="tsx" code={tsx} />
+		</div>
+		<div class="cv-tabs-panel" role="tabpanel" id="panel-html" aria-labelledby="tab-html" hidden>
+			<Code lang="html" code={html.code} />
+			<p>Add its styles with <code>canvas add {html.item}</code>.</p>
+		</div>
+	</div>
+) : <Code lang="tsx" code={tsx} />}
+<script>
+	import {wireDemos} from "../../lib/demos";
+
+	for (const tabs of document.querySelectorAll<HTMLElement>(".source-tabs"))
+		wireDemos(tabs.parentElement ?? tabs);
+</script>
+<style>
+	.source-tabs {gap:12px;}
+</style>

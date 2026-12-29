@@ -1,10 +1,13 @@
 ---
 import Component from "../components/reference/Component.astro";
 import Installation from "../components/reference/Installation.astro";
+import ReactComponent from "../components/reference/React.astro";
 import Themes from "../components/reference/Themes.astro";
 import Tokens from "../components/reference/Tokens.astro";
+import reference from "../generated/reference.json";
 import Reference from "../layouts/Reference.astro";
 import { pages } from "../lib/catalog";
+import type { Component as ReferenceData } from "../lib/react/types";
 
 export function getStaticPaths() {
 	return pages.map((page, index) => ({
@@ -13,8 +16,20 @@ export function getStaticPaths() {
 	}));
 }
 const { page, index } = Astro.props;
-const headings =
-	"code" in page
+const component =
+	"name" in page
+		? (reference as unknown as ReferenceData[]).find(({ name }) => name === page.name)
+		: undefined;
+const headings = component
+	? [
+			"Preview",
+			...(component.examples.length > 1 ? ["Variants"] : []),
+			"Installation",
+			"Props",
+			"Keyboard",
+			"Accessibility",
+		]
+	: "code" in page
 		? ["Preview", "HTML", "Usage", "Accessibility", "Installation"]
 		: page.title === "Installation"
 			? ["Build", "Link", "Stylesheet", "Packages"]
@@ -22,8 +37,9 @@ const headings =
 				? ["Variables", "Colours", "Typography", "Layout", "Motion"]
 				: ["Appearance", "Presets", "Custom theme"];
 ---
-<Reference page={page} index={index} headings={headings}>
-	{"code" in page ? <Component example={page} />
+<Reference page={page} index={index} headings={headings} title={component && `${page.title} for React`}>
+	{component ? <ReactComponent component={component} />
+		: "code" in page ? <Component example={page} />
 		: page.title === "Installation" ? <Installation />
 		: page.title === "Tokens" ? <Tokens /> : <Themes />}
 </Reference>

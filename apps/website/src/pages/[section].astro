@@ -1,20 +1,23 @@
 ---
 import Icon from "../components/shell/Icon.astro";
 import Site from "../layouts/Site.astro";
-import { repository, sections } from "../lib/catalog";
+import { components, repository, sections } from "../lib/catalog";
 export function getStaticPaths() {
 	return sections
 		.filter((section) => section.slug !== "icons")
 		.map((section) => ({ params: { section: section.slug }, props: section }));
 }
 const { title, description, slug } = Astro.props;
-const target = slug === "motion" ? "/docs/tokens/#motion" : "/#components";
+const [target, label] = {
+	motion: ["/docs/tokens/#motion", "See motion tokens"],
+	components: [components[0]?.href, "Browse React components"],
+}[slug] ?? ["/#components", "Browse CSS components"];
 ---
 <Site title={title} description={description}>
 	<section class="message">
 		<h1>{title} <span class="cv-badge">In progress</span></h1>
 		<p>{description}</p>
-		<a class="cv-button" href={target}>{slug === "motion" ? "See motion tokens" : "Browse CSS components"} <Icon name="arrow-right" /></a>
+		<a class="cv-button" href={target}>{label} <Icon name="arrow-right" /></a>
 		<a class="cv-link" href={`${repository}/milestone/2`}>GitHub milestone <Icon name="external" size={16} /></a>
 	</section>
 </Site>

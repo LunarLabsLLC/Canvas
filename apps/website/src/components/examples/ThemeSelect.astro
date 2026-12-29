@@ -1,0 +1,30 @@
+---
+import "@lunarlabs/canvas-themes/themes.css";
+import { themes } from "@lunarlabs/canvas-themes";
+import Icon from "../shell/Icon.astro";
+---
+<label>
+	<Icon name="layers" size={16} />
+	<select aria-label="Preview theme">
+		<option value="">Site theme</option>
+		{Object.keys(themes).map(name => <option value={name}>{name.replaceAll("-"," ")}</option>)}
+	</select>
+</label>
+<script>
+	import {element} from "../../lib/element";
+
+	const theme = element<HTMLSelectElement>(".tools select");
+	theme.onchange = () => {
+		for (const stage of document.querySelectorAll<HTMLElement>(".stage")) {
+			if (theme.value) stage.dataset.theme = theme.value;
+			else delete stage.dataset.theme;
+		}
+	};
+</script>
+<style>
+	label {display:flex; align-items:center; color:var(--muted); gap:8px; font-size:var(--cv-text-sm);}
+	select {background:var(--cv-color-background); border:0; min-height:40px; max-width:160px; text-transform:capitalize;}
+	@media(max-width:800px) {
+		select {max-width:116px;}
+	}
+</style>

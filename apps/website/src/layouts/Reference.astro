@@ -1,6 +1,6 @@
 ---
 import Icon from "../components/shell/Icon.astro";
-import { guides, pages } from "../lib/catalog";
+import { components, guides, pages } from "../lib/catalog";
 import { examples } from "../lib/examples";
 import Site from "./Site.astro";
 
@@ -8,16 +8,18 @@ interface Props {
 	page: (typeof pages)[number];
 	index: number;
 	headings: string[];
+	title?: string | undefined;
 }
-const { page, index, headings } = Astro.props;
+const { page, index, headings, title } = Astro.props;
 const previous = pages[index - 1];
 const next = pages[index + 1];
 const groups = [
 	{ title: "Getting started", items: guides },
+	{ title: "React components", items: components },
 	{ title: "CSS components", items: examples },
 ];
 ---
-<Site title={page.title} description={page.description}>
+<Site title={title ?? page.title} description={page.description}>
 	<div class="reference">
 		<nav class="side" aria-label="Documentation">
 			<button type="button" aria-expanded="false" aria-controls="guides"><Icon name="menu" size={16} /> Documentation</button>
@@ -50,6 +52,9 @@ const groups = [
 </Site>
 <script>
 	const buttons = document.querySelectorAll<HTMLButtonElement>(".reference nav > button");
+	const side = document.querySelector<HTMLElement>(".reference .side");
+	const current = side?.querySelector<HTMLElement>("[aria-current]");
+	if (side && current) side.scrollTop = current.offsetTop - side.clientHeight / 2;
 	function close() {
 		for (const button of buttons) button.setAttribute("aria-expanded","false");
 	}

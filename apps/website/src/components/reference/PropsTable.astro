@@ -1,0 +1,51 @@
+---
+import type { Prop } from "../../lib/react/types";
+
+interface Props {
+	part: string;
+	props: Prop[];
+}
+const { part, props } = Astro.props;
+---
+<div class="scroll">
+	<table aria-label={`${part} props`}>
+		<thead><tr><th scope="col">Prop</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead>
+		<tbody>
+			{props.map(prop => (
+				<tr>
+					<th scope="row">
+						<code>{prop.name}</code>
+						{prop.required && <small>Required</small>}
+					</th>
+					<td>
+						<code class="type">{prop.type}</code>
+						{prop.default !== undefined && <span class="initial">Default <code>{prop.default}</code></span>}
+					</td>
+					<td>{prop.description}</td>
+				</tr>
+			))}
+		</tbody>
+	</table>
+</div>
+<style>
+	.scroll {container-type:inline-size;}
+	table {width:100%; border-collapse:collapse; table-layout:fixed; font-size:var(--cv-text-sm); line-height:1.6;}
+	th, td {text-align:left; vertical-align:top; padding:12px 16px 12px 0; border-bottom:1px solid var(--line); overflow-wrap:anywhere;}
+	thead th {color:var(--muted); font-weight:500; padding-block:8px;}
+	thead th:first-child {width:24%;}
+	thead th:nth-child(2) {width:36%;}
+	code {font-size:0.8125rem;}
+	th code {font-weight:500;}
+	.type {color:var(--accent);}
+	small {display:block; color:var(--cv-color-text-error); font-size:var(--cv-text-xs); font-weight:500;}
+	.initial {display:block; color:var(--muted); margin-top:4px;}
+	td:last-child {color:var(--muted); padding-right:0;}
+	@container(max-width:560px) {
+		table, tbody, tr, th, td {display:block;}
+		thead {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);}
+		tr {padding-block:12px; border-bottom:1px solid var(--line);}
+		tbody th, td {border:0; padding:0;}
+		td {margin-top:4px;}
+		small {display:inline; margin-left:8px;}
+	}
+</style>

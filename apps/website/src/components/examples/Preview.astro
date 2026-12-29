@@ -1,9 +1,9 @@
 ---
-import "@lunarlabs/canvas-themes/themes.css";
-import { themes } from "@lunarlabs/canvas-themes";
 import type { Example } from "../../lib/examples";
 import Icon from "../shell/Icon.astro";
 import Code from "./Code.astro";
+import Stage from "./Stage.astro";
+import ThemeSelect from "./ThemeSelect.astro";
 
 interface Props {
 	items: Example[];
@@ -14,13 +14,7 @@ const browse = items.length > 1;
 <div class="workbench">
 	<div class="tools">
 		{browse ? <h2>CSS components</h2> : <h2 id="preview">Preview</h2>}
-		<label>
-			<Icon name="layers" size={16} />
-			<select aria-label="Preview theme">
-				<option value="">Site theme</option>
-				{Object.keys(themes).map(name => <option value={name}>{name.replaceAll("-"," ")}</option>)}
-			</select>
-		</label>
+		<ThemeSelect />
 	</div>
 	<div class:list={[{browser: browse}]}>
 		{browse && <div class="picker">
@@ -31,10 +25,10 @@ const browse = items.length > 1;
 		<div class="examples">
 			{items.map(({title, href, code}, i) => (
 				<div class="example" hidden={i > 0}>
-					<div class="stage">
+					<Stage>
 						<Fragment set:html={code} />
 						{title === "Button" && <output aria-live="polite"></output>}
-					</div>
+					</Stage>
 					{!browse && <h2 id="html">HTML</h2>}
 					<Code lang="html" code={code} />
 					{browse && <a class="details" href={href}>{title} reference <Icon name="arrow-right" size={16} /></a>}
@@ -45,7 +39,6 @@ const browse = items.length > 1;
 </div>
 <script>
 	import {wireDemos} from "../../lib/demos";
-	import {element} from "../../lib/element";
 
 	const stages = document.querySelectorAll<HTMLElement>(".stage");
 	const picker = document.querySelectorAll<HTMLButtonElement>(".picker button");
@@ -57,13 +50,6 @@ const browse = items.length > 1;
 			button.scrollIntoView({block:"nearest", inline:"nearest"});
 		};
 	});
-	const theme = element<HTMLSelectElement>(".tools select");
-	theme.onchange = () => {
-		for (const stage of stages) {
-			if (theme.value) stage.dataset.theme = theme.value;
-			else delete stage.dataset.theme;
-		}
-	};
 	for (const stage of stages) {
 		wireDemos(stage);
 		const output = stage.querySelector("output");
@@ -76,20 +62,14 @@ const browse = items.length > 1;
 	}
 </script>
 <style>
-	.tools, .tools label, .picker button, .stage, .details {display:flex; align-items:center;}
+	.tools, .picker button, .details {display:flex; align-items:center;}
 	.tools {justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:16px;}
-	.tools label {color:var(--muted); gap:8px; font-size:var(--cv-text-sm);}
-	select {background:var(--cv-color-background); border:0; min-height:40px; max-width:160px; text-transform:capitalize;}
 	.browser {display:grid; grid-template-columns:200px minmax(0,1fr); gap:48px;}
 	.picker {align-self:start; max-height:560px; overflow-y:auto; scrollbar-width:thin;}
 	.picker button {width:100%; justify-content:space-between; padding:0 12px; min-height:40px; border-radius:var(--cv-radius-md); font-size:var(--cv-text-sm); font-weight:500;}
 	.picker button:hover {background:var(--hover);}
 	.picker button[aria-pressed=true] {background:var(--cv-color-selected); color:var(--accent); font-weight:600;}
 	.picker button[aria-pressed=false] :global(svg) {visibility:hidden;}
-	.stage {position:relative; min-height:208px; padding:48px 20px; justify-content:center; flex-wrap:wrap; gap:12px; border:1px solid var(--line); border-radius:var(--cv-radius-lg); color:var(--cv-color-text-primary); background-color:var(--cv-color-background); background-image:radial-gradient(var(--line) .8px, transparent 1px); background-size:16px 16px; margin-bottom:16px;}
-	.stage :global(label:not([class])) {display:grid; gap:8px; font-size:var(--cv-text-sm); font-weight:500; width:min(100%,280px);}
-	.stage :global(.cv-divider) {margin-block:12px;}
-	.stage > :global(:is(.cv-affix, .cv-field, .cv-progress:not(.cv-progress--circular), .cv-slider, .cv-stack, .cv-tabs)) {width:min(100%,320px);}
 	output {position:absolute; bottom:16px; font-size:var(--cv-text-sm); color:var(--muted);}
 	.details {gap:8px; width:fit-content; margin-top:16px; font-weight:600; color:var(--accent); font-size:var(--cv-text-sm);}
 	.details:hover {text-decoration:underline;}
@@ -100,9 +80,5 @@ const browse = items.length > 1;
 		.picker button :global(svg) {display:none;}
 		.tools {margin-bottom:8px;}
 		.tools h2 {font-size:var(--cv-text-2xl);}
-		select {max-width:116px;}
-		.stage:has(output) {display:grid; grid-template-columns:repeat(2,max-content); align-content:center; justify-items:center;}
-		.stage:has(output) output {justify-self:center;}
-		.stage:has(.cv-badge) {padding-inline:40px;}
 	}
 </style>

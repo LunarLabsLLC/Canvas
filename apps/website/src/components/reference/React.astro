@@ -1,0 +1,111 @@
+---
+import { examples as cssExamples } from "../../lib/examples";
+import { cli, cliNote, importLine, markdown } from "../../lib/react/markdown";
+import type { Component } from "../../lib/react/types";
+import Code from "../examples/Code.astro";
+import Copy from "../examples/Copy.astro";
+import Stage from "../examples/Stage.astro";
+import ThemeSelect from "../examples/ThemeSelect.astro";
+import Demo from "../react/Demo";
+import PropsTable from "./PropsTable.astro";
+import SourceTabs from "./SourceTabs.astro";
+
+interface Props {
+	component: Component;
+}
+const { component } = Astro.props;
+const { name, title, parts, keyboard, accessibility, pattern, usage } = component;
+
+const sources = import.meta.glob<string>("../react/demos/*/*.tsx", { query: "?raw", import: "default", eager: true });
+const examples = component.examples.map((example) => ({
+	...example,
+	code: (sources[`../react/demos/${example.file}.tsx`] ?? "").trim(),
+}));
+const [preview, ...variants] = examples;
+if (!preview) throw new Error(`${name} has no preview`);
+
+const css = cssExamples.find(({ href }) => href === `/docs/css/${component.html}/`);
+if (component.html && !css) throw new Error(`${name} names a missing CSS reference ${component.html}`);
+const html = css && component.styles.includes(`css/${component.html}`) ? { code: css.code, item: `css/${component.html}` } : undefined;
+if (css && !html) throw new Error(`${name} does not use css/${component.html}`);
+
+const text = markdown(component, examples, html?.code);
+const prompt = `Use the Canvas React ${title} component in my project. Add it with the Canvas CLI, keep its accessibility behaviour and use only the props listed below. Do not invent props.\n\n${text}`;
+---
+<div class="actions">
+	<Copy label="Copy Markdown" text={text} />
+	<Copy label="Copy AI prompt" text={prompt} />
+</div>
+<div class="tools">
+	<h2 id="preview">Preview</h2>
+	<ThemeSelect />
+</div>
+<Stage><Demo client:load file={preview.file} /></Stage>
+<SourceTabs tsx={preview.code} html={html} />
+{css && <p><a class="cv-link" href={css.href}>{css.title} CSS reference</a></p>}
+
+{variants.length > 0 && <h2 id="variants">Variants</h2>}
+{variants.map((variant) => (
+	<section>
+		<h3>{variant.title}</h3>
+		<Stage><Demo client:load file={variant.file} /></Stage>
+		<Code lang="tsx" code={variant.code} />
+	</section>
+))}
+
+<h2 id="installation">Installation</h2>
+<Code code={cli(name)} label="Copy install command" />
+<p>{cliNote.split("`").map((text, i) => (i % 2 ? <code>{text}</code> : text))}</p>
+<p>The CLI copies the component, the helpers it imports and its styles into your project. Import from there:</p>
+<Code lang="ts" code={importLine(component)} label="Copy import" />
+<p>The examples on this page import from <code>@lunarlabs/canvas-ui</code>, the workspace package in the repository.</p>
+<p>npm dependencies: {component.dependencies.map((dependency, i) => <>{i > 0 && ", "}<code>{dependency.replace(/@(?=[^@]*$)/, " ")}</code></>)}</p>
+{usage && <p>{usage}</p>}
+
+<h2 id="props">Props</h2>
+{parts.map((part) => (
+	<section>
+		<h3><code>{part.name}</code></h3>
+		{part.props.length > 0 && <PropsTable part={part.name} props={part.props} />}
+		{part.native && <p>{part.native}</p>}
+		{part.props.length === 0 && !part.native && <p>Takes no props.</p>}
+	</section>
+))}
+
+<h2 id="keyboard">Keyboard</h2>
+{keyboard.length > 0 ? (
+	<table class="keys" aria-label="Keyboard interactions">
+		<thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead>
+		<tbody>
+			{keyboard.map(([keys, action]) => (
+				<tr>
+					<th scope="row">{keys.split(", ").map((key) => <kbd class="cv-kbd">{key}</kbd>)}</th>
+					<td>{action}</td>
+				</tr>
+			))}
+		</tbody>
+	</table>
+) : <p>{title} adds no keyboard behaviour of its own.</p>}
+
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+	{accessibility.map((note) => <li>{note}</li>)}
+</ul>
+{pattern && <p>Follows the WAI-ARIA <a class="cv-link" href={pattern.url}>{pattern.name} pattern</a>.</p>}
+<style>
+	.actions {display:flex; flex-wrap:wrap; gap:4px; margin-left:-12px; color:var(--muted);}
+	.actions :global(button) {padding-inline:12px; color:inherit;}
+	.tools {display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;}
+	.tools h2 {margin:0;}
+	.tools {margin:32px 0 16px;}
+	h3 {margin:24px 0 12px; font-size:var(--cv-text-lg); line-height:1.4;}
+	h3 code {font-size:1rem;}
+	ul {margin:12px 0; padding-left:20px; color:var(--muted); line-height:1.7;}
+	li + li {margin-top:8px;}
+	.keys {width:100%; border-collapse:collapse; font-size:var(--cv-text-sm); line-height:1.6;}
+	.keys :is(th, td) {text-align:left; vertical-align:top; padding:12px 16px 12px 0; border-bottom:1px solid var(--line);}
+	.keys thead th {color:var(--muted); font-weight:500; padding-block:8px;}
+	.keys tbody th {width:40%;}
+	.keys td {color:var(--muted); padding-right:0;}
+	.keys kbd {margin:0 4px 4px 0;}
+</style>

@@ -1,0 +1,16 @@
+<div class="stage"><slot /></div>
+<style>
+	.stage {display:flex; align-items:center; position:relative; min-height:208px; padding:48px 20px; justify-content:center; flex-wrap:wrap; gap:12px; border:1px solid var(--line); border-radius:var(--cv-radius-lg); color:var(--cv-color-text-primary); background-color:var(--cv-color-background); background-image:radial-gradient(var(--line) .8px, transparent 1px); background-size:16px 16px; margin-bottom:16px;}
+	.stage :global(label:not([class])) {display:grid; gap:8px; font-size:var(--cv-text-sm); font-weight:500; width:min(100%,280px);}
+	.stage :global(.cv-divider) {margin-block:12px;}
+	.stage > :global(:is(.cv-affix, .cv-field, .cv-progress:not(.cv-progress--circular), .cv-slider, .cv-stack, .cv-tabs)),
+	.stage :global(astro-island > :is(.cv-affix, .cv-field, .cv-input, .cv-progress:not(.cv-progress--circular), .cv-slider, .cv-stack, .cv-tabs)) {width:min(100%,320px);}
+	.stage :global(astro-island > .cv-grid) {width:100%;}
+	.stage :global(astro-island > .cv-choice) {align-self:center;}
+	.stage :global(astro-island .cv-divider) {margin-block:0;}
+	@media(max-width:800px) {
+		.stage:has(:global(output)) {display:grid; grid-template-columns:repeat(2,max-content); align-content:center; justify-items:center;}
+		.stage:has(:global(output)) :global(output) {justify-self:center;}
+		.stage:has(:global(.cv-badge)) {padding-inline:40px;}
+	}
+</style>
