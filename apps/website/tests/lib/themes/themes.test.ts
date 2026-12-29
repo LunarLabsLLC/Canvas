@@ -5,7 +5,7 @@ import {
 	themeNames,
 } from "@lunarlabs/canvas-themes";
 import { semantic } from "@lunarlabs/canvas-tokens";
-import { fontChoices } from "../../../src/lib/themes/fonts";
+import { fontChoices, nearestWeight } from "../../../src/lib/themes/fonts";
 import {
 	type HistoryAction,
 	startHistory,
@@ -97,6 +97,16 @@ describe("history", () => {
 		expect(state.future).toEqual([]);
 		expect(state.present.radiusScale).toBe(3);
 	});
+});
+
+test("a weight without a face falls to the one CSS font matching picks", () => {
+	const wanted = [300, 400, 450, 500, 550, 700, 900];
+	expect(
+		wanted.map((weight) => nearestWeight([400, 500, 600, 800], weight)),
+	).toEqual([400, 400, 500, 500, 600, 800, 800]);
+	expect(nearestWeight([400, 600], 450)).toBe(400);
+	expect(nearestWeight([400], 500)).toBe(400);
+	expect(nearestWeight([], 400)).toBeUndefined();
 });
 
 test("every bundled font may be redistributed", async () => {

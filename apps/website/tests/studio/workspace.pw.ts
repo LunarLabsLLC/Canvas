@@ -59,6 +59,42 @@ test("the first preview matches the live component", async ({ page }) => {
 	await expect(frame(page).locator(".bounds")).toHaveCount(1);
 });
 
+test("the preview loads only the font weights it shows", async ({ page }) => {
+	const loaded = new Set<string>();
+	page.on("response", (response) => {
+		const [, face] = response.url().split("/studio/preview/fonts/");
+		if (face) loaded.add(face);
+	});
+	await open(page);
+	await expect(frame(page).locator(".bounds")).toHaveText(/\d+ × \d+/);
+	await expect
+		.poll(() => [...loaded].sort())
+		.toEqual(["ibm-plex-mono-400.css", "inter-600.css"]);
+	await button(page, "Edit theme").click();
+	await page.getByRole("combobox", { name: "Body", exact: true }).click();
+	await page.getByRole("option", { name: "IBM Plex Sans" }).click();
+	await expect
+		.poll(() =>
+			[...loaded].filter((face) => face.startsWith("ibm-plex-sans")).sort(),
+		)
+		.toEqual([
+			"ibm-plex-sans-400.css",
+			"ibm-plex-sans-500.css",
+			"ibm-plex-sans-600.css",
+		]);
+	await expect
+		.poll(() =>
+			frame(page)
+				.locator("main")
+				.evaluate(() =>
+					[...document.fonts]
+						.filter(({ status }) => status === "loaded")
+						.map(({ family }) => family.replaceAll('"', "")),
+				),
+		)
+		.toContain("IBM Plex Sans");
+});
+
 test("every component loads its own preview", async ({ page }) => {
 	const errors: string[] = [];
 	page.on("pageerror", (error) => errors.push(error.message));

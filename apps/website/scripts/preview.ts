@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { rm } from "node:fs/promises";
 import { basename } from "node:path";
 import { exportTheme } from "@lunarlabs/canvas-themes";
 import { createElement } from "react";
@@ -22,6 +23,7 @@ const options = {
 	metafile: true,
 	define: { "process.env.NODE_ENV": '"production"' },
 } as const;
+await rm(outdir, { recursive: true, force: true });
 const build = await Bun.build({
 	...options,
 	entrypoints: [
@@ -72,26 +74,20 @@ const styles = await Promise.all(
 );
 await Bun.write(`${outdir}/preview.css`, styles.join("\n"));
 const faces = new Map<string, string>();
-for (const choice of new Set(Object.values(fontChoices).flat())) {
-	if (!choice.source) continue;
-	const face = choice.source;
-	const weights = face.includes("mono")
-		? [400]
-		: [400, 500, 600, face === "ibm-plex-sans" ? 700 : 800];
-	const css = await Promise.all(
-		weights.map(async (weight) => {
-			const file = import.meta.resolve(
-				`@fontsource/${face}/files/${face}-latin-${weight}-normal.woff2`,
-			);
-			const data = Buffer.from(
-				await Bun.file(new URL(file)).arrayBuffer(),
-			).toString("base64");
-			return `@font-face{font-family:"${choice.label}";font-weight:${weight};font-display:swap;src:url(data:font/woff2;base64,${data}) format("woff2")}`;
-		}),
-	);
-	faces.set(face, css.join("\n"));
-	await Bun.write(`${outdir}/${face}.css`, css.join("\n"));
-}
+for (const { label, source, weights = [] } of new Set(
+	Object.values(fontChoices).flat(),
+))
+	for (const weight of weights) {
+		const file = import.meta.resolve(
+			`@fontsource/${source}/files/${source}-latin-${weight}-normal.woff2`,
+		);
+		const data = Buffer.from(
+			await Bun.file(new URL(file)).arrayBuffer(),
+		).toString("base64");
+		const face = `@font-face{font-family:"${label}";font-weight:${weight};font-display:swap;src:url(data:font/woff2;base64,${data}) format("woff2")}`;
+		faces.set(`${source}-${weight}`, face);
+		await Bun.write(`${outdir}/fonts/${source}-${weight}.css`, face);
+	}
 
 const css = inline
 	? `<style>${styles.join("\n")}</style>${Array.from(faces, ([name, sheet]) => `<style id="${name}">${sheet}</style>`).join("")}`

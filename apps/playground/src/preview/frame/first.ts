@@ -12,9 +12,9 @@ if (host && first && starts && window.parent !== window) {
 		if (!loading && start !== -1) {
 			document.documentElement.dataset.theme = start % 2 ? "dark" : "light";
 			host.dataset.tool = "Components";
-			loadFonts(undefined);
 			host.replaceChildren(first.content.cloneNode(true));
 			if (location.search === "?measure") outline(host);
+			loadFonts();
 			reply("ready");
 			return;
 		}

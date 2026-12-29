@@ -5,6 +5,7 @@ export function outline(host: HTMLElement) {
 	const bounds = document.createElement("div");
 	bounds.className = "bounds";
 	bounds.setAttribute("aria-hidden", "true");
+	const size = bounds.appendChild(document.createElement("span"));
 	document.body.append(bounds);
 	const place = () => {
 		const { left, top, width, height } = target.getBoundingClientRect();
@@ -19,11 +20,12 @@ export function outline(host: HTMLElement) {
 			width: `${width}px`,
 			height: `${height}px`,
 		});
-		bounds.dataset.size = `${Math.round(width)} × ${Math.round(height)}`;
+		size.textContent = `${Math.round(width)} × ${Math.round(height)}`;
 	};
 	const observer = new ResizeObserver(() => requestAnimationFrame(place));
 	observer.observe(target);
 	observer.observe(host);
+	place();
 	return () => {
 		observer.disconnect();
 		bounds.remove();

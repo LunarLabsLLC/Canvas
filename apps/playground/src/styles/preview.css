@@ -60,8 +60,7 @@ main:has(.motion-demo[data-background]) {
 	outline: 1px solid var(--accent);
 	outline-offset: 4px;
 }
-.bounds::after {
-	content: attr(data-size);
+.bounds > span {
 	position: absolute;
 	top: calc(100% + 12px);
 	left: 50%;

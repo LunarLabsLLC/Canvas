@@ -3,11 +3,16 @@ import { Fragment, type ReactNode, useLayoutEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { type Config, decode } from "../../config/share";
 import { outline } from "./bounds";
-import { loadFonts } from "./fonts";
+import { watchFonts } from "./fonts";
 import { listen, reply } from "./messages";
 
 function Dimensions({ host }: { host: HTMLElement }) {
 	useLayoutEffect(() => outline(host), [host]);
+	return null;
+}
+
+function Fonts() {
+	useLayoutEffect(watchFonts, []);
 	return null;
 }
 
@@ -31,11 +36,11 @@ export function mount(
 				document.documentElement.dataset.theme = config.dark ? "dark" : "light";
 				style.textContent = exportTheme(config.theme, "css").content;
 				host.dataset.tool = config.tool;
-				loadFonts(config.theme.fonts);
 				root.render(
 					<Fragment key={revision}>
 						{content}
 						{location.search === "?measure" && <Dimensions host={host} />}
+						<Fonts />
 					</Fragment>,
 				);
 				reply("ready");
