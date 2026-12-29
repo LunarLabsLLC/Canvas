@@ -1,3 +1,4 @@
+import type { ApiRequest } from "@lunarlabs/canvas-blocks/developer-tools/api-playground/index.tsx";
 import { type ComponentType, useEffect, useState } from "react";
 
 const sources = import.meta.glob<
@@ -23,7 +24,20 @@ export default function Live({
 		if (state && state !== "ready") setState(state);
 	}, []);
 	if (!Block) throw new Error(`Missing block ${file}`);
+	const preview =
+		file === "developer-tools/api-playground"
+			? {
+					onRequest: async (request: ApiRequest) => ({
+						status: 200,
+						body: JSON.stringify(request, null, 2),
+					}),
+				}
+			: {};
 	return (
-		<Block state={state} onRetry={() => location.replace(location.pathname)} />
+		<Block
+			{...preview}
+			state={state}
+			onRetry={() => location.replace(location.pathname)}
+		/>
 	);
 }

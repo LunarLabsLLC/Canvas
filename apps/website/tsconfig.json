@@ -13,7 +13,14 @@
 				"../../packages/tokens/src/color/math.ts"
 			],
 			"@lunarlabs/canvas-themes": ["../../packages/themes/src/index.ts"],
-			"@lunarlabs/canvas-ui": ["../../packages/ui/src/index.ts"]
+			"@lunarlabs/canvas-ui": ["../../packages/ui/src/index.ts"],
+			"@lunarlabs/canvas-ui/*": [
+				"../../packages/ui/src/foundations/*.tsx",
+				"../../packages/ui/src/data/*.tsx",
+				"../../packages/ui/src/forms/*.tsx",
+				"../../packages/ui/src/navigation/*.tsx",
+				"../../packages/ui/src/overlays/*.tsx"
+			]
 		},
 		"jsx": "react-jsx",
 		"lib": ["ES2024", "DOM", "DOM.Iterable"]

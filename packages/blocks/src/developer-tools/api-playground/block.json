@@ -1,0 +1,9 @@
+{
+	"title": "API playground",
+	"section": "development",
+	"description": "Edit a request and inspect the response. The preview echoes input locally. Supply onRequest to connect your own handler.",
+	"html": false,
+	"accessibility": [
+		"Enter submits the request. The response status is announced and the body can be selected, wrapped or copied."
+	]
+}
