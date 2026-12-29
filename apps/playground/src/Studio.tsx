@@ -208,13 +208,15 @@ export default function Studio() {
 						}}
 					>
 						<CommandPaletteTrigger
-							aria-label="Command palette"
+							aria-label={
+								apple ? "Command palette ⌘ K" : "Command palette Ctrl K"
+							}
+							aria-keyshortcuts={apple ? "Meta+K" : "Control+K"}
 							title="Command palette"
 							className="command"
 						>
 							<Command className={apple ? "" : "compact-command"} size={16} />
-							{!apple && <Kbd>Ctrl</Kbd>}
-							<Kbd>K</Kbd>
+							{!apple && <Kbd>Ctrl</Kbd>} <Kbd>K</Kbd>
 						</CommandPaletteTrigger>
 						<CommandPaletteContent
 							placeholder={

@@ -149,7 +149,10 @@ export default function Viewport({
 						onLoad={send}
 						width={width}
 						height={height}
-						style={{ transform: `scale(${scale})` }}
+						style={{
+							visibility: status === "loading" ? "hidden" : "visible",
+							transform: `scale(${scale})`,
+						}}
 					/>
 				</div>
 				{status === "loading" && <Spinner aria-label="Loading preview" />}
