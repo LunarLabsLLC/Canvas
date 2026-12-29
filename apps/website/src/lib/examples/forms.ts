@@ -102,8 +102,8 @@ export const forms: Entry[] = [
   <div class="cv-slider-control">
     <div class="cv-slider-track">
       <div class="cv-slider-fill" style="width: 40%"></div>
-      <div class="cv-slider-thumb" style="position: absolute; top: 50%; left: 40%; translate: -50% -50%">
-        <input type="range" aria-label="Volume" value="40" style="position: absolute; width: 100%; opacity: 0" />
+      <div class="cv-slider-thumb" style="inset-inline-start: 40%">
+        <input type="range" aria-label="Volume" value="40" />
       </div>
     </div>
   </div>
@@ -117,8 +117,8 @@ export const forms: Entry[] = [
 		title: "OTP",
 		classes: ["cv-otp", "cv-otp-slots", "cv-otp-slot"],
 		description: "Show a one-time code as separate character boxes.",
-		code: `<div class="cv-otp" style="position: relative">
-  <input aria-label="Verification code" inputmode="numeric" autocomplete="one-time-code" maxlength="4" style="position: absolute; inset: 0; width: 100%; opacity: 0; z-index: 1" />
+		code: `<div class="cv-otp">
+  <input aria-label="Verification code" inputmode="numeric" autocomplete="one-time-code" maxlength="4" />
   <div class="cv-otp-slots" aria-hidden="true">
     <div class="cv-otp-slot"></div>
     <div class="cv-otp-slot"></div>

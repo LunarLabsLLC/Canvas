@@ -44,7 +44,7 @@ function slide(input: HTMLInputElement) {
 	const thumb = find(slider, ".cv-slider-thumb");
 	const value = find(slider, ".cv-slider-value");
 	if (fill) fill.style.width = `${input.value}%`;
-	if (thumb) thumb.style.left = `${input.value}%`;
+	if (thumb) thumb.style.insetInlineStart = `${input.value}%`;
 	if (value) value.textContent = input.value;
 }
 
