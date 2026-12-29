@@ -14,63 +14,66 @@ import {
 	semanticColors,
 } from "@lunarlabs/canvas-tokens";
 
+export type FontStacks = Partial<Record<FontName, readonly string[]>>;
+
 export interface Theme {
 	name: string;
+	base: ThemeName;
 	scheme: Scheme;
 	palette: Palette;
 	colors: SemanticColors;
 	radiusScale?: number;
 	density?: DensityName;
-	fonts?: Partial<Record<FontName, readonly string[]>>;
+	fonts?: FontStacks;
 }
-
-const graphite = (lightnessScale: number) => {
-	const base = parseOklch(palette.neutral[950].oklch);
-	return formatOklch(fitSrgb({ ...base, l: base.l * lightnessScale }));
-};
-
-const darkRecipe: SemanticRecipe = {
-	scheme: "dark",
-	background: reference("neutral", 950),
-	surface: reference("neutral", 900),
-	surfaceElevated: graphite(1.24),
-	textRatio: 4.5,
-	interfaceRatio: 3,
-	borderRatio: 1,
-};
-
-const oledRecipe: SemanticRecipe = {
-	...darkRecipe,
-	background: graphite(0.5),
-	surface: graphite(0.66),
-	surfaceElevated: graphite(0.82),
-};
 
 const highContrast = { textRatio: 7, interfaceRatio: 4.5, borderRatio: 3 };
 
-export const recipes = {
-	light: lightRecipe,
-	dark: darkRecipe,
-	oled: oledRecipe,
-	"oled-true-black": { ...oledRecipe, background: "oklch(0 0 0)" },
-	"high-contrast-light": { ...lightRecipe, ...highContrast },
-	"high-contrast-dark": { ...oledRecipe, ...highContrast },
-} satisfies Record<string, SemanticRecipe>;
+export function recipesFor(ramps: Palette) {
+	const ink = parseOklch(ramps.neutral[950].oklch);
+	const graphite = (lightnessScale: number) =>
+		formatOklch(fitSrgb({ ...ink, l: ink.l * lightnessScale }));
 
-export type ThemeName = keyof typeof recipes;
+	const dark: SemanticRecipe = {
+		scheme: "dark",
+		background: reference("neutral", 950),
+		surface: reference("neutral", 900),
+		surfaceElevated: graphite(1.24),
+		textRatio: 4.5,
+		interfaceRatio: 3,
+		borderRatio: 1,
+	};
+	const oled: SemanticRecipe = {
+		...dark,
+		background: graphite(0.5),
+		surface: graphite(0.66),
+		surfaceElevated: graphite(0.82),
+	};
+	return {
+		light: lightRecipe,
+		dark,
+		oled,
+		"oled-true-black": { ...oled, background: "oklch(0 0 0)" },
+		"high-contrast-light": { ...lightRecipe, ...highContrast },
+		"high-contrast-dark": { ...oled, ...highContrast },
+	} satisfies Record<string, SemanticRecipe>;
+}
 
-const builtIn = (name: ThemeName): Theme => ({
-	name,
-	scheme: recipes[name].scheme,
-	palette,
-	colors: semanticColors(palette, recipes[name]),
-});
+export type ThemeName = keyof ReturnType<typeof recipesFor>;
 
-export const themes: Record<ThemeName, Theme> = {
-	light: builtIn("light"),
-	dark: builtIn("dark"),
-	oled: builtIn("oled"),
-	"oled-true-black": builtIn("oled-true-black"),
-	"high-contrast-light": builtIn("high-contrast-light"),
-	"high-contrast-dark": builtIn("high-contrast-dark"),
-};
+const recipes = recipesFor(palette);
+
+export const themeNames = Object.keys(recipes) as ThemeName[];
+
+export const themes = Object.fromEntries(
+	themeNames.map((name): [ThemeName, Theme] => [
+		name,
+		{
+			name,
+			base: name,
+			scheme: recipes[name].scheme,
+			palette,
+			colors: semanticColors(palette, recipes[name]),
+		},
+	]),
+) as Record<ThemeName, Theme>;

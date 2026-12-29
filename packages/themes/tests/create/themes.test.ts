@@ -1,8 +1,8 @@
 import { expect, test } from "bun:test";
 import { resolveColor, toHex } from "@lunarlabs/canvas-tokens";
-import { createTheme } from "../src/create";
-import { systemCss, themeCss, themesCss } from "../src/css";
-import { themes } from "../src/themes";
+import { createTheme } from "../../src/create/create";
+import { systemCss, themeCss, themesCss } from "../../src/export/css";
+import { themes } from "../../src/themes";
 
 const hex = (value: string) => toHex(resolveColor(value));
 

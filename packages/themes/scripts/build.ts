@@ -1,5 +1,5 @@
 import { rm } from "node:fs/promises";
-import { systemCss, themeCss, themesCss } from "../src/css";
+import { systemCss, themeCss, themesCss } from "../src/export/css";
 import { themes } from "../src/themes";
 
 const root = new URL("../", import.meta.url);

@@ -8,7 +8,7 @@ import {
 	semantic,
 	toRgb,
 } from "@lunarlabs/canvas-tokens";
-import { createTheme } from "../src/create";
+import { createTheme } from "../src/create/create";
 import { type Theme, type ThemeName, themes } from "../src/themes";
 
 const pages = ["background", "surface", "surface-elevated"] as const;
