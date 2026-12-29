@@ -9,7 +9,7 @@ Everything you need to build something beautiful.
 
 Canvas is the LunarLabs design and component ecosystem. This repository holds its design tokens, framework-free CSS, icon set, React components and themes, released under the LunarLabs Open Source License.
 
-Motion, Blocks and Studio are part of the planned ecosystem and have no code in this repository yet.
+Motion, Blocks and Studio are part of the ecosystem but have no code in this repository yet.
 
 ## Packages
 
