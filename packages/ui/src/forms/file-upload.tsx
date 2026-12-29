@@ -233,7 +233,9 @@ export function FileUpload({
 					{rows.map(({ file, progress, error, running, state }, index) => (
 						<li key={keyOf(file)} className="cv-upload-file">
 							<FilePreview file={file} />
-							<span className="cv-upload-name">{file.name}</span>
+							<span className="cv-upload-name" dir="auto">
+								{file.name}
+							</span>
 							<span
 								className="cv-upload-meta"
 								data-invalid={error ? "" : undefined}

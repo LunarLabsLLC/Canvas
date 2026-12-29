@@ -105,6 +105,8 @@
 
 .cv-upload-name {
 	grid-column: 2;
+	justify-self: start;
+	max-inline-size: 100%;
 	overflow: hidden;
 	font-weight: var(--cv-font-weight-medium);
 	text-overflow: ellipsis;

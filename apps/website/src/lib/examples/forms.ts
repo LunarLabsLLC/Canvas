@@ -206,7 +206,7 @@ export const forms: Entry[] = [
 		code: `<div class="cv-input cv-shell">
   <ul class="cv-tags">
     <li class="cv-tag">
-      <span class="cv-tag-text">production</span>
+      <span class="cv-tag-text" dir="auto">production</span>
       <button type="button" tabindex="-1" aria-label="Remove production">
         <span class="cv-glyph cv-glyph--close" aria-hidden="true"></span>
       </button>
@@ -260,7 +260,7 @@ export const forms: Entry[] = [
       <span class="cv-upload-preview">
         <span class="cv-glyph cv-glyph--file" aria-hidden="true"></span>
       </span>
-      <span class="cv-upload-name">report.pdf</span>
+      <span class="cv-upload-name" dir="auto">report.pdf</span>
       <span class="cv-upload-meta">2.4 MB · 60%</span>
       <div class="cv-progress" role="progressbar" aria-label="report.pdf" aria-valuenow="60" style="--progress: 60">
         <span class="cv-progress-fill"></span>

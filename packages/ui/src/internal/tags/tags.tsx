@@ -82,7 +82,9 @@ export function useTags({
 					<ul ref={list} className="cv-tags" {...{ onKeyDown: onTagKeyDown }}>
 						{tags.map(({ value, label }, index) => (
 							<li key={value} className="cv-tag">
-								<span className="cv-tag-text">{label}</span>
+								<span className="cv-tag-text" dir="auto">
+									{label}
+								</span>
 								{!locked && (
 									<button
 										type="button"

@@ -240,6 +240,7 @@ export function ColorPicker({
 					<input
 						ref={input}
 						type="text"
+						dir="ltr"
 						className="cv-input"
 						aria-label={labels.code}
 						aria-invalid={typed.problem ? true : undefined}

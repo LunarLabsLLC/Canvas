@@ -28,6 +28,11 @@
 	cursor: default;
 }
 
+.cv-tag:not(:has(> button)) {
+	padding-inline-end: 6px;
+	color: var(--cv-color-text-secondary);
+}
+
 .cv-tag-text {
 	min-inline-size: 0;
 	overflow: hidden;
@@ -74,9 +79,4 @@
 
 .cv-tag > button:focus-visible {
 	outline-offset: -1px;
-}
-
-.cv-tag-text:last-child {
-	padding-inline-end: 6px;
-	color: var(--cv-color-text-secondary);
 }
