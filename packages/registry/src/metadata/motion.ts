@@ -254,4 +254,10 @@ export const motionMetadata = {
 		description: "Add fine moving grain to a wash of colour.",
 		accessibility: backgroundAccessibility,
 	},
+	"motion/geometric-pattern": {
+		title: "Geometric pattern",
+		description:
+			"Fold three triangular sails around each point of a staggered lattice.",
+		accessibility: backgroundAccessibility,
+	},
 } satisfies Record<string, Metadata>;

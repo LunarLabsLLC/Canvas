@@ -34,4 +34,11 @@ export const backgrounds = {
 		chromium: [0.128, 0.125, 0.132],
 		firefox: [0.421, 0.613, 0.914],
 	},
+	"geometric-pattern": {
+		name: "geometricPattern",
+		usage:
+			"The sails pivot in place. Adjacent rows follow the same wave at different times.",
+		chromium: [0.499, 0.556, 0.589],
+		firefox: [0.814, 1.012, 1.388],
+	},
 } as const;

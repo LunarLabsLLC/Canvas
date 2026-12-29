@@ -1,6 +1,7 @@
 import {
 	animatedGrid,
 	aurora,
+	geometricPattern,
 	meshGradient,
 	noise,
 	particleField,
@@ -8,7 +9,14 @@ import {
 import { useLayoutEffect, useRef } from "react";
 import type { Effect } from "../../lib/motion";
 
-const renderers = { aurora, meshGradient, animatedGrid, particleField, noise };
+const renderers = {
+	aurora,
+	meshGradient,
+	animatedGrid,
+	particleField,
+	noise,
+	geometricPattern,
+};
 
 interface Props {
 	name: NonNullable<Effect["background"]>;
