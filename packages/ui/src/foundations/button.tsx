@@ -1,7 +1,10 @@
 "use client";
 
-import { type RenderProp, renderElement } from "@ui-sdk/react/primitive";
 import type { ComponentProps, MouseEvent } from "react";
+import {
+	type RenderProp,
+	renderElement,
+} from "../internal/render/render-element.js";
 import { cx } from "../lib/props.js";
 
 export interface ButtonProps extends ComponentProps<"button"> {

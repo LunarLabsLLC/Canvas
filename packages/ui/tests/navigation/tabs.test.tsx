@@ -53,6 +53,17 @@ test("arrows reach every tab, and a disabled one never opens", async () => {
 	await expectAccessible();
 });
 
+test("left and right swap in a right to left page", async () => {
+	document.documentElement.style.direction = "rtl";
+	render(<Project />);
+	await userEvent.tab();
+	await userEvent.keyboard("{ArrowLeft}{ArrowLeft}{Enter}");
+	expect(selected()).toEqual(["Logs"]);
+	await userEvent.keyboard("{ArrowRight}");
+	expect(document.activeElement?.textContent).toBe("Billing");
+	document.documentElement.style.direction = "";
+});
+
 test("vertical tabs move with up and down", async () => {
 	render(<Project orientation="vertical" />);
 	expect(screen.getByRole("tablist").getAttribute("aria-orientation")).toBe(

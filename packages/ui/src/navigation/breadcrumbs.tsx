@@ -1,5 +1,8 @@
-import { type RenderProp, renderElement } from "@ui-sdk/react/primitive";
 import type { ComponentProps } from "react";
+import {
+	type RenderProp,
+	renderElement,
+} from "../internal/render/render-element.js";
 import { cx } from "../lib/props.js";
 
 export type BreadcrumbsProps = ComponentProps<"nav">;
