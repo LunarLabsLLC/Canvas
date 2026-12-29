@@ -1,11 +1,15 @@
 import type { PropText } from "./entry";
 
-export const openState: Record<string, PropText> = {
-	children: "The trigger and content parts.",
+export const openChange: Record<string, PropText> = {
 	open: "Controls whether it is open.",
 	defaultOpen: ["Whether it starts open when uncontrolled.", "false"],
 	onOpenChange:
 		"Called before the open state changes. details.reason says why, and details.cancel() keeps the current state.",
+};
+
+export const openState: Record<string, PropText> = {
+	children: "The trigger and content parts.",
+	...openChange,
 	dismissible: ["Whether Escape and an outside press can close it.", "true"],
 };
 

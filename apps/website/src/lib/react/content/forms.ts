@@ -1,4 +1,6 @@
+import { listField, locks, submitted } from "./control";
 import { apg, type Docs, type PropText } from "./entry";
+import { openChange } from "./overlay";
 
 const text: Record<string, PropText> = {
 	value: "Controlled value.",
@@ -17,6 +19,39 @@ const toggle = (checked: string): Record<string, PropText> => ({
 	value: ["Submitted with the form while it is on.", '"on"'],
 });
 
+const searchList: Record<string, PropText> = {
+	...listField,
+	...openChange,
+	items:
+		'Options as strings, { value, label, disabled } objects or { type: "group", label, items } groups. Or a function that receives the query and an AbortSignal and resolves to them.',
+	filter:
+		"Decides whether an option matches the typed text. Defaults to a match that ignores case and accents. Results of an items function are shown as they come.",
+	getLabel: "Label for a value that is not in items yet.",
+	loading: "Shows the loading text when you load items yourself.",
+	emptyText: "Shown when nothing matches.",
+	loadingText: ["Shown while options load.", '"Loading"'],
+	errorText: ["Shown when loading fails.", '"Could not load the options"'],
+};
+
+const tags: Record<string, PropText> = {
+	...submitted,
+	name: "Form name. One hidden input is added for each value.",
+	placeholder: "Shown while there are no values.",
+	required: "Blocks form submission until there is a value.",
+	value: "Controlled list of values.",
+	defaultValue: ["Starting values when uncontrolled.", "[]"],
+	onValueChange: "Called before a value is added or removed.",
+	getRemoveLabel: "Accessible name of the button that removes a tag.",
+	getRemovedMessage: "Text announced after a tag is removed.",
+};
+
+const tagKeys: [string, string][] = [
+	["Backspace", "In the empty field, removes the last tag."],
+	["ArrowLeft", "At the start of the field, moves to the tags."],
+	["ArrowLeft, ArrowRight", "On a tag, moves between tags and the field."],
+	["Delete, Backspace, Enter", "On a tag, removes it."],
+];
+
 export const forms: Record<string, Docs> = {
 	checkbox: {
 		html: "checkbox",
@@ -26,6 +61,62 @@ export const forms: Record<string, Docs> = {
 			Checkbox: toggle('Controlled state, including "indeterminate".'),
 		},
 		variants: { states: "States" },
+	},
+	"color-picker": {
+		html: "color",
+		pattern: apg("Slider", "slider"),
+		keyboard: [
+			["ArrowLeft, ArrowRight", "On the area, changes the saturation."],
+			["ArrowUp, ArrowDown", "On the area, changes the brightness."],
+			["Shift+Arrow", "On the area and the sliders, takes a larger step."],
+			["PageUp, PageDown", "Take a larger step."],
+			["Home, End", "Move to the lowest or highest value."],
+			["Enter", "In the code field, reads the typed colour."],
+		],
+		parts: {
+			ColorPicker: {
+				...submitted,
+				...locks,
+				value: "Controlled colour, in any of the three formats.",
+				defaultValue: "Starting colour when uncontrolled.",
+				onValueChange:
+					"Called with the colour in the chosen format while it changes.",
+				format:
+					"Format of the value. The code field starts in it and can be switched to another.",
+				alpha: "Shows the opacity slider and keeps opacity in the value.",
+				swatches:
+					"Colours offered below the sliders. Use { value, label } to name one.",
+				labels: "Replaces the English names and messages.",
+			},
+		},
+		variants: { swatches: "Swatches" },
+		usage:
+			"The eyedropper button appears only in browsers that support window.EyeDropper.",
+	},
+	combobox: {
+		pattern: apg("Combobox", "combobox"),
+		keyboard: [
+			["Letters", "Filter the list and open it."],
+			["ArrowDown, ArrowUp", "Open the list, then move through the options."],
+			["Alt+ArrowDown", "Opens the list without moving."],
+			["Enter", "Picks the highlighted option, or reads the typed text."],
+			["Escape, Alt+ArrowUp", "Closes the list."],
+		],
+		parts: {
+			Combobox: {
+				...searchList,
+				toggleLabel: [
+					"Accessible name of the button that opens the list.",
+					'"Show options"',
+				],
+				value: "Controlled value, or null when nothing is chosen.",
+				defaultValue: ["Starting value when uncontrolled.", "null"],
+				onValueChange:
+					"Called before the value changes, once an option is picked or the text is read.",
+				allowCustomValue: "Accepts typed text that matches no option.",
+			},
+		},
+		variants: { async: "Loading options", custom: "Custom values" },
 	},
 	field: {
 		html: "field",
@@ -48,10 +139,55 @@ export const forms: Record<string, Docs> = {
 		usage:
 			"Put one control inside each Field. The label, hint and error are connected to it for you.",
 	},
+	"file-upload": {
+		html: "upload",
+		keyboard: [
+			["Enter or Space", "On the drop zone, opens the file dialog."],
+			["Enter or Space", "On a remove button, removes that file."],
+		],
+		parts: {
+			FileUpload: {
+				...submitted,
+				value: "Controlled list of files.",
+				defaultValue: ["Starting files when uncontrolled.", "[]"],
+				onValueChange: "Called before files are added or removed.",
+				onReject:
+					"Called with the refused files, each with the reason type, size or count.",
+				getFileState:
+					"Returns the upload progress from 0 to 100, or an error text, for a file.",
+				accept:
+					"Accepted extensions and types, as in the native attribute. Dropped files are checked too.",
+				maxFiles:
+					"Most files that are kept. With 1, a new file replaces the old one.",
+				maxSize: "Largest accepted file, in bytes.",
+				labels: "Replaces the English names and messages.",
+				children: "Text of the drop zone. The default follows maxFiles.",
+				disabled: "Disables the drop zone and hides the remove buttons.",
+				required: "Blocks form submission until there is a file.",
+				locale:
+					"Language of sizes and percentages. Defaults to the page language.",
+			},
+		},
+		variants: { progress: "Progress" },
+		usage:
+			"FileUpload holds the files but does not send them. Submit the form, or upload them yourself and report progress through getFileState.",
+	},
 	input: {
 		html: "input",
 		parts: { Input: text },
 		variants: { types: "Types" },
+	},
+	"multi-select": {
+		html: "tags",
+		pattern: apg("Combobox", "combobox"),
+		keyboard: [
+			["Letters", "Filter the list and open it."],
+			["ArrowDown, ArrowUp", "Open the list, then move through the options."],
+			["Enter", "Adds or removes the highlighted option."],
+			["Escape, Alt+ArrowUp", "Closes the list."],
+			...tagKeys,
+		],
+		parts: { MultiSelect: { ...searchList, ...tags } },
 	},
 	"otp-input": {
 		html: "otp",
@@ -199,6 +335,8 @@ export const forms: Record<string, Docs> = {
 				defaultValue: ["Starting value when uncontrolled.", "Math.max(min, 0)"],
 				onValueChange: "Called while the value changes.",
 				onValueCommit: "Called when a drag or key press settles.",
+				orientation:
+					"Lays the track out in a row or a column. Vertical sliders fill upwards.",
 				min: "Lowest value.",
 				max: "Highest value.",
 				step: "Distance between allowed values.",
@@ -215,7 +353,7 @@ export const forms: Record<string, Docs> = {
 				showValue: "Shows the current value above the track.",
 			},
 		},
-		variants: { range: "Range" },
+		variants: { range: "Range", vertical: "Vertical" },
 	},
 	switch: {
 		html: "switch",
@@ -224,5 +362,32 @@ export const forms: Record<string, Docs> = {
 		parts: { Switch: toggle("Controlled state.") },
 		variants: { states: "States" },
 	},
-	textarea: { html: "input", parts: { Textarea: text } },
+	"tags-input": {
+		html: "tags",
+		keyboard: [
+			["Enter, comma or semicolon", "Adds the typed text as a tag."],
+			["Ctrl+V or ⌘V", "Splits a pasted list into tags."],
+			...tagKeys,
+		],
+		parts: {
+			TagsInput: {
+				...tags,
+				validate:
+					"Returns a message to refuse a tag. The refused text stays in the field.",
+				separator: "Splits typed and pasted text into tags.",
+			},
+		},
+		variants: { validation: "Validation" },
+	},
+	textarea: {
+		html: "input",
+		parts: {
+			Textarea: {
+				...text,
+				autoResize:
+					"Grows the height with the text, starting at rows. Set max-block-size to limit it.",
+			},
+		},
+		variants: { "auto-resize": "Auto resize" },
+	},
 };
