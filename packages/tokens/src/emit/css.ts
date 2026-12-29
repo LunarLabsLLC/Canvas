@@ -119,13 +119,15 @@ export function primitivesCss(): string {
 	});
 	const densities = (Object.keys(levels) as DensityName[]).map((name) =>
 		cssRule(
-			`${name === "comfortable" ? `${rootSelector}, ` : ""}[data-density="${name}"]`,
+			`${name === "compact" ? `${rootSelector}, ` : ""}[data-density="${name}"]`,
 			densityDeclarations(name),
 		),
 	);
+	const touchDensity = `@media (pointer: coarse) {\n${cssRule(rootSelector, densityDeclarations("comfortable"))}}\n`;
 	return [
 		cssRule(rootSelector, [...cssDeclarations(scales), ...springs]),
 		...densities,
+		touchDensity,
 	].join("\n");
 }
 

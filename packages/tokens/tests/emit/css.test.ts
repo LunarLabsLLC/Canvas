@@ -20,6 +20,14 @@ test("root defaults never outrank a theme or density attribute", () => {
 	expect(css).not.toMatch(/(?<!:where\():root/);
 });
 
+test("controls are compact by default and comfortable under a finger", () => {
+	const [pointer = "", touch = ""] = css.split("@media (pointer: coarse)");
+	expect(pointer).toMatch(
+		/:where\(:root\), \[data-density="compact"\] \{\n\t--cv-density-control-sm: 1\.5rem;/,
+	);
+	expect(touch).toMatch(/:where\(:root\) \{\n\t--cv-density-control-sm: 2rem;/);
+});
+
 test("spacing follows the 4px base", () => {
 	expect(css).toContain("--cv-space-1: 0.25rem;");
 	expect(css).toContain("--cv-space-16: 4rem;");
