@@ -15,6 +15,8 @@ Use `viewBox="0 0 24 24"` and centre the drawing on (12, 12). The live area runs
 
 Start with the closest keyline. Inset a 1.5-unit stroke by 0.75. Place long horizontal and vertical stroke centres at 0.75 plus multiples of 1.5 where possible so both edges fall on pixels at 16 px. Use quarter units for optical adjustments.
 
+Design at 24 px. Keep strokes on the centre axes at x = 12 or y = 12 to preserve symmetry. The 1.5-unit stroke scales to 1 px at 16 px. Use that width to optimise small sizes and leave the axis in place.
+
 Leave at least 1.5 units of clear space between independent strokes and through cutouts. Allow 2.25 around small isolated marks when space permits. Join crossing parts cleanly. Remove a detail before reducing the stroke. Match the spacing of siblings such as arrows, chart axes and device frames.
 
 ## Optical balance
