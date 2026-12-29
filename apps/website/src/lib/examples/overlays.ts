@@ -84,6 +84,42 @@ export const overlays: Entry[] = [
 			"A modal dialog traps focus and closes on Escape. Name it with its title, and put the safest action first.",
 	},
 	{
+		title: "Command palette",
+		classes: [
+			"cv-command-palette",
+			"cv-command-palette-search",
+			"cv-command-palette-page",
+			"cv-command-palette-input",
+			"cv-command-palette-list",
+			"cv-command-palette-empty",
+		],
+		description: "Search for a command and run it from the keyboard.",
+		code: `<button class="cv-button cv-button--secondary" type="button" commandfor="palette" command="show-modal">Search commands</button>
+<dialog class="cv-dialog cv-command-palette" id="palette" aria-label="Command palette">
+  <div class="cv-command-palette-search">
+    <span class="cv-glyph cv-glyph--search" aria-hidden="true"></span>
+    <input class="cv-command-palette-input" type="text" role="combobox" aria-label="Search commands" aria-expanded="true" aria-controls="palette-list" aria-activedescendant="palette-new" placeholder="Search commands" autocomplete="off" />
+  </div>
+  <div class="cv-command-palette-list" role="listbox" id="palette-list" aria-label="Commands">
+    <div role="group" aria-labelledby="palette-notes">
+      <div class="cv-menu-label" id="palette-notes">Notes</div>
+      <div class="cv-menu-item" role="option" id="palette-new" aria-selected="true" data-highlighted>
+        <span class="cv-menu-item-text">New note</span>
+        <span class="cv-menu-shortcut" aria-hidden="true">Ctrl N</span>
+      </div>
+      <div class="cv-menu-item" role="option" aria-selected="false">
+        <span class="cv-menu-item-text">Move note</span>
+        <span class="cv-glyph cv-glyph--forward" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+</dialog>`,
+		usage:
+			"Add cv-command-palette to a cv-dialog and build the rows from menu items. Your script filters the rows and marks the active one with data-highlighted. Use cv-command-palette-page for the name of a nested page and cv-command-palette-empty when nothing matches.",
+		access:
+			"Keep focus in the field and point aria-activedescendant at the active row. Announce how many rows match, and run the active row on Enter.",
+	},
+	{
 		title: "Toast",
 		classes: [
 			"cv-toast",

@@ -9,6 +9,9 @@ import {
 	Breadcrumbs,
 	Button,
 	Checkbox,
+	CommandPalette,
+	CommandPaletteContent,
+	CommandPaletteTrigger,
 	Container,
 	ContextMenu,
 	ContextMenuContent,
@@ -122,6 +125,12 @@ export const Everything = () => (
 					<DropdownMenuItem>Open</DropdownMenuItem>
 				</DropdownMenuContent>
 			</DropdownMenu>
+			<CommandPalette>
+				<CommandPaletteTrigger render={<Button />}>
+					Commands
+				</CommandPaletteTrigger>
+				<CommandPaletteContent items={[{ id: "open", label: "Open" }]} />
+			</CommandPalette>
 			<ContextMenu>
 				<ContextMenuTrigger>worker.ts</ContextMenuTrigger>
 				<ContextMenuContent aria-label="worker.ts">

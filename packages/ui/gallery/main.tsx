@@ -73,6 +73,7 @@ import {
 	Tooltip,
 	toast,
 } from "../src/index.js";
+import { Commands } from "./sections/command-palette.js";
 import { Files } from "./sections/context-menu.js";
 
 const portrait = `data:image/svg+xml,${encodeURIComponent(
@@ -513,6 +514,10 @@ function Gallery() {
 						Break the build
 					</Button>
 				</Inline>
+			</Section>
+
+			<Section name="Command palette">
+				<Commands />
 			</Section>
 
 			<Section name="Context menu">

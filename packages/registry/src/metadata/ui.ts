@@ -50,6 +50,16 @@ export const uiMetadata: Record<string, Metadata> = {
 			"Children become its label. Without children, pass aria-label or aria-labelledby.",
 		],
 	},
+	"command-palette": {
+		title: "Command Palette",
+		description:
+			"Finds and runs commands from the keyboard, with fuzzy search, groups, recent commands and nested pages.",
+		accessibility: [
+			"A combobox and listbox inside a modal dialog. Focus stays in the field while the arrow keys move through the commands.",
+			"Enter runs a command or opens its page. Escape and Backspace in an empty field go back one page, and Escape closes the first page.",
+			"The number of matches is announced politely. getCountLabel translates it.",
+		],
+	},
 	"context-menu": {
 		title: "Context Menu",
 		description:

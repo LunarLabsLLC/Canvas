@@ -20,6 +20,7 @@ import { visuallyHidden } from "../internal/live/hidden.js";
 import { floating, useFloating } from "../internal/overlay/floating.js";
 import { type OverlayOptions, useOverlay } from "../internal/overlay/state.js";
 import { mergeRefs } from "../internal/render/render-element.js";
+import { reveal } from "../internal/scroll/reveal.js";
 import { type ChangeHandler, useControlled } from "../internal/state/change.js";
 import { cx, type PartProps } from "../lib/props.js";
 
@@ -82,13 +83,6 @@ const optionOf = (item: string | SelectOption): SelectOption =>
 
 const isGroup = (item: SelectItems[number]): item is SelectOptionGroup =>
 	typeof item === "object" && "items" in item;
-
-function reveal(list: HTMLElement, option: Element) {
-	const view = list.getBoundingClientRect();
-	const { top, bottom } = option.getBoundingClientRect();
-	if (top < view.top) list.scrollTop += top - view.top;
-	else if (bottom > view.bottom) list.scrollTop += bottom - view.bottom;
-}
 
 export function Select<Multiple extends boolean | undefined = false>({
 	items,

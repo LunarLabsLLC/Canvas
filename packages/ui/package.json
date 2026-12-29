@@ -23,6 +23,7 @@
 		"./breadcrumbs": "./dist/navigation/breadcrumbs.js",
 		"./button": "./dist/foundations/button.js",
 		"./checkbox": "./dist/forms/checkbox.js",
+		"./command-palette": "./dist/overlays/command-palette.js",
 		"./context-menu": "./dist/overlays/context-menu.js",
 		"./dialog": "./dist/overlays/dialog.js",
 		"./divider": "./dist/foundations/divider.js",

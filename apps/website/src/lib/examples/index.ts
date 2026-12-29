@@ -11,7 +11,7 @@ export const examples = [
 	...overlays,
 	...layout,
 ].map((example) => {
-	const slug = example.title.toLowerCase();
+	const slug = example.title.toLowerCase().replaceAll(" ", "-");
 	return {
 		...example,
 		classes: example.classes ?? [`cv-${slug}`],

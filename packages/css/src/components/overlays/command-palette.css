@@ -1,0 +1,97 @@
+.cv-dialog.cv-command-palette {
+	--dialog-size: 36rem;
+	--palette-top: min(14dvb, 8rem);
+
+	max-block-size: calc(
+		100dvb -
+		var(--keyboard-inset, 0px) -
+		var(--palette-top) -
+		var(--cv-space-4)
+	);
+	margin-block: var(--palette-top) auto;
+	overflow: hidden;
+	padding: 0;
+}
+
+.cv-dialog.cv-command-palette[open] {
+	display: flex;
+	flex-direction: column;
+}
+
+.cv-command-palette-search {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: var(--cv-space-2);
+	min-block-size: var(--cv-space-12);
+	padding-inline: var(--cv-space-3);
+	border-block-end: 1px solid var(--cv-color-border);
+}
+
+.cv-command-palette-search > .cv-glyph {
+	color: var(--cv-color-text-tertiary);
+}
+
+.cv-command-palette-search > .cv-button {
+	margin-inline: calc(var(--cv-space-1) * -1);
+}
+
+.cv-command-palette-page {
+	flex: none;
+	max-inline-size: 50%;
+	overflow: hidden;
+	padding-inline-end: var(--cv-space-2);
+	border-inline-end: 1px solid var(--cv-color-border);
+	font-size: var(--cv-text-sm);
+	font-weight: var(--cv-font-weight-semibold);
+	line-height: var(--cv-text-sm-line-height);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.cv-command-palette-input {
+	flex: 1;
+	min-inline-size: 0;
+	padding: 0;
+	border: 0;
+	background-color: transparent;
+	color: var(--cv-color-text-primary);
+	font-size: var(--cv-text-base);
+	line-height: var(--cv-text-base-line-height);
+}
+
+.cv-command-palette-input:focus-visible {
+	outline-color: transparent;
+}
+
+.cv-command-palette-input::placeholder {
+	color: var(--cv-color-text-tertiary);
+	opacity: 1;
+}
+
+.cv-command-palette-list {
+	flex: 0 1 24rem;
+	min-block-size: 0;
+	overflow: auto;
+	overscroll-behavior: contain;
+	padding: var(--cv-space-1);
+	font-size: var(--cv-text-sm);
+	line-height: var(--cv-text-sm-line-height);
+}
+
+.cv-command-palette-list > [role="group"] + *,
+.cv-command-palette-list > .cv-menu-item + [role="group"] {
+	margin-block-start: var(--cv-space-2);
+}
+
+.cv-command-palette-list .cv-menu-item[data-highlighted] {
+	background-color: var(--cv-color-selected);
+}
+
+.cv-command-palette-empty {
+	padding: var(--cv-space-6) var(--cv-space-4);
+	color: var(--cv-color-text-secondary);
+	font-size: var(--cv-text-sm);
+	line-height: var(--cv-text-sm-line-height);
+	text-align: center;
+}

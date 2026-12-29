@@ -1,6 +1,6 @@
 const pause = 500;
 
-const fold = (text: string) =>
+export const fold = (text: string) =>
 	text.normalize("NFD").replace(/\p{M}/gu, "").trim().toLowerCase();
 
 export function createTypeahead() {

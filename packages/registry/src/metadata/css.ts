@@ -56,6 +56,13 @@ export const cssMetadata: Record<string, Metadata> = {
 			'Works on a native checkbox or role="checkbox" with aria-checked.',
 		],
 	},
+	"command-palette": {
+		title: "Command palette styles",
+		description: "A search row above a scrolling list of commands.",
+		accessibility: [
+			"Styles only. Searching, arrow keys and the active option need script or the Command Palette component.",
+		],
+	},
 	dialog: {
 		title: "Dialog styles",
 		description: "A centred modal surface and its backdrop.",
