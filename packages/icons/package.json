@@ -1,0 +1,43 @@
+{
+	"name": "@lunarlabs/canvas-icons",
+	"version": "0.0.0",
+	"type": "module",
+	"license": "SEE LICENSE IN dist/LICENSE",
+	"files": [
+		"dist",
+		"STANDARD.md"
+	],
+	"sideEffects": [
+		"./dist/web-component.js"
+	],
+	"exports": {
+		".": "./dist/index.js",
+		"./react": "./dist/react.js",
+		"./web-component": "./dist/web-component.js",
+		"./manifest.json": "./dist/manifest.json",
+		"./*.svg": "./dist/*.svg"
+	},
+	"scripts": {
+		"build": "bun scripts/build.ts && tsc -p tsconfig.lib.json",
+		"typecheck": "bun run build && tsc --noEmit",
+		"sheets": "bun scripts/sheets.ts",
+		"test": "bun test"
+	},
+	"peerDependencies": {
+		"react": ">=18"
+	},
+	"peerDependenciesMeta": {
+		"react": {
+			"optional": true
+		}
+	},
+	"devDependencies": {
+		"@resvg/resvg-js": "2.6.2",
+		"@types/bun": "1.5.0",
+		"@types/react": "19.3.4",
+		"@types/react-dom": "19.3.0",
+		"react": "19.3.1",
+		"react-dom": "19.3.1",
+		"svgo": "4.1.0"
+	}
+}
