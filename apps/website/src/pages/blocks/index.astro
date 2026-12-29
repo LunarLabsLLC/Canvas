@@ -1,9 +1,11 @@
 ---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import Icon from "../../components/shell/Icon.astro";
 import blocks from "../../generated/blocks.json";
 import Site from "../../layouts/Site.astro";
 
-const shots = import.meta.glob<string>("../../../../../packages/blocks/src/*/*/screenshots/*-1440.webp",{eager:true,query:"?url&no-inline",import:"default"});
+const shots = import.meta.glob<ImageMetadata>("../../../../../packages/blocks/src/*/*/screenshots/*-1440.webp",{eager:true,import:"default"});
 const sections = ["accounts","administration","monitoring","development","delivery","hero","features","pricing","faq","showcase","navigation","footer"];
 const groups = [
  ["marketing","Marketing"],
@@ -22,7 +24,10 @@ const groups = [
   <div class="gallery">{entries.map(({slug,title,category,href,section})=>{
    const path=`../../../../../packages/blocks/src/${category}/${slug}/screenshots`;
    return <a href={href}>
-    <div class="art" data-section={section}>{["light","dark"].map(mode=>shots[`${path}/${mode}-1440.webp`] && <img class={mode==="light"?"day":"night"} src={shots[`${path}/${mode}-1440.webp`]} alt="" loading="lazy" width="1440" height="900"/>)}</div>
+    <div class="art" data-section={section}>{["light","dark"].map(mode=>{
+     const shot=shots[`${path}/${mode}-1440.webp`];
+     return shot && <Image class={mode==="light"?"day":"night"} src={shot} alt="" widths={[640,960,1280]} sizes="(max-width:640px) 100vw, (max-width:960px) 50vw, 384px"/>;
+    })}</div>
     <strong>{title}<Icon name="arrow-right" size={16}/></strong>
    </a>;
   })}</div>
