@@ -125,6 +125,15 @@ export const cssMetadata: Record<string, Metadata> = {
 			"Styles only. Keep one real input with autocomplete one-time-code behind the slots.",
 		],
 	},
+	"navigation-menu": {
+		title: "Navigation menu styles",
+		description:
+			"A row of site links and buttons, with panels of links below the buttons.",
+		accessibility: [
+			"Styles only. Opening, dismissal and arrow keys need script or the Navigation Menu component.",
+			'Set aria-current="page" on the link to the current page. The button above its panel is tinted to match.',
+		],
+	},
 	pagination: {
 		title: "Pagination styles",
 		description: "A row of page links with a marked current page.",

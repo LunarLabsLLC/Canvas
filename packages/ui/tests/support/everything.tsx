@@ -36,6 +36,11 @@ import {
 	Input,
 	Kbd,
 	Link,
+	NavigationMenu,
+	NavigationMenuItem,
+	NavigationMenuLink,
+	NavigationMenuPanel,
+	NavigationMenuTrigger,
 	OTPInput,
 	Pagination,
 	PasswordInput,
@@ -147,6 +152,14 @@ export const Everything = () => (
 				</TabsList>
 				<TabsPanel value="overview">Three regions</TabsPanel>
 			</Tabs>
+			<NavigationMenu>
+				<NavigationMenuItem>
+					<NavigationMenuTrigger>Platform</NavigationMenuTrigger>
+					<NavigationMenuPanel>
+						<NavigationMenuLink href="#logs">Logs</NavigationMenuLink>
+					</NavigationMenuPanel>
+				</NavigationMenuItem>
+			</NavigationMenu>
 			<Pagination pageCount={3} />
 		</Stack>
 		<Toaster />

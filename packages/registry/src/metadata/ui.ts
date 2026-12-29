@@ -146,6 +146,17 @@ export const uiMetadata: Record<string, Metadata> = {
 			"Pasting a full code fills every slot.",
 		],
 	},
+	"navigation-menu": {
+		title: "Navigation Menu",
+		description:
+			"Top-level site navigation, with links and buttons that open panels of links.",
+		accessibility: [
+			"Follows the disclosure navigation pattern: a labelled nav with lists, links and buttons, and no menu roles. Panels open on press, not on hover.",
+			"Left and right arrows, Home and End move along the bar. Down enters an open panel, and up and down move through its links. Tab works everywhere.",
+			"Escape closes a panel and returns focus to its button. Moving focus away or pressing a link closes it too.",
+			"Links in closed panels are in the server HTML.",
+		],
+	},
 	pagination: {
 		title: "Pagination",
 		description: "Moves through numbered pages.",

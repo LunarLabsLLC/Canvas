@@ -40,6 +40,34 @@ export const navigation: Entry[] = [
 		access: "Label the navigation and mark the last item with aria-current.",
 	},
 	{
+		title: "Navigation menu",
+		classes: [
+			"cv-navigation",
+			"cv-navigation-link",
+			"cv-navigation-panel",
+			"cv-navigation-description",
+		],
+		description: "Site navigation with links and panels of links.",
+		code: `<nav aria-label="Main">
+  <ul class="cv-navigation">
+    <li>
+      <button class="cv-navigation-link" type="button" popovertarget="platform">Platform <span class="cv-glyph cv-glyph--down" aria-hidden="true"></span></button>
+      <div class="cv-popover cv-navigation-panel" popover id="platform" style="position-area: block-end span-inline-end; margin: 4px">
+        <ul>
+          <li><a class="cv-navigation-link" href="/deployments">Deployments <span class="cv-navigation-description">Build and ship from every push.</span></a></li>
+          <li><a class="cv-navigation-link" href="/logs">Logs <span class="cv-navigation-description">Search the last 30 days.</span></a></li>
+        </ul>
+      </div>
+    </li>
+    <li><a class="cv-navigation-link" href="/pricing" aria-current="page">Pricing</a></li>
+  </ul>
+</nav>`,
+		usage:
+			"Put cv-popover and cv-navigation-panel together on a panel after its button. The popover attribute opens and dismisses it without script. Two lists in a panel sit side by side when there is room.",
+		access:
+			'Use lists, links and buttons, not menu roles. Set aria-current="page" on the current link, and don’t open panels on hover alone.',
+	},
+	{
 		title: "Pagination",
 		classes: ["cv-pagination", "cv-pagination-gap"],
 		description: "Move through a long set of results.",
