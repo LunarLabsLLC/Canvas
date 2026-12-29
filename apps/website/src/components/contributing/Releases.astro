@@ -61,7 +61,7 @@ const folders = [
 	<Code code="bun run cdn:dry-run" />
 
 	<h2 id="npm-setup">npm setup</h2>
-	<p>Nothing is published until a maintainer has done these steps in this order.</p>
+	<p>The one-time setup is done: the repository is public, the <code>lunarlabs</code> organisation and all ten packages exist on npm, and each package trusts the release workflow. These are the steps that were taken, in order.</p>
 	<ol>
 		<li>Make the GitHub repository public. npm doesn’t support provenance for a private one.</li>
 		<li>Create the <code>lunarlabs</code> organisation on npm, with two-factor authentication on every account.</li>
@@ -70,13 +70,14 @@ const folders = [
 	<Code code={placeholders} />
 	<ol start="4">
 		<li>Create the GitHub environment <code>npm</code> and add the people who approve a publish as required reviewers.</li>
-		<li>Let the release workflow publish each package. This needs npm 11.15 or later. npm drops the permission if nothing is published within two days.</li>
+		<li>Let the release workflow publish each package. This needs npm 11.15 or later.</li>
 	</ol>
 	<Code code={trust} />
-	<ol start="6">
+	<p>Publishing also needs these.</p>
+	<ol>
 		<li>Set the repository variable <code>NPM_PUBLISH</code> to <code>true</code>. No npm token is stored in GitHub.</li>
 		<li>Protect <code>main</code>. The release workflow only runs on a protected branch. It pushes only the version tag, never a commit, so branch rules need no exception for it.</li>
-		<li>Merge a change that puts the public HTTPS addresses in <code>origins.json</code> and rewrites the pages that say the packages aren’t on npm. The release stops and lists the lines while any are left. This merge publishes the first release.</li>
+		<li>Keep public HTTPS addresses in <code>origins.json</code>. The release stops and lists the lines while any are local, or while a page still says the packages are unpublished.</li>
 		<li>In the settings of each npm package, choose “Require two-factor authentication and disallow tokens”.</li>
 	</ol>
 

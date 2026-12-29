@@ -2,14 +2,12 @@
 
 Original SVG icons for Canvas, in five styles, with React and web component bindings.
 
-Part of [Canvas](../../README.md). Not yet published to npm. The drawing rules are in [STANDARD.md](STANDARD.md).
+Part of [Canvas](../../README.md). The drawing rules are in [STANDARD.md](STANDARD.md).
 
 ## Install
 
-There is no registry install yet. Inside this repository, build the package before importing from `dist/`:
-
 ```sh
-bun run --filter @lunarlabs/canvas-icons build
+npm install @lunarlabs/canvas-icons
 ```
 
 ## Usage

@@ -4,7 +4,6 @@ import { fileURLToPath } from "node:url";
 import * as themeTools from "@lunarlabs/canvas-themes";
 import { $, Glob } from "bun";
 import { skills } from "../../../apps/website/src/lib/ai";
-import root from "../../../package.json";
 import { cssSource } from "../../registry/src/sources/css";
 import { itemTypes } from "../src/data";
 import { connect, data } from "./support";
@@ -27,8 +26,7 @@ const spans = [
 	),
 ];
 
-const cli =
-	/^(canvas|node \/path\/to\/Canvas\/packages\/cli\/dist\/canvas\.js)(?= |$)/;
+const cli = /^(canvas|npx @lunarlabs\/canvas)(?= |$)/;
 const items = new Set(data.items.map(({ name }) => name));
 const parts = new Set(data.items.flatMap(({ keywords }) => keywords));
 const { owners } = await cssSource(join(folder, "packages/"));
@@ -116,14 +114,9 @@ test("every command, package, item, class and token in the text exists", () => {
 });
 
 test("every command and token in the code blocks exists", () => {
-	const lines = blocks.match(/^(bun|node|canvas) .+$/gm) ?? [];
-	expect(lines).toHaveLength(3);
-	for (const line of lines)
-		if (!line.startsWith("bun install"))
-			expect(
-				runs(line) || line.replace("bun run ", "") in root.scripts,
-				line,
-			).toBe(true);
+	const lines = blocks.match(/^(bun|npx|canvas) .+$/gm) ?? [];
+	expect(lines).toHaveLength(1);
+	for (const line of lines) expect(runs(line), line).toBe(true);
 	const variables = blocks.match(/--cv-[\w-]+/g) ?? [];
 	expect(variables).not.toBeEmpty();
 	expect(variables.filter((name) => !owners.has(name))).toEqual([]);
@@ -132,7 +125,7 @@ test("every command and token in the code blocks exists", () => {
 test("the setup in the docs copies this skill", () => {
 	for (const { code } of skills)
 		expect(code).toContain(
-			`cp -r ${dirname(file).replace(folder, "/path/to/Canvas/")} `,
+			`cp -r ${dirname(file).replace(folder, "/tmp/Canvas/")} `,
 		);
 });
 

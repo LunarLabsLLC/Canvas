@@ -2,7 +2,6 @@
 import "@lunarlabs/canvas-blocks/base.css";
 import "@lunarlabs/canvas-blocks/marketing/faq-editorial/style.css";
 import faq from "@lunarlabs/canvas-blocks/marketing/faq-editorial/index.html?raw";
-import Code from "../components/examples/Code.astro";
 import Copy from "../components/examples/Copy.astro";
 import Preview from "../components/examples/Preview.astro";
 import Fold from "../components/home/Fold.astro";
@@ -11,7 +10,6 @@ import Motion from "../components/home/Motion.astro";
 import Tools from "../components/home/Tools.astro";
 import Icon from "../components/shell/Icon.astro";
 import Site from "../layouts/Site.astro";
-import { checkout, linkCli } from "../lib/catalog";
 import { examples } from "../lib/examples";
 import { cli } from "../lib/markdown/install";
 
@@ -30,11 +28,6 @@ const add = cli("button").replace("\n", " && ");
 					<Copy text={add} label="Copy canvas add command" compact />
 				</div>
 			</div>
-			<details class="install">
-				<summary>Canvas isn’t on npm yet. <span>Install from source <Icon name="chevron-down" size={16} /></span></summary>
-				<Code code={`${checkout}\n${linkCli}`} label="Copy install command" />
-				<p>Run <code>canvas init</code> once in your React project, then add the components you want.</p>
-			</details>
 		</div>
 		<Fold />
 	</section>
@@ -62,18 +55,11 @@ const add = cli("button").replace("\n", " && ");
 	h1 {font-size:clamp(3rem,4.72vw,4.25rem); line-height:1.06; text-wrap:initial;}
 	em {font-style:normal; color:var(--accent);}
 	.intro p {margin-top:24px; max-width:48ch; font-size:var(--cv-text-lg); color:var(--muted); line-height:1.6; text-wrap:pretty;}
-	.start,.command,summary,.heading .cv-link {display:flex; align-items:center; gap:8px;}
+	.start,.command,.heading .cv-link {display:flex; align-items:center; gap:8px;}
 	.start {margin-top:32px; gap:12px; flex-wrap:wrap;}
 	.start a {min-height:48px; padding-inline:20px;}
 	.command {background:var(--wash); border-radius:var(--cv-radius-md); padding:4px 4px 4px 16px; gap:16px;}
-	.command code,.install,.heading .cv-link {font-size:var(--cv-text-sm);}
-	.install {margin-top:12px; color:var(--muted);}
-	summary {width:fit-content; flex-wrap:wrap; min-height:36px; cursor:pointer; list-style:none;}
-	summary span {display:inline-flex; align-items:center; gap:8px; color:var(--accent); font-weight:600;}
-	summary:hover span {text-decoration:underline; text-underline-offset:4px;}
-	details[open] summary :global(svg) {rotate:180deg;}
-	details[open] summary {margin-bottom:8px;}
-	.intro .install p {margin-top:12px; font-size:1em;}
+	.command code,.heading .cv-link {font-size:var(--cv-text-sm);}
 	:global(.row) {border-top:1px solid var(--line); padding-block:48px;}
 	:global(.pair) {display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:clamp(48px,6vw,96px);}
 	:global(.row .heading) {display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:16px;}

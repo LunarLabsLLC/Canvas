@@ -1,23 +1,15 @@
 ---
-import { clients, skills, tools } from "../../lib/ai";
+import { checkout, clients, skills, tools } from "../../lib/ai";
 import { repository } from "../../lib/catalog";
 import Prose from "../contributing/Prose.astro";
 import Code from "../examples/Code.astro";
 import Inline from "./Inline.astro";
 
-const build = `git clone ${repository}.git
-cd Canvas
-bun install --frozen-lockfile --ignore-scripts
-bun run build`;
+const clone = `git clone --depth 1 ${repository}.git ${checkout}`;
 ---
 <Prose>
-	<h2 id="build">Build</h2>
-	<p>The MCP server and the skill come from the repository, because the packages aren’t on npm yet. You’ll need Git, Node.js 22.13 or later and Bun.</p>
-	<Code code={build} />
-	<p>In the steps below, replace <code>/path/to/Canvas</code> with the folder you cloned into.</p>
-
 	<h2 id="mcp-server">MCP server</h2>
-	<p>The server runs on your computer over stdio and works offline. It is read-only: it reads its own data file, and never writes files or runs commands.</p>
+	<p>The server is on npm as <code>@lunarlabs/canvas-mcp</code> and needs Node.js 22.13 or later. It runs on your computer over stdio and works offline once downloaded. It is read-only: it reads its own data file, and never writes files or runs commands.</p>
 	<table aria-label="Tools">
 		<thead><tr><th scope="col">Tool</th><th scope="col">What it returns</th></tr></thead>
 		<tbody>
@@ -26,7 +18,7 @@ bun run build`;
 	</table>
 
 	<h2 id="clients">Clients</h2>
-	<p>Each setup was tested by connecting the client to the server, in the version shown.</p>
+	<p>Each setup starts the server with <code>npx</code>. Each client was tested against the server in the version shown.</p>
 	{clients.map(({ name, version, lang, steps, code }) => (
 		<h3>{name}</h3>
 		<p><Inline text={`${steps} Tested with ${version}.`} /></p>
@@ -34,7 +26,8 @@ bun run build`;
 	))}
 
 	<h2 id="skill">Skill</h2>
-	<p>The <a class="cv-link" href={`${repository}/tree/main/skills/canvas`}>Canvas skill</a> teaches an agent to search the registry first, use the tokens, follow the accessibility rules and never invent figures or testimonials. Copy its folder into your project.</p>
+	<p>The <a class="cv-link" href={`${repository}/tree/main/skills/canvas`}>Canvas skill</a> teaches an agent to search the registry first, use the tokens, follow the accessibility rules and never invent figures or testimonials. Clone the repository, then copy the folder into your project.</p>
+	<Code code={clone} label="Copy clone command" />
 	{skills.map(({ clients, code }) => (
 		<h3>{clients}</h3>
 		<Code code={code} label={`Copy skill setup for ${clients}`} />

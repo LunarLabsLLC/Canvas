@@ -25,7 +25,7 @@ export const copyNote = ({ effect }: Effect) =>
 export const importNote = ({ background, effect }: Effect) =>
 	background
 		? `For a CLI install, import from \`canvas/motion/backgrounds/${effect}\` in your library directory.`
-		: "The example imports the workspace packages. For the React bindings in a CLI project, add `motion/presence` and import from `canvas/motion/react`. The `motion-` classes style this preview.";
+		: "The example imports the npm packages. For the React bindings in a CLI project, add `motion/presence` and import from `canvas/motion/react`. The `motion-` classes style this preview.";
 
 export const costNote =
 	"Mean main-thread time per drawn frame at 1440 × 900 and 1× pixel density. Lower values leave more time for the rest of the page.";

@@ -2,12 +2,14 @@
 
 Adds Canvas components, styles, icons and themes to a project as source files you own. Works with Next.js, Astro, Vite with React and plain HTML, on Node.js 22.13 or later.
 
-The package isn't on npm yet. Build it from this repository with `bun run build`, then run `node packages/cli/dist/canvas.js` in your project.
+Run it in your project:
 
 ```sh
-canvas init
-canvas add button dialog
+npx @lunarlabs/canvas init
+npx @lunarlabs/canvas add button dialog
 ```
+
+In the table below, `canvas` stands for `npx @lunarlabs/canvas`. Installing the package globally with `npm install -g @lunarlabs/canvas` gives you that command.
 
 | Command                    | What it does                                             |
 | -------------------------- | -------------------------------------------------------- |

@@ -1,6 +1,6 @@
 # Canvas Blocks
 
-`canvas add block/hero-editorial` copies React source and its Canvas dependencies. For plain HTML use `canvas add html/hero-editorial`. Load the project's generated `canvas/canvas.css` once. Replace sample data and destinations before publishing.
+`npx @lunarlabs/canvas add block/hero-editorial` copies React source and its Canvas dependencies. For plain HTML use `npx @lunarlabs/canvas add html/hero-editorial`. Run `npx @lunarlabs/canvas init` once first. Load the project's generated `canvas/canvas.css` once. Replace sample data and destinations before publishing.
 
 ## Adding a block
 

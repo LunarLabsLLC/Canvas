@@ -1,7 +1,7 @@
 import { examples } from "../examples";
 import type { Component, Prop } from "../react/types";
 import { fence, list, table } from "./format";
-import { cli, cliNote } from "./install";
+import { cli } from "./install";
 
 export const importLine = ({ name, parts }: Component) =>
 	`import {\n${parts.map((part) => `\t${part.name},`).join("\n")}\n} from "@/components/canvas/${name}";`;
@@ -50,9 +50,8 @@ export function reactMarkdown(
 		]),
 		"## Installation",
 		fence("sh", cli(name)),
-		cliNote,
 		fence("tsx", importLine(component)),
-		"The examples import from `@lunarlabs/canvas-ui`, the workspace package in the repository.",
+		"The examples import from `@lunarlabs/canvas-ui`, the package on npm.",
 		`npm dependencies: ${component.dependencies.join(", ")}`,
 		...(usage ? [usage] : []),
 		"## Props",

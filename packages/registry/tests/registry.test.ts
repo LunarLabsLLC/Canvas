@@ -86,7 +86,7 @@ test("a component declares everything its files import", () => {
 		);
 		for (const { target, content } of item.files) {
 			if (!/\.tsx?$/.test(target)) continue;
-			expect(content).not.toMatch(/from "\.|@lunarlabs/);
+			expect(content).not.toMatch(/(from |import\(|import )"(\.|@lunarlabs)/);
 			for (const [, specifier] of content.matchAll(/from "(@\/[^"]+)"/g))
 				expect(known, `${item.name} imports ${specifier}`).toContain(
 					specifier as string,

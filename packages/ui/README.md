@@ -2,14 +2,12 @@
 
 Accessible React components for Canvas. Keyboard, focus and ARIA behaviour lives in `src/internal`; appearance comes from the Canvas tokens and CSS.
 
-Part of [Canvas](../../README.md). Not yet published to npm.
+Part of [Canvas](../../README.md).
 
 ## Install
 
-There is no registry install yet. Inside this repository, build the package before importing from `dist/`:
-
 ```sh
-bun run --filter @lunarlabs/canvas-ui build
+npm install @lunarlabs/canvas-ui
 ```
 
 The package needs React 19 or later.

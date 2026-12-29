@@ -106,7 +106,9 @@ test("install commands name each item once", async () => {
 	const { text } = await call("get_install_command", {
 		names: ["button", "theme/oled", "button"],
 	});
-	expect(text).toContain("```sh\ncanvas add button theme/oled\n```");
+	expect(text).toContain(
+		"```sh\nnpx @lunarlabs/canvas add button theme/oled\n```",
+	);
 	expect(text).toContain("npm packages: react@>=19");
 });
 

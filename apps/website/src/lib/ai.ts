@@ -1,5 +1,5 @@
-const checkout = "/path/to/Canvas";
-const server = `${checkout}/packages/mcp/dist/canvas-mcp.js`;
+export const checkout = "/tmp/Canvas";
+const server = "npx -y @lunarlabs/canvas-mcp";
 
 export const clients = [
 	{
@@ -7,14 +7,14 @@ export const clients = [
 		version: "2.1.358",
 		lang: "bash",
 		steps: "Run this in your project.",
-		code: `claude mcp add canvas -- node ${server}`,
+		code: `claude mcp add canvas -- ${server}`,
 	},
 	{
 		name: "Codex",
 		version: "0.180.0",
 		lang: "bash",
 		steps: "Run this in any folder.",
-		code: `codex mcp add canvas -- node ${server}`,
+		code: `codex mcp add canvas -- ${server}`,
 	},
 	{
 		name: "Cursor CLI",
@@ -25,8 +25,8 @@ export const clients = [
 		code: `{
   "mcpServers": {
     "canvas": {
-      "command": "node",
-      "args": ["${server}"]
+      "command": "npx",
+      "args": ["-y", "@lunarlabs/canvas-mcp"]
     }
   }
 }`,
@@ -37,7 +37,7 @@ export const clients = [
 		lang: "bash",
 		steps:
 			"Run this in any folder. Gemini CLI starts the server only in folders you trust.",
-		code: `gemini mcp add --scope user canvas node ${server}`,
+		code: `gemini mcp add --scope user canvas ${server}`,
 	},
 	{
 		name: "OpenCode",
@@ -48,7 +48,7 @@ export const clients = [
   "mcp": {
     "canvas": {
       "type": "local",
-      "command": ["node", "${server}"]
+      "command": ["npx", "-y", "@lunarlabs/canvas-mcp"]
     }
   }
 }`,

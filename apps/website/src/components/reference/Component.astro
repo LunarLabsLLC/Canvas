@@ -25,8 +25,8 @@ const prompt = `Use the Canvas CSS ${title.toLowerCase()} in my project. Keep th
 <h2 id="accessibility">Accessibility</h2>
 <p>{access}</p>
 <h2 id="installation">Installation</h2>
-<p>Canvas CSS isn’t on npm yet. <a class="cv-link" href="/docs/">Build and register the package</a> before linking it in your project.</p>
-<Code code={cssPackage.link} label="Copy install command" />
+<p>Install the package, then <a class="cv-link" href="/docs/#stylesheet">import the stylesheet</a>.</p>
+<Code code={cssPackage.install} label="Copy install command" />
 <style>
 	.actions {display:flex; flex-wrap:wrap; gap:4px; margin-left:-12px; color:var(--muted);}
 	.actions :global(button) {padding-inline:12px; color:inherit;}

@@ -10,7 +10,7 @@ import {
 	playbackNote,
 } from "../motion/usage";
 import { fence, table } from "./format";
-import { cli, cliNote } from "./install";
+import { cli } from "./install";
 import { propsTable } from "./react";
 
 export const motionMarkdown = (page: Effect, code: string) =>
@@ -34,7 +34,6 @@ export const motionMarkdown = (page: Effect, code: string) =>
 			: []),
 		"## Installation",
 		fence("sh", cli(`motion/${page.effect}`)),
-		cliNote,
 		copyNote(page),
 		importNote(page),
 		"## Accessibility",

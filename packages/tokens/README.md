@@ -2,14 +2,12 @@
 
 Design tokens for Canvas as CSS variables, JSON, TypeScript and Tailwind presets.
 
-Part of [Canvas](../../README.md). Not yet published to npm.
+Part of [Canvas](../../README.md).
 
 ## Install
 
-There is no registry install yet. Inside this repository the package resolves through the Bun workspace. Build it before importing from `dist/`:
-
 ```sh
-bun run --filter @lunarlabs/canvas-tokens build
+npm install @lunarlabs/canvas-tokens
 ```
 
 ## Usage

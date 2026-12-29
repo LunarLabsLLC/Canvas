@@ -1,14 +1,13 @@
 ---
 import Demo from "../../generated/ReactDemo.astro";
 import { documentOf } from "../../lib/markdown/documents";
-import { cli, cliNote } from "../../lib/markdown/install";
+import { cli } from "../../lib/markdown/install";
 import { htmlSource, importLine } from "../../lib/markdown/react";
 import type { Component } from "../../lib/react/types";
 import Code from "../examples/Code.astro";
 import Copy from "../examples/Copy.astro";
 import Stage from "../examples/Stage.astro";
 import ThemeSelect from "../examples/ThemeSelect.astro";
-import Inline from "./Inline.astro";
 import PropsTable from "./PropsTable.astro";
 import SourceTabs from "./SourceTabs.astro";
 
@@ -53,10 +52,9 @@ const prompt = `Use the Canvas React ${title} component in my project. Add it wi
 
 <h2 id="installation">Installation</h2>
 <Code code={cli(name)} label="Copy install command" />
-<p><Inline text={cliNote} /></p>
 <p>The CLI copies the component, the helpers it imports and its styles into your project. Import from there:</p>
 <Code lang="ts" code={importLine(component)} label="Copy import" />
-<p>The examples on this page import from <code>@lunarlabs/canvas-ui</code>, the workspace package in the repository.</p>
+<p>The examples on this page import from <code>@lunarlabs/canvas-ui</code>, the package on npm.</p>
 <p>npm dependencies: {component.dependencies.map((dependency, i) => <>{i > 0 && ", "}<code>{dependency.replace(/@(?=[^@]*$)/, " ")}</code></>)}</p>
 {usage && <p>{usage}</p>}
 

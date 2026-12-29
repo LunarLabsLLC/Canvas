@@ -18,8 +18,7 @@ export const sections = [
 	{
 		title: "Components",
 		slug: "components",
-		description:
-			"Canvas UI for React and framework-free CSS components. Neither is on npm yet.",
+		description: "Canvas UI for React and framework-free CSS components.",
 	},
 	{
 		title: "Icons",
@@ -52,7 +51,7 @@ export const guides = [
 		title: "Installation",
 		href: "/docs/",
 		description:
-			"Add source files to your project with the Canvas CLI or link the full CSS library.",
+			"Add source files to your project with the Canvas CLI or install the full CSS library.",
 	},
 	{
 		title: "Tokens",
@@ -71,7 +70,7 @@ export const guides = [
 		href: "/docs/ai/",
 		description:
 			"Connect a coding agent to the Canvas MCP server, install the skill or read the docs as Markdown.",
-		headings: ["Build", "MCP server", "Clients", "Skill", "Markdown"],
+		headings: ["MCP server", "Clients", "Skill", "Markdown"],
 	},
 ] as const;
 
@@ -179,10 +178,3 @@ export const searchIndex = [
 	themeEditor,
 	...sections.filter((section) => section.slug !== "motion"),
 ];
-export const checkout = `git clone ${repository}.git
-cd Canvas
-bun install --frozen-lockfile --ignore-scripts
-bun run --filter './packages/*' build`;
-export const linkCli = "(cd packages/cli && bun link)";
-export const install =
-	"bun link @lunarlabs/canvas-tokens\nbun link @lunarlabs/canvas-themes\nbun link @lunarlabs/canvas-css";

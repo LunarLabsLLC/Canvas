@@ -2,14 +2,12 @@
 
 Contrast-checked themes for Canvas, and a builder for custom ones.
 
-Part of [Canvas](../../README.md). Not yet published to npm.
+Part of [Canvas](../../README.md).
 
 ## Install
 
-There is no registry install yet. Inside this repository, build the package before importing from `dist/`:
-
 ```sh
-bun run --filter @lunarlabs/canvas-themes build
+npm install @lunarlabs/canvas-themes
 ```
 
 ## Built-in themes

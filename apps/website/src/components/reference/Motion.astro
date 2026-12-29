@@ -1,5 +1,5 @@
 ---
-import { cli, cliNote } from "../../lib/markdown/install";
+import { cli } from "../../lib/markdown/install";
 import type { Effect } from "../../lib/motion";
 import { backgroundProps } from "../../lib/motion/options";
 import { copyNote, importNote, mountCode, mountNote, playbackNote } from "../../lib/motion/usage";
@@ -35,7 +35,6 @@ if (!code) throw new Error(`Missing motion demo for ${page.effect}`);
 </>}
 <h2 id="installation">Installation</h2>
 <Code code={cli(`motion/${page.effect}`)} label="Copy install command" />
-<p><Inline text={cliNote} /></p>
 <p><Inline text={copyNote(page)} /></p>
 <p><Inline text={importNote(page)} /></p>
 <h2 id="accessibility">Accessibility</h2>

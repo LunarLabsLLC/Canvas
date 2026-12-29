@@ -2,17 +2,13 @@
 
 Framework-free CSS components for Canvas, built on the design tokens.
 
-Part of [Canvas](../../README.md). Not yet published to npm.
+Part of [Canvas](../../README.md).
 
 ## Install
 
-There is no registry install yet. Inside this repository, build the stylesheets before importing them:
-
 ```sh
-bun run --filter @lunarlabs/canvas-css build
+npm install @lunarlabs/canvas-css
 ```
-
-This writes `dist/canvas.css` and `dist/canvas.min.css`.
 
 ## Usage
 

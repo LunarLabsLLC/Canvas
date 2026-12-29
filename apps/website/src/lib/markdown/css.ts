@@ -21,7 +21,7 @@ export const cssMarkdown = ({
 		"## Accessibility",
 		access,
 		"## Installation",
-		"Canvas CSS isn’t on npm yet. [Build and register the package](/docs.md) before linking it in your project.",
-		fence("sh", cssPackage.link),
+		"Install the package, then import the stylesheet.",
+		fence("sh", cssPackage.install),
 		fence("css", cssPackage.stylesheet),
 	].join("\n\n");

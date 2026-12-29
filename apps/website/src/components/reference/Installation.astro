@@ -1,28 +1,17 @@
 ---
-import { checkout, install, linkCli } from "../../lib/catalog";
-import { cli } from "../../lib/markdown/install";
+import { cli, cssPackage } from "../../lib/markdown/install";
 import Code from "../examples/Code.astro";
-
-const register = `for pkg in tokens themes css; do
-  (cd packages/$pkg && bun link)
-done`;
 ---
-<p>Canvas isn’t on npm yet. You’ll need Git, Node.js 22.13 or later and Bun.</p>
-<h2 id="build">Build</h2>
-<Code code={checkout} />
+<p>Canvas is on npm. You’ll need Node.js 22.13 or later.</p>
 <h2 id="cli">CLI</h2>
-<p>Register the <code>canvas</code> command from the root of the Canvas checkout. Make sure Bun’s bin directory is on your PATH.</p>
-<Code code={linkCli} />
 <p>In your React project, initialise Canvas once and add a button. The CLI copies the component and its styles into your project.</p>
-<Code code={cli("button")} />
-<h2 id="link">Link</h2>
-<p>For the full CSS library without React, register these packages from the root of the Canvas checkout.</p>
-<Code code={register} />
-<p>Run this in the project that will use Canvas. Keep the Canvas checkout in place while the packages are linked.</p>
-<Code code={install} label="Copy install command" />
+<Code code={cli("button")} label="Copy install command" />
+<h2 id="package">CSS package</h2>
+<p>For the full CSS library without React, install the package.</p>
+<Code code={cssPackage.install} label="Copy install command" />
 <h2 id="stylesheet">Stylesheet</h2>
 <p>Import the stylesheet at the top of your CSS with a bundler that resolves package imports. It includes the reset, design tokens, light and dark themes, and all CSS components.</p>
-<Code lang="css" code={'@import "@lunarlabs/canvas-css/canvas.css";'} />
+<Code lang="css" code={cssPackage.stylesheet} />
 <p>Use the component classes directly in HTML.</p>
 <Code lang="html" code={'<button class="cv-button" type="button">Save</button>'} />
 <h2 id="packages">Packages</h2>

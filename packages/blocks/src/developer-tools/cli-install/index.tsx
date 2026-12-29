@@ -5,17 +5,16 @@ import { type FeedProps, Operations } from "../../application/operations";
 
 const sample = {
 	title: "Install the Canvas CLI",
-	requirements:
-		"Start in the Canvas repository with Bun and Node.js 22.13 or later.",
-	build: "bun install --frozen-lockfile --ignore-scripts\nbun run build",
+	requirements: "You need Node.js 22.13 or later.",
+	check: "node --version",
 	commands: [
 		{
 			filename: "Install globally",
-			code: "npm install -g ./packages/cli\ncanvas --help",
+			code: "npm install -g @lunarlabs/canvas\ncanvas --help",
 		},
 		{
 			filename: "Run directly",
-			code: "node packages/cli/dist/canvas.js --help",
+			code: "npx @lunarlabs/canvas --help",
 		},
 	],
 };
@@ -27,17 +26,17 @@ export default function CliInstall({
 		<Operations
 			{...feed}
 			title={data.title}
-			sample={data === sample && "Example · Local checkout"}
+			sample={data === sample && "Example · npm"}
 			empty="No commands available."
 			state={feed.state ?? (!data.commands.length ? "empty" : undefined)}
 		>
 			<ol className="cb-install">
 				<li>
 					<div>
-						<h2>Build from source</h2>
+						<h2>Check Node.js</h2>
 						<p>{data.requirements}</p>
 					</div>
-					<CodeBlock filename="Repository root" code={data.build} defaultWrap />
+					<CodeBlock filename="Terminal" code={data.check} defaultWrap />
 				</li>
 				<li>
 					<div>

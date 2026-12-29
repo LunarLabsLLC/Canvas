@@ -18,15 +18,13 @@ The `canvas` command copies components into a project as source files the projec
 
 ## Set up the CLI
 
-The packages aren't on npm yet. Clone the Canvas repository, build it, then start the CLI from the project that will use it:
+Run the CLI from the project that will use it. It needs Node.js 22.13 or later:
 
 ```sh
-bun install --frozen-lockfile --ignore-scripts
-bun run build
-node /path/to/Canvas/packages/cli/dist/canvas.js init
+npx @lunarlabs/canvas init
 ```
 
-In this file, `canvas` stands for `node /path/to/Canvas/packages/cli/dist/canvas.js`.
+In this file, `canvas` stands for `npx @lunarlabs/canvas`.
 
 `canvas init` detects Next.js, Astro, Vite with React or plain HTML and writes `canvas.json` and the base styles. It asks before writing. Without a terminal, show the user the plan from `canvas init --dry-run`, then pass `--yes`.
 
@@ -57,7 +55,7 @@ In this file, `canvas` stands for `node /path/to/Canvas/packages/cli/dist/canvas
 
 ## Components
 
-- After `canvas add`, import from the project's own files, such as `@/components/canvas/button`. The folder is set in `canvas.json`. Examples in the docs import from `@lunarlabs/canvas-ui`, which is for projects that link the packages.
+- After `canvas add`, import from the project's own files, such as `@/components/canvas/button`. The folder is set in `canvas.json`. Examples in the docs import from `@lunarlabs/canvas-ui`, which is for projects that install the packages.
 - Compose the parts the reference shows. `Dialog` needs `DialogContent` and `DialogTitle`.
 - To give a trigger the look of a button, pass `render={<Button />}` instead of nesting one button in another.
 - In plain HTML, use the classes with native elements, such as `cv-button` on a `<button>`.

@@ -2,14 +2,12 @@
 
 Motion primitives, text effects, interactions and backgrounds for the web, with optional React bindings.
 
-Part of [Canvas](../../README.md). Not yet published to npm.
+Part of [Canvas](../../README.md).
 
 ## Install
 
-There is no registry install yet. Inside this repository, build the package before importing from `dist/`:
-
 ```sh
-bun run --filter @lunarlabs/canvas-motion build
+npm install @lunarlabs/canvas-motion
 ```
 
 ## Usage

@@ -49,7 +49,7 @@ const entries = packages.flatMap(({ name, bin, exports }) => [
 	<Code code="bun scripts/architecture.ts" />
 
 	<h2 id="package-names">Package names</h2>
-	<p>Packages are scoped <code>@lunarlabs/canvas-*</code>. The command line tool is <code>@lunarlabs/canvas</code>. None is published to npm yet.</p>
+	<p>Packages are scoped <code>@lunarlabs/canvas-*</code>. The command line tool is <code>@lunarlabs/canvas</code>. The release workflow publishes them to npm.</p>
 
 	<h2 id="entry-points">Entry points</h2>
 	<p>This table is built from each <code>exports</code> and <code>bin</code> map. Paths are relative to the package. A <code>*</code> stands for a file name. Run <code>bun run --filter './packages/*' build</code> to produce <code>dist</code>.</p>

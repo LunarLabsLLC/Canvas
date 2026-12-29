@@ -4,18 +4,13 @@ test.beforeEach(async ({ page }) => {
 	await page.goto("/");
 });
 
-test("install commands use the source checkout and local CLI", async ({
-	page,
-}) => {
-	await page.getByText("Install from source").click();
-	const setup = page.getByRole("button", { name: "Copy install command" });
-	await expect(setup).toHaveAttribute(
-		"data-copy",
-		/bun install .*\n.*build\n.*packages\/cli && bun link/,
-	);
+test("the add command installs from npm", async ({ page }) => {
 	await expect(
 		page.getByRole("button", { name: "Copy canvas add command" }),
-	).toHaveAttribute("data-copy", "canvas init && canvas add button");
+	).toHaveAttribute(
+		"data-copy",
+		"npx @lunarlabs/canvas init && npx @lunarlabs/canvas add button",
+	);
 });
 
 test("icon search copies the selected style and continues in the library", async ({

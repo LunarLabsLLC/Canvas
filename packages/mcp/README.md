@@ -2,14 +2,14 @@
 
 Answers questions about Canvas for coding tools that speak the Model Context Protocol (MCP). It runs over stdio on Node.js 22.13 or later and works offline.
 
-The package isn't on npm yet. Build it from this repository with `bun run build`, then start `packages/mcp/dist/canvas-mcp.js` with Node from your client:
+Add it to your client, which downloads and starts it with `npx`:
 
 ```json
 {
 	"mcpServers": {
 		"canvas": {
-			"command": "node",
-			"args": ["/path/to/Canvas/packages/mcp/dist/canvas-mcp.js"]
+			"command": "npx",
+			"args": ["-y", "@lunarlabs/canvas-mcp"]
 		}
 	}
 }

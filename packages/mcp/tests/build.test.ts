@@ -40,7 +40,11 @@ test.each(["legacy", "auto"] as const)(
 		for (const [name, input, expected] of [
 			["search", { query: "dialog" }, "dialog (ui)"],
 			["get_item", { name: "button" }, "# Button for React"],
-			["get_install_command", { names: ["button"] }, "canvas add button"],
+			[
+				"get_install_command",
+				{ names: ["button"] },
+				"@lunarlabs/canvas add button",
+			],
 			["get_icon", { name: "check" }, "<svg"],
 			["generate_theme", { accent: "#1f4fd8" }, "--cv-color-primary-600"],
 		] as const) {
@@ -57,12 +61,17 @@ test.each(clients)(
 	async ({ code, lang }) => {
 		const [command = "", ...args] =
 			lang === "json"
-				? (code.match(/(?<=")(node|\/[^"]+)(?=")/g) ?? [])
-				: code.slice(code.indexOf("node ")).split(" ");
-		expect(args).toEqual(["/path/to/Canvas/packages/mcp/dist/canvas-mcp.js"]);
+				? (code.match(/(?<=")(npx|-y|@lunarlabs\/[\w-]+)(?=")/g) ?? [])
+				: code.slice(code.indexOf("npx ")).split(" ");
+		expect([command, ...args]).toEqual(["npx", "-y", manifest.name]);
+		expect(Object.keys(manifest.bin)).toEqual(["canvas-mcp"]);
 		const client = new Client({ name: "test", version: "1.0.0" });
 		await client.connect(
-			new StdioClientTransport({ command, args: [entry], cwd: folder }),
+			new StdioClientTransport({
+				command: "node",
+				args: [entry],
+				cwd: folder,
+			}),
 		);
 		expect((await client.listTools()).tools).toHaveLength(5);
 		await client.close();

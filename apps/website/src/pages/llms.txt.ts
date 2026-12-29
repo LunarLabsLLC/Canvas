@@ -59,7 +59,7 @@ export const GET: APIRoute = ({ site }) => {
 	return new Response(
 		[
 			"# Canvas",
-			"> Canvas is a free, open-source library of React and CSS components, icons, motion effects, themes and page blocks for your projects. Try them in Canvas Studio. The packages aren’t on npm yet. Build from source under the LunarLabs Open Source License.",
+			"> Canvas is a free, open-source library of React and CSS components, icons, motion effects, themes and page blocks for your projects. Try them in Canvas Studio. Install the packages from npm, or add source files with `npx @lunarlabs/canvas`. Free under the LunarLabs Open Source License.",
 			...Object.entries(documented).flatMap(([heading, entries]) => [
 				`## ${heading}`,
 				list(
