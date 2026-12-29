@@ -1,0 +1,115 @@
+.cv-progress {
+	--progress-direction: 1;
+
+	inline-size: 100%;
+	block-size: var(--cv-space-1);
+	overflow: clip;
+	border-radius: var(--cv-radius-full);
+	background-color: var(--cv-color-action-secondary-active);
+}
+
+.cv-progress:dir(rtl) {
+	--progress-direction: -1;
+}
+
+.cv-progress-fill {
+	display: block;
+	inline-size: 100%;
+	block-size: 100%;
+	border-radius: inherit;
+	background-color: var(--cv-color-action-primary);
+	translate: calc((var(--progress, 0) - 100) * 1% * var(--progress-direction)) 0;
+	transition: translate var(--cv-spring-smooth-duration) var(--cv-spring-smooth);
+}
+
+.cv-progress:not([aria-valuenow]) .cv-progress-fill {
+	inline-size: 40%;
+	translate: calc(-100% * var(--progress-direction)) 0;
+	animation: cv-progress 1.4s var(--cv-ease-in-out) infinite;
+}
+
+.cv-progress--circular {
+	--progress-size: var(--cv-space-8);
+
+	display: inline-block;
+	flex: none;
+	inline-size: var(--progress-size);
+	block-size: var(--progress-size);
+	overflow: visible;
+	background-color: transparent;
+	color: var(--cv-color-action-primary);
+}
+
+.cv-progress--circular svg {
+	inline-size: 100%;
+	block-size: 100%;
+	rotate: -90deg;
+	fill: none;
+	stroke: currentcolor;
+	stroke-width: 3;
+	stroke-linecap: round;
+}
+
+.cv-progress--circular:dir(rtl) svg {
+	scale: 1 -1;
+}
+
+.cv-progress--circular circle:first-child {
+	stroke: var(--cv-color-action-secondary-active);
+}
+
+.cv-progress--circular circle:last-child {
+	stroke-dasharray: 100;
+	stroke-dashoffset: calc(100 - var(--progress, 0));
+	transition: stroke-dashoffset var(--cv-spring-smooth-duration)
+		var(--cv-spring-smooth);
+}
+
+.cv-progress--circular[aria-valuenow="0"] circle:last-child {
+	visibility: hidden;
+}
+
+.cv-progress--circular:not([aria-valuenow]) {
+	animation: cv-spin 1s linear infinite;
+}
+
+.cv-progress--circular:not([aria-valuenow]) circle:last-child {
+	stroke-dashoffset: 72;
+}
+
+@keyframes cv-progress {
+	to {
+		translate: calc(250% * var(--progress-direction)) 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cv-progress-fill,
+	.cv-progress--circular circle:last-child {
+		transition: none;
+	}
+
+	.cv-progress:not([aria-valuenow]) .cv-progress-fill {
+		inline-size: 100%;
+		translate: none;
+		animation: cv-pulse 2s ease-in-out infinite;
+	}
+
+	.cv-progress--circular:not([aria-valuenow]) {
+		animation: cv-pulse 2s ease-in-out infinite;
+	}
+}
+
+@media (forced-colors: active) {
+	.cv-progress:not(.cv-progress--circular) {
+		outline: 1px solid CanvasText;
+	}
+
+	.cv-progress--circular {
+		color: Highlight;
+	}
+
+	.cv-progress-fill {
+		background-color: Highlight;
+	}
+}

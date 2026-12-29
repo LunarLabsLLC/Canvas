@@ -1,0 +1,45 @@
+.cv-avatar {
+	--avatar-size: var(--cv-space-8);
+
+	position: relative;
+	display: inline-grid;
+	flex: none;
+	place-items: center;
+	overflow: clip;
+	inline-size: var(--avatar-size);
+	block-size: var(--avatar-size);
+	border-radius: var(--cv-radius-full);
+	background-color: var(--cv-color-action-secondary);
+	color: var(--cv-color-text-secondary);
+	font-family: var(--cv-font-body);
+	font-size: calc(var(--avatar-size) * 0.375);
+	font-weight: var(--cv-font-weight-semibold);
+	line-height: 1;
+	user-select: none;
+}
+
+.cv-avatar--sm {
+	--avatar-size: var(--cv-space-6);
+}
+
+.cv-avatar--lg {
+	--avatar-size: var(--cv-space-12);
+}
+
+.cv-avatar > img {
+	position: absolute;
+	inset: 0;
+	inline-size: 100%;
+	block-size: 100%;
+	background-color: var(--cv-color-surface);
+	color: transparent;
+	object-fit: cover;
+}
+
+.cv-avatar::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border: 1px solid var(--cv-color-action-secondary);
+	border-radius: inherit;
+}

@@ -1,0 +1,147 @@
+.cv-text {
+	font-family: var(--cv-font-body);
+}
+
+.cv-heading {
+	color: var(--cv-color-text-primary);
+	font-family: var(--cv-font-heading);
+	text-wrap: balance;
+}
+
+.cv-text--xs {
+	font-size: var(--cv-text-xs);
+	font-weight: var(--cv-text-xs-font-weight);
+	line-height: var(--cv-text-xs-line-height);
+	letter-spacing: var(--cv-text-xs-letter-spacing);
+}
+
+.cv-text--sm {
+	font-size: var(--cv-text-sm);
+	font-weight: var(--cv-text-sm-font-weight);
+	line-height: var(--cv-text-sm-line-height);
+	letter-spacing: var(--cv-text-sm-letter-spacing);
+}
+
+.cv-text--base {
+	font-size: var(--cv-text-base);
+	font-weight: var(--cv-text-base-font-weight);
+	line-height: var(--cv-text-base-line-height);
+	letter-spacing: var(--cv-text-base-letter-spacing);
+}
+
+.cv-text--lg {
+	font-size: var(--cv-text-lg);
+	font-weight: var(--cv-text-lg-font-weight);
+	line-height: var(--cv-text-lg-line-height);
+	letter-spacing: var(--cv-text-lg-letter-spacing);
+}
+
+.cv-text--xl {
+	font-size: var(--cv-text-xl);
+	font-weight: var(--cv-text-xl-font-weight);
+	line-height: var(--cv-text-xl-line-height);
+	letter-spacing: var(--cv-text-xl-letter-spacing);
+}
+
+.cv-text--2xl {
+	font-size: var(--cv-text-2xl);
+	font-weight: var(--cv-text-2xl-font-weight);
+	line-height: var(--cv-text-2xl-line-height);
+	letter-spacing: var(--cv-text-2xl-letter-spacing);
+}
+
+.cv-text--3xl {
+	font-size: var(--cv-text-3xl);
+	font-weight: var(--cv-text-3xl-font-weight);
+	line-height: var(--cv-text-3xl-line-height);
+	letter-spacing: var(--cv-text-3xl-letter-spacing);
+}
+
+.cv-text--4xl {
+	font-size: var(--cv-text-4xl);
+	font-weight: var(--cv-text-4xl-font-weight);
+	line-height: var(--cv-text-4xl-line-height);
+	letter-spacing: var(--cv-text-4xl-letter-spacing);
+}
+
+.cv-text--5xl {
+	font-size: var(--cv-text-5xl);
+	font-weight: var(--cv-text-5xl-font-weight);
+	line-height: var(--cv-text-5xl-line-height);
+	letter-spacing: var(--cv-text-5xl-letter-spacing);
+}
+
+.cv-text--6xl {
+	font-size: var(--cv-text-6xl);
+	font-weight: var(--cv-text-6xl-font-weight);
+	line-height: var(--cv-text-6xl-line-height);
+	letter-spacing: var(--cv-text-6xl-letter-spacing);
+}
+
+:where(.cv-heading):is(
+	.cv-text--xs,
+	.cv-text--sm,
+	.cv-text--base,
+	.cv-text--lg
+) {
+	font-weight: var(--cv-font-weight-bold);
+}
+
+.cv-text--regular {
+	font-weight: var(--cv-font-weight-regular);
+}
+
+.cv-text--medium {
+	font-weight: var(--cv-font-weight-medium);
+}
+
+.cv-text--semibold {
+	font-weight: var(--cv-font-weight-semibold);
+}
+
+.cv-text--bold {
+	font-weight: var(--cv-font-weight-bold);
+}
+
+.cv-text--extrabold {
+	font-weight: var(--cv-font-weight-extrabold);
+}
+
+.cv-text--primary {
+	color: var(--cv-color-text-primary);
+}
+
+.cv-text--secondary {
+	color: var(--cv-color-text-secondary);
+}
+
+.cv-text--tertiary {
+	color: var(--cv-color-text-tertiary);
+}
+
+.cv-text--accent {
+	color: var(--cv-color-text-accent);
+}
+
+.cv-text--success {
+	color: var(--cv-color-success-fg);
+}
+
+.cv-text--warning {
+	color: var(--cv-color-warning-fg);
+}
+
+.cv-text--error {
+	color: var(--cv-color-error-fg);
+}
+
+.cv-text--numeric {
+	font-variant-numeric: tabular-nums;
+}
+
+.cv-text--truncate {
+	display: block;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}

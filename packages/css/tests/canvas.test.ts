@@ -16,33 +16,42 @@ test("layers are declared before any rule", () => {
 });
 
 test("ships every component, variant and size", () => {
-	const classes = names(components, /\.(cv-[\w-]+)/g);
-	expect([...classes].sort()).toEqual([
-		"cv-badge",
-		"cv-badge--error",
-		"cv-badge--info",
-		"cv-badge--success",
-		"cv-badge--warning",
-		"cv-button",
-		"cv-button--danger",
-		"cv-button--ghost",
-		"cv-button--lg",
-		"cv-button--secondary",
-		"cv-button--sm",
-		"cv-card",
-		"cv-card--elevated",
-		"cv-divider",
-		"cv-divider--vertical",
-		"cv-input",
-		"cv-kbd",
-		"cv-link",
-		"cv-skeleton",
-		"cv-spinner",
-	]);
+	const classes = [...names(components, /\.(cv-[\w-]+)/g)].sort();
+	const variants = new Map<string, string[]>();
+	for (const name of classes) {
+		const [base = name, variant] = name.split("--");
+		variants.set(base, [
+			...(variants.get(base) ?? []),
+			...(variant === undefined ? [] : [variant]),
+		]);
+	}
+	expect(
+		[...variants].map(([base, list]) => [base, ...list].join(" ")),
+	).toMatchSnapshot();
 });
 
-test("every variable in use is declared", () => {
-	const declared = names(css, /(--[\w-]+):/g);
+const setWhileRunning = [
+	"--active-tab-height",
+	"--active-tab-left",
+	"--active-tab-top",
+	"--active-tab-width",
+	"--anchor-width",
+	"--available-height",
+	"--keyboard-inset",
+	"--progress",
+	"--toast-count",
+	"--toast-front-height",
+	"--toast-height",
+	"--toast-index",
+	"--toast-offset",
+	"--toast-stack-height",
+	"--toast-swipe-x",
+	"--toast-swipe-y",
+	"--transform-origin",
+];
+
+test("every variable in use is declared or set while running", () => {
+	const declared = new Set([...names(css, /(--[\w-]+):/g), ...setWhileRunning]);
 	const missing = [...names(css, /var\((--[\w-]+)/g)].filter(
 		(name) => !declared.has(name),
 	);
@@ -56,10 +65,24 @@ test("authored rules use logical properties only", () => {
 	expect(physical).toBeNull();
 });
 
-test("every animated component respects reduced motion", () => {
-	for (const block of components.split(/\n(?=\.cv-[\w]+ \{)/)) {
-		if (/^\t(?:animation|transition):/m.test(block))
-			expect(block).toContain("prefers-reduced-motion: reduce");
+test("every moving part respects reduced motion", async () => {
+	const source = new URL("../src/", import.meta.url).pathname;
+	for (const path of new Bun.Glob("components/**/*.css").scanSync(source)) {
+		const sheet = await Bun.file(`${source}${path}`).text();
+		const still = [
+			...sheet.matchAll(
+				/^@media \(prefers-reduced-motion: reduce\) \{\n(.*?)^\}/gms,
+			),
+		].join("\n");
+		for (const [, selector = "", body = ""] of sheet.matchAll(
+			/^([.:][^{]+) \{\n(.*?)^\}/gms,
+		))
+			if (
+				/^\t(?:animation: (?!none)|transition:[^;]*\b(?:translate|scale|rotate|size|stroke-dashoffset)\b)/m.test(
+					body,
+				)
+			)
+				expect(still).toContain(selector);
 	}
 });
 

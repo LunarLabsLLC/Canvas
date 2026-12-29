@@ -1,4 +1,5 @@
 .cv-button {
+	--button-size: var(--cv-density-control-md);
 	--button-fill: var(--cv-color-action-primary);
 	--button-fill-hover: var(--cv-color-action-primary-hover);
 	--button-fill-active: var(--cv-color-action-primary-active);
@@ -9,8 +10,8 @@
 	align-items: center;
 	justify-content: center;
 	gap: var(--cv-space-2);
-	min-block-size: var(--cv-density-control-md);
-	padding-block: var(--cv-space-1);
+	min-block-size: var(--button-size);
+	padding-block: calc((var(--button-size) - 1lh) / 2 - 1px);
 	padding-inline: var(--cv-density-padding-md);
 	border: 1px solid transparent;
 	border-radius: var(--cv-radius-md);
@@ -28,6 +29,12 @@
 	transition:
 		background-color var(--cv-duration-fast) var(--cv-ease-standard),
 		scale var(--cv-spring-snappy-duration) var(--cv-spring-snappy);
+}
+
+.cv-button > svg {
+	flex: none;
+	inline-size: 1rem;
+	block-size: 1rem;
 }
 
 .cv-button--secondary {
@@ -55,16 +62,24 @@
 }
 
 .cv-button--sm {
-	min-block-size: var(--cv-density-control-sm);
+	--button-size: var(--cv-density-control-sm);
+
 	padding-inline: var(--cv-density-padding-sm);
 	border-radius: var(--cv-radius-sm);
 }
 
 .cv-button--lg {
-	min-block-size: var(--cv-density-control-lg);
+	--button-size: var(--cv-density-control-lg);
+
 	padding-inline: var(--cv-density-padding-lg);
 	font-size: var(--cv-text-base);
 	line-height: var(--cv-text-base-line-height);
+}
+
+.cv-button--icon {
+	flex: none;
+	inline-size: var(--button-size);
+	padding: 0;
 }
 
 @media (hover: hover) {
@@ -85,6 +100,18 @@
 	scale: none;
 }
 
+.cv-button[aria-busy="true"] {
+	position: relative;
+	background-color: var(--button-fill);
+	color: transparent;
+	cursor: progress;
+}
+
+.cv-button[aria-busy="true"] > .cv-spinner {
+	position: absolute;
+	color: var(--button-label);
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.cv-button {
 		transition-property: background-color;
@@ -99,5 +126,13 @@
 	.cv-button:is(:disabled, [aria-disabled="true"]) {
 		border-color: GrayText;
 		color: GrayText;
+	}
+
+	.cv-button[aria-busy="true"] {
+		color: ButtonFace;
+	}
+
+	.cv-button[aria-busy="true"] > .cv-spinner {
+		color: ButtonText;
 	}
 }
