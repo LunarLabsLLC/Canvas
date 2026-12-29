@@ -98,10 +98,31 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "bank",
+		"category": "finance",
+		"tags": ["institution", "treasury", "finance"],
+		"aliases": ["banking"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "banknote",
+		"category": "finance",
+		"tags": ["cash", "money", "payment"],
+		"aliases": ["bill"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "bar",
 		"category": "charts",
 		"tags": ["chart", "comparison"],
 		"aliases": ["bar-chart"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "barcode",
+		"category": "commerce",
+		"tags": ["product", "scan", "sku"],
+		"aliases": ["upc"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -147,6 +168,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "budget",
+		"category": "finance",
+		"tags": ["allocation", "spending", "limit"],
+		"aliases": ["spending-limit"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "bug",
 		"category": "development",
 		"tags": ["issue", "debug"],
@@ -158,6 +186,13 @@
 		"category": "databases",
 		"tags": ["memory", "fast", "temporary"],
 		"aliases": ["key-value"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "calculator",
+		"category": "finance",
+		"tags": ["budget", "estimate", "math"],
+		"aliases": ["calculate"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -189,10 +224,31 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "camera",
+		"category": "media",
+		"tags": ["photo", "capture", "picture"],
+		"aliases": ["photograph"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "candlestick",
 		"category": "charts",
 		"tags": ["market", "trading", "price"],
 		"aliases": ["ohlc"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "captions",
+		"category": "media",
+		"tags": ["subtitle", "video", "accessibility"],
+		"aliases": ["closed-captions"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "cart",
+		"category": "commerce",
+		"tags": ["buy", "checkout", "basket"],
+		"aliases": ["shopping-cart"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -357,6 +413,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "coin",
+		"category": "finance",
+		"tags": ["currency", "money", "cost"],
+		"aliases": ["dollar"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "command",
 		"category": "interfaces",
 		"tags": ["shortcut", "keyboard"],
@@ -427,10 +490,24 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "coupon",
+		"category": "commerce",
+		"tags": ["discount", "promotion", "ticket"],
+		"aliases": ["voucher"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "cpu",
 		"category": "infrastructure",
 		"tags": ["compute", "processor"],
 		"aliases": ["chip"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "credit-card",
+		"category": "finance",
+		"tags": ["payment", "billing", "debit"],
+		"aliases": ["card"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -494,6 +571,13 @@
 		"category": "databases",
 		"tags": ["disconnected", "failed"],
 		"aliases": ["database-outage"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "delivery",
+		"category": "commerce",
+		"tags": ["shipping", "logistics", "parcel"],
+		"aliases": ["delivery-truck"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -588,6 +672,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "exchange",
+		"category": "finance",
+		"tags": ["currency", "transfer", "conversion"],
+		"aliases": ["swap"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "external",
 		"category": "actions",
 		"tags": ["open", "window"],
@@ -616,10 +707,24 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "fast-forward",
+		"category": "media",
+		"tags": ["playback", "speed"],
+		"aliases": ["seek-forward"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "file",
 		"category": "files",
 		"tags": ["document", "page"],
 		"aliases": ["doc"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "film",
+		"category": "media",
+		"tags": ["cinema", "reel", "video"],
+		"aliases": ["filmstrip"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -686,6 +791,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "gift",
+		"category": "commerce",
+		"tags": ["reward", "present", "promotion"],
+		"aliases": ["present"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "git-branch",
 		"category": "development",
 		"tags": ["git", "version-control"],
@@ -725,6 +837,13 @@
 		"category": "interfaces",
 		"tags": ["apps", "layout"],
 		"aliases": ["tiles"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "headphones",
+		"category": "media",
+		"tags": ["audio", "listen", "sound"],
+		"aliases": ["headset"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -795,6 +914,13 @@
 		"category": "containers",
 		"tags": ["kubernetes", "traffic", "routing"],
 		"aliases": ["inbound"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "invoice",
+		"category": "finance",
+		"tags": ["billing", "statement", "payment"],
+		"aliases": ["bill-of-sale"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -952,6 +1078,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "microphone",
+		"category": "media",
+		"tags": ["audio", "record", "voice"],
+		"aliases": ["mic"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "minimize",
 		"category": "interfaces",
 		"tags": ["window", "size"],
@@ -991,6 +1124,13 @@
 		"category": "general",
 		"tags": ["actions", "options"],
 		"aliases": ["kebab"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "music",
+		"category": "media",
+		"tags": ["audio", "song", "track"],
+		"aliases": ["music-note"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -1061,6 +1201,13 @@
 		"category": "media",
 		"tags": ["stop", "playback"],
 		"aliases": ["hold"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "percent",
+		"category": "finance",
+		"tags": ["ratio", "rate", "interest"],
+		"aliases": ["percentage"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -1211,6 +1358,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "rewind",
+		"category": "media",
+		"tags": ["playback", "speed"],
+		"aliases": ["seek-back"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "rollout",
 		"category": "containers",
 		"tags": ["release", "deploy", "progressive"],
@@ -1351,10 +1505,31 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "shopping-bag",
+		"category": "commerce",
+		"tags": ["checkout", "purchase", "retail"],
+		"aliases": ["bag"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "signal",
 		"category": "networking",
 		"tags": ["cellular", "reception", "strength"],
 		"aliases": ["coverage"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "skip-next",
+		"category": "media",
+		"tags": ["playback", "track"],
+		"aliases": ["next-track"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "skip-previous",
+		"category": "media",
+		"tags": ["playback", "track"],
+		"aliases": ["previous-track"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -1386,6 +1561,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "stop",
+		"category": "media",
+		"tags": ["playback", "end"],
+		"aliases": ["stop-playback"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "storage",
 		"category": "infrastructure",
 		"tags": ["drive", "volume"],
@@ -1397,6 +1579,13 @@
 		"category": "storage",
 		"tags": ["persistent", "mount", "filesystem"],
 		"aliases": ["persistent-volume", "pv"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "store",
+		"category": "commerce",
+		"tags": ["retail", "market", "shop"],
+		"aliases": ["storefront"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -1439,6 +1628,13 @@
 		"category": "devices",
 		"tags": ["mobile", "screen"],
 		"aliases": ["slate"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "tag",
+		"category": "commerce",
+		"tags": ["price", "label", "cost"],
+		"aliases": ["price-tag"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -1652,10 +1848,24 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "wallet",
+		"category": "finance",
+		"tags": ["balance", "money", "funds"],
+		"aliases": ["purse"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "warning",
 		"category": "general",
 		"tags": ["caution", "status"],
 		"aliases": ["alert-triangle"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "waveform",
+		"category": "media",
+		"tags": ["audio", "sound", "samples"],
+		"aliases": ["sound-wave"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{

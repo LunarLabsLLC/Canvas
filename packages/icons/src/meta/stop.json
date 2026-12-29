@@ -1,0 +1,5 @@
+{
+	"category": "media",
+	"tags": ["playback", "end"],
+	"aliases": ["stop-playback"]
+}
