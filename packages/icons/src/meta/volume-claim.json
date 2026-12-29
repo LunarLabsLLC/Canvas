@@ -1,0 +1,5 @@
+{
+	"category": "containers",
+	"tags": ["kubernetes", "storage", "persistent"],
+	"aliases": ["pvc", "persistent-volume-claim"]
+}

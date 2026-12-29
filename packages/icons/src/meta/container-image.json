@@ -1,0 +1,5 @@
+{
+	"category": "containers",
+	"tags": ["build", "layer", "template"],
+	"aliases": ["oci-image"]
+}

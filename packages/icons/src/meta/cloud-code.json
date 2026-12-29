@@ -1,0 +1,5 @@
+{
+	"category": "cloud",
+	"tags": ["function", "serverless", "compute"],
+	"aliases": ["cloud-function"]
+}

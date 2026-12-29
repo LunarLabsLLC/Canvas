@@ -1,0 +1,5 @@
+{
+	"category": "virtualization",
+	"tags": ["restore", "point", "image"],
+	"aliases": ["checkpoint"]
+}

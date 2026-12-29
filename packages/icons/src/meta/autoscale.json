@@ -1,0 +1,5 @@
+{
+	"category": "containers",
+	"tags": ["kubernetes", "capacity", "scaling"],
+	"aliases": ["hpa", "autoscaling"]
+}

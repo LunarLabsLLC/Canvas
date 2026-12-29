@@ -1,0 +1,5 @@
+{
+	"category": "containers",
+	"tags": ["kubernetes", "traffic", "routing"],
+	"aliases": ["outbound"]
+}

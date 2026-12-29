@@ -63,6 +63,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "autoscale",
+		"category": "containers",
+		"tags": ["kubernetes", "capacity", "scaling"],
+		"aliases": ["hpa", "autoscaling"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "ban",
 		"category": "security",
 		"tags": ["block", "deny", "restricted"],
@@ -203,10 +210,52 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "cloud-add",
+		"category": "cloud",
+		"tags": ["provision", "create"],
+		"aliases": ["new-cloud"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "cloud-alert",
+		"category": "cloud",
+		"tags": ["incident", "outage"],
+		"aliases": ["cloud-warning"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "cloud-check",
+		"category": "cloud",
+		"tags": ["healthy", "available"],
+		"aliases": ["cloud-ready"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "cloud-code",
+		"category": "cloud",
+		"tags": ["function", "serverless", "compute"],
+		"aliases": ["cloud-function"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "cloud-compute",
+		"category": "cloud",
+		"tags": ["serverless", "processing"],
+		"aliases": ["cloud-runtime"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "cloud-download",
 		"category": "infrastructure",
 		"tags": ["cloud", "transfer"],
 		"aliases": ["fetch"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "cloud-off",
+		"category": "cloud",
+		"tags": ["disconnected", "offline"],
+		"aliases": ["cloud-unavailable"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -245,10 +294,45 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "config",
+		"category": "containers",
+		"tags": ["kubernetes", "environment", "settings"],
+		"aliases": ["config-map", "configmap"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "container",
 		"category": "infrastructure",
 		"tags": ["runtime", "shipping"],
 		"aliases": ["containers"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "container-image",
+		"category": "containers",
+		"tags": ["build", "layer", "template"],
+		"aliases": ["oci-image"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "container-log",
+		"category": "containers",
+		"tags": ["stdout", "output"],
+		"aliases": ["container-logs"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "container-run",
+		"category": "containers",
+		"tags": ["start", "workload"],
+		"aliases": ["container-start"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "container-stop",
+		"category": "containers",
+		"tags": ["terminate", "workload"],
+		"aliases": ["container-halt"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -263,6 +347,20 @@
 		"category": "infrastructure",
 		"tags": ["compute", "processor"],
 		"aliases": ["chip"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "cron",
+		"category": "containers",
+		"tags": ["schedule", "recurring", "kubernetes"],
+		"aliases": ["cron-job", "cronjob"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "daemon",
+		"category": "containers",
+		"tags": ["kubernetes", "background", "process"],
+		"aliases": ["daemonset", "daemon-set"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -312,6 +410,13 @@
 		"category": "actions",
 		"tags": ["modify", "write"],
 		"aliases": ["pencil"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "egress",
+		"category": "containers",
+		"tags": ["kubernetes", "traffic", "routing"],
+		"aliases": ["outbound"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -448,6 +553,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "hypervisor",
+		"category": "virtualization",
+		"tags": ["virtualization", "host", "vm"],
+		"aliases": ["vmm"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "id-card",
 		"category": "users",
 		"tags": ["identity", "employee", "profile"],
@@ -466,6 +578,20 @@
 		"category": "general",
 		"tags": ["help", "details"],
 		"aliases": ["information"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "ingress",
+		"category": "containers",
+		"tags": ["kubernetes", "traffic", "routing"],
+		"aliases": ["inbound"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "job",
+		"category": "containers",
+		"tags": ["batch", "task", "kubernetes"],
+		"aliases": ["batch-job"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -630,6 +756,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "namespace",
+		"category": "containers",
+		"tags": ["kubernetes", "scope", "group"],
+		"aliases": ["ns"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "network",
 		"category": "infrastructure",
 		"tags": ["nodes", "connection"],
@@ -707,6 +840,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "pod",
+		"category": "containers",
+		"tags": ["kubernetes", "workload", "container"],
+		"aliases": ["k8s-pod"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "pull-request",
 		"category": "development",
 		"tags": ["git", "review"],
@@ -735,10 +875,38 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "registry",
+		"category": "containers",
+		"tags": ["repository", "artifact", "image"],
+		"aliases": ["container-registry"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "remote-desktop",
+		"category": "virtualization",
+		"tags": ["access", "screen", "vm"],
+		"aliases": ["rdp"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "replica",
+		"category": "containers",
+		"tags": ["kubernetes", "duplicate", "workload"],
+		"aliases": ["replica-set", "replicaset"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "reply",
 		"category": "communication",
 		"tags": ["message", "respond"],
 		"aliases": ["answer"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "rollout",
+		"category": "containers",
+		"tags": ["release", "deploy", "progressive"],
+		"aliases": ["rolling-update"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -763,6 +931,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "secret",
+		"category": "containers",
+		"tags": ["kubernetes", "sensitive", "credential"],
+		"aliases": ["sealed-secret"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "security-key",
 		"category": "authentication",
 		"tags": ["hardware", "usb", "login"],
@@ -781,6 +956,13 @@
 		"category": "infrastructure",
 		"tags": ["host", "rack"],
 		"aliases": ["servers"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "service",
+		"category": "containers",
+		"tags": ["kubernetes", "endpoint", "discovery"],
+		"aliases": ["svc"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -837,6 +1019,13 @@
 		"category": "interfaces",
 		"tags": ["adjust", "controls"],
 		"aliases": ["tune"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "snapshot",
+		"category": "virtualization",
+		"tags": ["restore", "point", "image"],
+		"aliases": ["checkpoint"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -1008,6 +1197,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "virtual-disk",
+		"category": "virtualization",
+		"tags": ["vm", "storage", "disk"],
+		"aliases": ["vhd"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "virtual-machine",
 		"category": "infrastructure",
 		"tags": ["virtualization", "guest"],
@@ -1015,10 +1211,24 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "virtual-network",
+		"category": "virtualization",
+		"tags": ["private", "cloud", "subnet"],
+		"aliases": ["vpc", "vnet"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "volume",
 		"category": "media",
 		"tags": ["sound", "audio"],
 		"aliases": ["speaker"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "volume-claim",
+		"category": "containers",
+		"tags": ["kubernetes", "storage", "persistent"],
+		"aliases": ["pvc", "persistent-volume-claim"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{

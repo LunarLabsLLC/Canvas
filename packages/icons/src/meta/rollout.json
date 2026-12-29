@@ -1,0 +1,5 @@
+{
+	"category": "containers",
+	"tags": ["release", "deploy", "progressive"],
+	"aliases": ["rolling-update"]
+}
