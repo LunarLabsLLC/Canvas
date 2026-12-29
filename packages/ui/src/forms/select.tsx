@@ -1,42 +1,29 @@
 "use client";
 
-import {
-	type FocusEvent,
-	type KeyboardEvent,
-	type MouseEvent,
-	type ReactNode,
-	type Ref,
-	useId,
-	useLayoutEffect,
-	useRef,
-	useState,
-} from "react";
+import { type FocusEvent, type KeyboardEvent, type Ref, useState } from "react";
 import type { DismissReason } from "../internal/dismiss/layers.js";
-import { type RovingOptions, rovingIndex } from "../internal/focus/roving.js";
+import type { RovingOptions } from "../internal/focus/roving.js";
 import { createTypeahead } from "../internal/focus/typeahead.js";
-import { useFormEvent, useRevalidation } from "../internal/form/events.js";
+import { useFormEvent } from "../internal/form/events.js";
 import { useFieldControl, useFieldGroup } from "../internal/form/field.js";
-import { visuallyHidden } from "../internal/live/hidden.js";
-import { floating, useFloating } from "../internal/overlay/floating.js";
+import { Validator } from "../internal/form/validator.js";
+import { Listbox, useListbox } from "../internal/listbox/listbox.js";
+import {
+	findOption,
+	type ListItems,
+	type ListOption,
+	optionsIn,
+} from "../internal/listbox/options.js";
 import { type OverlayOptions, useOverlay } from "../internal/overlay/state.js";
 import { mergeRefs } from "../internal/render/render-element.js";
-import { reveal } from "../internal/scroll/reveal.js";
 import { type ChangeHandler, useControlled } from "../internal/state/change.js";
 import { cx, type PartProps } from "../lib/props.js";
 
-export interface SelectOption {
-	value: string;
-	label: string;
-	disabled?: boolean;
-}
-
-export interface SelectOptionGroup {
-	type: "group";
-	label: string;
-	items: (string | SelectOption)[];
-}
-
-export type SelectItems = (string | SelectOption | SelectOptionGroup)[];
+export type {
+	ListGroup as SelectOptionGroup,
+	ListItems as SelectItems,
+	ListOption as SelectOption,
+} from "../internal/listbox/options.js";
 
 type TriggerProp =
 	| "className"
@@ -61,7 +48,7 @@ export type SelectProps<Multiple extends boolean | undefined = false> = Pick<
 > &
 	Omit<OverlayOptions<SelectReason>, "closeOnOutsidePress"> &
 	Pick<RovingOptions, "loop"> & {
-		items: SelectItems;
+		items: ListItems;
 		multiple?: Multiple;
 		value?: SelectValue<Multiple>;
 		defaultValue?: SelectValue<Multiple>;
@@ -78,12 +65,6 @@ export type SelectProps<Multiple extends boolean | undefined = false> = Pick<
 		autoComplete?: string;
 	};
 
-const optionOf = (item: string | SelectOption): SelectOption =>
-	typeof item === "string" ? { value: item, label: item } : item;
-
-const isGroup = (item: SelectItems[number]): item is SelectOptionGroup =>
-	typeof item === "object" && "items" in item;
-
 export function Select<Multiple extends boolean | undefined = false>({
 	items,
 	multiple,
@@ -97,7 +78,7 @@ export function Select<Multiple extends boolean | undefined = false>({
 	name: ownName,
 	form,
 	autoComplete,
-	loop = true,
+	loop,
 	open: controlledOpen,
 	defaultOpen,
 	onOpenChange,
@@ -133,10 +114,6 @@ export function Select<Multiple extends boolean | undefined = false>({
 		onValueChange as ChangeHandler<string | string[] | null>,
 	);
 	const values = value === null ? [] : [value].flat();
-	const popup = useRef<HTMLDivElement>(null);
-	const validator = useRef<HTMLInputElement>(null);
-	const [active, setActive] = useState(-1);
-	const [modality, setModality] = useState<"keyboard" | "pointer">("pointer");
 	const [typeahead] = useState(createTypeahead);
 	const { id, name, disabled, ...field } = useFieldControl({
 		id: ownId,
@@ -144,7 +121,6 @@ export function Select<Multiple extends boolean | undefined = false>({
 		disabled: ownDisabled,
 		"aria-describedby": describedBy,
 	});
-	const list = useId();
 	const focus = { autoFocus, onFocus };
 	const named = {
 		"aria-label": label,
@@ -153,42 +129,34 @@ export function Select<Multiple extends boolean | undefined = false>({
 			"aria-labelledby": labelledBy,
 		}),
 	};
-	const options = items.flatMap((item) =>
-		isGroup(item) ? item.items.map(optionOf) : optionOf(item),
-	);
-	const enabled = options.flatMap((option, index) =>
-		option.disabled ? [] : index,
-	);
-	const joined = values.join("\n");
-	const mounted = useFloating(overlay, popup, { align: "start" });
-	useFormEvent("reset", trigger, (event) => change(initial, "reset", event));
-
-	useLayoutEffect(() => {
-		if (!open || !popup.current) return;
-		const option = popup.current.querySelectorAll("[role=option]")[active];
-		if (option && modality === "keyboard") reveal(popup.current, option);
-	}, [open, active, modality]);
-
-	useRevalidation(validator, joined);
-
-	const show = (event: Event, last = false) => {
-		if (readOnly) return;
-		const selected = options.findIndex((option) =>
-			values.includes(option.value),
-		);
-		const byKeyboard = event.type === "keydown";
-		setModality(byKeyboard ? "keyboard" : "pointer");
-		const edge = (last ? enabled.at(-1) : enabled[0]) ?? -1;
-		setActive(selected < 0 && byKeyboard ? edge : selected);
-		turn(true, "trigger-press", event);
-	};
-	const pick = (option: SelectOption | undefined, event: Event) => {
-		if (!option || option.disabled) return;
+	const pick = (option: ListOption, event: Event) => {
 		const next = values.includes(option.value)
 			? values.filter((other) => other !== option.value)
 			: [...values, option.value];
 		change(multiple ? next : option.value, "item-press", event);
 		if (!multiple) turn(false, "item-press", event);
+	};
+	const list = useListbox({
+		overlay,
+		items,
+		values,
+		multiple,
+		loop,
+		onPick: pick,
+	});
+	useFormEvent("reset", trigger, (event) => change(initial, "reset", event));
+
+	const options = optionsIn(items);
+	const shown = options.filter((option) => values.includes(option.value));
+	const show = (event: Event, last = false) => {
+		if (readOnly) return;
+		const byKeyboard = event.type === "keydown";
+		const edge = last ? list.enabled.at(-1) : list.enabled[0];
+		list.highlight(
+			shown[0] ?? (byKeyboard ? edge : undefined),
+			byKeyboard ? "keyboard" : "pointer",
+		);
+		turn(true, "trigger-press", event);
 	};
 	const onKeyDown = (event: KeyboardEvent) => {
 		const { key, altKey, nativeEvent } = event;
@@ -197,15 +165,14 @@ export function Select<Multiple extends boolean | undefined = false>({
 		);
 		if (typeahead.accepts(event, labels)) {
 			event.preventDefault();
-			const from = open
-				? active
-				: options.findIndex((option) => option.value === values[0]);
-			const found = typeahead.find(key, labels, from);
-			if (found === undefined) return;
-			setModality("keyboard");
-			if (open) setActive(found);
+			const from = options.findIndex(
+				({ value }) => value === (open ? list.option?.value : values[0]),
+			);
+			const found = options[typeahead.find(key, labels, from) ?? -1];
+			if (!found) return;
+			if (open) list.highlight(found);
 			else if (!multiple && !readOnly)
-				change(options[found]?.value ?? null, "list-navigation", nativeEvent);
+				change(found.value, "list-navigation", nativeEvent);
 			return;
 		}
 		if (!open) {
@@ -217,49 +184,10 @@ export function Select<Multiple extends boolean | undefined = false>({
 		if (key === "Tab") turn(false, "focus-out", nativeEvent);
 		else if (key === "Enter" || key === " " || (altKey && key === "ArrowUp")) {
 			event.preventDefault();
-			if (!event.repeat) pick(options[active], nativeEvent);
-		} else {
-			const at = enabled.indexOf(active);
-			const next = rovingIndex(event, at, enabled.length, { loop });
-			if (next === undefined) return;
-			event.preventDefault();
-			setModality("keyboard");
-			setActive(enabled[next] ?? -1);
-		}
-	};
-	const point = (index: number) => {
-		setModality("pointer");
-		setActive(index);
+			if (!event.repeat) list.pick(list.option, nativeEvent);
+		} else list.move(event);
 	};
 
-	const renderOption = (option: SelectOption): ReactNode => {
-		const index = options.findIndex(({ value }) => value === option.value);
-		const selected = values.includes(option.value);
-		const own = {
-			id: `${list}-${index}`,
-			role: "option",
-			className: "cv-menu-item",
-			tabIndex: -1,
-			"aria-selected": selected,
-			"aria-disabled": option.disabled || undefined,
-			"data-highlighted": index === active ? "" : undefined,
-			onPointerMove: () => point(option.disabled ? -1 : index),
-			onClick: (event: MouseEvent) => {
-				event.preventDefault();
-				pick(option, event.nativeEvent);
-			},
-		};
-		return (
-			<div key={option.value} {...own}>
-				<span className="cv-menu-item-text">{option.label}</span>
-				{selected && (
-					<span className="cv-glyph cv-glyph--check" aria-hidden="true" />
-				)}
-			</div>
-		);
-	};
-
-	const shown = options.filter((option) => values.includes(option.value));
 	return (
 		<>
 			<button
@@ -275,10 +203,8 @@ export function Select<Multiple extends boolean | undefined = false>({
 				disabled={disabled}
 				aria-haspopup="listbox"
 				aria-expanded={open}
-				aria-controls={mounted ? list : undefined}
-				aria-activedescendant={
-					open && active >= 0 ? `${list}-${active}` : undefined
-				}
+				aria-controls={list.mounted ? list.id : undefined}
+				aria-activedescendant={list.activeId}
 				aria-required={required}
 				aria-readonly={readOnly || undefined}
 				data-placeholder={shown.length > 0 ? undefined : ""}
@@ -293,7 +219,7 @@ export function Select<Multiple extends boolean | undefined = false>({
 				}}
 				onBlur={(event: FocusEvent<HTMLButtonElement>) => {
 					onBlur?.(event);
-					if (open && !popup.current?.contains(event.relatedTarget))
+					if (open && !list.popup.current?.contains(event.relatedTarget))
 						turn(false, "focus-out", event.nativeEvent);
 				}}
 			>
@@ -313,64 +239,18 @@ export function Select<Multiple extends boolean | undefined = false>({
 					/>
 				))}
 			{(required || autoComplete) && !disabled && (
-				<input
-					ref={validator}
-					type="text"
-					aria-hidden="true"
-					tabIndex={-1}
-					style={visuallyHidden}
+				<Validator
 					form={form}
 					required={required}
 					autoComplete={autoComplete ?? "off"}
-					value={joined}
+					value={values.join("\n")}
 					onFocus={() => trigger.current?.focus()}
-					onChange={({ currentTarget, nativeEvent }) => {
-						const text = currentTarget.value.toLowerCase();
-						const match = options.find((option) =>
-							[option.value, option.label].some(
-								(known) => known.toLowerCase() === text,
-							),
-						);
-						if (match) pick(match, nativeEvent);
-					}}
+					onChange={({ currentTarget, nativeEvent }) =>
+						list.pick(findOption(options, currentTarget.value), nativeEvent)
+					}
 				/>
 			)}
-			{mounted && (
-				<div
-					{...named}
-					ref={popup}
-					id={list}
-					role="listbox"
-					popover="manual"
-					tabIndex={-1}
-					className="cv-menu"
-					style={floating}
-					aria-multiselectable={multiple || undefined}
-					data-modality={modality}
-					data-ending-style={open ? undefined : ""}
-					onMouseDown={(event) => event.preventDefault()}
-					onPointerLeave={() => point(-1)}
-				>
-					{items.map((item, index) =>
-						isGroup(item) ? (
-							<div
-								key={item.label}
-								{...{
-									role: "group",
-									"aria-labelledby": `${list}-group-${index}`,
-								}}
-							>
-								<div id={`${list}-group-${index}`} className="cv-menu-label">
-									{item.label}
-								</div>
-								{item.items.map(optionOf).map(renderOption)}
-							</div>
-						) : (
-							renderOption(optionOf(item))
-						),
-					)}
-				</div>
-			)}
+			<Listbox {...named} list={list} />
 		</>
 	);
 }
