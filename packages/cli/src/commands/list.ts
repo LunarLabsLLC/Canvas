@@ -15,6 +15,7 @@ const titles: Record<Entry["meta"]["type"], string> = {
 	hook: "Hooks",
 	css: "CSS",
 	icon: "Icons",
+	motion: "Motion",
 	theme: "Themes",
 	lib: "Shared code",
 };

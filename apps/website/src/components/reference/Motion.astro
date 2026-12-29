@@ -1,0 +1,32 @@
+---
+import type { Effect } from "../../lib/motion";
+import { cli, cliNote } from "../../lib/react/markdown";
+import Code from "../examples/Code.astro";
+import Stage from "../examples/Stage.astro";
+import ThemeSelect from "../examples/ThemeSelect.astro";
+import Demo from "../motion/Demo";
+import "../../styles/motion.css";
+
+interface Props { page: Effect }
+const {page} = Astro.props;
+const sources = import.meta.glob<string>("../motion/demos/*.tsx", {query:"?raw", import:"default",eager:true});
+const code = sources[`../motion/demos/${page.effect}.tsx`]?.trim();
+if (!code) throw new Error(`Missing motion demo for ${page.effect}`);
+---
+<div class="tools">
+ <h2 id="preview">Preview</h2>
+ <ThemeSelect />
+</div>
+<Stage><Demo client:load page={page} /></Stage>
+<p>{page.control.usage}</p>
+<h2 id="code">Code</h2>
+<Code lang="tsx" code={code} />
+<h2 id="installation">Installation</h2>
+<Code code={cli(`motion/${page.effect}`)} label="Copy install command" />
+<p>{cliNote.split("`").map((text, i) => (i % 2 ? <code>{text}</code> : text))}</p>
+<p>The example uses the workspace package. The CLI copies the source into your project’s library directory under <code>canvas/motion</code>. {page.effect === "presence" ? "Presence requires React 19." : "The core effect runs without React."}</p>
+<h2 id="accessibility">Accessibility</h2>
+<p>{page.accessibility[0]} The preview follows your system setting. Turn on Reduce motion to try the alternative.</p>
+<style>
+.tools {display:flex; align-items:center; justify-content:space-between; gap:8px; margin: 32px 0 16px;}
+</style>

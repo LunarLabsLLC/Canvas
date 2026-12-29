@@ -1,7 +1,9 @@
 import { fileURLToPath } from "node:url";
+import motionManifest from "../../motion/package.json";
 import uiManifest from "../../ui/package.json";
 import manifest from "../package.json";
 import type { RegistryIndex, RegistryItem } from "./item";
+import { motionMetadata } from "./metadata/motion";
 import { uiMetadata } from "./metadata/ui";
 import { cssSource } from "./sources/css";
 import { iconItems } from "./sources/icons";
@@ -15,6 +17,13 @@ export async function generateItems(): Promise<RegistryItem[]> {
 	const items = [
 		...css.items,
 		...(await iconItems(packages)),
+		...(await uiItems(
+			`${packages}/motion/src`,
+			motionManifest,
+			motionMetadata,
+			css.owners,
+			"motion",
+		)),
 		...(await uiItems(
 			`${packages}/ui/src`,
 			uiManifest,

@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { generateItems } from "../../../../packages/registry/src/generate";
 import type { RegistryItem } from "../../../../packages/registry/src/item";
+import { effects } from "../../src/lib/motion";
 import { docs as allDocs } from "../../src/lib/react/content";
 import type { Docs } from "../../src/lib/react/content/entry";
 import type { Component, Part } from "../../src/lib/react/types";
@@ -87,6 +88,23 @@ export async function buildReference(
 	const components = all.filter((item) => item.meta.type === "ui");
 	const extracted = await extractParts(ui, components.map(sourceOf));
 	const problems: string[] = [];
+	for (const item of all.filter((item) => item.meta.type === "motion")) {
+		const effect = item.name.slice("motion/".length);
+		if (!effects.some((page) => page.effect === effect))
+			problems.push(`${item.name} has no docs data`);
+		if (
+			!existsSync(
+				new URL(
+					`../../src/components/motion/demos/${effect}.tsx`,
+					import.meta.url,
+				),
+			)
+		)
+			problems.push(`${item.name} has no demo`);
+	}
+	for (const { effect } of effects)
+		if (!items.has(`motion/${effect}`))
+			problems.push(`Missing motion effect ${effect}`);
 
 	for (const name of Object.keys(docs))
 		if (!components.some((item) => item.name === name))

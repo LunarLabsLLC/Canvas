@@ -19,6 +19,7 @@
 		"@fontsource/manrope": "6.0.0",
 		"@lunarlabs/canvas-css": "workspace:*",
 		"@lunarlabs/canvas-icons": "workspace:*",
+		"@lunarlabs/canvas-motion": "workspace:*",
 		"@lunarlabs/canvas-themes": "workspace:*",
 		"@lunarlabs/canvas-tokens": "workspace:*",
 		"@lunarlabs/canvas-ui": "workspace:*",

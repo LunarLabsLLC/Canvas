@@ -4,6 +4,7 @@ import Architecture from "../components/contributing/Architecture.astro";
 import Components from "../components/contributing/Components.astro";
 import Component from "../components/reference/Component.astro";
 import Installation from "../components/reference/Installation.astro";
+import Motion from "../components/reference/Motion.astro";
 import ReactComponent from "../components/reference/React.astro";
 import Themes from "../components/reference/Themes.astro";
 import Tokens from "../components/reference/Tokens.astro";
@@ -25,7 +26,7 @@ const component =
 		: undefined;
 const headings = "headings" in page
 	? page.headings
-	: component
+	: "effect" in page ? ["Preview","Code","Installation","Accessibility"] : component
 	? [
 			"Preview",
 			...(component.examples.length > 1 ? ["Variants"] : []),
@@ -46,6 +47,7 @@ const headings = "headings" in page
 	{page.href === "/docs/contributing/architecture/" ? <Architecture />
 		: page.href === "/docs/contributing/components/" ? <Components />
 		: page.href === "/docs/contributing/accessibility/" ? <Accessibility />
+		: "effect" in page ? <Motion page={page} />
 		: component ? <ReactComponent component={component} />
 		: "code" in page ? <Component example={page} />
 		: page.title === "Installation" ? <Installation />

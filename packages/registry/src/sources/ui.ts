@@ -2,6 +2,7 @@ import { parse, posix } from "node:path";
 import { Glob } from "bun";
 import { replaceImports } from "../imports";
 import {
+	anyFramework,
 	namespace,
 	type RegistryFile,
 	type RegistryItem,
@@ -54,24 +55,48 @@ const sharedMetadata = (item: string): Metadata => {
 	};
 };
 
+function motionPlace(path: string) {
+	const { base, name } = parse(path);
+	const token = path.startsWith("../");
+	const item = token
+		? "lib/motion-tokens"
+		: path.startsWith("internal/")
+			? `lib/motion-${name}`
+			: path.startsWith("react/")
+				? "motion/presence"
+				: `motion/${name}`;
+	const file = token ? `tokens/${base}` : path;
+	return { item, target: `@lib/canvas/motion/${file}` };
+}
+
 export async function uiItems(
 	root: string,
 	manifest: UiManifest,
 	metadata: Record<string, Metadata>,
 	owners: Map<string, string>,
+	sourcePackage: "ui" | "motion" = "ui",
 ): Promise<RegistryItem[]> {
 	const modules = new Map<string, Module>();
-	for (const path of [...new Glob("**/*.{ts,tsx}").scanSync(root)].sort()) {
+	const motion = sourcePackage === "motion";
+	const paths = [...new Glob("**/*.{ts,tsx}").scanSync(root)];
+	if (motion)
+		paths.push(
+			"../../tokens/src/emit/spring.ts",
+			"../../tokens/src/scale/motion.ts",
+		);
+	for (const path of paths.sort()) {
 		if (path === "index.ts") continue;
 		modules.set(path, {
-			...place(path),
+			...(motion ? motionPlace(path) : place(path)),
 			path,
 			source: await Bun.file(`${root}/${path}`).text(),
 		});
 	}
 
 	const members = Map.groupBy(modules.values(), ({ item }) => item);
-	const names = [...members.keys()].filter((name) => !name.includes("/"));
+	const publicItem = (name: string) =>
+		motion ? name.startsWith("motion/") : !name.includes("/");
+	const names = [...members.keys()].filter(publicItem);
 	const describe = matchMetadata("Component", names, metadata);
 
 	const resolve = (from: string, specifier: string) => {
@@ -114,25 +139,29 @@ export async function uiItems(
 				return aliasOf(module.target);
 			});
 			return {
-				path: `packages/ui/src/${path}`,
+				path: posix.join("packages", sourcePackage, "src", path),
 				type: target.startsWith("@lib") ? "registry:lib" : "registry:ui",
 				target,
 				content,
 			};
 		});
 
-		const css = [
-			...new Set(
-				group.flatMap(({ path, source }) => cssItemsFor(source, owners, path)),
-			),
-		].sort();
-		const component = !name.includes("/");
+		const css = motion
+			? []
+			: [
+					...new Set(
+						group.flatMap(({ path, source }) =>
+							cssItemsFor(source, owners, path),
+						),
+					),
+				].sort();
+		const component = publicItem(name);
 		const { title, description, accessibility } = component
 			? describe(name)
 			: sharedMetadata(name);
 		return {
 			name,
-			type: component ? "registry:ui" : "registry:lib",
+			type: component && !motion ? "registry:ui" : "registry:lib",
 			title,
 			description,
 			categories: [
@@ -144,9 +173,10 @@ export async function uiItems(
 				.map((dependency) => `${namespace}${dependency}`),
 			files,
 			meta: {
-				type: component ? "ui" : "lib",
+				type: component ? sourcePackage : "lib",
 				version: "",
-				frameworks: reactFrameworks,
+				frameworks:
+					motion && !peers.has("react") ? anyFramework : reactFrameworks,
 				accessibility,
 				css: { items: css, tokens: [] },
 				peerDependencies: Object.fromEntries([...peers].sort()),

@@ -1,5 +1,6 @@
 import reference from "../generated/reference.json";
 import { examples } from "./examples";
+import { effects } from "./motion";
 
 export const components = reference.map(({ name, title, description }) => ({
 	name,
@@ -27,7 +28,7 @@ export const sections = [
 		title: "Motion",
 		slug: "motion",
 		description:
-			"Canvas Motion is still in development. Spring curves and durations are already available as tokens.",
+			"Try motion primitives and effects with adjustable quality and reduced motion.",
 	},
 	{
 		title: "Blocks",
@@ -124,7 +125,16 @@ export const navigation = [
 	{ title: "Docs", href: "/docs/" },
 ];
 
-export const pages = [...guides, ...components, ...examples, ...contributing];
-export const searchIndex = [...pages, ...sections];
+export const pages = [
+	...guides,
+	...effects,
+	...components,
+	...examples,
+	...contributing,
+];
+export const searchIndex = [
+	...pages,
+	...sections.filter((section) => section.slug !== "motion"),
+];
 export const install =
 	"bun link @lunarlabs/canvas-tokens\nbun link @lunarlabs/canvas-themes\nbun link @lunarlabs/canvas-css";

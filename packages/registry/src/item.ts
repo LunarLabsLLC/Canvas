@@ -1,5 +1,5 @@
 export type ItemType =
-	"ui" | "css" | "icon" | "theme" | "block" | "hook" | "lib";
+	"ui" | "css" | "icon" | "motion" | "theme" | "block" | "hook" | "lib";
 
 export type Framework = "next" | "astro" | "vite-react" | "html";
 

@@ -51,7 +51,10 @@ export function renderFile(
 			posix.dirname(path),
 			posix.join(config.directories[place], rest),
 		);
-		return step.startsWith(".") ? step : `./${step}`;
+		const relativePath = step.startsWith(".") ? step : `./${step}`;
+		return config.framework === "html" && !config.typescript
+			? `${relativePath}.js`
+			: relativePath;
 	});
 	return config.typescript
 		? { path, content: rewritten }

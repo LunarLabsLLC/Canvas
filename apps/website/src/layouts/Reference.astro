@@ -7,6 +7,7 @@ import {
 	pages,
 } from "../lib/catalog";
 import { examples } from "../lib/examples";
+import {effects} from "../lib/motion";
 import Site from "./Site.astro";
 
 interface Props {
@@ -20,6 +21,7 @@ const previous = pages[index - 1];
 const next = pages[index + 1];
 const groups = [
 	{ title: "Getting started", items: guides },
+	{ title: "Motion",items:effects },
 	{ title: "React components", items: components },
 	{ title: "CSS components", items: examples },
 	{ title: "Contributing", items: contributing },

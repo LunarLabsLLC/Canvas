@@ -9,7 +9,7 @@ const searchIndex = index.map((entry) => {
 	const react = reference.find(({ name }) => entry.href === `/docs/react/${name}/`);
 	return {
 		...entry,
-		kind: css ? "CSS" : react && "React",
+		kind: entry.href.startsWith("/motion/") ? "Motion" : css ? "CSS" : react && "React",
 		keywords: css
 			? css.classes.join(" ")
 			: react && ["react", ...react.parts.map(({ name }) => name)].join(" "),

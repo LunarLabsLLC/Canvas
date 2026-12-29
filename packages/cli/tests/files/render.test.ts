@@ -113,3 +113,15 @@ test("refuses to leave the project", () => {
 			render({ directories: { ...config.directories, components } }),
 		).toThrow("is outside the project");
 });
+
+test("keeps relative browser imports loadable for HTML projects", () => {
+	const { content } = render(
+		{ framework: "html", typescript: false },
+		{
+			...file,
+			target: "@lib/canvas/motion/drag.ts",
+			content: 'export { animate } from "@/lib/canvas/motion/animate";\n',
+		},
+	);
+	expect(content).toContain('from "./animate.js"');
+});

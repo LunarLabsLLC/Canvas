@@ -4,6 +4,10 @@
 		"noEmit": true,
 		"types": ["astro/client", "bun", "react", "react-dom"],
 		"paths": {
+			"@lunarlabs/canvas-motion": ["../../packages/motion/src/index.ts"],
+			"@lunarlabs/canvas-motion/react": [
+				"../../packages/motion/src/react/index.ts"
+			],
 			"@lunarlabs/canvas-tokens": ["../../packages/tokens/src/index.ts"],
 			"@lunarlabs/canvas-tokens/color": [
 				"../../packages/tokens/src/color/math.ts"

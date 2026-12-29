@@ -35,7 +35,16 @@
 						"required": ["type"],
 						"properties": {
 							"type": {
-								"enum": ["ui", "css", "icon", "theme", "block", "hook", "lib"]
+								"enum": [
+									"ui",
+									"css",
+									"icon",
+									"motion",
+									"theme",
+									"block",
+									"hook",
+									"lib"
+								]
 							}
 						}
 					}

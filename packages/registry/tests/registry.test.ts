@@ -110,3 +110,20 @@ test("the CSS items add up to the published stylesheet", async () => {
 			"@layer canvas.reset, canvas.tokens, canvas.base, canvas.components;",
 		);
 });
+
+test("motion primitives use local tokens and only presence needs React", () => {
+	const motion = items.filter((item) => item.meta.type === "motion");
+	expect(motion.length).toBeGreaterThan(0);
+	for (const item of motion) {
+		expect(item.dependencies).toEqual([]);
+		if (item.name === "motion/presence")
+			expect(item.meta.peerDependencies).toEqual({ react: ">=19" });
+		else {
+			expect(item.meta.frameworks).toContain("html");
+			expect(item.meta.peerDependencies).toEqual({});
+		}
+	}
+	expect(named("motion/spring").registryDependencies).toContain(
+		"@canvas/lib/motion-tokens",
+	);
+});

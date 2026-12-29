@@ -16,6 +16,7 @@ test("list and search work before init and filter by type and category", async (
 	const all = await canvas(root, "list", ...from);
 	expect(all.out).toMatch(/^Components\n {2}alert-dialog/);
 	expect(all.out).toContain("theme/oled");
+	expect(all.out).toContain("motion/spring");
 	expect(all.out).not.toContain("lib/props");
 	expect((await canvas(root, "list", "--type", "lib", ...from)).out).toContain(
 		"lib/props",
@@ -35,7 +36,7 @@ test("list and search work before init and filter by type and category", async (
 	expect(found.out).toContain("otp-input");
 	expect((await canvas(root, "search", "zebra", ...from)).code).toBe(1);
 	expect((await canvas(root, "list", "--type", "widget", ...from)).error).toBe(
-		'Unknown type "widget". Use ui, block, hook, css, icon, theme, lib.\n',
+		'Unknown type "widget". Use ui, block, hook, css, icon, motion, theme, lib.\n',
 	);
 });
 

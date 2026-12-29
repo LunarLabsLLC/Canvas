@@ -1,11 +1,13 @@
 import type { APIRoute } from "astro";
 import { components, contributing, guides, repository } from "../lib/catalog";
 import { examples } from "../lib/examples";
+import { effects } from "../lib/motion";
 
 export const GET: APIRoute = ({ site }) => {
-	const packages = ["tokens", "themes", "css", "ui", "icons"];
+	const packages = ["tokens", "themes", "css", "ui", "icons", "motion"];
 	const sections = {
 		Documentation: guides,
+		Motion: effects,
 		"React components": components,
 		"CSS components": examples,
 		Contributing: contributing,
