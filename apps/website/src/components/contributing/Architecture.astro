@@ -80,11 +80,11 @@ const entries = packages.flatMap(({ name, bin, exports }) => [
 	<table aria-label="Browsers">
 		<thead><tr><th scope="col">Browser</th><th scope="col">Status</th></tr></thead>
 		<tbody>
-			<tr><th scope="row">Chromium</th><td>The website's Playwright suite runs in it, in CI.</td></tr>
-			<tr><th scope="row">Firefox</th><td>Untested.</td></tr>
-			<tr><th scope="row">Safari on macOS and iOS</th><td>Untested.</td></tr>
+			<tr><th scope="row">Chromium</th><td>The whole Playwright suite of the website runs in it, in CI.</td></tr>
+			<tr><th scope="row">Firefox</th><td>The theme editor, Studio and the HTML overlay examples run in it, in CI.</td></tr>
+			<tr><th scope="row">Safari on macOS and iOS</th><td>Untested in Safari itself. Playwright's WebKit build on Linux runs the gallery popups, the reference pages, Blocks, Motion, the theme editor and Studio, in CI.</td></tr>
 			<tr><th scope="row">Edge and Chrome on Android</th><td>Untested.</td></tr>
 		</tbody>
 	</table>
-	<p>Component unit tests run in happy-dom, which does no layout or painting. No minimum browser version is claimed. The code relies on cascade layers, <code>:has()</code>, <code>:dir()</code>, <code>:user-invalid</code>, the Popover API, <code>dialog</code>, <code>inert</code> and <code>Intl</code>, so check those first when choosing a support floor. The HTML overlay examples also use <code>commandfor</code> and <code>position-area</code>; checking them in Firefox and Safari is tracked in <a class="cv-link" href={`${repository}/issues/52`}>issue 52</a>.</p>
+	<p>Component unit tests run in happy-dom, which does no layout or painting. No minimum browser version is claimed. The code relies on cascade layers, <code>:has()</code>, <code>:dir()</code>, <code>:user-invalid</code>, the Popover API, <code>dialog</code>, <code>inert</code> and <code>Intl</code>, so check those first when choosing a support floor. The HTML overlay examples also use <code>commandfor</code>, which needs Chrome 135, Firefox 144 or Safari 26.2, and <code>position-area</code>, which needs Chrome 129, Firefox 147 or Safari 26. Their previews on this site fall back to script without them. The React components place popups with script when CSS anchor positioning is missing, which was checked by hand in WebKit 18.2. What still needs a person with Safari, a phone or a screen reader is listed in <a class="cv-link" href={`${repository}/issues/101`}>issue 101</a>.</p>
 </Prose>

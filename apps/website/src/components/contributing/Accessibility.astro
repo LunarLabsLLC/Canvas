@@ -1,5 +1,6 @@
 ---
 import reference from "../../generated/reference.json";
+import { repository } from "../../lib/catalog";
 import type { Component } from "../../lib/react/types";
 import Prose from "./Prose.astro";
 
@@ -35,7 +36,7 @@ const components = reference as unknown as Component[];
 	<p>Under <code>prefers-reduced-motion: reduce</code>, remove movement, scaling and size changes. A colour or opacity change may stay. A stylesheet test fails when an animation or a moving transition has no rule for it. Nothing flashes more than three times a second.</p>
 
 	<h2 id="forced-colours">Forced colours</h2>
-	<p>In <code>forced-colors: active</code>, selection, checked, disabled and busy states must stay visible without theme fills. Use system colours such as <code>Highlight</code>, <code>ButtonText</code> and <code>GrayText</code>. This is not covered by any automated test.</p>
+	<p>In <code>forced-colors: active</code>, selection, checked, disabled and busy states must stay visible without theme fills. Use system colours such as <code>Highlight</code>, <code>ButtonText</code> and <code>GrayText</code>. A browser test covers the loading button and highlighted code lines in Chromium's emulation. Everything else needs a manual look.</p>
 
 	<h2 id="right-to-left">Right to left</h2>
 	<p>Layout uses logical properties. Horizontal arrow keys and placement follow the computed direction. File names, code and colour values keep their own left to right order. A test rejects physical properties, and some component tests cover arrow keys in right to left. Visual mirroring needs a manual look.</p>
@@ -62,13 +63,13 @@ const components = reference as unknown as Component[];
 			<tr><th scope="row">Theme contrast suite</th><td>Token pairs only, not rendered pixels.</td></tr>
 			<tr><th scope="row">Stylesheet tests</th><td>Read the source for focus outlines, reduced motion and logical properties.</td></tr>
 			<tr><th scope="row">Keyboard and focus tests</th><td>Simulated events, not a real browser.</td></tr>
-			<tr><th scope="row">axe on every website page and on the component gallery with its popups</th><td>Chromium only. The light and dark themes, not the others.</td></tr>
-			<tr><th scope="row">Playwright suite for the website</th><td>Chromium only.</td></tr>
+			<tr><th scope="row">axe on every website page and on the component gallery with its popups</th><td>Every page in Chromium only. The gallery and its popups also run in WebKit. The light and dark themes, not the others.</td></tr>
+			<tr><th scope="row">Playwright suite for the website</th><td>All of it runs in Chromium. Playwright's WebKit build runs the gallery popups, the reference pages, Blocks, Motion, the theme editor and Studio. Firefox runs the theme editor, Studio and the HTML overlay examples.</td></tr>
 		</tbody>
 	</table>
 
 	<h2 id="manual-review">Manual review</h2>
-	<p>No screen reader or Safari testing has been recorded yet. For each new or changed component, check the following and write what you used in the pull request.</p>
+	<p>No screen reader testing has been recorded yet, and Playwright's WebKit build on Linux is not Safari. The open checks are listed in <a class="cv-link" href={`${repository}/issues/101`}>issue 101</a>. For each new or changed component, check the following and write what you used in the pull request.</p>
 	<ol>
 		<li>Keyboard only: reach, operate and leave every part, with focus visible throughout.</li>
 		<li>Screen reader: name, role, state and announcements with NVDA on Windows and VoiceOver on macOS or iOS.</li>
