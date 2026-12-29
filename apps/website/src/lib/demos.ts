@@ -37,6 +37,26 @@ function choose(item: HTMLElement) {
 	popup.hidePopover();
 }
 
+function command(stage: Element, button: Element) {
+	const dialog = find<HTMLDialogElement>(
+		stage,
+		`dialog#${button.getAttribute("commandfor")}`,
+	);
+	if (button.getAttribute("command") === "close") dialog?.close();
+	else dialog?.showModal();
+}
+
+function placeBelow(stage: Element, popup: HTMLElement) {
+	const button = find(stage, `[popovertarget="${popup.id}"]`);
+	if (!button) return;
+	const { left, bottom, width } = button.getBoundingClientRect();
+	const centred = !popup.getAttribute("style")?.includes("span-inline-end");
+	const margin = Number.parseFloat(getComputedStyle(popup).marginLeft);
+	const x = centred ? left + width / 2 - margin : left;
+	popup.style.inset = `${bottom}px auto auto ${x}px`;
+	popup.style.translate = centred ? "-50%" : "none";
+}
+
 function slide(input: HTMLInputElement) {
 	const slider = input.closest(".cv-slider");
 	if (!slider) return;
@@ -83,6 +103,8 @@ export function wireDemos(stage: HTMLElement) {
 		if (!(event.target instanceof Element)) return;
 		const item = event.target.closest<HTMLElement>(items);
 		if (item) choose(item);
+		const invoker = event.target.closest("button[commandfor]");
+		if (invoker && !("commandForElement" in invoker)) command(stage, invoker);
 		const page = event.target.closest(".cv-pagination a");
 		if (page) {
 			event.preventDefault();
@@ -126,6 +148,11 @@ export function wireDemos(stage: HTMLElement) {
 		popup.addEventListener("toggle", () => {
 			if (popup.matches(":popover-open")) find(popup, items)?.focus();
 		});
+	if (!CSS.supports("position-area", "block-end"))
+		for (const popup of stage.querySelectorAll<HTMLElement>(
+			'[popover][style*="position-area"]',
+		))
+			popup.addEventListener("beforetoggle", () => placeBelow(stage, popup));
 	for (const type of ["input", "focusin", "focusout"])
 		stage.addEventListener(type, ({ target }) => {
 			if (!(target instanceof HTMLInputElement)) return;
