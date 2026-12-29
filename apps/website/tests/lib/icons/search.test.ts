@@ -1,0 +1,22 @@
+import { expect, test } from "bun:test";
+import manifest from "@lunarlabs/canvas-icons/manifest.json";
+import { search, suggestions } from "../../../src/lib/icons/search";
+
+test("search ranks names and combines aliases, tags and categories", () => {
+	expect(search("", "")).toHaveLength(manifest.length);
+	expect(search("cloud", "")[0]).toBe("cloud");
+	expect(search("ArRoW_left", "")[0]).toBe("arrow-left");
+	expect(search("srch", "")).toContain("search");
+	expect(search("PULSE real", "charts")).toContain("activity");
+	expect(search("PULSE real", "actions")).not.toContain("activity");
+});
+
+test("suggestions resolve to a result within the current category", () => {
+	expect(search("magniferrr", "")).toEqual([]);
+	expect(suggestions("magniferrr", "")).toContain("magnifier");
+	for (const category of new Set(manifest.map((icon) => icon.category))) {
+		for (const alias of suggestions("zzz", category)) {
+			expect(search(alias, category).length).toBeGreaterThan(0);
+		}
+	}
+});
