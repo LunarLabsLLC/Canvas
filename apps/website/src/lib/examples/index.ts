@@ -1,3 +1,4 @@
+import { data } from "./data";
 import { forms } from "./forms";
 import { foundations } from "./foundations";
 import { layout } from "./layout";
@@ -8,6 +9,7 @@ export const examples = [
 	...foundations,
 	...forms,
 	...navigation,
+	...data,
 	...overlays,
 	...layout,
 ].map((example) => {

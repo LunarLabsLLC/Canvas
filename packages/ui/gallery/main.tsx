@@ -1,4 +1,4 @@
-import { type ReactNode, StrictMode, useState } from "react";
+import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
 	AlertDialog,
@@ -73,6 +73,8 @@ import {
 	Tooltip,
 	toast,
 } from "../src/index.js";
+import { DataSection } from "./data.js";
+import { Section } from "./section.js";
 import { Commands } from "./sections/command-palette.js";
 import { Files } from "./sections/context-menu.js";
 import { Drawers } from "./sections/drawer.js";
@@ -89,18 +91,6 @@ const Plus = () => (
 	<svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
 		<path d="M8 3.5v9M3.5 8h9" stroke="currentColor" strokeWidth="1.5" />
 	</svg>
-);
-
-const Section = ({ name, children }: { name: string; children: ReactNode }) => (
-	<section
-		className="gallery-section"
-		id={name.toLowerCase().replace(" ", "-")}
-	>
-		<Heading level={2} size="base">
-			{name}
-		</Heading>
-		<div>{children}</div>
-	</section>
 );
 
 const regions = [
@@ -594,6 +584,8 @@ function Gallery() {
 					<Pagination page={page} onPageChange={setPage} pageCount={20} />
 				</Stack>
 			</Section>
+
+			<DataSection />
 			<Toaster />
 		</Container>
 	);

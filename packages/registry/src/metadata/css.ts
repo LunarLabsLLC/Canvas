@@ -219,6 +219,15 @@ export const cssMetadata: Record<string, Metadata> = {
 			'Works on a native checkbox with role="switch" or on role="switch" with aria-checked.',
 		],
 	},
+	table: {
+		title: "Table styles",
+		description:
+			"Rows with a sticky header, sort buttons, selected rows and a scroll frame.",
+		accessibility: [
+			"Use a native table with a caption and scoped headers. Set aria-sort on the sorted column.",
+			"Give a frame that scrolls a tab stop and a name.",
+		],
+	},
 	tabs: {
 		title: "Tab styles",
 		description: "Tab list, sliding indicator and panels in two orientations.",

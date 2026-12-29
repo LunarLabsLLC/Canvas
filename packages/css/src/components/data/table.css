@@ -1,0 +1,208 @@
+.cv-table-frame {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	min-inline-size: 0;
+	overflow: clip;
+	background-color: var(--cv-color-background);
+	color: var(--cv-color-text-primary);
+}
+
+.cv-table-frame::before,
+.cv-table-frame::after {
+	content: "";
+	position: absolute;
+	z-index: 3;
+	inset-block: 0;
+	inline-size: var(--cv-space-6);
+	background-image: linear-gradient(
+		to right,
+		var(--cv-color-action-secondary-active),
+		transparent
+	);
+	box-shadow: inset 1px 0 var(--cv-color-border-strong);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity var(--cv-duration-fast) var(--cv-ease-standard);
+}
+
+.cv-table-frame::before {
+	inset-inline-start: 0;
+}
+
+.cv-table-frame::after {
+	inset-inline-end: 0;
+}
+
+.cv-table-frame:dir(ltr)::after,
+.cv-table-frame:dir(rtl)::before {
+	scale: -1 1;
+}
+
+.cv-table-frame[data-overflow-start]::before,
+.cv-table-frame[data-overflow-end]::after {
+	opacity: 1;
+}
+
+.cv-table-frame > .cv-progress {
+	position: absolute;
+	z-index: 4;
+	inset-block-start: 0;
+	block-size: 2px;
+	border-radius: 0;
+}
+
+.cv-table-scroll {
+	flex: 0 1 auto;
+	min-block-size: 0;
+	overflow: auto;
+	scrollbar-width: thin;
+}
+
+.cv-table-scroll:focus-visible {
+	outline-offset: -2px;
+}
+
+.cv-table {
+	inline-size: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+	font-size: var(--cv-text-sm);
+	line-height: var(--cv-text-sm-line-height);
+	font-variant-numeric: tabular-nums;
+}
+
+.cv-table caption {
+	padding-block: var(--cv-space-2);
+	padding-inline: var(--cv-density-padding-sm);
+	font-weight: var(--cv-font-weight-semibold);
+	text-align: start;
+}
+
+.cv-table :where(th, td) {
+	block-size: var(--cv-density-control-md);
+	padding-block: 0;
+	padding-inline: var(--cv-density-padding-sm);
+	border-block-end: 1px solid var(--cv-color-border);
+	font-weight: var(--cv-font-weight-regular);
+	text-align: start;
+	white-space: nowrap;
+}
+
+.cv-table tbody th {
+	font-weight: var(--cv-font-weight-medium);
+}
+
+.cv-table thead :is(th, td) {
+	position: sticky;
+	z-index: 2;
+	inset-block-start: 0;
+	border-block-end-color: var(--cv-color-border-strong);
+	background-color: var(--cv-color-background);
+	color: var(--cv-color-text-secondary);
+	font-size: var(--cv-text-xs);
+	font-weight: var(--cv-font-weight-medium);
+	line-height: var(--cv-text-xs-line-height);
+}
+
+.cv-table tbody > tr:last-child > * {
+	border-block-end-color: transparent;
+}
+
+.cv-table [data-align="center"] {
+	text-align: center;
+}
+
+.cv-table [data-align="end"] {
+	text-align: end;
+}
+
+.cv-table [data-select] {
+	inline-size: 0;
+	padding-inline-end: var(--cv-space-1);
+	line-height: 0;
+}
+
+@media (hover: hover) {
+	.cv-table tbody > tr:hover {
+		background-color: var(--cv-color-hover);
+	}
+}
+
+.cv-table tbody > tr[data-selected] {
+	background-color: var(--cv-color-selected);
+}
+
+.cv-table-empty {
+	block-size: calc(var(--cv-density-control-md) * 2);
+	color: var(--cv-color-text-secondary);
+}
+
+.cv-table-sort {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--cv-space-1);
+	min-block-size: var(--cv-space-6);
+	padding: 0;
+	border: 0;
+	border-radius: var(--cv-radius-xs);
+	background-color: transparent;
+	color: inherit;
+	font-weight: inherit;
+	white-space: nowrap;
+	cursor: pointer;
+	user-select: none;
+}
+
+[data-align="end"] > .cv-table-sort {
+	flex-direction: row-reverse;
+}
+
+.cv-table-sort::after {
+	content: "";
+	flex: none;
+	inline-size: var(--cv-space-3);
+	block-size: var(--cv-space-3);
+	background-color: var(--cv-color-text-tertiary);
+	mask: center / contain no-repeat;
+	mask-image: var(--cv-glyph-sort);
+}
+
+[aria-sort="ascending"] > .cv-table-sort,
+[aria-sort="descending"] > .cv-table-sort {
+	color: var(--cv-color-text-primary);
+}
+
+[aria-sort="ascending"] > .cv-table-sort::after,
+[aria-sort="descending"] > .cv-table-sort::after {
+	background-color: currentcolor;
+	mask-image: var(--cv-glyph-arrow);
+}
+
+[aria-sort="ascending"] > .cv-table-sort::after {
+	scale: 1 -1;
+}
+
+@media (hover: hover) {
+	.cv-table-sort:hover {
+		color: var(--cv-color-text-primary);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cv-table-frame::before,
+	.cv-table-frame::after {
+		transition: none;
+	}
+}
+
+@media (forced-colors: active) {
+	.cv-table tbody > tr[data-selected] {
+		outline: 2px solid Highlight;
+		outline-offset: -2px;
+	}
+
+	.cv-table-sort::after {
+		background-color: CanvasText;
+	}
+}

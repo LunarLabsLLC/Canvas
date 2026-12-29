@@ -71,6 +71,7 @@ import {
 	Stack,
 	Stepper,
 	Switch,
+	Table,
 	Tabs,
 	TabsList,
 	TabsPanel,
@@ -196,6 +197,13 @@ export const Everything = () => (
 			</SidebarProvider>
 			<Pagination pageCount={3} />
 			<Stepper steps={[{ label: "Account" }, { label: "Review" }]} />
+			<Table
+				caption="Regions"
+				columns={[{ id: "name", header: "Name", sortable: true }]}
+				rows={[{ name: "Frankfurt" }]}
+				getRowId={({ name }) => name}
+				selectable
+			/>
 		</Stack>
 		<Toaster />
 	</Container>

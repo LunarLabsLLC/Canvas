@@ -29,7 +29,7 @@ export function SaveButton({ saving }: { saving: boolean }) {
 
 ## Components
 
-Forms, foundations, navigation and overlays. Each component is exported from the root entry and from its own subpath, such as `@lunarlabs/canvas-ui/button` or `@lunarlabs/canvas-ui/dialog`.
+Data, forms, foundations, navigation and overlays. Each component is exported from the root entry and from its own subpath, such as `@lunarlabs/canvas-ui/button` or `@lunarlabs/canvas-ui/dialog`.
 
 ```tsx
 import {

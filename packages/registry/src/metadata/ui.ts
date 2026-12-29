@@ -284,6 +284,16 @@ export const uiMetadata: Record<string, Metadata> = {
 			"Children become its label. Without children, pass aria-label or aria-labelledby.",
 		],
 	},
+	table: {
+		title: "Table",
+		description:
+			"Rows and columns in a native table, with sorting, row selection, and loading and empty states.",
+		accessibility: [
+			"Renders a native table named by its caption or aria-label. The rowHeader column heads each row.",
+			"Sorted columns carry aria-sort. The header checkbox is mixed while only some rows are selected.",
+			"When the table is wider or taller than its frame, the frame takes focus so arrow keys can scroll it.",
+		],
+	},
 	tabs: {
 		title: "Tabs",
 		description: "Switches between related panels in the same place.",
