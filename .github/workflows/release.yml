@@ -87,6 +87,12 @@ jobs:
       - name: Test packed packages
         run: |
           bun run test:packages
+      - name: Lay out CDN files
+        env:
+          VERSION: ${{ needs.version.outputs.next }}
+        run: |
+          bun run cdn:dry-run
+          tar -czf "dist/canvas-cdn-$VERSION.tar.gz" cdn
       - name: Install trivy and syft
         run: |
           set -eu

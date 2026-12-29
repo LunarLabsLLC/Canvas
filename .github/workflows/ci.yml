@@ -96,6 +96,9 @@ jobs:
       - name: Test packed packages
         run: |
           bun run test:packages
+      - name: Check the CDN layout
+        run: |
+          bun run cdn:dry-run
 
   browser:
     runs-on: ubuntu-24.04

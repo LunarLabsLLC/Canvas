@@ -13,7 +13,8 @@
 		"lint": "biome check .",
 		"format": "biome format --write .",
 		"test": "bun run --filter '*' test && bun test ./tests/source",
-		"test:packages": "bun test ./tests/packages.test.ts"
+		"test:packages": "bun test ./tests/packages.test.ts",
+		"cdn:dry-run": "bun scripts/cdn/dry-run.ts"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.12",
