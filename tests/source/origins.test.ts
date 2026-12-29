@@ -35,7 +35,7 @@ test("public addresses are named in origins.json only", async () => {
 		.split("\n")
 		.filter(
 			(path) =>
-				!["origins.json", "bun.lock", "CHANGELOG.md"].includes(path) &&
+				!["origins.json", "bun.lock"].includes(path) &&
 				!binary.has(extname(path)),
 		);
 	expect(files.length).toBeGreaterThan(500);

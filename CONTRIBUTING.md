@@ -38,4 +38,4 @@ Types: `feat`, `fix`, `perf`, `refactor`, `security`, `docs`, `style`, `test`, `
 
 ## Releases
 
-Releases are automated from `main` (and `alpha`, `beta`, `rc` prereleases) by semantic-release. Do not create tags or edit `CHANGELOG.md` by hand. The Releases page of the docs, `/docs/contributing/releases/`, covers the npm packages, the CDN files and the steps that turn publishing on.
+Releases are automated from `main` (and `alpha`, `beta`, `rc` prereleases) by semantic-release. Do not create tags by hand. Each GitHub release carries its notes; there is no changelog file. The Releases page of the docs, `/docs/contributing/releases/`, covers the npm packages, the CDN files and the steps that turn publishing on.

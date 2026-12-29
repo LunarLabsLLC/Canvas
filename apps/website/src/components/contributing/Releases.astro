@@ -75,7 +75,7 @@ const folders = [
 	<Code code={trust} />
 	<ol start="6">
 		<li>Set the repository variable <code>NPM_PUBLISH</code> to <code>true</code>. No npm token is stored in GitHub.</li>
-		<li>Protect <code>main</code>. The release workflow only runs on a protected branch. It pushes <code>CHANGELOG.md</code> to <code>main</code>, so a rule that requires pull requests must let the release identity through.</li>
+		<li>Protect <code>main</code>. The release workflow only runs on a protected branch. It pushes only the version tag, never a commit, so branch rules need no exception for it.</li>
 		<li>Merge a change that puts the public HTTPS addresses in <code>origins.json</code> and rewrites the pages that say the packages aren’t on npm. The release stops and lists the lines while any are left. This merge publishes the first release.</li>
 		<li>In the settings of each npm package, choose “Require two-factor authentication and disallow tokens”.</li>
 	</ol>

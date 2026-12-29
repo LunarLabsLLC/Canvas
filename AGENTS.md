@@ -67,7 +67,7 @@ The most common defect here is a change that works where you tested it and is mi
 - Conventional Commits 1.0.0, enforced by commitlint (`.commitlintrc.json`). Types: feat, fix, perf, refactor, security, docs, style, test, build, ci, chore, revert. Lowercase, header at most 72 characters. Mark breaking changes with `!` or a `BREAKING CHANGE:` footer.
 - Branches: `feat/`, `fix/`, `security/`, `refactor/`, `docs/`, `chore/`, `release/`.
 - Hooks: lefthook. Never use `--no-verify`.
-- Releases: semantic-release decides the version and creates the tag; git-cliff writes `CHANGELOG.md` and release notes. Never tag, bump versions or edit the changelog by hand.
+- Releases: semantic-release decides the version and creates the tag; git-cliff writes the release notes on each GitHub release. There is no changelog file. Never tag or bump versions by hand.
 - Never disable, skip or weaken gitleaks, Trivy, commitlint or CI jobs to make a pipeline pass. Exceptions go in `.trivyignore.yaml` or `.gitleaks.toml` with a statement, a narrow path and an expiry. Pin third-party CI actions to full commit SHAs.
 - Do not push, publish, deploy or release without explicit authorization from a maintainer.
 - No AI attribution in commits, PRs or code: nothing says an agent wrote or co-wrote a change. Product features for users of AI tools (`packages/mcp`, `skills/canvas`, the AI tools docs page, `llms.txt`) are documentation, not attribution.
