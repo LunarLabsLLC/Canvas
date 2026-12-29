@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.next/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+lefthook-local.yml
+docs/
+.DS_Store
