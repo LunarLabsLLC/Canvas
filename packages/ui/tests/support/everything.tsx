@@ -22,6 +22,7 @@ import {
 	ContextMenuTrigger,
 	DataGrid,
 	DatePicker,
+	DateRangePicker,
 	Dialog,
 	DialogContent,
 	DialogTitle,
@@ -124,6 +125,7 @@ export const Everything = () => (
 				<Calendar aria-label="Due date" defaultValue="2026-12-29" />
 				<Calendar aria-label="Start date" />
 				<DatePicker aria-label="Renewal" defaultValue="2026-12-29" />
+				<DateRangePicker aria-label="Stay" />
 				<Combobox aria-label="Zone" items={["a", "b"]} defaultValue="a" />
 				<MultiSelect
 					aria-label="Replicas"

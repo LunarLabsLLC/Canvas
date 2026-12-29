@@ -53,16 +53,11 @@ export const clampDate = (date: string, min: string, max: string) => {
 export const sortDates = (one: string, other: string): DateRange =>
 	one <= other ? { start: one, end: other } : { start: other, end: one };
 
-const daysBetween = (start: string, end: string) =>
+export const daysBetween = (start: string, end: string) =>
 	Array.from(
 		{ length: Math.round((timeOf(end) - timeOf(start)) / dayLength) + 1 },
 		(_, index) => addDays(start, index),
 	);
-
-export const holds = (
-	{ start, end }: DateRange,
-	test: (date: string) => boolean,
-) => daysBetween(start, end).some(test);
 
 export function weeksOf(month: string, weekStart: number) {
 	const start = `${month}-01`;

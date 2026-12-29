@@ -16,9 +16,9 @@ import {
 	addMonths,
 	clampDate,
 	type DateRange,
+	daysBetween,
 	earliest,
 	latest as furthest,
-	holds,
 	sortDates,
 	today,
 	weekdayOf,
@@ -150,7 +150,8 @@ export function Calendar<Mode extends CalendarMode = "single">({
 	});
 
 	const outside = (date: string) => date < min || date > max;
-	const blocked = (date: string) => outside(date) || !!isDateDisabled?.(date);
+	const unavailable = (date: string) => isDateDisabled?.(date) === true;
+	const blocked = (date: string) => outside(date) || unavailable(date);
 	const set = (next: AnyValue, date: string, event: Event) => {
 		const kept = change(next as CalendarValues[Mode], "date-press", event);
 		setCursor(date, kept ? datesIn(next).join() : undefined);
@@ -165,7 +166,7 @@ export function Calendar<Mode extends CalendarMode = "single">({
 			return set(added ? [...others, date].sort() : others, date, event);
 		}
 		const range = anchor && sortDates(anchor, date);
-		if (!range || (isDateDisabled && holds(range, isDateDisabled))) {
+		if (!range || daysBetween(range.start, range.end).some(unavailable)) {
 			setAnchor(date);
 			return setCursor(date);
 		}
@@ -173,14 +174,14 @@ export function Calendar<Mode extends CalendarMode = "single">({
 		set(range, date, event);
 	};
 
+	const named = props["aria-label"] || labelledBy;
 	const own = {
 		...props,
+		...(named && { role: "group", "aria-disabled": disabled }),
+		"aria-labelledby": labelledBy,
 		"aria-describedby": describedBy,
 		ref: mergeRefs(root, ref),
 		className: cx("cv-calendar", className),
-		"aria-labelledby": labelledBy,
-		"data-disabled": disabled ? "" : undefined,
-		role: props["aria-label"] || labelledBy ? "group" : undefined,
 	};
 	if (!cursor) return <div {...own} aria-busy="true" />;
 

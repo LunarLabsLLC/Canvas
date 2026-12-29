@@ -123,6 +123,16 @@ export const uiMetadata: Record<string, Metadata> = {
 			"A date that cannot be used stays in the field, sets aria-invalid and shows its message in FieldError.",
 		],
 	},
+	"date-range-picker": {
+		title: "Date Range Picker",
+		description:
+			"Takes a start and an end date, typed or picked from one calendar.",
+		accessibility: [
+			"A group with two named fields and a calendar button. Pass aria-label or use FieldLabel to name it.",
+			"Enter or Space on a day starts the range, and a second press ends it and closes the calendar.",
+			"An end before the start is refused with its reason. Typing a later start clears the end.",
+		],
+	},
 	dialog: {
 		title: "Dialog",
 		description: "A modal window for a focused task.",

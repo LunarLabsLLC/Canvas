@@ -30,6 +30,7 @@
 		"./context-menu": "./dist/overlays/context-menu.js",
 		"./data-grid": "./dist/data/data-grid.js",
 		"./date-picker": "./dist/dates/date-picker.js",
+		"./date-range-picker": "./dist/dates/date-range-picker.js",
 		"./dialog": "./dist/overlays/dialog.js",
 		"./divider": "./dist/foundations/divider.js",
 		"./drawer": "./dist/overlays/drawer.js",

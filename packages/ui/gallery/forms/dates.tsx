@@ -1,6 +1,7 @@
 import {
 	Calendar,
 	DatePicker,
+	DateRangePicker,
 	Field,
 	FieldDescription,
 	FieldError,
@@ -65,6 +66,17 @@ export const Dates = () => (
 				<FieldLabel>Invoice date</FieldLabel>
 				<DatePicker locale="de-DE" />
 				<FieldError />
+			</Field>
+			<Field>
+				<FieldLabel>Report period</FieldLabel>
+				<DateRangePicker
+					defaultValue={{ start: "2026-12-08", end: "2026-12-17" }}
+				/>
+				<FieldError />
+			</Field>
+			<Field disabled>
+				<FieldLabel>Contract term</FieldLabel>
+				<DateRangePicker value={{ start: "2026-01-01", end: "2027-12-31" }} />
 			</Field>
 		</Grid>
 	</Stack>
