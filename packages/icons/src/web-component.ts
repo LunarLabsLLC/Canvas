@@ -44,10 +44,9 @@ if (typeof customElements !== "undefined" && !customElements.get("cv-icon")) {
 				}
 				svg.style.transform = `rotate(${Number(this.getAttribute("rotate"))}deg)`;
 				if (this.title) {
+					svg.removeAttribute("aria-hidden");
 					svg.setAttribute("role", "img");
 					svg.setAttribute("aria-label", this.title);
-				} else {
-					svg.setAttribute("aria-hidden", "true");
 				}
 				root.replaceChildren(svg);
 			}

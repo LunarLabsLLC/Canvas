@@ -24,10 +24,12 @@ function pixels(source: string, size: number) {
 
 function reactAttributes({ attributes }: XastElement) {
 	return Object.fromEntries(
-		Object.entries(attributes).map(([key, value]) => [
-			key.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase()),
-			value,
-		]),
+		Object.entries(attributes)
+			.filter(([key]) => key !== "aria-hidden")
+			.map(([key, value]) => [
+				key.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase()),
+				value,
+			]),
 	);
 }
 
