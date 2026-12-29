@@ -1,0 +1,9 @@
+{
+	"title": "Organization settings",
+	"section": "accounts",
+	"description": "Set the workspace address and default project access for new members.",
+	"html": false,
+	"accessibility": [
+		"The address field describes its accepted format. A native selector exposes the default access level."
+	]
+}

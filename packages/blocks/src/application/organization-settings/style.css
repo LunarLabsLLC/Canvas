@@ -1,0 +1,10 @@
+.cb-access {
+	display: grid;
+	gap: 8px;
+	font-weight: 500;
+}
+.cb-address {
+	font-family: var(--cv-font-mono);
+	color: var(--cb-accent);
+	overflow-wrap: anywhere;
+}
