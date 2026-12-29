@@ -1,0 +1,47 @@
+{
+	"name": "@lunarlabs/canvas-blocks",
+	"version": "0.0.0",
+	"description": "Copyable React and HTML sections for Canvas.",
+	"license": "SEE LICENSE IN dist/LICENSE",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/LunarLabsLLC/Canvas.git",
+		"directory": "packages/blocks"
+	},
+	"type": "module",
+	"files": [
+		"src",
+		"dist/LICENSE"
+	],
+	"sideEffects": [
+		"**/*.css"
+	],
+	"exports": {
+		"./*.css": "./src/*.css",
+		"./*.tsx": "./src/*.tsx",
+		"./*.html": "./src/*.html",
+		"./*.json": "./src/*.json",
+		"./*.webp": "./src/*.webp",
+		"./package.json": "./package.json"
+	},
+	"scripts": {
+		"build": "bun scripts/build.ts",
+		"typecheck": "tsc -p tsconfig.json",
+		"html": "bun scripts/html.ts --write",
+		"test": "bun scripts/html.ts"
+	},
+	"dependencies": {
+		"@lunarlabs/canvas-ui": "workspace:*",
+		"@lunarlabs/canvas-css": "workspace:*"
+	},
+	"peerDependencies": {
+		"react": ">=19",
+		"react-dom": ">=19"
+	},
+	"devDependencies": {
+		"@types/react": "19.3.4",
+		"@types/react-dom": "19.3.0",
+		"react": "19.3.1",
+		"react-dom": "19.3.1"
+	}
+}

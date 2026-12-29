@@ -84,7 +84,7 @@
 				"target": {
 					"description": "Install path below the project's components or lib directory.",
 					"type": "string",
-					"pattern": "^@(components|lib)(/[A-Za-z0-9_-][A-Za-z0-9._-]*)+\\.(tsx?|css|svg)$"
+					"pattern": "^@(components|lib)(/[A-Za-z0-9_-][A-Za-z0-9._-]*)+\\.(tsx?|css|svg|html)$"
 				},
 				"content": { "type": "string", "minLength": 1 }
 			}

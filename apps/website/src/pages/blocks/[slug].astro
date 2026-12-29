@@ -1,0 +1,46 @@
+---
+import Code from "../../components/examples/Code.astro";
+import SourceTabs from "../../components/reference/SourceTabs.astro";
+import Preview from "../../components/blocks/Preview.astro";
+import Site from "../../layouts/Site.astro";
+import blocks from "../../generated/blocks.json";
+import base from "@lunarlabs/canvas-blocks/base.css?raw";
+export function getStaticPaths(){
+ return blocks.map(block=>({params:{slug:block.slug},props:block}));
+}
+const {slug,category,title,description,dependencies,html,accessibility}=Astro.props;
+const files=import.meta.glob<string>("../../../../../packages/blocks/src/*/*/*.{tsx,css,html}",{query:"?raw",import:"default"});
+const source=(name:string)=>files[`../../../../../packages/blocks/src/${category}/${slug}/${name}`]();
+const markup=html?{code:await source("index.html"),item:`html/${slug}`}:undefined;
+---
+<Site title={title} description={description}>
+ <div class="intro">
+  <a class="cv-link" href="/blocks/">All blocks</a>
+  <h1>{title}</h1>
+  <p>{description}</p>
+ </div>
+ <Preview {slug} {title} application={category==="application"} />
+ <section>
+  <h2>Install</h2>
+  <Code code={`canvas add block/${slug}`} />
+  {html && <Code code={`canvas add html/${slug}`} />}
+  <p>Use the generated <code>canvas/canvas.css</code>. Replace the sample content and destinations before publishing.</p>
+  <h2>React dependencies</h2>
+  <div class="deps"><span>React 19+</span>{dependencies.map(name=><a class="cv-link" href={`/docs/react/${name}/`}>{name}</a>)}</div>
+  {accessibility.map(note=><p>{note}</p>)}
+  <h2>Source</h2>
+  <SourceTabs tsx={await source("index.tsx")} html={markup}/>
+  <details><summary>Section styles</summary><Code lang="css" code={await source("style.css")}/></details>
+  <details><summary>Shared styles</summary><Code lang="css" code={base}/></details>
+ </section>
+</Site>
+<style>
+ .intro{padding-top:40px}
+ h1{margin-block:16px 8px;font-size:clamp(2rem,4vw,3rem)}
+ p{color:var(--muted);max-width:72ch}
+ section{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);padding-block:16px 64px}
+ h2{font-size:var(--cv-text-2xl);margin-top:24px}
+ .deps{display:flex;flex-wrap:wrap;gap:8px 16px}
+ details{border-top:1px solid var(--line)}
+ summary{padding-block:16px;font-weight:600;cursor:pointer}
+</style>

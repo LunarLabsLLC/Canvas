@@ -1,3 +1,4 @@
+import blocks from "../generated/blocks.json";
 import reference from "../generated/reference.json";
 import { examples } from "./examples";
 import { effects } from "./motion";
@@ -34,7 +35,7 @@ export const sections = [
 		title: "Blocks",
 		slug: "blocks",
 		description:
-			"Canvas Blocks will bring together complete page sections. Individual CSS components are available now.",
+			"Preview responsive page sections and install their source with Canvas.",
 	},
 	{
 		title: "Studio",
@@ -133,6 +134,11 @@ export const pages = [
 	...contributing,
 ];
 export const searchIndex = [
+	...blocks.map(({ title, description, href }) => ({
+		title,
+		description,
+		href,
+	})),
 	...pages,
 	...sections.filter((section) => section.slug !== "motion"),
 ];

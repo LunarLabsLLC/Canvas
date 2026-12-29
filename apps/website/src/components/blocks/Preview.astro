@@ -1,0 +1,77 @@
+---
+interface Props { slug:string; title:string; application:boolean }
+const {slug,title,application}=Astro.props;
+const url=`/blocks/preview/${slug}/`;
+---
+<div class="toolbar">
+ <div class="controls">
+  <label>Width
+   <select id="width">
+    <option value="1440">Desktop · 1440</option>
+    <option value="768">Tablet · 768</option>
+    <option value="390">Phone · 390</option>
+   </select>
+  </label>
+  {application && <label>State
+   <select id="state">
+    {["Degraded","Loading","Empty","Error"].map(name=><option value={name.toLowerCase()}>{name}</option>)}
+   </select>
+  </label>}
+ </div>
+ <a class="cv-link" href={url} target="_blank" rel="noopener">Open preview</a>
+</div>
+<div class="stage">
+ <iframe title={`${title} preview`} src={url}></iframe>
+</div>
+<script>
+ import {element} from "../../lib/element";
+
+ const stage=element(".stage");
+ const frame=element<HTMLIFrameElement>(".stage iframe");
+ const width=element<HTMLSelectElement>("#width");
+ const state=document.querySelector<HTMLSelectElement>("#state");
+ const full=element<HTMLAnchorElement>(".toolbar a");
+ if(matchMedia("(max-width: 640px)").matches)width.value="390";
+ const resize=()=>{
+  const pixels=Number(width.value);
+  const scale=Math.min(1,stage.clientWidth/pixels);
+  frame.style.width=`${pixels}px`;
+  const height=frame.contentDocument?.querySelector("main")?.offsetHeight || 480;
+  frame.style.height=`${height}px`;
+  frame.style.transform=`translateX(-50%) scale(${scale})`;
+  stage.style.height=`${Math.ceil(height*scale)}px`;
+ };
+ const syncTheme=()=>{
+  const root=frame.contentDocument?.documentElement;
+  if(!root)return;
+  const {theme}=document.documentElement.dataset;
+  if(theme)root.dataset.theme=theme;
+  else delete root.dataset.theme;
+ };
+ const observer=new ResizeObserver(resize);
+ const connect=()=>{
+  observer.disconnect();
+  observer.observe(stage);
+  const main=frame.contentDocument?.querySelector("main");
+  if(main)observer.observe(main);
+  syncTheme();
+  resize();
+ };
+ frame.addEventListener("load",connect);
+ new MutationObserver(syncTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+ width.onchange=resize;
+ if(state)state.onchange=()=>{
+  const url=new URL(full.href);
+  url.searchParams.set("state",state.value);
+  full.href=frame.src=url.href;
+ };
+ connect();
+</script>
+<style>
+ .toolbar,.controls,label{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+ .toolbar{justify-content:space-between;font-size:var(--cv-text-sm);margin-block:24px 12px}
+ label{gap:8px;color:var(--muted)}
+ select{background:var(--wash);color:var(--cv-color-text-primary);padding:8px;border:1px solid var(--line);border-radius:var(--cv-radius-md)}
+ .stage{position:relative;overflow:clip;border:1px solid var(--line);border-radius:var(--cv-radius-lg);background:var(--wash)}
+ iframe{position:absolute;left:50%;top:0;transform-origin:top center;border:0;max-inline-size:none}
+</style>

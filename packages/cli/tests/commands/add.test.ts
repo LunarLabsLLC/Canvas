@@ -194,3 +194,31 @@ test("a file that was there first is never replaced silently", async () => {
 		"cv-button",
 	);
 });
+
+for (const [prefix, fixture, folder, extension] of [
+	["block", vite, "src/components/canvas", "jsx"],
+	["html", html, "canvas", "html"],
+] as const) {
+	test(`install each ${prefix} entry with its styles and imports`, async () => {
+		const root = await start(fixture);
+		const { items } = await Bun.file(`${canvasRegistry}/index.json`).json();
+		const names: string[] = items
+			.map(({ name }: { name: string }) => name)
+			.filter((name: string) => name.startsWith(`${prefix}/`));
+		expect(names.length).toBeGreaterThan(0);
+		const result = await canvas(root, "add", ...names);
+		expect(result.error).toBe("");
+		expect(result.code).toBe(0);
+		const css = await read(root, `${folder}/canvas.css`);
+		expect(css.match(/styles\/blocks\.css/g)).toHaveLength(1);
+		for (const name of names) {
+			const slug = name.split("/")[1];
+			expect(
+				await read(root, `${folder}/blocks/${slug}.${extension}`),
+			).toContain("cb-section");
+			expect(css).toContain(`./styles/blocks/${slug}.css`);
+		}
+		if (prefix === "block") await expectResolvedImports(root);
+		else expect(paths(root, "canvas/**/*.{jsx,tsx}")).toEqual([]);
+	});
+}

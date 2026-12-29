@@ -26,7 +26,7 @@ const sourceOf = (item: RegistryItem) => {
 	return path;
 };
 
-function closure(item: RegistryItem, items: Map<string, RegistryItem>) {
+export function closure(item: RegistryItem, items: Map<string, RegistryItem>) {
 	const seen = new Map<string, RegistryItem>();
 	const visit = (next: RegistryItem) => {
 		if (seen.has(next.name)) return;
@@ -82,8 +82,9 @@ export function describeParts(
 
 export async function buildReference(
 	docs: Record<string, Docs> = allDocs,
+	registry?: RegistryItem[],
 ): Promise<Component[]> {
-	const all = await generateItems();
+	const all = registry ?? (await generateItems());
 	const items = new Map(all.map((item) => [item.name, item]));
 	const components = all.filter((item) => item.meta.type === "ui");
 	const extracted = await extractParts(ui, components.map(sourceOf));

@@ -1,0 +1,24 @@
+.cb-hero-editorial h1 {
+	max-width: 15ch;
+	font-size: clamp(3.25rem, 8vw, 7.5rem);
+	line-height: 1.02;
+}
+.cb-hero-editorial > div {
+	margin-top: 48px;
+	padding-top: 24px;
+	border-top: 1px solid var(--cb-line);
+	display: flex;
+	align-items: start;
+	justify-content: space-between;
+	gap: 24px;
+	flex-wrap: wrap;
+}
+.cb-hero-editorial p {
+	max-width: 40ch;
+}
+@media (max-width: 760px) {
+	.cb-hero-editorial > div {
+		flex-direction: column-reverse;
+		margin-top: 32px;
+	}
+}

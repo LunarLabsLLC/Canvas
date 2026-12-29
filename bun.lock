@@ -20,6 +20,7 @@
         "@fontsource/ibm-plex-mono": "6.0.1",
         "@fontsource/inter": "6.0.1",
         "@fontsource/manrope": "6.0.0",
+        "@lunarlabs/canvas-blocks": "workspace:*",
         "@lunarlabs/canvas-css": "workspace:*",
         "@lunarlabs/canvas-icons": "workspace:*",
         "@lunarlabs/canvas-motion": "workspace:*",
@@ -38,6 +39,24 @@
         "@types/react": "19.3.4",
         "@types/react-dom": "19.3.0",
         "axe-core": "4.14.1",
+      },
+    },
+    "packages/blocks": {
+      "name": "@lunarlabs/canvas-blocks",
+      "version": "0.0.0",
+      "dependencies": {
+        "@lunarlabs/canvas-css": "workspace:*",
+        "@lunarlabs/canvas-ui": "workspace:*",
+      },
+      "devDependencies": {
+        "@types/react": "19.3.4",
+        "@types/react-dom": "19.3.0",
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+      },
+      "peerDependencies": {
+        "react": ">=19",
+        "react-dom": ">=19",
       },
     },
     "packages/cli": {
@@ -105,6 +124,7 @@
       "name": "@lunarlabs/canvas-registry",
       "version": "0.0.0",
       "devDependencies": {
+        "@lunarlabs/canvas-blocks": "workspace:*",
         "@lunarlabs/canvas-css": "workspace:*",
         "@lunarlabs/canvas-icons": "workspace:*",
         "@lunarlabs/canvas-themes": "workspace:*",
@@ -376,6 +396,8 @@
     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.31", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.1.0", "@jridgewell/sourcemap-codec": "^1.4.14" } }, "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw=="],
 
     "@lunarlabs/canvas": ["@lunarlabs/canvas@workspace:packages/cli"],
+
+    "@lunarlabs/canvas-blocks": ["@lunarlabs/canvas-blocks@workspace:packages/blocks"],
 
     "@lunarlabs/canvas-css": ["@lunarlabs/canvas-css@workspace:packages/css"],
 

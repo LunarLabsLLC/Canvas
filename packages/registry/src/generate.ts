@@ -5,6 +5,7 @@ import manifest from "../package.json";
 import type { RegistryIndex, RegistryItem } from "./item";
 import { motionMetadata } from "./metadata/motion";
 import { uiMetadata } from "./metadata/ui";
+import { blockItems } from "./sources/blocks";
 import { cssSource } from "./sources/css";
 import { iconItems } from "./sources/icons";
 import { uiItems } from "./sources/ui";
@@ -16,6 +17,7 @@ export async function generateItems(): Promise<RegistryItem[]> {
 	const css = await cssSource(packages);
 	const items = [
 		...css.items,
+		...(await blockItems(packages, css.owners)),
 		...(await iconItems(packages)),
 		...(await uiItems(
 			`${packages}/motion/src`,

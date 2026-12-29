@@ -1,6 +1,34 @@
-import { buildReference } from "./reference/build";
+import { generateItems } from "../../../packages/registry/src/generate";
+import { buildReference, closure } from "./reference/build";
 
-const reference = await buildReference();
+const registry = await generateItems();
+const byName = new Map(registry.map((item) => [item.name, item]));
+const blocks = registry
+	.filter((item) => item.name.startsWith("block/"))
+	.map((item) => {
+		const slug = item.name.slice(6);
+		const [category, section] = item.categories;
+		const dependencies = closure(item, byName)
+			.filter((dep) => dep.meta.type === "ui")
+			.map((dep) => dep.name)
+			.sort();
+		return {
+			slug,
+			category,
+			section,
+			title: item.title,
+			description: item.description,
+			accessibility: item.meta.accessibility,
+			dependencies,
+			html: byName.has(`html/${slug}`),
+			href: `/blocks/${slug}/`,
+		};
+	});
+await Bun.write(
+	new URL("../src/generated/blocks.json", import.meta.url),
+	JSON.stringify(blocks, null, "\t"),
+);
+const reference = await buildReference(undefined, registry);
 await Bun.write(
 	new URL("../src/generated/reference.json", import.meta.url),
 	`${JSON.stringify(reference, null, "\t")}\n`,

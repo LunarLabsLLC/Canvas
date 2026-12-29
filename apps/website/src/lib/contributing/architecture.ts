@@ -10,9 +10,13 @@ export const rules: Record<string, Rule> = {
 	css: { runtime: [], build: ["tokens", "themes"] },
 	motion: { runtime: [], build: ["tokens"] },
 	ui: { runtime: ["tokens"], build: ["css"] },
+	blocks: {
+		runtime: ["ui", "css"],
+		build: ["icons", "motion", "tokens", "themes"],
+	},
 	registry: {
 		runtime: [],
-		build: ["tokens", "themes", "css", "icons", "ui", "motion"],
+		build: ["tokens", "themes", "css", "icons", "ui", "motion", "blocks"],
 	},
 	cli: { runtime: [], build: ["registry", "css"] },
 };

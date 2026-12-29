@@ -4,7 +4,7 @@ import Site from "../layouts/Site.astro";
 import { components, repository, sections } from "../lib/catalog";
 export function getStaticPaths() {
 	return sections
-		.filter((section) => !["icons","motion"].includes(section.slug))
+		.filter((section) => !["icons","motion","blocks"].includes(section.slug))
 		.map((section) => ({ params: { section: section.slug }, props: section }));
 }
 const { title, description, slug } = Astro.props;

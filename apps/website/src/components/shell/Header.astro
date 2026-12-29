@@ -6,7 +6,7 @@ import Icon from "./Icon.astro";
 import Search from "./Search.astro";
 
 const path = Astro.url.pathname;
-const active = path.startsWith(guides[0].href) && path !== guides[2].href ? guides[0].href : path;
+const active = path.startsWith("/blocks/") ? "/blocks/" : path.startsWith(guides[0].href) && path !== guides[2].href ? guides[0].href : path;
 ---
 <header class="mast">
 	<div class="wrap mast-inner">
