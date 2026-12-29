@@ -134,6 +134,7 @@
 	}
 
 	.cv-button[aria-busy="true"] {
+		background-color: ButtonFace;
 		color: ButtonFace;
 	}
 
