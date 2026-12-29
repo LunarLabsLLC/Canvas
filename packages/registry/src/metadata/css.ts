@@ -1,0 +1,206 @@
+import type { Metadata } from "./metadata";
+
+export const cssMetadata: Record<string, Metadata> = {
+	base: {
+		title: "Base styles",
+		description:
+			"Cascade layers, reset, design tokens and document type for every other Canvas style.",
+		accessibility: [
+			"Draws a 2px focus ring on every element that matches :focus-visible.",
+			"Follows the system colour scheme until data-theme is set.",
+		],
+	},
+	affix: {
+		title: "Affix styles",
+		description: "Places a glyph or button inside the edges of an input.",
+		accessibility: [
+			"Hide decorative glyphs with aria-hidden and give each button an accessible name.",
+		],
+	},
+	avatar: {
+		title: "Avatar styles",
+		description: "A round image or initials in three sizes.",
+		accessibility: [
+			'Name it once, with alt text or role="img" and aria-label.',
+		],
+	},
+	badge: {
+		title: "Badge styles",
+		description: "A short status label in five tones.",
+		accessibility: ["State the status in text as well as colour."],
+	},
+	breadcrumbs: {
+		title: "Breadcrumb styles",
+		description: "An ordered list of links with separators.",
+		accessibility: [
+			'Wrap the list in a labelled nav and set aria-current="page" on the last entry.',
+		],
+	},
+	button: {
+		title: "Button styles",
+		description: "Four button variants, three sizes, icon and busy states.",
+		accessibility: [
+			'Set aria-busy="true" while work runs. It hides the label visually and keeps it for screen readers.',
+			"Disabled and aria-disabled look the same. Only the native attribute stops activation.",
+		],
+	},
+	card: {
+		title: "Card styles",
+		description: "A bordered surface, flat or raised.",
+		accessibility: ["Use article or section with a heading for its content."],
+	},
+	checkbox: {
+		title: "Checkbox styles",
+		description: "Checked, mixed, invalid and disabled checkbox states.",
+		accessibility: [
+			'Works on a native checkbox or role="checkbox" with aria-checked.',
+		],
+	},
+	dialog: {
+		title: "Dialog styles",
+		description: "A centred modal surface and its backdrop.",
+		accessibility: [
+			"Use the dialog element with showModal() for focus containment, and label it.",
+		],
+	},
+	divider: {
+		title: "Divider styles",
+		description: "A horizontal or vertical rule.",
+		accessibility: ["Use hr for a thematic break and hide decorative rules."],
+	},
+	field: {
+		title: "Field styles",
+		description: "Label, description, error and choice layout for controls.",
+		accessibility: [
+			"Link the label with for, and the description and error with aria-describedby.",
+		],
+	},
+	glyph: {
+		title: "Glyph styles",
+		description: "Small control glyphs drawn with a CSS mask.",
+		accessibility: [
+			"Hide glyphs with aria-hidden and name the control instead.",
+		],
+	},
+	input: {
+		title: "Input styles",
+		description: "Text fields and text areas with invalid and disabled states.",
+		accessibility: [
+			"Pair with a visible label. aria-invalid switches on the error border.",
+		],
+	},
+	kbd: {
+		title: "Kbd styles",
+		description: "A keyboard key label.",
+		accessibility: ["Apply it to the kbd element."],
+	},
+	layout: {
+		title: "Layout styles",
+		description: "Stack, inline, grid and container with token spacing.",
+		accessibility: ["Keep the reading order in the markup."],
+	},
+	link: {
+		title: "Link styles",
+		description: "An underlined link for running text.",
+		accessibility: ["Keeps its underline, so links stand out without colour."],
+	},
+	menu: {
+		title: "Menu styles",
+		description: "A floating list of actions or options.",
+		accessibility: [
+			"Styles only. Menu roles, arrow keys and focus need script or the Dropdown Menu component.",
+		],
+	},
+	otp: {
+		title: "OTP styles",
+		description: "One slot per character of a one-time code.",
+		accessibility: [
+			"Styles only. Keep one real input with autocomplete one-time-code behind the slots.",
+		],
+	},
+	pagination: {
+		title: "Pagination styles",
+		description: "A row of page links with a marked current page.",
+		accessibility: [
+			'Wrap the list in a labelled nav and set aria-current="page" on the current link.',
+		],
+	},
+	popover: {
+		title: "Popover styles",
+		description: "A floating panel with a title and description.",
+		accessibility: [
+			"Styles only. Focus and dismissal need script or the Popover component.",
+		],
+	},
+	progress: {
+		title: "Progress styles",
+		description: "Linear and circular progress.",
+		accessibility: [
+			'Use role="progressbar" with a name. Leave out aria-valuenow while the length is unknown.',
+		],
+	},
+	radio: {
+		title: "Radio styles",
+		description: "Checked, invalid and disabled radio states.",
+		accessibility: [
+			'Works on a native radio or role="radio" with aria-checked. Group radios in a fieldset with a legend.',
+		],
+	},
+	select: {
+		title: "Select styles",
+		description: "The trigger that opens a list of options.",
+		accessibility: [
+			"Styles a button with aria-expanded. The list needs script or the Select component.",
+		],
+	},
+	skeleton: {
+		title: "Skeleton styles",
+		description: "A pulsing placeholder that holds still with reduced motion.",
+		accessibility: ["Hide it with aria-hidden and mark the region aria-busy."],
+	},
+	slider: {
+		title: "Slider styles",
+		description: "Track, fill and thumbs for one value or a range.",
+		accessibility: [
+			"Styles only. Thumb roles and keyboard steps need script or the Slider component.",
+		],
+	},
+	spinner: {
+		title: "Spinner styles",
+		description: "A turning ring that pulses with reduced motion.",
+		accessibility: ["Announce the task in text and hide the ring."],
+	},
+	switch: {
+		title: "Switch styles",
+		description: "On, off, invalid and disabled switch states.",
+		accessibility: [
+			'Works on a native checkbox with role="switch" or on role="switch" with aria-checked.',
+		],
+	},
+	tabs: {
+		title: "Tab styles",
+		description: "Tab list, sliding indicator and panels in two orientations.",
+		accessibility: [
+			"Styles only. Tab roles and arrow keys need script or the Tabs component.",
+		],
+	},
+	text: {
+		title: "Text styles",
+		description: "The Canvas type scale, weights and tones as classes.",
+		accessibility: ["Pick heading elements by structure and classes by size."],
+	},
+	toast: {
+		title: "Toast styles",
+		description: "A stack of messages above the page.",
+		accessibility: [
+			"Styles only. Announce messages with a live region or use the Toast component.",
+		],
+	},
+	tooltip: {
+		title: "Tooltip styles",
+		description: "A small high-contrast hint.",
+		accessibility: [
+			"Styles only. Link it to its control with aria-describedby and show it on focus.",
+		],
+	},
+};

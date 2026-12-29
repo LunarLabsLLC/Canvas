@@ -55,6 +55,18 @@
         "react",
       ],
     },
+    "packages/registry": {
+      "name": "@lunarlabs/canvas-registry",
+      "version": "0.0.0",
+      "devDependencies": {
+        "@lunarlabs/canvas-css": "workspace:*",
+        "@lunarlabs/canvas-icons": "workspace:*",
+        "@lunarlabs/canvas-themes": "workspace:*",
+        "@lunarlabs/canvas-tokens": "workspace:*",
+        "@lunarlabs/canvas-ui": "workspace:*",
+        "ajv": "8.21.0",
+      },
+    },
     "packages/themes": {
       "name": "@lunarlabs/canvas-themes",
       "version": "0.0.0",
@@ -317,6 +329,8 @@
     "@lunarlabs/canvas-css": ["@lunarlabs/canvas-css@workspace:packages/css"],
 
     "@lunarlabs/canvas-icons": ["@lunarlabs/canvas-icons@workspace:packages/icons"],
+
+    "@lunarlabs/canvas-registry": ["@lunarlabs/canvas-registry@workspace:packages/registry"],
 
     "@lunarlabs/canvas-themes": ["@lunarlabs/canvas-themes@workspace:packages/themes"],
 

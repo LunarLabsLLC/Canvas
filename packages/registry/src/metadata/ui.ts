@@ -1,0 +1,251 @@
+import type { Metadata } from "./metadata";
+
+export const uiMetadata: Record<string, Metadata> = {
+	"alert-dialog": {
+		title: "Alert Dialog",
+		description:
+			"A modal that asks for a decision before a risky action goes ahead.",
+		accessibility: [
+			"Uses the alertdialog role, named by its title and described by its description.",
+			"Focus starts on the first close button, so put the safe choice first.",
+			"A press outside leaves it open. Escape closes it and returns focus to the trigger.",
+		],
+	},
+	avatar: {
+		title: "Avatar",
+		description: "A person or team as an image, with initials as the fallback.",
+		accessibility: [
+			"The name prop is the accessible name. The image and initials are hidden from assistive technology.",
+		],
+	},
+	badge: {
+		title: "Badge",
+		description: "A short status or category label.",
+		accessibility: [
+			"State the status in text. The tone colour alone is not announced.",
+		],
+	},
+	breadcrumbs: {
+		title: "Breadcrumbs",
+		description: "The path from the top level to the current page.",
+		accessibility: [
+			"Renders a navigation landmark labelled Breadcrumb around an ordered list.",
+			'The current page carries aria-current="page".',
+		],
+	},
+	button: {
+		title: "Button",
+		description:
+			"Triggers an action. Comes in four variants, three sizes and a loading state.",
+		accessibility: [
+			'Defaults to type="button", so it never submits a form by accident.',
+			"While loading it keeps its name and focus, sets aria-busy and ignores presses.",
+		],
+	},
+	checkbox: {
+		title: "Checkbox",
+		description: "Turns one option on or off, with an indeterminate state.",
+		accessibility: [
+			"Space toggles it. The indeterminate state is announced as mixed.",
+			"Children become its label. Without children, pass aria-label or aria-labelledby.",
+		],
+	},
+	dialog: {
+		title: "Dialog",
+		description: "A modal window for a focused task.",
+		accessibility: [
+			"Uses the dialog role with aria-modal, named by its title and described by its description.",
+			"Focus moves inside on open, stays inside while open and returns to the trigger on close.",
+			"Escape and a press outside close it.",
+		],
+	},
+	divider: {
+		title: "Divider",
+		description: "A horizontal or vertical rule between sections.",
+		accessibility: ["Renders hr with aria-orientation."],
+	},
+	"dropdown-menu": {
+		title: "Dropdown Menu",
+		description:
+			"Actions behind a button, with checkbox items, radio items and shortcuts.",
+		accessibility: [
+			"Arrow keys, Home, End and typed letters move through the items. Enter activates one.",
+			"Checkbox and radio items expose their checked state.",
+		],
+	},
+	field: {
+		title: "Field",
+		description:
+			"Connects a label, description and error message to a form control.",
+		accessibility: [
+			"The label names the control. The description and visible error are linked with aria-describedby.",
+			"An invalid field sets aria-invalid on its control.",
+		],
+	},
+	"icon-button": {
+		title: "Icon Button",
+		description: "A square button that holds a single icon.",
+		accessibility: [
+			"aria-label is a required prop because the icon has no text.",
+		],
+	},
+	input: {
+		title: "Input",
+		description: "A single-line text field.",
+		accessibility: [
+			"Needs a visible label. Inside Field the label, description and error are linked for you.",
+		],
+	},
+	kbd: {
+		title: "Kbd",
+		description: "A key or key combination.",
+		accessibility: [
+			"Renders the kbd element. Name the action next to the keys.",
+		],
+	},
+	layout: {
+		title: "Layout",
+		description:
+			"Stack, Inline, Grid and Container primitives on the Canvas spacing scale.",
+		accessibility: [
+			"Renders plain div elements. Use the render prop when a landmark or list fits better.",
+		],
+	},
+	link: {
+		title: "Link",
+		description: "An underlined link for running text.",
+		accessibility: [
+			"Renders an anchor and keeps its underline, so it stands out without colour.",
+		],
+	},
+	"otp-input": {
+		title: "OTP Input",
+		description: "A one-time code field with one slot per character.",
+		accessibility: [
+			'A single text input with autocomplete="one-time-code" sits behind the slots.',
+			"Pasting a full code fills every slot.",
+		],
+	},
+	pagination: {
+		title: "Pagination",
+		description: "Moves through numbered pages.",
+		accessibility: [
+			'Renders a navigation landmark labelled Pagination. The current page carries aria-current="page".',
+			"previousLabel, nextLabel and getPageLabel translate the accessible names.",
+		],
+	},
+	"password-input": {
+		title: "Password Input",
+		description: "A password field with a button that shows the value.",
+		accessibility: [
+			"The toggle works from the keyboard. toggleLabel sets its accessible name.",
+		],
+	},
+	popover: {
+		title: "Popover",
+		description: "A floating panel anchored to its trigger.",
+		accessibility: [
+			"Uses the dialog role, named by its title. The trigger exposes aria-expanded.",
+			"Escape and a press outside close it. Escape returns focus to the trigger.",
+		],
+	},
+	progress: {
+		title: "Progress",
+		description: "Linear or circular progress for a running task.",
+		accessibility: [
+			"Uses the progressbar role and requires aria-label or aria-labelledby.",
+			"Without a value it omits aria-valuenow, which marks it as indeterminate.",
+		],
+	},
+	"radio-group": {
+		title: "Radio Group",
+		description: "Picks one option from a short visible list.",
+		accessibility: [
+			"The group is one tab stop. Arrow keys move the choice and skip disabled options.",
+			"Label the group with aria-label or aria-labelledby.",
+		],
+	},
+	"search-input": {
+		title: "Search Input",
+		description: "A search field with a clear button.",
+		accessibility: [
+			"The clear button returns focus to the field. clearLabel sets its accessible name.",
+		],
+	},
+	select: {
+		title: "Select",
+		description:
+			"Picks one or several values from a list, with optional groups.",
+		accessibility: [
+			"Opens and moves from the keyboard. Escape closes it without changing the value.",
+			"Focus returns to the trigger after a choice. Option groups are labelled.",
+		],
+	},
+	skeleton: {
+		title: "Skeleton",
+		description: "Holds the place of content that is still loading.",
+		accessibility: [
+			"Hidden from assistive technology. Mark the loading region with aria-busy.",
+		],
+	},
+	slider: {
+		title: "Slider",
+		description: "Picks a number or a range by dragging or with the keyboard.",
+		accessibility: [
+			"Arrow keys, Page Up, Page Down, Home and End move the thumb. Arrows follow the page direction.",
+			"Name each thumb of a range with thumbLabels.",
+		],
+	},
+	spinner: {
+		title: "Spinner",
+		description: "Shows that work is in progress.",
+		accessibility: [
+			"Uses the status role with the label Loading. Pass aria-label to describe the task.",
+		],
+	},
+	switch: {
+		title: "Switch",
+		description: "Turns a setting on or off at once.",
+		accessibility: [
+			"Space toggles it.",
+			"Children become its label. Without children, pass aria-label or aria-labelledby.",
+		],
+	},
+	tabs: {
+		title: "Tabs",
+		description: "Switches between related panels in the same place.",
+		accessibility: [
+			"Arrow keys move between tabs and follow the orientation. Each panel is named by its tab.",
+			"A disabled tab can take focus but never opens.",
+		],
+	},
+	text: {
+		title: "Text",
+		description: "Text and Heading on the Canvas type scale.",
+		accessibility: [
+			"The heading level sets the element. Size changes only the look, so keep levels in order.",
+		],
+	},
+	textarea: {
+		title: "Textarea",
+		description: "A text field for several lines.",
+		accessibility: [
+			"Needs a visible label. Inside Field the label, description and error are linked for you.",
+		],
+	},
+	toast: {
+		title: "Toast",
+		description: "Short messages that appear over the page and leave on time.",
+		accessibility: [
+			"Messages are announced politely and errors at once.",
+			"Pointer hover and keyboard focus hold the timer. closeLabel names the close button.",
+		],
+	},
+	tooltip: {
+		title: "Tooltip",
+		description: "A short hint for a control on hover or focus.",
+		accessibility: [
+			"Opens on keyboard focus, describes its control with aria-describedby and closes on Escape.",
+		],
+	},
+};

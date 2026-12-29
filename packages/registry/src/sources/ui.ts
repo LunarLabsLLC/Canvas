@@ -1,0 +1,182 @@
+import { parse, posix } from "node:path";
+import { Glob } from "bun";
+import { replaceImports } from "../imports";
+import {
+	namespace,
+	type RegistryFile,
+	type RegistryItem,
+	reactFrameworks,
+} from "../item";
+import { type Metadata, matchMetadata } from "../metadata/metadata";
+import { cssItemsFor } from "./css";
+import { checkTokenImports, tokensModule } from "./tokens";
+
+interface Module {
+	item: string;
+	path: string;
+	target: string;
+	source: string;
+}
+
+export interface UiManifest {
+	dependencies?: Record<string, string>;
+	peerDependencies?: Record<string, string>;
+}
+
+const place = (path: string): Pick<Module, "item" | "target"> => {
+	const { base, name, ext } = parse(path);
+	const [folder, ...rest] = path.split("/");
+	if (folder === "internal")
+		return {
+			item: `internal/${parse(rest[0] ?? "").name}`,
+			target: `@lib/canvas/${rest.join("/")}`,
+		};
+	return ext === ".tsx"
+		? { item: name, target: `@components/canvas/${base}` }
+		: { item: `lib/${name}`, target: `@lib/canvas/${base}` };
+};
+
+const aliasOf = (target: string) =>
+	`@/${target.slice(1).replace(/\.tsx?$/, "")}`;
+
+const packageOf = (specifier: string) =>
+	specifier
+		.split("/")
+		.slice(0, specifier.startsWith("@") ? 2 : 1)
+		.join("/");
+
+const sharedMetadata = (item: string): Metadata => {
+	const name = item.split("/").pop() ?? "";
+	return {
+		title: `${name.charAt(0).toUpperCase()}${name.slice(1)} helpers`,
+		description: `Shared ${name} code that Canvas components import.`,
+		accessibility: [],
+	};
+};
+
+export async function uiItems(
+	root: string,
+	manifest: UiManifest,
+	metadata: Record<string, Metadata>,
+	owners: Map<string, string>,
+): Promise<RegistryItem[]> {
+	const modules = new Map<string, Module>();
+	for (const path of [...new Glob("**/*.{ts,tsx}").scanSync(root)].sort()) {
+		if (path === "index.ts") continue;
+		modules.set(path, {
+			...place(path),
+			path,
+			source: await Bun.file(`${root}/${path}`).text(),
+		});
+	}
+
+	const members = Map.groupBy(modules.values(), ({ item }) => item);
+	const names = [...members.keys()].filter((name) => !name.includes("/"));
+	const describe = matchMetadata("Component", names, metadata);
+
+	const resolve = (from: string, specifier: string) => {
+		const path = posix
+			.join(posix.dirname(from), specifier)
+			.replace(/\.js$/, "");
+		const module = modules.get(`${path}.ts`) ?? modules.get(`${path}.tsx`);
+		if (!module) throw new Error(`${from} imports missing ${specifier}`);
+		return module;
+	};
+
+	const items = [...members].map(([name, group]): RegistryItem => {
+		const dependencies = new Set<string>();
+		const peers = new Map<string, string>();
+		const linked = new Set<string>();
+
+		const addPackage = (path: string, packageName: string) => {
+			const version = manifest.dependencies?.[packageName];
+			const peer = manifest.peerDependencies?.[packageName];
+			if (version) dependencies.add(`${packageName}@${version}`);
+			else if (peer) peers.set(packageName, peer);
+			else throw new Error(`${path} imports undeclared ${packageName}`);
+		};
+
+		const files = group.map(({ path, target, source }): RegistryFile => {
+			checkTokenImports(path, source);
+			if (path.endsWith(".tsx")) addPackage(path, "react");
+			const content = replaceImports(source, (specifier) => {
+				if (specifier === "@lunarlabs/canvas-tokens") {
+					linked.add(tokensModule.item);
+					return aliasOf(tokensModule.target);
+				}
+				if (!specifier.startsWith(".")) {
+					addPackage(path, packageOf(specifier));
+					return specifier;
+				}
+				const module = resolve(path, specifier);
+				if (module.item !== name) linked.add(module.item);
+				return aliasOf(module.target);
+			});
+			return {
+				path: `packages/ui/src/${path}`,
+				type: target.startsWith("@lib") ? "registry:lib" : "registry:ui",
+				target,
+				content,
+			};
+		});
+
+		const css = [
+			...new Set(
+				group.flatMap(({ path, source }) => cssItemsFor(source, owners, path)),
+			),
+		].sort();
+		const component = !name.includes("/");
+		const { title, description, accessibility } = component
+			? describe(name)
+			: sharedMetadata(name);
+		return {
+			name,
+			type: component ? "registry:ui" : "registry:lib",
+			title,
+			description,
+			categories: [
+				component ? (group[0]?.path.split("/")[0] ?? "") : "internals",
+			],
+			dependencies: [...dependencies].sort(),
+			registryDependencies: [...linked, ...css]
+				.sort()
+				.map((dependency) => `${namespace}${dependency}`),
+			files,
+			meta: {
+				type: component ? "ui" : "lib",
+				version: "",
+				frameworks: reactFrameworks,
+				accessibility,
+				css: { items: css, tokens: [] },
+				peerDependencies: Object.fromEntries([...peers].sort()),
+			},
+		};
+	});
+
+	const { item: name, path, target, content } = tokensModule;
+	if (
+		!items.some((item) => item.registryDependencies.includes(namespace + name))
+	)
+		return items;
+	return [
+		...items,
+		{
+			name,
+			type: "registry:lib",
+			title: "Token types",
+			description: "Token names and values that Canvas component props accept.",
+			categories: ["internals"],
+			dependencies: [],
+			registryDependencies: [],
+			files: [{ path, type: "registry:lib", target, content }],
+			meta: {
+				type: "lib",
+				version: "",
+				frameworks: reactFrameworks,
+				accessibility: [],
+				css: { items: [], tokens: [] },
+				peerDependencies: {},
+			},
+		},
+	];
+}
