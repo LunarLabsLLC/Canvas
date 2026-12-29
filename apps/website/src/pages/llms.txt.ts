@@ -1,8 +1,14 @@
 import type { APIRoute } from "astro";
-import { pages, repository } from "../lib/catalog";
+import { components, guides, repository } from "../lib/catalog";
+import { examples } from "../lib/examples";
 
 export const GET: APIRoute = ({ site }) => {
-	const packages = ["tokens", "themes", "css", "icons"];
+	const packages = ["tokens", "themes", "css", "ui", "icons"];
+	const sections = {
+		Documentation: guides,
+		"React components": components,
+		"CSS components": examples,
+	};
 	return new Response(
 		[
 			"# Canvas by LunarLabs",
@@ -15,11 +21,15 @@ export const GET: APIRoute = ({ site }) => {
 					`- [@lunarlabs/canvas-${name}](${repository}/tree/main/packages/${name})`,
 			),
 			"",
-			"## Documentation",
-			...pages.map(
-				(page) =>
-					`- [${page.title}](${new URL(page.href, site)}): ${page.description}`,
-			),
+			...Object.entries(sections).flatMap(([heading, pages]) => [
+				`## ${heading}`,
+				...pages.map(
+					(page) =>
+						`- [${page.title}](${new URL(page.href, site)}): ${page.description}`,
+				),
+				"",
+			]),
+			"## Icons",
 			`- [Icons](${new URL("/icons/", site)})`,
 			"",
 		].join("\n"),

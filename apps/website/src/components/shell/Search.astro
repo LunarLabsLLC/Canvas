@@ -1,12 +1,20 @@
 ---
+import reference from "../../generated/reference.json";
 import { searchIndex as index } from "../../lib/catalog";
 import { examples } from "../../lib/examples";
 import Icon from "./Icon.astro";
 
-const searchIndex = index.map((entry) => ({
-	...entry,
-	keywords: examples.find(({ href }) => href === entry.href)?.classes.join(" "),
-}));
+const searchIndex = index.map((entry) => {
+	const css = examples.find(({ href }) => href === entry.href);
+	const react = reference.find(({ name }) => entry.href === `/docs/react/${name}/`);
+	return {
+		...entry,
+		kind: css ? "CSS" : react && "React",
+		keywords: css
+			? css.classes.join(" ")
+			: react && ["react", ...react.parts.map(({ name }) => name)].join(" "),
+	};
+});
 ---
 <button class="search-button" type="button" aria-haspopup="dialog" aria-keyshortcuts="Meta+k Control+k">
 	<Icon name="search" /> <span>Search</span> <kbd class="cv-kbd">Ctrl K</kbd>
@@ -19,8 +27,8 @@ const searchIndex = index.map((entry) => ({
 	</form>
 	<p class="visually-hidden" aria-live="polite"></p>
 	<nav aria-label="Search results">
-		{searchIndex.map(({title, description, href, keywords}) => (
-			<a href={href} data-keywords={keywords}><strong>{title}</strong><small>{description}</small></a>
+		{searchIndex.map(({title, description, href, keywords, kind}) => (
+			<a href={href} data-keywords={keywords}><strong>{title}{kind && <span class="cv-badge">{kind}</span>}</strong><small>{description}</small></a>
 		))}
 		<p hidden>No results. Try “button” or “tokens”.</p>
 	</nav>

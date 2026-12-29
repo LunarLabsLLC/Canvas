@@ -3,7 +3,7 @@ import { defineConfig } from "@playwright/test";
 const baseURL = "http://localhost:4321";
 
 export default defineConfig({
-	testDir: "./tests/icons",
+	testDir: "./tests",
 	testMatch: "**/*.pw.ts",
 	outputDir: "./.astro/test-results",
 	use: {
