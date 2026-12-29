@@ -1,4 +1,5 @@
 import { data } from "./data";
+import { dates } from "./dates";
 import { forms } from "./forms";
 import { foundations } from "./foundations";
 import { layout } from "./layout";
@@ -8,6 +9,7 @@ import { overlays } from "./overlays";
 export const examples = [
 	...foundations,
 	...forms,
+	...dates,
 	...navigation,
 	...data,
 	...overlays,

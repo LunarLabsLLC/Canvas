@@ -44,6 +44,13 @@ export const cssMetadata: Record<string, Metadata> = {
 			"Disabled and aria-disabled look the same. Only the native attribute stops activation.",
 		],
 	},
+	calendar: {
+		title: "Calendar styles",
+		description: "A month grid with selected days, ranges and today.",
+		accessibility: [
+			"Styles aria-selected, aria-current and aria-disabled on the days. Arrow keys need script or the Calendar component.",
+		],
+	},
 	card: {
 		title: "Card styles",
 		description: "A bordered surface, flat or raised.",

@@ -42,6 +42,16 @@ export const uiMetadata: Record<string, Metadata> = {
 			"While loading it keeps its name and focus, sets aria-busy and ignores presses.",
 		],
 	},
+	calendar: {
+		title: "Calendar",
+		description:
+			"Picks one date, a range or several dates, with limits and locale-aware names.",
+		accessibility: [
+			"The month is a grid. Arrow keys move by day and week, Home and End within the week.",
+			"Page Up and Page Down change the month, and the year with Shift. Enter or Space picks.",
+			"Each day is announced with its full date. Unavailable days stay reachable and announce as disabled.",
+		],
+	},
 	checkbox: {
 		title: "Checkbox",
 		description: "Turns one option on or off, with an indeterminate state.",

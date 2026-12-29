@@ -8,6 +8,7 @@ import {
 	Breadcrumb,
 	Breadcrumbs,
 	Button,
+	Calendar,
 	Checkbox,
 	CodeBlock,
 	Combobox,
@@ -119,6 +120,8 @@ export const Everything = () => (
 				<PasswordInput aria-label="Password" />
 				<SearchInput aria-label="Member" />
 				<Select aria-label="Region" items={["Frankfurt", "London"]} />
+				<Calendar aria-label="Due date" defaultValue="2026-12-29" />
+				<Calendar aria-label="Start date" />
 				<Combobox aria-label="Zone" items={["a", "b"]} defaultValue="a" />
 				<MultiSelect
 					aria-label="Replicas"

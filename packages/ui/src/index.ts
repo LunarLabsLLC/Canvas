@@ -3,6 +3,7 @@ export * from "./data/data-grid.js";
 export * from "./data/table.js";
 export * from "./data/timeline.js";
 export * from "./data/tree-view.js";
+export * from "./dates/calendar.js";
 export * from "./forms/checkbox.js";
 export * from "./forms/combobox.js";
 export * from "./forms/field.js";

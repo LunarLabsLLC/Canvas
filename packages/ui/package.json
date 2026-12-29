@@ -22,6 +22,7 @@
 		"./badge": "./dist/foundations/badge.js",
 		"./breadcrumbs": "./dist/navigation/breadcrumbs.js",
 		"./button": "./dist/foundations/button.js",
+		"./calendar": "./dist/dates/calendar.js",
 		"./checkbox": "./dist/forms/checkbox.js",
 		"./code-block": "./dist/data/code-block.js",
 		"./combobox": "./dist/forms/combobox.js",
