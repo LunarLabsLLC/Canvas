@@ -38,7 +38,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 		<meta property="og:title" content={pageTitle} />
 		<meta property="og:description" content={description} />
 		<meta property="og:type" content="website" />
-		<meta property="og:site_name" content="Canvas by LunarLabs" />
+		<meta property="og:site_name" content="Canvas" />
 		<meta property="og:url" content={canonical} />
 		<meta property="og:image" content={new URL("/canvas.png", Astro.site)} />
 		<meta property="og:image:alt" content="Canvas wordmark and the Lagoon colour scale" />
@@ -56,7 +56,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 		<footer>
 			<div class="wrap">
 				<img src={mark} alt="" height="24" width="24" />
-				<span>Canvas by LunarLabs</span>
+				<span>Made by LunarLabs</span>
 				<a href={`${repository}/blob/main/LICENSE`}>LunarLabs Open Source License</a>
 			</div>
 		</footer>

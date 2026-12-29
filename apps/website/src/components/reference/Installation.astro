@@ -1,20 +1,23 @@
 ---
-import { install, repository } from "../../lib/catalog";
+import { checkout, install, linkCli } from "../../lib/catalog";
+import { cli } from "../../lib/markdown/install";
 import Code from "../examples/Code.astro";
 
-const build = `git clone ${repository}.git
-cd Canvas
-bun install --frozen-lockfile --ignore-scripts
-bun run --filter './packages/*' build
-for pkg in tokens themes css; do
+const register = `for pkg in tokens themes css; do
   (cd packages/$pkg && bun link)
 done`;
 ---
-<p>The packages aren’t published to npm yet. You’ll need Git, Node.js and Bun.</p>
+<p>Canvas isn’t on npm yet. You’ll need Git, Node.js 22.13 or later and Bun.</p>
 <h2 id="build">Build</h2>
-<p>Clone the repository and register the three packages with Bun.</p>
-<Code code={build} />
+<Code code={checkout} />
+<h2 id="cli">CLI</h2>
+<p>Register the <code>canvas</code> command from the root of the Canvas checkout. Make sure Bun’s bin directory is on your PATH.</p>
+<Code code={linkCli} />
+<p>In your React project, initialise Canvas once and add a button. The CLI copies the component and its styles into your project.</p>
+<Code code={cli("button")} />
 <h2 id="link">Link</h2>
+<p>For the full CSS library without React, register these packages from the root of the Canvas checkout.</p>
+<Code code={register} />
 <p>Run this in the project that will use Canvas. Keep the Canvas checkout in place while the packages are linked.</p>
 <Code code={install} label="Copy install command" />
 <h2 id="stylesheet">Stylesheet</h2>

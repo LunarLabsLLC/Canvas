@@ -52,7 +52,7 @@ export const guides = [
 		title: "Installation",
 		href: "/docs/",
 		description:
-			"Build Canvas from source and link the packages to a local project.",
+			"Add source files to your project with the Canvas CLI or link the full CSS library.",
 	},
 	{
 		title: "Tokens",
@@ -172,5 +172,10 @@ export const searchIndex = [
 	themeEditor,
 	...sections.filter((section) => section.slug !== "motion"),
 ];
+export const checkout = `git clone ${repository}.git
+cd Canvas
+bun install --frozen-lockfile --ignore-scripts
+bun run --filter './packages/*' build`;
+export const linkCli = "(cd packages/cli && bun link)";
 export const install =
 	"bun link @lunarlabs/canvas-tokens\nbun link @lunarlabs/canvas-themes\nbun link @lunarlabs/canvas-css";
