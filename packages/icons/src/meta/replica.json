@@ -1,5 +1,5 @@
 {
 	"category": "containers",
 	"tags": ["kubernetes", "duplicate", "workload"],
-	"aliases": ["replica-set", "replicaset"]
+	"aliases": ["replica-set"]
 }

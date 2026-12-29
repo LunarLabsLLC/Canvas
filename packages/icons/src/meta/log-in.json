@@ -1,5 +1,5 @@
 {
 	"category": "authentication",
 	"tags": ["session", "enter", "account"],
-	"aliases": ["sign-in", "login"]
+	"aliases": ["sign-in"]
 }

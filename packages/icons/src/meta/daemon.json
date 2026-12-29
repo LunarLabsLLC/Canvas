@@ -1,5 +1,5 @@
 {
 	"category": "containers",
 	"tags": ["kubernetes", "background", "process"],
-	"aliases": ["daemonset", "daemon-set"]
+	"aliases": ["daemon-set"]
 }

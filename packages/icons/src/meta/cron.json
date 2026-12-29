@@ -1,5 +1,5 @@
 {
 	"category": "containers",
 	"tags": ["schedule", "recurring", "kubernetes"],
-	"aliases": ["cron-job", "cronjob"]
+	"aliases": ["cron-job"]
 }

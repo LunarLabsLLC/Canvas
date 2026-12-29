@@ -84,10 +84,10 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
-		"name": "backup",
+		"name": "backup-history",
 		"category": "storage",
 		"tags": ["restore", "recovery", "history"],
-		"aliases": ["time-machine"],
+		"aliases": ["restore-point"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -359,7 +359,7 @@
 	{
 		"name": "clipboard",
 		"category": "productivity",
-		"tags": ["paste", "copy", "notes"],
+		"tags": ["document", "copy", "notes"],
 		"aliases": ["paste"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
@@ -486,7 +486,7 @@
 		"name": "config",
 		"category": "containers",
 		"tags": ["kubernetes", "environment", "settings"],
-		"aliases": ["config-map", "configmap"],
+		"aliases": ["config-map"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -532,6 +532,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "conversion-funnel",
+		"category": "charts",
+		"tags": ["conversion", "stages", "analytics"],
+		"aliases": ["sales-funnel"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "copy",
 		"category": "actions",
 		"tags": ["duplicate", "clipboard"],
@@ -563,14 +570,14 @@
 		"name": "cron",
 		"category": "containers",
 		"tags": ["schedule", "recurring", "kubernetes"],
-		"aliases": ["cron-job", "cronjob"],
+		"aliases": ["cron-job"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
 		"name": "daemon",
 		"category": "containers",
 		"tags": ["kubernetes", "background", "process"],
-		"aliases": ["daemonset", "daemon-set"],
+		"aliases": ["daemon-set"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -814,7 +821,7 @@
 	{
 		"name": "flag",
 		"category": "productivity",
-		"tags": ["mark", "milestone", "priority"],
+		"tags": ["mark", "goal", "priority"],
 		"aliases": ["milestone"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
@@ -840,13 +847,6 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
-		"name": "funnel",
-		"category": "charts",
-		"tags": ["conversion", "stages", "analytics"],
-		"aliases": ["conversion-funnel"],
-		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
-	},
-	{
 		"name": "gantt",
 		"category": "charts",
 		"tags": ["schedule", "timeline", "planning"],
@@ -863,7 +863,7 @@
 	{
 		"name": "gift",
 		"category": "commerce",
-		"tags": ["reward", "present", "promotion"],
+		"tags": ["reward", "surprise", "promotion"],
 		"aliases": ["present"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
@@ -1017,7 +1017,7 @@
 	{
 		"name": "kanban",
 		"category": "productivity",
-		"tags": ["board", "project", "workflow"],
+		"tags": ["columns", "project", "workflow"],
 		"aliases": ["board"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
@@ -1116,7 +1116,7 @@
 		"name": "log-in",
 		"category": "authentication",
 		"tags": ["session", "enter", "account"],
-		"aliases": ["sign-in", "login"],
+		"aliases": ["sign-in"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -1494,7 +1494,7 @@
 		"name": "replica",
 		"category": "containers",
 		"tags": ["kubernetes", "duplicate", "workload"],
-		"aliases": ["replica-set", "replicaset"],
+		"aliases": ["replica-set"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -1864,7 +1864,7 @@
 	{
 		"name": "timer",
 		"category": "productivity",
-		"tags": ["stopwatch", "duration", "time"],
+		"tags": ["countdown", "duration", "time"],
 		"aliases": ["stopwatch"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
