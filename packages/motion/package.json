@@ -16,7 +16,16 @@
 	"exports": {
 		".": "./dist/motion/src/index.js",
 		"./react": "./dist/motion/src/react/index.js",
-		"./package.json": "./package.json"
+		"./package.json": "./package.json",
+		"./split-text": "./dist/motion/src/text/split-text.js",
+		"./text-reveal": "./dist/motion/src/text/text-reveal.js",
+		"./scramble": "./dist/motion/src/text/scramble.js",
+		"./typing": "./dist/motion/src/text/typing.js",
+		"./rotating-words": "./dist/motion/src/text/rotating-words.js",
+		"./counter": "./dist/motion/src/text/counter.js",
+		"./gradient-text": "./dist/motion/src/text/gradient-text.js",
+		"./blur-reveal": "./dist/motion/src/text/blur-reveal.js",
+		"./character-transition": "./dist/motion/src/text/character-transition.js"
 	},
 	"scripts": {
 		"build": "tsc -p tsconfig.build.json && cp ../../LICENSE dist/LICENSE",

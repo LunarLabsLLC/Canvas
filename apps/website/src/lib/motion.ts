@@ -67,6 +67,60 @@ const controls = {
 		usage:
 			"Set distance in pixels. Call the returned cleanup function to remove pointer and focus listeners.",
 	},
+	"split-text": {
+		label: "Split by",
+		values: ["chars", "words", "lines"],
+		usage:
+			"Use parts to style each segment and restore to remove the split. Measure lines after fonts load and split again if the measure changes.",
+	},
+	"text-reveal": {
+		label: "Interval",
+		values: [80, 40, 120],
+		usage:
+			"Set by to chars, words or lines and interval to the delay in milliseconds. High quality adds a short blur.",
+	},
+	scramble: {
+		label: "Duration",
+		values: [960, 480, 1440],
+		usage:
+			"Set duration in milliseconds. The letters settle in reading order and stop when the phrase is complete.",
+	},
+	typing: {
+		label: "Interval",
+		values: [80, 40, 120],
+		usage:
+			"Set the interval in milliseconds between visible characters. Spaces stay in place.",
+	},
+	"rotating-words": {
+		label: "Interval",
+		values: [960, 640, 1200],
+		usage:
+			"Pass the alternatives in order. Interval controls how long each word stays on screen. Reserve space for the widest word.",
+	},
+	counter: {
+		label: "Duration",
+		values: [960, 480, 1440],
+		usage:
+			"Pass the target number, an optional starting value, locale and Intl.NumberFormat options. Reserve the final value in the initial markup.",
+	},
+	"gradient-text": {
+		label: "Duration",
+		values: [1440, 960, 1920],
+		usage:
+			"Pass a colors array to replace Lagoon. The sweep runs once and rests on a static gradient.",
+	},
+	"blur-reveal": {
+		label: "Radius",
+		values: [8, 4, 12],
+		usage:
+			"Set radius in pixels. The blur is capped at 16 pixels on high quality and 4 on medium.",
+	},
+	"character-transition": {
+		label: "Duration",
+		values: [480, 800, 1120],
+		usage:
+			"Pass the starting word as the second argument. Put the final word in the markup. Use matching lengths for a one-to-one change.",
+	},
 };
 export const effects = Object.entries(controls).map(([effect, control]) => ({
 	effect,

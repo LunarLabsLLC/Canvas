@@ -83,7 +83,7 @@ function viewport(doc: Document) {
 		elements.set(element, group);
 		notify();
 		return () => {
-			group.listeners.delete(notify);
+			if (!group.listeners.delete(notify)) return;
 			if (!group.listeners.size) {
 				elements.delete(element);
 				observer?.unobserve(element);

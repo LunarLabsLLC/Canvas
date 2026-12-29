@@ -100,3 +100,73 @@ test("the track keeps pointer capture through a drag outside the handle", async 
 		.poll(async () => ((await handle.boundingBox())?.x ?? 0) - rect.x)
 		.toBeGreaterThan(70);
 });
+
+test("the split follows real line breaks and preserves a single accessible phrase", async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto("/motion/split-text/");
+	const phrase = page.locator(".motion-type");
+	const selection = page.getByLabel("Split by");
+	await page.evaluate(() => document.fonts.ready);
+	await selection.selectOption({ label: "lines" });
+	const parts = phrase.locator("span[aria-hidden] > span");
+	await expect(parts).toHaveCount(2);
+	expect((await parts.allTextContents()).join("")).toBe(
+		"Line by line. Word by word.",
+	);
+	expect(await phrase.ariaSnapshot()).toBe(
+		"- text: Line by line. Word by word.",
+	);
+});
+
+test("a counter reserves its final size and stops when the system requests less motion", async ({
+	page,
+}) => {
+	await page.goto("/motion/counter/");
+	const counter = page.locator(".motion-type");
+	await page.evaluate(() => document.fonts.ready);
+	await page.getByText("Replay", { exact: true }).click();
+	const before = await counter.boundingBox();
+	expect(await counter.ariaSnapshot()).toBe("- text: $12,480");
+	await page.emulateMedia({ reducedMotion: "reduce" });
+	await expect(counter.locator("[aria-hidden]")).toHaveText("$12,480");
+	expect(await counter.boundingBox()).toEqual(before);
+});
+
+test("a running sequence pauses outside the viewport and resumes on return", async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 390, height: 720 });
+	await page.goto("/motion/typing/");
+	await page.getByLabel("Interval").selectOption({ index: 2 });
+	const visible = page.locator(
+		'.motion-type span[aria-hidden] > span[style*="opacity: 1"]',
+	);
+	await expect.poll(() => visible.count()).toBeGreaterThan(0);
+	await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+	await page.waitForTimeout(150);
+	const count = await visible.count();
+	await page.waitForTimeout(300);
+	expect(await visible.count()).toBe(count);
+	await page.locator(".motion-type").scrollIntoViewIfNeeded();
+	await expect.poll(() => visible.count()).toBeGreaterThan(count);
+});
+
+test("typing and scramble hold a single line on narrow screens", async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	for (const slug of ["typing", "scramble"]) {
+		await page.goto(`/motion/${slug}/`);
+		await page.evaluate(() => document.fonts.ready);
+		await page.getByText("Replay", { exact: true }).click();
+		const lines = await page.locator(".motion-type").evaluate((el) => {
+			const parts = el.querySelectorAll(":scope > [aria-hidden] > span");
+			return new Set(
+				Array.from(parts, (part) => part.getBoundingClientRect().top),
+			).size;
+		});
+		expect(lines).toBe(1);
+	}
+});

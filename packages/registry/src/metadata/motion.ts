@@ -87,4 +87,70 @@ export const motionMetadata = {
 			"Touch gives feedback on contact. Keep every action available without hover.",
 		],
 	},
+	"motion/split-text": {
+		title: "Split text",
+		description:
+			"Divide a phrase into graphemes, words or the lines it occupies on screen.",
+		accessibility: [
+			"The original text stays readable. Split spans are hidden from assistive technology.",
+		],
+	},
+	"motion/text-reveal": {
+		title: "Text reveal",
+		description: "Bring a sentence into focus one word at a time.",
+		accessibility: [
+			"Screen readers receive the complete sentence immediately.",
+		],
+	},
+	"motion/scramble": {
+		title: "Scramble",
+		description: "Resolve a field of changing letters into a fixed phrase.",
+		accessibility: [
+			"The intermediate letters are decorative. Only the finished phrase is accessible.",
+		],
+	},
+	"motion/typing": {
+		title: "Typing",
+		description: "Reveal one grapheme at a time while reserving the full line.",
+		accessibility: [
+			"The complete text stays available while the visual letters appear.",
+		],
+	},
+	"motion/rotating-words": {
+		title: "Rotating words",
+		description:
+			"Cycle through a short sequence before settling on the original word.",
+		accessibility: [
+			"Use the final word for essential information. The alternatives are visual only.",
+		],
+	},
+	"motion/counter": {
+		title: "Counter",
+		description: "Count up to a formatted value with tabular figures.",
+		accessibility: [
+			"Only the final number is exposed to assistive technology.",
+		],
+	},
+	"motion/gradient-text": {
+		title: "Gradient text",
+		description: "Sweep the Lagoon colour ramp through a line of type.",
+		accessibility: [
+			"Keep each colour legible against the background. Forced colours keep the original text colour.",
+		],
+	},
+	"motion/blur-reveal": {
+		title: "Blur reveal",
+		description: "Sharpen a phrase from a soft outline into crisp type.",
+		accessibility: [
+			"Use short phrases. Low quality removes the blur and reduced motion shows the text immediately.",
+		],
+	},
+	"motion/character-transition": {
+		title: "Character transitions",
+		description:
+			"Change a word one character at a time, with a short crossfade at each position.",
+		accessibility: [
+			"Only the destination is announced. The starting word adds visual context.",
+		],
+	},
 } satisfies Record<string, Metadata>;

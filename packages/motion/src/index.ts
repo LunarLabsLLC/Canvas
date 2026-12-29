@@ -16,3 +16,12 @@ export {
 	springKeyframes,
 } from "./primitives/spring.js";
 export { stagger } from "./primitives/stagger.js";
+export { blurReveal } from "./text/blur-reveal.js";
+export { characterTransition } from "./text/character-transition.js";
+export { counter } from "./text/counter.js";
+export { gradientText } from "./text/gradient-text.js";
+export { rotatingWords } from "./text/rotating-words.js";
+export { scramble } from "./text/scramble.js";
+export { type SplitBy, splitText } from "./text/split-text.js";
+export { textReveal } from "./text/text-reveal.js";
+export { typing } from "./text/typing.js";
