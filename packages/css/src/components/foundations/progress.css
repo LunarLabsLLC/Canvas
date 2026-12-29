@@ -60,7 +60,7 @@
 
 .cv-progress--circular circle:last-child {
 	stroke-dasharray: 100;
-	stroke-dashoffset: calc(100 - var(--progress, 0));
+	stroke-dashoffset: calc(100px - var(--progress, 0) * 1px);
 	transition: stroke-dashoffset var(--cv-spring-smooth-duration)
 		var(--cv-spring-smooth);
 }
