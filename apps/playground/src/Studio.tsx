@@ -1,17 +1,4 @@
 import {
-	ChevronDown,
-	Close,
-	Command,
-	Download,
-	Droplet,
-	Grid,
-	Layers,
-	Link,
-	Moon,
-	Sun,
-	Waveform,
-} from "@lunarlabs/canvas-icons/react";
-import {
 	Button,
 	CommandPalette,
 	CommandPaletteContent,
@@ -32,6 +19,19 @@ import Inspector from "./controls/Inspector";
 import Source from "./export/SourcePanel";
 import type { Format } from "./export/source";
 import Viewport from "./preview/Viewport";
+import {
+	ChevronDown,
+	Close,
+	Command,
+	Download,
+	Droplet,
+	Grid,
+	Layers,
+	Link,
+	Moon,
+	Sun,
+	Waveform,
+} from "./shell/icons";
 import Library from "./shell/Library";
 
 const apple = /mac|iphone|ipad|ipod/i.test(navigator.platform);

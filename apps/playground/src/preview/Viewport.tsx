@@ -1,15 +1,8 @@
-import {
-	Monitor,
-	Phone,
-	Play,
-	Refresh,
-	Ruler,
-	Tablet,
-} from "@lunarlabs/canvas-icons/react";
 import { IconButton, Spinner } from "@lunarlabs/canvas-ui";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Tool } from "../config/catalog";
 import { type Frame, frames } from "../config/share";
+import { Monitor, Phone, Play, Refresh, Ruler, Tablet } from "../shell/icons";
 
 const devices = { Desktop: Monitor, Tablet, Phone };
 

@@ -1,9 +1,9 @@
-import { Code, Download } from "@lunarlabs/canvas-icons/react";
 import { type ExportedTheme, exportFormats } from "@lunarlabs/canvas-themes";
 import { Button, CodeBlock, Spinner } from "@lunarlabs/canvas-ui";
 import { useEffect, useState } from "react";
 import { formats } from "../../../website/src/lib/themes/formats";
 import type { Config } from "../config/share";
+import { Code, Download } from "../shell/icons";
 import { file } from "./files";
 import type { Format } from "./source";
 

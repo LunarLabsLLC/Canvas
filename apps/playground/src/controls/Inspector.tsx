@@ -1,4 +1,3 @@
-import { External, Refresh, Sliders } from "@lunarlabs/canvas-icons/react";
 import { presets } from "@lunarlabs/canvas-themes";
 import { palette } from "@lunarlabs/canvas-tokens";
 import {
@@ -13,6 +12,7 @@ import { effects } from "../../../website/src/lib/motion";
 import { themeLabel } from "../../../website/src/lib/themes/roles";
 import type { Field, Recipe, Value } from "../config/fields";
 import { accepts, type Config, select } from "../config/share";
+import { External, Refresh, Sliders } from "../shell/icons";
 
 const Theme = lazy(() => import("./Theme"));
 

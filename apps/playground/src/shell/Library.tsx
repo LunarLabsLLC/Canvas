@@ -1,4 +1,3 @@
-import { ChevronDown, Search } from "@lunarlabs/canvas-icons/react";
 import { presets } from "@lunarlabs/canvas-themes";
 import { palette } from "@lunarlabs/canvas-tokens";
 import { SearchInput } from "@lunarlabs/canvas-ui";
@@ -6,6 +5,7 @@ import { lazy, Suspense, useState } from "react";
 import { search } from "../../../website/src/lib/icons/search";
 import { themeLabel } from "../../../website/src/lib/themes/roles";
 import { catalog, type Tool } from "../config/catalog";
+import { ChevronDown, Search } from "./icons";
 
 const Icon = lazy(async () => {
 	const { load } = await import("../../../website/src/lib/icons/styles");
