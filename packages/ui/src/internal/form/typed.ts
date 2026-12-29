@@ -38,8 +38,7 @@ export function useTypedValue({
 			clear();
 			return change(next.value, event);
 		}
-		setDraft(draft, null);
-		change(null, event);
+		setDraft(draft, change(null, event) ? null : value);
 		report(next.problem, aloud);
 		return false;
 	};

@@ -25,6 +25,7 @@
 		"./calendar": "./dist/dates/calendar.js",
 		"./checkbox": "./dist/forms/checkbox.js",
 		"./code-block": "./dist/data/code-block.js",
+		"./color-picker": "./dist/forms/color-picker.js",
 		"./combobox": "./dist/forms/combobox.js",
 		"./command-palette": "./dist/overlays/command-palette.js",
 		"./context-menu": "./dist/overlays/context-menu.js",

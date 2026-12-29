@@ -73,6 +73,7 @@ import {
 	Tooltip,
 	toast,
 } from "../src/index.js";
+import { Colour } from "./forms/colour.js";
 import { Dates } from "./forms/dates.js";
 import { Search } from "./forms/search.js";
 import { Section } from "./section.js";
@@ -413,6 +414,10 @@ function Gallery() {
 
 			<Section name="Dates">
 				<Dates />
+			</Section>
+
+			<Section name="Colour">
+				<Colour />
 			</Section>
 
 			<Section name="Overlays">

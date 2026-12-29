@@ -132,6 +132,61 @@ export const forms: Entry[] = [
 			"Use a single input so paste and autofill work. Hide the slots from screen readers and set aria-invalid on the input when the code is wrong.",
 	},
 	{
+		title: "Color",
+		classes: [
+			"cv-color",
+			"cv-color-area",
+			"cv-color-thumb",
+			"cv-color-channels",
+			"cv-color-hue",
+			"cv-color-alpha",
+			"cv-color-code",
+			"cv-color-swatch",
+		],
+		description: "Lay out the parts of a colour picker.",
+		code: `<div class="cv-color" role="group" aria-label="Accent" style="--color-hue: #00ffe9; --color: #0f766e">
+  <div class="cv-color-area">
+    <div class="cv-color-thumb" style="inset-inline-start: 87%; inset-block-end: 46%">
+      <input type="range" aria-label="Saturation" value="87" />
+      <input type="range" aria-label="Brightness" aria-orientation="vertical" tabindex="-1" value="46" />
+    </div>
+  </div>
+  <div class="cv-color-channels">
+    <div>
+      <div class="cv-slider cv-color-hue">
+        <div class="cv-slider-control">
+          <div class="cv-slider-track">
+            <div class="cv-slider-thumb" style="inset-inline-start: 48%">
+              <input type="range" aria-label="Hue" max="360" value="175" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cv-slider cv-color-alpha">
+        <div class="cv-slider-control">
+          <div class="cv-slider-track">
+            <div class="cv-slider-thumb" style="inset-inline-start: 100%">
+              <input type="range" aria-label="Opacity" value="100" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cv-color-code">
+    <input class="cv-input" type="text" aria-label="Colour code" value="#0f766e" />
+  </div>
+  <div class="cv-choices cv-choices--horizontal" role="radiogroup" aria-label="Swatches">
+    <input class="cv-radio cv-color-swatch" type="radio" name="accent" aria-label="Lagoon" style="--color: #0f766e" checked />
+    <input class="cv-radio cv-color-swatch" type="radio" name="accent" aria-label="Amber" style="--color: #b45309" />
+  </div>
+</div>`,
+		usage:
+			"Set --color to the opaque colour and --color-hue to its full hue on the wrapper. Your script moves the thumbs and updates both.",
+		access:
+			"The area holds two sliders. Keep one of them in the tab order and let the arrow keys move between them.",
+	},
+	{
 		title: "Shell",
 		description: "Draw one input border around several controls.",
 		code: `<div class="cv-input cv-shell" role="group" aria-label="Port range">

@@ -103,6 +103,16 @@ export const uiMetadata: Record<string, Metadata> = {
 			"Only rows near the view are in the page, so the browser's find cannot see the rest. Offer filters for long lists.",
 		],
 	},
+	"color-picker": {
+		title: "Color Picker",
+		description:
+			"Picks a colour from an area, sliders, swatches, the screen or a typed code.",
+		accessibility: [
+			"The area is one tab stop with two sliders. Left and Right set saturation, Up and Down set brightness.",
+			"Hue and opacity are sliders, swatches are radio buttons, and each has a name.",
+			"A code that cannot be read stays in the field, sets aria-invalid and shows its message in FieldError.",
+		],
+	},
 	combobox: {
 		title: "Combobox",
 		description:

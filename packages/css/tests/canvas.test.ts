@@ -43,6 +43,8 @@ const setWhileRunning = [
 	"--grid-columns",
 	"--gutter",
 	"--grid-width",
+	"--color",
+	"--color-hue",
 	"--keyboard-inset",
 	"--level",
 	"--pinned-end",

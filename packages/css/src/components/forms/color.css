@@ -1,0 +1,183 @@
+.cv-color {
+	--towards: right;
+	--checks: repeating-conic-gradient(
+		var(--cv-color-border) 0% 25%,
+		var(--cv-color-background) 0% 50%
+	);
+
+	display: grid;
+	gap: var(--cv-space-2);
+	inline-size: min(18rem, 100%);
+}
+
+.cv-color:dir(rtl) {
+	--towards: left;
+}
+
+.cv-color-area {
+	position: relative;
+	block-size: 10rem;
+	border-radius: var(--cv-radius-md);
+	background:
+		linear-gradient(to top, rgb(0 0 0), transparent),
+		linear-gradient(to var(--towards), rgb(255 255 255), transparent),
+		var(--color-hue, rgb(255 0 0));
+	cursor: crosshair;
+	touch-action: none;
+	user-select: none;
+	forced-color-adjust: none;
+}
+
+.cv-color-area::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border: 1px solid rgb(128 128 128 / 0.4);
+	border-radius: inherit;
+	pointer-events: none;
+}
+
+.cv-color-thumb,
+.cv-color-channels .cv-slider-thumb {
+	border: 2px solid rgb(255 255 255);
+	background-color: var(--color, transparent);
+	box-shadow:
+		0 0 0 1px rgb(0 0 0 / 0.4),
+		inset 0 0 0 1px rgb(0 0 0 / 0.2);
+	forced-color-adjust: none;
+}
+
+.cv-color-thumb {
+	position: absolute;
+	z-index: 1;
+	inline-size: var(--cv-space-4);
+	block-size: var(--cv-space-4);
+	margin-block-end: calc(var(--cv-space-2) * -1);
+	margin-inline-start: calc(var(--cv-space-2) * -1);
+	border-radius: var(--cv-radius-full);
+}
+
+.cv-color-thumb > input {
+	position: absolute;
+	inset: 0;
+	inline-size: 100%;
+	block-size: 100%;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.cv-color-thumb:has(:focus-visible) {
+	outline: 2px solid var(--cv-color-focus-ring);
+	outline-offset: 2px;
+}
+
+.cv-color-hue {
+	--ramp: linear-gradient(
+		to var(--towards),
+		rgb(255 0 0),
+		rgb(255 255 0),
+		rgb(0 255 0),
+		rgb(0 255 255),
+		rgb(0 0 255),
+		rgb(255 0 255),
+		rgb(255 0 0)
+	);
+}
+
+.cv-color-alpha {
+	--ramp:
+		linear-gradient(to var(--towards), transparent, var(--color, currentcolor)),
+		var(--checks);
+}
+
+.cv-color-channels {
+	display: flex;
+	align-items: center;
+	gap: var(--cv-space-2);
+}
+
+.cv-color-channels > div {
+	display: grid;
+	flex: 1;
+	gap: var(--cv-space-2);
+}
+
+.cv-color-channels .cv-slider-control {
+	min-block-size: var(--cv-space-4);
+	padding-inline: var(--cv-space-2);
+	border-radius: var(--cv-radius-full);
+	background-image: var(--ramp);
+	background-size:
+		auto,
+		8px 8px;
+	forced-color-adjust: none;
+}
+
+.cv-color-channels .cv-slider .cv-slider-track > .cv-slider-fill,
+.cv-color-channels .cv-slider .cv-slider-control > .cv-slider-track {
+	background-color: transparent;
+}
+
+.cv-color-hue .cv-slider-thumb {
+	background-color: var(--color-hue, transparent);
+}
+
+.cv-color-code {
+	display: flex;
+	gap: var(--cv-space-1);
+}
+
+.cv-color-code > .cv-input {
+	flex: 1;
+	min-inline-size: 0;
+	padding-inline: var(--cv-space-2);
+	font-family: var(--cv-font-mono);
+	font-size: var(--cv-text-xs);
+}
+
+.cv-color-code > .cv-select {
+	flex: none;
+	inline-size: auto;
+	padding-inline: var(--cv-space-2);
+	font-size: var(--cv-text-xs);
+}
+
+.cv-color > .cv-choices {
+	gap: var(--cv-space-1);
+}
+
+.cv-color-swatch {
+	background-image:
+		linear-gradient(var(--color, transparent) 0 100%), var(--checks);
+	background-size:
+		auto,
+		8px 8px;
+	forced-color-adjust: none;
+}
+
+.cv-radio.cv-color-swatch {
+	inline-size: var(--cv-space-6);
+	block-size: var(--cv-space-6);
+	border: 1px solid rgb(128 128 128 / 0.4);
+	border-radius: var(--cv-radius-sm);
+}
+
+.cv-radio.cv-color-swatch::before {
+	content: none;
+}
+
+.cv-radio.cv-color-swatch:is(:checked, [aria-checked="true"]) {
+	outline: 2px solid var(--cv-color-text-primary);
+	outline-offset: 1px;
+}
+
+.cv-radio.cv-color-swatch:focus-visible {
+	outline: 2px solid var(--cv-color-focus-ring);
+	outline-offset: 2px;
+}
+
+.cv-color[aria-disabled="true"]
+	:is(.cv-color-area, .cv-slider-control, .cv-color-swatch) {
+	opacity: 0.4;
+	cursor: not-allowed;
+}

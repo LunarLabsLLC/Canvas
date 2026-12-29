@@ -8,6 +8,7 @@ export * from "./dates/date-picker.js";
 export * from "./dates/date-range-picker.js";
 export * from "./dates/time-picker.js";
 export * from "./forms/checkbox.js";
+export * from "./forms/color-picker.js";
 export * from "./forms/combobox.js";
 export * from "./forms/field.js";
 export * from "./forms/input.js";

@@ -11,6 +11,7 @@ import {
 	Calendar,
 	Checkbox,
 	CodeBlock,
+	ColorPicker,
 	Combobox,
 	CommandPalette,
 	CommandPaletteContent,
@@ -128,6 +129,7 @@ export const Everything = () => (
 				<DatePicker aria-label="Renewal" defaultValue="2026-12-29" />
 				<DateRangePicker aria-label="Stay" />
 				<TimePicker aria-label="Start" defaultValue="14:30" />
+				<ColorPicker aria-label="Brand" defaultValue="#0f766e" />
 				<Combobox aria-label="Zone" items={["a", "b"]} defaultValue="a" />
 				<MultiSelect
 					aria-label="Replicas"

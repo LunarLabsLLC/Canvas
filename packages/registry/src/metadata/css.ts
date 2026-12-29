@@ -87,6 +87,14 @@ export const cssMetadata: Record<string, Metadata> = {
 			"Styles only. Grid roles, cell focus and editing need script or the Data Grid component.",
 		],
 	},
+	color: {
+		title: "Color picker styles",
+		description:
+			"A saturation and brightness area, hue and opacity tracks, and swatches.",
+		accessibility: [
+			"Styles only. Dragging and arrow keys need script or the ColorPicker component.",
+		],
+	},
 	dialog: {
 		title: "Dialog styles",
 		description: "A centred modal surface and its backdrop.",
