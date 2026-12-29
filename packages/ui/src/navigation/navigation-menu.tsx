@@ -17,6 +17,7 @@ import { usePart } from "../internal/id/parts.js";
 import { floating, useFloating } from "../internal/overlay/floating.js";
 import type { OverlayReason } from "../internal/overlay/parts.js";
 import { type Overlay, useOverlay } from "../internal/overlay/state.js";
+import { followsLink } from "../internal/pointer/follow.js";
 import type { PlacementProps } from "../internal/position/compute.js";
 import {
 	mergeProps,
@@ -209,11 +210,8 @@ export function NavigationMenuPanel({
 		className: cx("cv-popover cv-navigation-panel", className),
 		"data-ending-style": open ? undefined : "",
 		style: { ...floating, ...style },
-		onClick: ({ target, nativeEvent }: MouseEvent) => {
-			const { metaKey, ctrlKey, shiftKey } = nativeEvent;
-			const elsewhere = metaKey || ctrlKey || shiftKey;
-			if (!elsewhere && (target as Element).closest("a[href]"))
-				change(false, "item-press", nativeEvent);
+		onClick: (event: MouseEvent) => {
+			if (followsLink(event)) change(false, "item-press", event.nativeEvent);
 		},
 		onKeyDown: (event: KeyboardEvent) =>
 			moveFocus(event, linksIn(event.currentTarget), "vertical"),
