@@ -48,7 +48,12 @@ for (const style of styles) {
 			expect(source).not.toMatch(
 				/\s(?:fill|stroke)\s*=\s*(?!"(?:currentColor|none)")|\s(?:color|style)\s*=/,
 			);
-			if (style === "duotone") expect(source).toContain('opacity="0.24"');
+			if (style === "duotone") {
+				const tint = source.match(/<path [^>]*opacity="0\.24"[^>]*>/g);
+				expect(tint, name).toHaveLength(1);
+				expect(tint?.[0], name).toContain('fill="currentColor"');
+				expect(tint?.[0], name).toContain('stroke="none"');
+			}
 			expect(sprite).toContain(`<symbol id="${name}"`);
 			expect(icons[name as keyof typeof icons][style]).toBe(
 				read(`dist/${style}/${name}.svg`),

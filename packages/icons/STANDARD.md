@@ -29,7 +29,7 @@ All paint inherits `currentColor`. Use `none` for unpainted surfaces. Keep the s
 | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | linear  | Use 1.5-unit strokes, flat butt caps, round joins and a 2.25-unit radius on typical panels. Use 0.75–1.5 for small fittings. Keep interiors open.                                               |
 | solid   | Build a filled silhouette with transparent counters. Cut the defining detail out of the face. Give open gestures a broad, filled profile and preserve visible separation at intersections.      |
-| duotone | Use full-strength contours and identifying marks over a single secondary surface at 24% opacity. On open gestures, put the supporting arm or echo at 24%. Avoid overlapping translucent layers. |
+| duotone | Draw the complete glyph at full opacity over one filled surface at 24% opacity. On open gestures, add a circle or rounded square behind the strokes. Keep each arm and endpoint clear at 16 px. |
 | rounded | Use 1.5-unit strokes, round caps and round joins. Soften panel radii to 3.75–4.5 units, shorten exposed ends where needed and ease changes of direction with curves.                            |
 | sharp   | Use 1.5-unit strokes, square caps and mitred joins with a miter limit of 4. Square off nodes, bends and panel corners. Facet organic curves in 45° increments.                                  |
 
