@@ -317,6 +317,11 @@ footer .wrap {
 		margin-left: 36px;
 	}
 }
+@media (forced-colors: active) {
+	nav:where(#primary) [aria-current] {
+		text-decoration: underline;
+	}
+}
 @media (prefers-reduced-motion: no-preference) {
 	.cv-button svg {
 		transition: translate var(--cv-spring-snappy-duration)

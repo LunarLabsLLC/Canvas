@@ -295,12 +295,13 @@
 	}
 }
 @media (forced-colors: active) {
-	.theme-actions fieldset [aria-pressed="true"] {
+	.theme-actions fieldset [aria-pressed="true"]:not(:focus-visible) {
 		outline: 2px solid Highlight;
 		outline-offset: -2px;
 	}
 	.theme-dot,
 	.theme-color > span {
 		forced-color-adjust: none;
+		border: 1px solid CanvasText;
 	}
 }

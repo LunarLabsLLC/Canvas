@@ -90,3 +90,9 @@
 .cb-operations .cb-feedback[role="alert"] {
 	color: var(--cv-color-error-fg);
 }
+@media (forced-colors: active) {
+	.cb-operations [aria-pressed="true"]:not(:focus-visible) {
+		outline: 2px solid Highlight;
+		outline-offset: -2px;
+	}
+}

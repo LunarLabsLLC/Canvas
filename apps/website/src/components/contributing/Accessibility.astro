@@ -36,7 +36,7 @@ const components = reference as unknown as Component[];
 	<p>Under <code>prefers-reduced-motion: reduce</code>, remove movement, scaling and size changes. A colour or opacity change may stay. A stylesheet test fails when an animation or a moving transition has no rule for it. Nothing flashes more than three times a second.</p>
 
 	<h2 id="forced-colours">Forced colours</h2>
-	<p>In <code>forced-colors: active</code>, selection, checked, disabled and busy states must stay visible without theme fills. Use system colours such as <code>Highlight</code>, <code>ButtonText</code> and <code>GrayText</code>. A browser test covers the loading button and highlighted code lines in Chromium's emulation. Everything else needs a manual look.</p>
+	<p>In <code>forced-colors: active</code>, selection, checked, disabled and busy states must stay visible without theme fills. Use system colours such as <code>Highlight</code>, <code>ButtonText</code> and <code>GrayText</code>. A browser test covers the loading button, highlighted code lines, the current link in the site nav, the pressed toggles and colour chips of Studio and the theme editor, the pressed buttons of four blocks and the palette showcase, in Chromium's light and dark emulation. Everything else needs a manual look.</p>
 
 	<h2 id="text-spacing">Text spacing</h2>
 	<p>With line height at 1.5, paragraph spacing at 2, letter spacing at 0.12 and word spacing at 0.16 times the font size, no text may be lost. Where one line has to be cut, as in a data grid cell, the whole value shows while the cell has focus. A browser test applies the spacing to the data grid, a narrow trend chart and the links between reference pages in Chromium. Everything else needs a manual look.</p>

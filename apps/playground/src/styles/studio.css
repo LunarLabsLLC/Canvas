@@ -694,12 +694,14 @@ body {
 	.studio :where(nav) button[aria-pressed="true"]::after {
 		background: Highlight;
 	}
-	.items button[aria-current],
-	:is(.size-options, .devices, .swatches) [aria-pressed="true"] {
+	.items button[aria-current]:not(:focus-visible),
+	:is(.size-options, .devices, .swatches)
+		[aria-pressed="true"]:not(:focus-visible) {
 		outline: 2px solid Highlight;
 		outline-offset: -2px;
 	}
 	.swatches span {
 		forced-color-adjust: none;
+		border: 1px solid CanvasText;
 	}
 }
