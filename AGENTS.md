@@ -50,6 +50,7 @@ Runtime: Bun workspaces (needs the npm ecosystem, Vite, Biome, `tsc`). TypeScrip
 
 - Builds, tests, dev servers and browsers run in an `instabox` or `boat` sandbox, never on the maintainer's workstation.
 - Icons are drawn from scratch on the Canvas grid. Never copy, trace or relabel Iconsax, Lucide, Phosphor or any other set. Iconsax Premium may be looked at for internal reference only.
+- Keyboard, focus, dismissal, positioning and form behaviour lives in `packages/ui/src/internal`, one folder per concern. Reuse it, prefer native platform features, and do not add a headless UI dependency.
 - Never offer a variant, framework or option in the docs that is not implemented and tested.
 - Never fabricate benchmark numbers, testimonials or statistics.
 - No code comments. Names carry the meaning.
