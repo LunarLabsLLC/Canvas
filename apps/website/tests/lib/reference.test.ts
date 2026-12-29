@@ -20,7 +20,8 @@ test("props come from the types and keep their source defaults", async () => {
 
 test("a component without docs data fails the build", async () => {
 	const { button: _, ...rest } = docs;
-	expect(buildReference(rest)).rejects.toThrow("button has no docs data");
+	const error = await buildReference(rest).catch((thrown: Error) => thrown);
+	expect(String(error)).toContain("button has no docs data");
 }, 60_000);
 
 test("undescribed and unknown props are reported", () => {
