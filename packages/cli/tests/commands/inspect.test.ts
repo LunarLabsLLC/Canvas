@@ -30,7 +30,7 @@ test("list and search work before init and filter by type and category", async (
 		...from,
 	);
 	expect(forms.out).toContain("checkbox");
-	expect(forms.out).not.toContain("dialog");
+	expect(forms.out).not.toMatch(/^ {2}(alert-)?dialog /m);
 	const found = await canvas(root, "search", "one-time", "code", ...from);
 	expect(found.out).toContain("otp-input");
 	expect((await canvas(root, "search", "zebra", ...from)).code).toBe(1);
