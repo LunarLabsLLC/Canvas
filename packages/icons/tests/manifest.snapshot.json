@@ -1,0 +1,842 @@
+[
+	{
+		"name": "activity",
+		"category": "charts",
+		"tags": ["metrics", "realtime"],
+		"aliases": ["pulse"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "api",
+		"category": "development",
+		"tags": ["endpoint", "integration"],
+		"aliases": ["interface"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "archive",
+		"category": "files",
+		"tags": ["box", "backup"],
+		"aliases": ["inbox"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "arrow-down",
+		"category": "navigation",
+		"tags": ["down", "direction"],
+		"aliases": ["pointer-down"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "arrow-left",
+		"category": "navigation",
+		"tags": ["left", "direction"],
+		"aliases": ["pointer-left"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "arrow-right",
+		"category": "navigation",
+		"tags": ["right", "direction"],
+		"aliases": ["pointer-right"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "arrow-up",
+		"category": "navigation",
+		"tags": ["up", "direction"],
+		"aliases": ["pointer-up"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "bar",
+		"category": "charts",
+		"tags": ["chart", "comparison"],
+		"aliases": ["bar-chart"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "bell",
+		"category": "general",
+		"tags": ["alert", "notification"],
+		"aliases": ["alarm"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "bookmark",
+		"category": "general",
+		"tags": ["save", "reading"],
+		"aliases": ["ribbon"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "braces",
+		"category": "development",
+		"tags": ["json", "syntax"],
+		"aliases": ["curly-brackets"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "bug",
+		"category": "development",
+		"tags": ["issue", "debug"],
+		"aliases": ["beetle"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "calendar",
+		"category": "general",
+		"tags": ["date", "schedule"],
+		"aliases": ["event"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "certificate",
+		"category": "security",
+		"tags": ["trust", "tls"],
+		"aliases": ["badge"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "chat",
+		"category": "communication",
+		"tags": ["conversation", "reply"],
+		"aliases": ["message"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "check",
+		"category": "general",
+		"tags": ["confirm", "accept"],
+		"aliases": ["tick"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "chevron-down",
+		"category": "navigation",
+		"tags": ["down", "expand"],
+		"aliases": ["caret-down"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "chevron-left",
+		"category": "navigation",
+		"tags": ["left", "expand"],
+		"aliases": ["caret-left"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "chevron-right",
+		"category": "navigation",
+		"tags": ["right", "expand"],
+		"aliases": ["caret-right"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "chevron-up",
+		"category": "navigation",
+		"tags": ["up", "expand"],
+		"aliases": ["caret-up"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "clock",
+		"category": "general",
+		"tags": ["time", "duration"],
+		"aliases": ["watch"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "close",
+		"category": "general",
+		"tags": ["dismiss", "cancel"],
+		"aliases": ["x"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "cloud",
+		"category": "infrastructure",
+		"tags": ["compute", "hosting"],
+		"aliases": ["cloud-computing"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "cloud-download",
+		"category": "infrastructure",
+		"tags": ["cloud", "transfer"],
+		"aliases": ["fetch"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "cloud-upload",
+		"category": "infrastructure",
+		"tags": ["cloud", "transfer"],
+		"aliases": ["backup"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "cluster",
+		"category": "infrastructure",
+		"tags": ["orchestration", "kubernetes"],
+		"aliases": ["pods"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "code",
+		"category": "development",
+		"tags": ["programming", "source"],
+		"aliases": ["markup"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "command",
+		"category": "interfaces",
+		"tags": ["shortcut", "keyboard"],
+		"aliases": ["cmd"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "container",
+		"category": "infrastructure",
+		"tags": ["runtime", "shipping"],
+		"aliases": ["containers"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "copy",
+		"category": "actions",
+		"tags": ["duplicate", "clipboard"],
+		"aliases": ["clone"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "cpu",
+		"category": "infrastructure",
+		"tags": ["compute", "processor"],
+		"aliases": ["chip"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "dashboard",
+		"category": "interfaces",
+		"tags": ["overview", "panels"],
+		"aliases": ["layout"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "database",
+		"category": "infrastructure",
+		"tags": ["data", "sql"],
+		"aliases": ["db"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "deploy",
+		"category": "infrastructure",
+		"tags": ["release", "launch"],
+		"aliases": ["rocket"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "disk",
+		"category": "infrastructure",
+		"tags": ["platter", "drive"],
+		"aliases": ["disc"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "dns",
+		"category": "infrastructure",
+		"tags": ["domain", "resolver"],
+		"aliases": ["domain-name"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "download",
+		"category": "actions",
+		"tags": ["transfer", "file"],
+		"aliases": ["import"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "edit",
+		"category": "actions",
+		"tags": ["modify", "write"],
+		"aliases": ["pencil"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "error",
+		"category": "general",
+		"tags": ["failure", "status"],
+		"aliases": ["x-circle"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "external",
+		"category": "actions",
+		"tags": ["open", "window"],
+		"aliases": ["external-link"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "eye",
+		"category": "actions",
+		"tags": ["show", "visible"],
+		"aliases": ["view"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "eye-off",
+		"category": "actions",
+		"tags": ["hidden", "invisible"],
+		"aliases": ["hide"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "file",
+		"category": "files",
+		"tags": ["document", "page"],
+		"aliases": ["doc"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "filter",
+		"category": "interfaces",
+		"tags": ["narrow", "results"],
+		"aliases": ["funnel"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "fingerprint",
+		"category": "authentication",
+		"tags": ["biometric", "identity"],
+		"aliases": ["touch-id"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "firewall",
+		"category": "infrastructure",
+		"tags": ["security", "access"],
+		"aliases": ["wall"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "folder",
+		"category": "files",
+		"tags": ["directory", "collection"],
+		"aliases": ["directory"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "git-branch",
+		"category": "development",
+		"tags": ["git", "version-control"],
+		"aliases": ["branch"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "git-commit",
+		"category": "development",
+		"tags": ["git", "revision"],
+		"aliases": ["commit"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "git-merge",
+		"category": "development",
+		"tags": ["git", "integration"],
+		"aliases": ["merge"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "globe",
+		"category": "infrastructure",
+		"tags": ["world", "internet"],
+		"aliases": ["earth"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "gpu",
+		"category": "infrastructure",
+		"tags": ["graphics", "accelerator"],
+		"aliases": ["graphics-card"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "grid",
+		"category": "interfaces",
+		"tags": ["apps", "layout"],
+		"aliases": ["tiles"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "heart",
+		"category": "general",
+		"tags": ["like", "love"],
+		"aliases": ["favorite"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "home",
+		"category": "general",
+		"tags": ["start", "dashboard"],
+		"aliases": ["house"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "image",
+		"category": "files",
+		"tags": ["photo", "picture"],
+		"aliases": ["landscape"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "info",
+		"category": "general",
+		"tags": ["help", "details"],
+		"aliases": ["information"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "key",
+		"category": "security",
+		"tags": ["access", "secret"],
+		"aliases": ["credential"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "laptop",
+		"category": "devices",
+		"tags": ["computer", "portable"],
+		"aliases": ["notebook"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "layers",
+		"category": "infrastructure",
+		"tags": ["stack", "arrangement"],
+		"aliases": ["stack"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "line",
+		"category": "charts",
+		"tags": ["chart", "series"],
+		"aliases": ["line-chart"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "link",
+		"category": "actions",
+		"tags": ["url", "connect"],
+		"aliases": ["chain"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "load-balancer",
+		"category": "infrastructure",
+		"tags": ["traffic", "distribution"],
+		"aliases": ["balancer"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "lock",
+		"category": "security",
+		"tags": ["privacy", "access"],
+		"aliases": ["locked"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "log-out",
+		"category": "actions",
+		"tags": ["account", "exit"],
+		"aliases": ["sign-out"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "mail",
+		"category": "communication",
+		"tags": ["message", "inbox"],
+		"aliases": ["email"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "maximize",
+		"category": "interfaces",
+		"tags": ["window", "size"],
+		"aliases": ["expand"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "memory",
+		"category": "infrastructure",
+		"tags": ["ram", "hardware"],
+		"aliases": ["dimm"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "menu",
+		"category": "general",
+		"tags": ["navigation", "list"],
+		"aliases": ["hamburger"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "minimize",
+		"category": "interfaces",
+		"tags": ["window", "size"],
+		"aliases": ["collapse"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "minus",
+		"category": "general",
+		"tags": ["remove", "subtract"],
+		"aliases": ["dash"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "monitor",
+		"category": "devices",
+		"tags": ["display", "screen"],
+		"aliases": ["desktop"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "moon",
+		"category": "interfaces",
+		"tags": ["dark", "theme"],
+		"aliases": ["night"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "more",
+		"category": "general",
+		"tags": ["actions", "options"],
+		"aliases": ["ellipsis"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "more-vertical",
+		"category": "general",
+		"tags": ["actions", "options"],
+		"aliases": ["kebab"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "network",
+		"category": "infrastructure",
+		"tags": ["nodes", "connection"],
+		"aliases": ["topology"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "node",
+		"category": "infrastructure",
+		"tags": ["host", "vertex"],
+		"aliases": ["instance"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "package",
+		"category": "development",
+		"tags": ["box", "distribution"],
+		"aliases": ["parcel"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "passkey",
+		"category": "authentication",
+		"tags": ["authentication", "login"],
+		"aliases": ["passwordless"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "pause",
+		"category": "media",
+		"tags": ["stop", "playback"],
+		"aliases": ["hold"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "phone",
+		"category": "devices",
+		"tags": ["mobile", "screen"],
+		"aliases": ["smartphone"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "pie",
+		"category": "charts",
+		"tags": ["chart", "proportion"],
+		"aliases": ["pie-chart"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "pipeline",
+		"category": "infrastructure",
+		"tags": ["build", "workflow"],
+		"aliases": ["ci"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "play",
+		"category": "media",
+		"tags": ["start", "playback"],
+		"aliases": ["resume"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "plus",
+		"category": "general",
+		"tags": ["add", "create"],
+		"aliases": ["new"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "pull-request",
+		"category": "development",
+		"tags": ["git", "review"],
+		"aliases": ["merge-request"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "redo",
+		"category": "actions",
+		"tags": ["history", "edit"],
+		"aliases": ["repeat"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "refresh",
+		"category": "actions",
+		"tags": ["reload", "synchronize"],
+		"aliases": ["sync"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "region",
+		"category": "infrastructure",
+		"tags": ["location", "zone"],
+		"aliases": ["map-pin"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "router",
+		"category": "infrastructure",
+		"tags": ["internet", "gateway"],
+		"aliases": ["modem"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "save",
+		"category": "actions",
+		"tags": ["store", "write"],
+		"aliases": ["floppy"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "search",
+		"category": "general",
+		"tags": ["query", "find"],
+		"aliases": ["magnifier"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "send",
+		"category": "actions",
+		"tags": ["message", "submit"],
+		"aliases": ["paper-plane"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "server",
+		"category": "infrastructure",
+		"tags": ["host", "rack"],
+		"aliases": ["servers"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "settings",
+		"category": "interfaces",
+		"tags": ["preferences", "configuration"],
+		"aliases": ["gear"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "share",
+		"category": "actions",
+		"tags": ["send", "distribute"],
+		"aliases": ["social"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "shield",
+		"category": "security",
+		"tags": ["protection", "defense"],
+		"aliases": ["guard"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "sliders",
+		"category": "interfaces",
+		"tags": ["adjust", "controls"],
+		"aliases": ["tune"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "sort",
+		"category": "interfaces",
+		"tags": ["order", "descending"],
+		"aliases": ["sort-down"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "star",
+		"category": "general",
+		"tags": ["rating", "favorite"],
+		"aliases": ["favourite"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "storage",
+		"category": "infrastructure",
+		"tags": ["drive", "volume"],
+		"aliases": ["hard-drive"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "success",
+		"category": "general",
+		"tags": ["positive", "status"],
+		"aliases": ["check-circle"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "sun",
+		"category": "interfaces",
+		"tags": ["light", "theme"],
+		"aliases": ["day"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "tablet",
+		"category": "devices",
+		"tags": ["mobile", "screen"],
+		"aliases": ["slate"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "terminal",
+		"category": "development",
+		"tags": ["command", "shell"],
+		"aliases": ["console"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "trash",
+		"category": "actions",
+		"tags": ["remove", "delete"],
+		"aliases": ["bin"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "trend-down",
+		"category": "charts",
+		"tags": ["chart", "decline"],
+		"aliases": ["decrease"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "trend-up",
+		"category": "charts",
+		"tags": ["chart", "growth"],
+		"aliases": ["increase"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "undo",
+		"category": "actions",
+		"tags": ["history", "edit"],
+		"aliases": ["revert"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "unlock",
+		"category": "security",
+		"tags": ["privacy", "access"],
+		"aliases": ["unlocked"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "upload",
+		"category": "actions",
+		"tags": ["transfer", "file"],
+		"aliases": ["export"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "user",
+		"category": "users",
+		"tags": ["person", "account"],
+		"aliases": ["profile"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "users",
+		"category": "users",
+		"tags": ["group", "team"],
+		"aliases": ["people"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "video",
+		"category": "files",
+		"tags": ["camera", "recording"],
+		"aliases": ["movie"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "virtual-machine",
+		"category": "infrastructure",
+		"tags": ["virtualization", "guest"],
+		"aliases": ["vm"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "volume",
+		"category": "media",
+		"tags": ["sound", "audio"],
+		"aliases": ["speaker"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "volume-off",
+		"category": "media",
+		"tags": ["sound", "silence"],
+		"aliases": ["mute"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "warning",
+		"category": "general",
+		"tags": ["caution", "status"],
+		"aliases": ["alert-triangle"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "webhook",
+		"category": "development",
+		"tags": ["callback", "event"],
+		"aliases": ["hook"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "wifi",
+		"category": "infrastructure",
+		"tags": ["wireless", "internet"],
+		"aliases": ["wi-fi"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	}
+]

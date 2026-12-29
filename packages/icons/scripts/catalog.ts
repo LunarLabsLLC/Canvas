@@ -15,7 +15,7 @@ export const names = readdirSync(`${import.meta.dir}/../src/meta`)
 	.map((file) => file.slice(0, -5))
 	.sort();
 
-function pixels(source: string, size: number) {
+export function pixels(source: string, size: number) {
 	return new Resvg(source, {
 		font: { loadSystemFonts: false },
 		fitTo: { mode: "width", value: size },
