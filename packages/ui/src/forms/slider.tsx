@@ -222,7 +222,9 @@ export function Slider<Value extends number | number[] = number>({
 			})}
 		>
 			{showValue && (
-				<span className="cv-slider-value">{values.map(text).join(" – ")}</span>
+				<span className="cv-slider-value" suppressHydrationWarning>
+					{values.map(text).join(" – ")}
+				</span>
 			)}
 			<div className="cv-slider-control" {...drag}>
 				<div ref={track} className="cv-slider-track">

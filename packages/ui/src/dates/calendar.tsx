@@ -277,7 +277,12 @@ export function Calendar<Mode extends CalendarMode = "single">({
 	return (
 		<div {...own}>
 			<div className="cv-calendar-header">
-				<div id={title} className="cv-calendar-title" aria-live="polite">
+				<div
+					id={title}
+					className="cv-calendar-title"
+					aria-live="polite"
+					suppressHydrationWarning
+				>
 					{names.month(cursor)}
 				</div>
 				{step(previousLabel, -1, "cv-glyph--back")}
@@ -287,7 +292,12 @@ export function Calendar<Mode extends CalendarMode = "single">({
 				<thead>
 					<tr>
 						{headings.map((date) => (
-							<th key={date} scope="col" abbr={names.weekday(date)}>
+							<th
+								key={date}
+								scope="col"
+								abbr={names.weekday(date)}
+								suppressHydrationWarning
+							>
 								{(wide ? names.narrowWeekday : names.shortWeekday)(date)}
 							</th>
 						))}
@@ -299,7 +309,7 @@ export function Calendar<Mode extends CalendarMode = "single">({
 							{week.map((date, column) =>
 								date ? (
 									<td key={date} {...cell(date)}>
-										<span>{names.day(date)}</span>
+										<span suppressHydrationWarning>{names.day(date)}</span>
 									</td>
 								) : (
 									<td key={headings[column]} />

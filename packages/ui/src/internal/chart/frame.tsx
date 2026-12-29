@@ -81,7 +81,7 @@ export function ChartFrame<Row>({
 				{keys.length > 0 && (
 					<ul className="cv-chart-legend" {...{ role: "list" }}>
 						{keys.map(({ id: key, label, ...look }) => (
-							<li key={key}>
+							<li key={key} suppressHydrationWarning>
 								<Key {...look} />
 								{label}
 							</li>
@@ -89,7 +89,7 @@ export function ChartFrame<Row>({
 					</ul>
 				)}
 			</figcaption>
-			<p id={`${id}-summary`} style={visuallyHidden}>
+			<p id={`${id}-summary`} style={visuallyHidden} suppressHydrationWarning>
 				{description}
 			</p>
 			{shown ? (

@@ -94,7 +94,11 @@ export function Timeline({
 						(status && <span className={`cv-glyph cv-glyph--${status}`} />)}
 				</span>
 				<div className="cv-timeline-title">{title}</div>
-				<time className="cv-timeline-time" dateTime={at.toISOString()}>
+				<time
+					className="cv-timeline-time"
+					dateTime={at.toISOString()}
+					suppressHydrationWarning
+				>
 					{timeOf(at)}
 				</time>
 				{description && (
@@ -124,6 +128,7 @@ export function Timeline({
 								size="sm"
 								id={`${id}-${index}`}
 								className="cv-timeline-heading"
+								suppressHydrationWarning
 							>
 								{day.heading}
 							</Heading>

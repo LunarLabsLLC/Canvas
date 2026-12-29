@@ -235,7 +235,7 @@ export function PlotChart({
 						header: one.label,
 						align: "end" as const,
 						cell: ({ index }: (typeof points)[number]) => (
-							<bdi>{show(one.values[index])}</bdi>
+							<bdi suppressHydrationWarning>{show(one.values[index])}</bdi>
 						),
 					})),
 				],
@@ -249,7 +249,11 @@ export function PlotChart({
 					<div className="cv-chart-body">
 						<div className="cv-chart-ticks" aria-hidden="true">
 							{ticks.map((value) => (
-								<bdi key={value} style={vars({ "--y": scale.place(value) })}>
+								<bdi
+									key={value}
+									style={vars({ "--y": scale.place(value) })}
+									suppressHydrationWarning
+								>
 									{tick(value)}
 								</bdi>
 							))}
@@ -303,7 +307,11 @@ export function PlotChart({
 						{endsFit && ends.length > 0 && (
 							<div className="cv-chart-ends" aria-hidden="true">
 								{ends.map(({ id, value, y }) => (
-									<bdi key={id} style={vars({ "--y": y })}>
+									<bdi
+										key={id}
+										style={vars({ "--y": y })}
+										suppressHydrationWarning
+									>
 										{print.value(value)}
 									</bdi>
 								))}
