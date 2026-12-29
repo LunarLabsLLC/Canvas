@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
+import { openLive } from "../../../hydration";
 
 test("change the password and sign out another device", async ({ page }) => {
-	await page.goto("/blocks/preview/security-center/");
+	await openLive(page, "/blocks/preview/security-center/");
 	await page.getByLabel("Current password", { exact: true }).fill("sample");
 	const next = page.getByLabel("New password", { exact: true });
 	await next.fill("sample2");

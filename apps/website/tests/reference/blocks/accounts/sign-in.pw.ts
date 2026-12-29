@@ -1,9 +1,10 @@
 import { expect, test } from "@playwright/test";
+import { openLive } from "../../../hydration";
 
 test("sign-in validates, preserves the address and accepts a reset request", async ({
 	page,
 }) => {
-	await page.goto("/blocks/preview/sign-in/");
+	await openLive(page, "/blocks/preview/sign-in/");
 	const email = page.getByLabel("Email address");
 	await email.press("Enter");
 	await expect(email).toHaveAttribute("aria-invalid", "true");

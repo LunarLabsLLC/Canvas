@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import reference from "../../src/generated/reference.json" with {
 	type: "json",
 };
+import { openLive } from "../hydration";
 
 const phone = { width: 390, height: 844 };
 
@@ -15,11 +16,10 @@ for (const { name, title, parts } of reference)
 			if (message.type() === "error") errors.push(message.text());
 		});
 		await page.setViewportSize(phone);
-		await page.goto(`/docs/react/${name}/`);
+		await openLive(page, `/docs/react/${name}/`);
 		await expect(
 			page.getByRole("heading", { level: 1, name: title, exact: true }),
 		).toBeVisible();
-		await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
 		for (const part of parts)
 			await expect(
 				page.locator("h3 code").getByText(part.name, { exact: true }),
@@ -34,8 +34,7 @@ for (const { name, title, parts } of reference)
 test("previews are live and the theme select restyles them", async ({
 	page,
 }) => {
-	await page.goto("/docs/react/dialog/");
-	await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
+	await openLive(page, "/docs/react/dialog/");
 	await page.getByRole("button", { name: "Rename project" }).click();
 	const dialog = page.getByRole("dialog", { name: "Rename project" });
 	await expect(dialog).toBeVisible();

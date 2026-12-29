@@ -1,9 +1,10 @@
 import { expect, test } from "@playwright/test";
+import { openLive } from "../../../hydration";
 
 test("select across views, rename, delete, switch folder and upload", async ({
 	page,
 }) => {
-	await page.goto("/blocks/preview/file-manager/");
+	await openLive(page, "/blocks/preview/file-manager/");
 	await page.getByRole("checkbox", { name: /Studio guide/ }).press("Space");
 	await page.getByRole("button", { name: "Grid", exact: true }).press("Enter");
 	await expect(

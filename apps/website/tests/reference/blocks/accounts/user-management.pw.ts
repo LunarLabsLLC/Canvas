@@ -1,9 +1,10 @@
 import { expect, test } from "@playwright/test";
+import { openLive } from "../../../hydration";
 
 test("invite a member and confirm revocation from the keyboard", async ({
 	page,
 }) => {
-	await page.goto("/blocks/preview/user-management/");
+	await openLive(page, "/blocks/preview/user-management/");
 	const input = page.getByLabel("Invite by email");
 	await input.fill("lane@example.com");
 	await input.press("Enter");

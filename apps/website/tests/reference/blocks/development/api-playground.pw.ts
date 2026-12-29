@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { openLive } from "../../../hydration";
 
 test("the API playground only echoes requests through its preview handler", async ({
 	page,
@@ -6,8 +7,7 @@ test("the API playground only echoes requests through its preview handler", asyn
 }) => {
 	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 	const requests: string[] = [];
-	await page.goto("/blocks/preview/api-playground/");
-	await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
+	await openLive(page, "/blocks/preview/api-playground/");
 	page.on("request", (request) => requests.push(request.url()));
 	await page.getByLabel("Request path").fill("/v1/labels");
 	await page

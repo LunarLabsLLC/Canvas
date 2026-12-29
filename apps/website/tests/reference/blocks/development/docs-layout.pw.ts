@@ -1,9 +1,10 @@
 import { expect, test } from "@playwright/test";
+import { openLive } from "../../../hydration";
 
 test("read the next documentation topic on desktop and phone", async ({
 	page,
 }) => {
-	await page.goto("/blocks/preview/docs-layout/");
+	await openLive(page, "/blocks/preview/docs-layout/");
 	await page.getByRole("tab", { name: "List projects" }).press("ArrowDown");
 	await expect(
 		page.getByRole("heading", { name: "Get project" }),

@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
+import { openLive } from "../../../hydration";
 
 test("change receipt address and stop renewal", async ({ page }) => {
-	await page.goto("/blocks/preview/billing/");
+	await openLive(page, "/blocks/preview/billing/");
 	const email = page.getByLabel("Send receipts to");
 	await email.fill("billing@example.com");
 	await email.press("Enter");

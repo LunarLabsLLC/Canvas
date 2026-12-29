@@ -1,9 +1,10 @@
 import { expect, test } from "@playwright/test";
+import { openLive } from "../../../hydration";
 
 test("infrastructure inventory filters resource health and owner", async ({
 	page,
 }) => {
-	await page.goto("/blocks/preview/infrastructure-inventory/");
+	await openLive(page, "/blocks/preview/infrastructure-inventory/");
 	await page.getByRole("switch", { name: "Needs attention" }).press("Space");
 	await expect(page.getByRole("rowheader")).toHaveCount(2);
 	await page.getByRole("searchbox").fill("Media");

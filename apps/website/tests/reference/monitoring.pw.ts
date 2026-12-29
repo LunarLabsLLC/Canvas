@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import blocks from "../../src/generated/blocks.json" with { type: "json" };
+import { openLive } from "../hydration";
 
 for (const { title, href, category, section } of blocks) {
 	if (category === "marketing") continue;
@@ -29,7 +30,7 @@ for (const { title, href, category, section } of blocks) {
 }
 
 test("triage an incident and isolate affected services", async ({ page }) => {
-	await page.goto("/blocks/preview/operations-dashboard/");
+	await openLive(page, "/blocks/preview/operations-dashboard/");
 	await page.getByRole("button", { name: "Acknowledge" }).click();
 	await expect(page.getByText("Acknowledged")).toBeVisible();
 	await page.getByRole("button", { name: "Affected only (2)" }).press("Enter");
@@ -42,7 +43,7 @@ test("inspect capacity and filter the service grid on a phone", async ({
 	page,
 }) => {
 	await page.setViewportSize({ width: 390, height: 844 });
-	await page.goto("/blocks/preview/service-monitor/");
+	await openLive(page, "/blocks/preview/service-monitor/");
 	const grid = page.getByRole("grid");
 	await expect
 		.poll(() => grid.evaluate((node) => node.scrollWidth - node.clientWidth))
@@ -58,7 +59,7 @@ test("inspect capacity and filter the service grid on a phone", async ({
 test("a recovery check updates completion in the incident room", async ({
 	page,
 }) => {
-	await page.goto("/blocks/preview/incident-room/");
+	await openLive(page, "/blocks/preview/incident-room/");
 	await page.getByRole("checkbox").first().press("Space");
 	await expect(page.getByRole("status")).toHaveText("1 of 3 complete");
 });

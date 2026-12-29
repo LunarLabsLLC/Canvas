@@ -1,9 +1,10 @@
 import { expect, test } from "@playwright/test";
+import { openLive } from "../../../hydration";
 
 test("pipeline selects the failure and opens queued and running jobs", async ({
 	page,
 }) => {
-	await page.goto("/blocks/preview/pipeline/");
+	await openLive(page, "/blocks/preview/pipeline/");
 	for (const status of [
 		"Queued",
 		"Running",

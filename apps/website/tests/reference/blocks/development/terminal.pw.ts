@@ -1,11 +1,12 @@
 import { expect, test } from "@playwright/test";
+import { openLive } from "../../../hydration";
 
 test("terminal renders markup as text and copies the transcript", async ({
 	page,
 	context,
 }) => {
 	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-	await page.goto("/blocks/preview/terminal/");
+	await openLive(page, "/blocks/preview/terminal/");
 	const input = page.getByLabel("Command");
 	await input.fill("<em>notes</em>");
 	await input.press("Enter");

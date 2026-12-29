@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
+import { openLive } from "../../../hydration";
 
 test("edit a project and archive a filtered group", async ({ page }) => {
-	await page.goto("/blocks/preview/admin-panel/");
+	await openLive(page, "/blocks/preview/admin-panel/");
 	await page.getByRole("checkbox", { name: /Atlas/ }).press("Space");
 	const name = page.getByLabel("Project name");
 	await name.fill("Atlas maps");

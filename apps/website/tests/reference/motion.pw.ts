@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { effects } from "../../src/lib/motion";
+import { openLive } from "../hydration";
 
 for (const { title, href } of effects) {
 	test(`${title} hydrates, replays and respects reduced motion`, async ({
@@ -10,8 +11,7 @@ for (const { title, href } of effects) {
 		page.on("console", (msg) => {
 			if (msg.type() === "error") errors.push(msg.text());
 		});
-		await page.goto(href);
-		await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
+		await openLive(page, href);
 		const controls = page.locator(".motion-controls");
 		const scene = page.locator(".motion-scene");
 		await expect(scene).toBeVisible();
@@ -46,12 +46,12 @@ for (const { title, href } of effects) {
 test("presence can reopen and a drag responds to keyboard input", async ({
 	page,
 }) => {
-	await page.goto("/motion/presence/");
+	await openLive(page, "/motion/presence/");
 	await page.getByText("Hide message", { exact: true }).click();
 	await expect(page.locator(".motion-scene strong")).toHaveCount(0);
 	await page.getByText("Show message", { exact: true }).click();
 	await expect(page.locator(".motion-scene strong")).toBeVisible();
-	await page.goto("/motion/drag/");
+	await openLive(page, "/motion/drag/");
 	const handle = page.locator(".motion-track button");
 	await handle.press("ArrowRight");
 	await expect(handle).toHaveCSS("translate", "8px");
@@ -60,7 +60,7 @@ test("presence can reopen and a drag responds to keyboard input", async ({
 test("scroll reveal runs on a view timeline or enters once on intersection", async ({
 	page,
 }) => {
-	await page.goto("/motion/scroll-reveal/");
+	await openLive(page, "/motion/scroll-reveal/");
 	const line = page.locator(".motion-scroll > div").last();
 	await expect(line).toHaveCSS("animation-timeline", "view()");
 	await line.scrollIntoViewIfNeeded();
@@ -86,7 +86,7 @@ test("scroll reveal runs on a view timeline or enters once on intersection", asy
 test("the track keeps pointer capture through a drag outside the handle", async ({
 	page,
 }) => {
-	await page.goto("/motion/drag/");
+	await openLive(page, "/motion/drag/");
 	const handle = page.locator(".motion-track button");
 	await handle.hover();
 	const rect = await handle.boundingBox();
@@ -105,7 +105,7 @@ test("the split follows real line breaks and preserves a single accessible phras
 	page,
 }) => {
 	await page.setViewportSize({ width: 390, height: 844 });
-	await page.goto("/motion/split-text/");
+	await openLive(page, "/motion/split-text/");
 	const phrase = page.locator(".motion-type");
 	const selection = page.getByLabel("Split by");
 	await page.evaluate(() => document.fonts.ready);
@@ -123,7 +123,7 @@ test("the split follows real line breaks and preserves a single accessible phras
 test("a counter reserves its final size and stops when the system requests less motion", async ({
 	page,
 }) => {
-	await page.goto("/motion/counter/");
+	await openLive(page, "/motion/counter/");
 	const counter = page.locator(".motion-type");
 	await page.evaluate(() => document.fonts.ready);
 	await page.getByText("Replay", { exact: true }).click();
@@ -138,7 +138,7 @@ test("a running sequence pauses outside the viewport and resumes on return", asy
 	page,
 }) => {
 	await page.setViewportSize({ width: 390, height: 720 });
-	await page.goto("/motion/typing/");
+	await openLive(page, "/motion/typing/");
 	await page.getByLabel("Interval").selectOption({ index: 2 });
 	const visible = page.locator(
 		'.motion-type span[aria-hidden] > span[style*="opacity: 1"]',
@@ -158,7 +158,7 @@ test("typing and scramble hold a single line on narrow screens", async ({
 }) => {
 	await page.setViewportSize({ width: 390, height: 844 });
 	for (const slug of ["typing", "scramble"]) {
-		await page.goto(`/motion/${slug}/`);
+		await openLive(page, `/motion/${slug}/`);
 		await page.evaluate(() => document.fonts.ready);
 		await page.getByText("Replay", { exact: true }).click();
 		const lines = await page.locator(".motion-type").evaluate((el) => {
@@ -179,7 +179,7 @@ test("pointer effects leave clicks, focus and touch intact", async ({
 		["tilt-card", ".motion-sample", "transform"],
 		["cursor", ".motion-cursor > span", "transform"],
 	] as const) {
-		await page.goto(`/motion/${slug}/`);
+		await openLive(page, `/motion/${slug}/`);
 		const subject = page.locator(`.motion-scene ${selector}`);
 		const target = slug === "cursor" ? page.locator(".motion-cursor") : subject;
 		await target.hover({ position: { x: 12, y: 16 } });
@@ -205,7 +205,7 @@ test("pointer effects leave clicks, focus and touch intact", async ({
 		await target.hover({ position: { x: 12, y: 16 } });
 		await expect(subject).toHaveCSS(property, "none");
 	}
-	await page.goto("/motion/hover-effect/");
+	await openLive(page, "/motion/hover-effect/");
 	const link = page.locator(".motion-link");
 	await link.focus();
 	await expect(link.locator("span")).toHaveCSS(
@@ -217,19 +217,19 @@ test("pointer effects leave clicks, focus and touch intact", async ({
 test("Canvas owns navigation dismissal, tab focus and stack announcements", async ({
 	page,
 }) => {
-	await page.goto("/motion/expandable-nav/");
+	await openLive(page, "/motion/expandable-nav/");
 	const trigger = page.getByRole("button", { name: "Foundations" });
 	await trigger.press("Enter");
 	await expect(trigger).toHaveAttribute("aria-expanded", "true");
 	await page.keyboard.press("Escape");
 	await expect(trigger).toBeFocused();
-	await page.goto("/motion/tabs-indicator/");
+	await openLive(page, "/motion/tabs-indicator/");
 	const tabs = page.locator(".motion-tabs").getByRole("tab");
 	await tabs.first().press("ArrowRight");
 	await expect(tabs.nth(1)).toBeFocused();
 	await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
 	await expect(page.locator(".motion-tabs .cv-tabs-indicator")).toBeVisible();
-	await page.goto("/motion/notifications/");
+	await openLive(page, "/motion/notifications/");
 	const add = page.getByRole("button", { name: "Add notification" });
 	await add.click();
 	await add.click();
@@ -259,7 +259,7 @@ for (const fallback of [false, true]) {
 							? supports(name, value)
 							: supports(name);
 			});
-		await page.goto("/motion/accordion/");
+		await openLive(page, "/motion/accordion/");
 		const summary = page.locator(".motion-disclosure summary");
 		await summary.press("Enter");
 		await expect(page.locator(".motion-disclosure > div")).toBeVisible();
@@ -273,7 +273,7 @@ for (const fallback of [false, true]) {
 		await expect(page.locator(".motion-disclosure")).not.toHaveAttribute(
 			"open",
 		);
-		await page.goto("/motion/page-transition/");
+		await openLive(page, "/motion/page-transition/");
 		const next = page.locator(".motion-scene button");
 		await next.click();
 		await expect(page.locator(".motion-type")).toHaveText("Typography");
@@ -286,8 +286,7 @@ for (const fallback of [false, true]) {
 test("rapid shared moves restore the original transition name", async ({
 	page,
 }) => {
-	await page.goto("/motion/shared-element/");
-	await page.locator("astro-island:not([ssr])").waitFor({ state: "attached" });
+	await openLive(page, "/motion/shared-element/");
 	const block = page.locator(".motion-block");
 	await page
 		.locator(".motion-scene button")
@@ -308,8 +307,7 @@ test("rapid shared moves restore the original transition name", async ({
 test("a hidden document pauses a running animation until visible", async ({
 	page,
 }) => {
-	await page.goto("/motion/animate/");
-	await page.locator("astro-island:not([ssr])").waitFor({ state: "attached" });
+	await openLive(page, "/motion/animate/");
 	const states = await page.evaluate(async () => {
 		document
 			.querySelector<HTMLButtonElement>(".motion-controls button")

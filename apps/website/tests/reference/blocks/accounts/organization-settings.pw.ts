@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
+import { openLive } from "../../../hydration";
 
 test("validate the organization address before saving", async ({ page }) => {
-	await page.goto("/blocks/preview/organization-settings/");
+	await openLive(page, "/blocks/preview/organization-settings/");
 	const address = page.getByLabel("Workspace address");
 	await address.fill("Not valid");
 	await address.press("Enter");

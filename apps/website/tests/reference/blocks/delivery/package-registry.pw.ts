@@ -1,9 +1,10 @@
 import { expect, test } from "@playwright/test";
+import { openLive } from "../../../hydration";
 
 test("package registry follows the selected version and search", async ({
 	page,
 }) => {
-	await page.goto("/blocks/preview/package-registry/");
+	await openLive(page, "/blocks/preview/package-registry/");
 	const version = page.getByRole("combobox", { name: "Version" });
 	await version.press("Enter");
 	await version.press("ArrowDown");

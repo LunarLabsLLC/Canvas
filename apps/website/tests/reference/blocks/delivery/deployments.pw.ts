@@ -1,9 +1,10 @@
 import { expect, test } from "@playwright/test";
+import { openLive } from "../../../hydration";
 
 test("deployments filter by environment and disclose a failed rollout", async ({
 	page,
 }) => {
-	await page.goto("/blocks/preview/deployments/");
+	await openLive(page, "/blocks/preview/deployments/");
 	for (const status of [
 		"Queued",
 		"Running",
