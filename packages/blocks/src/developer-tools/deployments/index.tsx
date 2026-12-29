@@ -76,7 +76,9 @@ function Release({ row }: { row: Deployment }) {
 				<RunStatus state={row.state} />
 				<span>{row.target}</span>
 				<code>{row.id}</code>
-				<time dateTime={row.time}>{format.format(new Date(row.time))}</time>
+				<time dateTime={row.time} suppressHydrationWarning>
+					{format.format(new Date(row.time))}
+				</time>
 			</summary>
 			{open && <Log lines={row.lines} name={`${row.id} · Rollout log`} />}
 		</details>
