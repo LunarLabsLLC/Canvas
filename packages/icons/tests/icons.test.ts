@@ -59,6 +59,12 @@ for (const style of styles) {
 
 test("all five styles have distinct silhouettes or detailing", () => {
 	for (const name of names) {
+		const paths = (style: string) =>
+			read(`dist/${style}/${name}.svg`).match(/\sd="[^"]+"/g);
+		const linear = paths("linear");
+		for (const style of ["sharp", "rounded"]) {
+			expect(paths(style), `${style}/${name}`).not.toEqual(linear);
+		}
 		const renders = styles.map((style) =>
 			pixels(read(`dist/${style}/${name}.svg`), 48).toString("base64"),
 		);

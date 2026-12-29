@@ -23,7 +23,7 @@ Round shapes can reach the full live area. Pull broad square faces inward and sh
 
 ## Styles
 
-All paint inherits `currentColor`. Use `none` for unpainted surfaces. Keep the same metaphor and orientation across the five drawings.
+All paint inherits `currentColor`. Use `none` for unpainted surfaces. Keep the same metaphor and orientation across the five drawings. Redraw the paths for sharp and rounded. Changing caps and joins alone leaves the linear drawing intact.
 
 | Style   | Construction                                                                                                                                                                                    |
 | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -31,7 +31,7 @@ All paint inherits `currentColor`. Use `none` for unpainted surfaces. Keep the s
 | solid   | Build a filled silhouette with transparent counters. Cut the defining detail out of the face. Give open gestures a broad, filled profile and preserve visible separation at intersections.      |
 | duotone | Use full-strength contours and identifying marks over a single secondary surface at 24% opacity. On open gestures, put the supporting arm or echo at 24%. Avoid overlapping translucent layers. |
 | rounded | Use 1.5-unit strokes, round caps and round joins. Soften panel radii to 3.75–4.5 units, shorten exposed ends where needed and ease changes of direction with curves.                            |
-| sharp   | Use 1.5-unit strokes, square caps, miter joins with a miter limit of 4 and zero corner radius. Keep true circles and organic curves. Square off constructed bends and panel corners.            |
+| sharp   | Use 1.5-unit strokes, square caps and mitred joins with a miter limit of 4. Square off nodes, bends and panel corners. Facet organic curves in 45° increments.                                  |
 
 Inspect all five drawings at 16, 20, 24 and 48 px on white and dark tinted grounds. Check small counters, weight, centring and recognisability beside related icons. Rasterise the source and optimised SVGs at the same sizes and require identical pixels.
 
