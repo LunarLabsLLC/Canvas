@@ -1,0 +1,9 @@
+{
+	"title": "Instrument footer",
+	"description": "A contributor footer with source links and a collapsible clone command.",
+	"section": "footer",
+	"html": true,
+	"accessibility": [
+		"Open Clone repository with Enter or Space. The command is selectable text."
+	]
+}
