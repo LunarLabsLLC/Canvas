@@ -45,7 +45,7 @@
 }
 
 @media (hover: hover) {
-	.cv-tree-item:hover {
+	.cv-tree-item:not([aria-disabled="true"]):hover {
 		background-color: var(--cv-color-hover);
 	}
 }

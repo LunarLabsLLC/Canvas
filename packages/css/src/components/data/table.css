@@ -90,7 +90,7 @@
 }
 
 @media (hover: hover) {
-	.cv-table tbody > tr:hover {
+	.cv-table tbody > tr:not(:has(.cv-table-empty)):hover {
 		background-color: var(--cv-color-hover);
 	}
 }
