@@ -75,6 +75,7 @@ import {
 } from "../src/index.js";
 import { Colour } from "./forms/colour.js";
 import { Dates } from "./forms/dates.js";
+import { Files } from "./forms/files.js";
 import { Search } from "./forms/search.js";
 import { Section } from "./section.js";
 import { Commands } from "./sections/command-palette.js";
@@ -418,6 +419,10 @@ function Gallery() {
 
 			<Section name="Colour">
 				<Colour />
+			</Section>
+
+			<Section name="Files">
+				<Files />
 			</Section>
 
 			<Section name="Overlays">

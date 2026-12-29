@@ -324,4 +324,11 @@ export const cssMetadata: Record<string, Metadata> = {
 			"Styles only. Tree roles, arrow keys and typeahead need script or the Tree View component.",
 		],
 	},
+	upload: {
+		title: "Upload styles",
+		description: "A drop zone and a list of files with progress.",
+		accessibility: [
+			"The zone is a label around a native file input and shows its focus, invalid and disabled states.",
+		],
+	},
 };

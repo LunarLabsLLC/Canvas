@@ -37,6 +37,7 @@
 		"./drawer": "./dist/overlays/drawer.js",
 		"./dropdown-menu": "./dist/overlays/dropdown-menu.js",
 		"./field": "./dist/forms/field.js",
+		"./file-upload": "./dist/forms/file-upload.js",
 		"./hover-card": "./dist/overlays/hover-card.js",
 		"./icon-button": "./dist/foundations/icon-button.js",
 		"./input": "./dist/forms/input.js",

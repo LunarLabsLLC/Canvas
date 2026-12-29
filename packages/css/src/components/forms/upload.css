@@ -1,0 +1,145 @@
+.cv-upload {
+	display: grid;
+	gap: var(--cv-space-2);
+	font-size: var(--cv-text-sm);
+	line-height: var(--cv-text-sm-line-height);
+}
+
+.cv-upload-zone {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--cv-space-2);
+	min-block-size: var(--cv-space-20);
+	padding: var(--cv-density-inset);
+	border: 1px dashed var(--cv-color-border-strong);
+	border-radius: var(--cv-radius-md);
+	color: var(--cv-color-text-primary);
+	text-align: center;
+	cursor: pointer;
+	transition:
+		background-color var(--cv-duration-fast) var(--cv-ease-standard),
+		border-color var(--cv-duration-fast) var(--cv-ease-standard);
+}
+
+.cv-upload-zone > input {
+	position: absolute;
+	inset: 0;
+	inline-size: 100%;
+	block-size: 100%;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.cv-upload-zone > .cv-glyph {
+	color: var(--cv-color-text-secondary);
+}
+
+@media (hover: hover) {
+	.cv-upload-zone:hover {
+		border-color: var(--cv-color-text-secondary);
+	}
+}
+
+.cv-upload-zone:has(:is(:user-invalid, [aria-invalid="true"])) {
+	border-color: var(--cv-color-error-fg);
+}
+
+.cv-upload-zone:has(:focus-visible) {
+	outline: 2px solid var(--cv-color-focus-ring);
+	outline-offset: 2px;
+}
+
+.cv-upload-zone[data-dragging] {
+	border-style: solid;
+	border-color: var(--cv-color-focus-ring);
+	background-color: var(--cv-color-selected);
+}
+
+.cv-upload-zone:has(:disabled) {
+	border-color: var(--cv-color-border);
+	background-color: var(--cv-color-disabled);
+	color: var(--cv-color-text-disabled);
+	cursor: not-allowed;
+}
+
+.cv-upload-zone:has(:disabled) > .cv-glyph {
+	color: inherit;
+}
+
+.cv-upload-files {
+	padding: 0;
+	list-style: none;
+}
+
+.cv-upload-file {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: center;
+	column-gap: var(--cv-space-2);
+	padding-block: var(--cv-space-2);
+}
+
+.cv-upload-file + .cv-upload-file {
+	border-block-start: 1px solid var(--cv-color-border);
+}
+
+.cv-upload-preview {
+	display: grid;
+	grid-row: 1 / span 2;
+	place-items: center;
+	inline-size: var(--cv-space-8);
+	block-size: var(--cv-space-8);
+	overflow: hidden;
+	border-radius: var(--cv-radius-sm);
+	background-color: var(--cv-color-action-secondary);
+	color: var(--cv-color-text-secondary);
+}
+
+.cv-upload-preview > img {
+	inline-size: 100%;
+	block-size: 100%;
+	object-fit: cover;
+}
+
+.cv-upload-name {
+	grid-column: 2;
+	overflow: hidden;
+	font-weight: var(--cv-font-weight-medium);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.cv-upload-meta {
+	grid-column: 2;
+	color: var(--cv-color-text-secondary);
+	font-size: var(--cv-text-xs);
+	font-variant-numeric: tabular-nums;
+	line-height: var(--cv-text-xs-line-height);
+}
+
+.cv-upload-meta[data-invalid] {
+	color: var(--cv-color-error-fg);
+}
+
+.cv-upload-file > .cv-button {
+	grid-area: 1 / 3 / span 2;
+	color: var(--cv-color-text-secondary);
+}
+
+.cv-upload-file > .cv-progress {
+	grid-column: 2;
+	margin-block-start: var(--cv-space-1);
+}
+
+@media (forced-colors: active) {
+	.cv-upload-zone[data-dragging] {
+		border-color: Highlight;
+	}
+
+	.cv-upload-zone:has(:disabled) {
+		border-color: GrayText;
+		color: GrayText;
+	}
+}

@@ -40,6 +40,7 @@ import {
 	Field,
 	FieldDescription,
 	FieldLabel,
+	FileUpload,
 	Grid,
 	Heading,
 	HoverCard,
@@ -130,6 +131,7 @@ export const Everything = () => (
 				<DateRangePicker aria-label="Stay" />
 				<TimePicker aria-label="Start" defaultValue="14:30" />
 				<ColorPicker aria-label="Brand" defaultValue="#0f766e" />
+				<FileUpload aria-label="Attachments" />
 				<Combobox aria-label="Zone" items={["a", "b"]} defaultValue="a" />
 				<MultiSelect
 					aria-label="Replicas"

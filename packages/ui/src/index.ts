@@ -11,6 +11,7 @@ export * from "./forms/checkbox.js";
 export * from "./forms/color-picker.js";
 export * from "./forms/combobox.js";
 export * from "./forms/field.js";
+export * from "./forms/file-upload.js";
 export * from "./forms/input.js";
 export * from "./forms/multi-select.js";
 export * from "./forms/otp-input.js";

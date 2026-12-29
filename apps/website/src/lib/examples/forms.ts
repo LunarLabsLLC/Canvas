@@ -237,4 +237,43 @@ export const forms: Entry[] = [
 		access:
 			"Label the input itself. Give the button a fixed name and report its state with aria-pressed.",
 	},
+	{
+		title: "Upload",
+		classes: [
+			"cv-upload",
+			"cv-upload-zone",
+			"cv-upload-files",
+			"cv-upload-file",
+			"cv-upload-preview",
+			"cv-upload-name",
+			"cv-upload-meta",
+		],
+		description: "Take files from a dialog or a drop and list them.",
+		code: `<div class="cv-upload">
+  <label class="cv-upload-zone">
+    <input type="file" multiple />
+    <span class="cv-glyph cv-glyph--upload" aria-hidden="true"></span>
+    <span>Choose files or drop them here</span>
+  </label>
+  <ul class="cv-upload-files">
+    <li class="cv-upload-file">
+      <span class="cv-upload-preview">
+        <span class="cv-glyph cv-glyph--file" aria-hidden="true"></span>
+      </span>
+      <span class="cv-upload-name">report.pdf</span>
+      <span class="cv-upload-meta">2.4 MB · 60%</span>
+      <div class="cv-progress" role="progressbar" aria-label="report.pdf" aria-valuenow="60" style="--progress: 60">
+        <span class="cv-progress-fill"></span>
+      </div>
+      <button class="cv-button cv-button--ghost cv-button--sm cv-button--icon" type="button" aria-label="Remove report.pdf">
+        <span class="cv-glyph cv-glyph--close" aria-hidden="true"></span>
+      </button>
+    </li>
+  </ul>
+</div>`,
+		usage:
+			"The label opens the file dialog without script. Handle drops yourself and set data-dragging on the zone while a file is over it. Add data-invalid to cv-upload-meta for an error.",
+		access:
+			"The native input is transparent but stays in the tab order, and the zone shows its focus. Name each remove button after its file.",
+	},
 ];

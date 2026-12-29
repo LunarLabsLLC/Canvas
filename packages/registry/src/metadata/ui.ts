@@ -195,6 +195,16 @@ export const uiMetadata: Record<string, Metadata> = {
 			"Escape closes it without moving the pointer or focus.",
 		],
 	},
+	"file-upload": {
+		title: "File Upload",
+		description:
+			"Takes files from a dialog or a drop, checks them and shows their progress.",
+		accessibility: [
+			"A native file input, so Enter or Space opens the dialog and the form submits the files.",
+			"Refused files are named in an alert with the reason. Added, removed and finished files are announced.",
+			"Each remove button is named after its file. Focus moves to the next one after a removal.",
+		],
+	},
 	"icon-button": {
 		title: "Icon Button",
 		description: "A square button that holds a single icon.",
