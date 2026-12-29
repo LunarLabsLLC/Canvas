@@ -9,6 +9,9 @@
 		"directory": "packages/cli"
 	},
 	"type": "module",
+	"bin": {
+		"canvas": "./dist/canvas.js"
+	},
 	"files": [
 		"dist",
 		"schema"
@@ -21,6 +24,7 @@
 		"node": ">=22.13"
 	},
 	"scripts": {
+		"build": "bun scripts/build.ts",
 		"typecheck": "tsc -p tsconfig.json",
 		"test": "bun test"
 	},
