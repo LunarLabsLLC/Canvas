@@ -101,6 +101,12 @@ test("shares the theme editor, motion controls and icon drawing", async ({
 		/width%3D%2249/,
 	);
 	await expect(page.locator("pre")).toContainText('width="49"');
+	await page.getByRole("searchbox").fill("layers");
+	await button(page, "Layers").click();
+	await expect(
+		frame(page).getByRole("img", { name: "layers" }),
+	).toHaveAttribute("src", /width%3D%2249/);
+	await expect(page.getByRole("slider", { name: "Stroke" })).toHaveCount(0);
 });
 
 test("blocks hostile links, forged messages and same-origin access", async ({

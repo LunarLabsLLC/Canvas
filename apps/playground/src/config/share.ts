@@ -3,6 +3,7 @@ import {
 	presets,
 	type ThemeSettings,
 } from "@lunarlabs/canvas-themes";
+import { palette } from "@lunarlabs/canvas-tokens";
 import { recipe, type Tool, tools } from "./catalog";
 import { defaults, type Field, type Value, type Values } from "./fields";
 
@@ -23,11 +24,14 @@ export function select(tool: Tool, name: string, config?: Config): Config {
 		tool === "Themes"
 			? presets.find((preset) => preset.name === name)
 			: undefined;
+	const values = defaults(recipe(tool, name).fields);
+	if (tool === "Icons" && config?.dark)
+		values.colour = palette.primary[300].hex;
 	return {
 		v: 1,
 		tool,
 		name,
-		values: defaults(recipe(tool, name).fields),
+		values,
 		frame: config?.frame ?? "Desktop",
 		dark: config?.dark ?? false,
 		theme: preset ?? config?.theme ?? { name: "canvas" },

@@ -114,7 +114,8 @@ export default function Studio() {
 	const choose = (next: Tool, id?: string) => {
 		if (!id && next === tool) return;
 		const last = previous.current[next];
-		if (next === "Themes" && !id)
+		if (next === "Icons" && id && tool === next) edit({ name: id });
+		else if (next === "Themes" && !id)
 			edit({
 				tool: next,
 				name: catalog.Themes.some((item) => item.name === theme.name)

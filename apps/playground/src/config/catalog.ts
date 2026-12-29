@@ -2,6 +2,7 @@ import manifest from "@lunarlabs/canvas-icons/manifest.json" with {
 	type: "json",
 };
 import { presets } from "@lunarlabs/canvas-themes";
+import { palette } from "@lunarlabs/canvas-tokens";
 import components from "../../../website/src/generated/studio.json" with {
 	type: "json",
 };
@@ -21,7 +22,7 @@ const iconFields: Field[] = [
 	},
 	{ key: "size", label: "Size", initial: 48, range: [16, 64, 1] },
 	{ key: "stroke", label: "Stroke", initial: 1.5, range: [0.5, 3, 0.25] },
-	{ key: "colour", label: "Colour", initial: "#087971" },
+	{ key: "colour", label: "Colour", initial: palette.primary[600].hex },
 ];
 
 export const catalog: Record<Tool, Recipe[]> = {
