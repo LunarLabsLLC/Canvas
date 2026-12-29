@@ -57,6 +57,7 @@
 		"build": "rm -rf dist && tsc -p tsconfig.build.json && bun scripts/build.ts",
 		"typecheck": "tsc -p tsconfig.json",
 		"test": "bun test",
+		"size": "bun scripts/size.ts",
 		"gallery": "bun gallery/index.html"
 	},
 	"dependencies": {
