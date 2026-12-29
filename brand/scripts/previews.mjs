@@ -51,7 +51,7 @@ function render(name, width, height, body) {
 let specimen =
 	box(0, 0, 1408, 1440, "#fff") +
 	label(76, 76, "LunarLabs", 24, dark, 800, "Manrope", -1) +
-	asset("logo/light.svg", 72, 156, 678, 140) +
+	asset("logo/light.svg", 72, 156, 675, 140) +
 	label(
 		76,
 		360,
@@ -70,7 +70,7 @@ specimen +=
 	'<clipPath id="mask"><rect x="76" y="548" width="248" height="248" rx="56"/></clipPath><g clip-path="url(#mask)">' +
 	asset("icons/app-icon.svg", 76, 548, 248) +
 	"</g>";
-specimen += asset("logo/dark.svg", 460, 556, 484, 100);
+specimen += asset("logo/dark.svg", 460, 556, 482, 100);
 for (const [x, size] of [
 	[460, 88],
 	[604, 64],
@@ -154,7 +154,7 @@ for (let i = 0; i < 2; i++) {
 			matrix += box(x, y + 48, 760, 100, ground);
 		}
 		matrix +=
-			asset(`logo/${variant}.svg`, x + 52, y + 68, 290, 60, accent) +
+			asset(`logo/${variant}.svg`, x + 52, y + 68, 289, 60, accent) +
 			asset(`mark/${variant}.svg`, x + 408, y + 68, 60, 60, accent) +
 			asset(`wordmark/${variant}.svg`, x + 524, y + 80, 184, 36, accent);
 	}
