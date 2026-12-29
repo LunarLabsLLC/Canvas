@@ -1,0 +1,7 @@
+{
+	"title": "Instrument FAQ",
+	"description": "An implementation guide with expandable code samples and direct reference links.",
+	"section": "faq",
+	"html": true,
+	"accessibility": ["Press Enter or Space on a question to reveal its answer."]
+}

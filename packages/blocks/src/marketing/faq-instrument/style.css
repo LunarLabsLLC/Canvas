@@ -1,0 +1,30 @@
+.cb-faq-instrument {
+	padding-inline: max(24px, (100% - 800px) / 2);
+}
+.cb-faq-instrument h2 {
+	font-size: var(--cv-text-3xl);
+	margin-bottom: 28px;
+}
+.cb-faq-instrument details > div {
+	display: flex;
+	gap: 16px;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	align-items: center;
+	padding-bottom: 24px;
+}
+.cb-faq-instrument code {
+	background: var(--cb-wash);
+	padding: 12px 16px;
+	flex: 1;
+	white-space: nowrap;
+	border-radius: var(--cv-radius-md);
+}
+.cb-faq-instrument summary {
+	font-family: var(--cv-font-heading);
+	font-weight: 800;
+	font-size: var(--cv-text-lg);
+}
+.cb-faq-instrument details[open] summary {
+	color: var(--cb-accent);
+}
