@@ -1,12 +1,22 @@
 {
 	"name": "@lunarlabs/canvas-icons",
 	"version": "0.0.0",
-	"type": "module",
+	"description": "Original SVG icons for Canvas in five styles, with React and web component bindings.",
 	"license": "SEE LICENSE IN dist/LICENSE",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/LunarLabsLLC/Canvas.git",
+		"directory": "packages/icons"
+	},
+	"type": "module",
 	"files": [
 		"dist",
 		"STANDARD.md"
 	],
+	"publishConfig": {
+		"access": "public",
+		"provenance": true
+	},
 	"sideEffects": [
 		"./dist/web-component.js"
 	],
@@ -15,7 +25,8 @@
 		"./react": "./dist/react.js",
 		"./web-component": "./dist/web-component.js",
 		"./manifest.json": "./dist/manifest.json",
-		"./*.svg": "./dist/*.svg"
+		"./*.svg": "./dist/*.svg",
+		"./package.json": "./package.json"
 	},
 	"scripts": {
 		"types": "bun scripts/types.ts && tsc -p tsconfig.lib.json --emitDeclarationOnly",

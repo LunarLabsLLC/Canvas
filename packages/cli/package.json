@@ -16,6 +16,11 @@
 		"dist",
 		"schema"
 	],
+	"publishConfig": {
+		"access": "public",
+		"provenance": true
+	},
+	"sideEffects": false,
 	"exports": {
 		"./schema/canvas.json": "./schema/canvas.json",
 		"./package.json": "./package.json"
