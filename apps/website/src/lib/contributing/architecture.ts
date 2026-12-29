@@ -18,6 +18,10 @@ export const rules: Record<string, Rule> = {
 		runtime: [],
 		build: ["tokens", "themes", "css", "icons", "ui", "motion", "blocks"],
 	},
+	playground: {
+		runtime: ["css", "icons", "motion", "themes", "tokens", "ui"],
+		build: ["website"],
+	},
 	cli: { runtime: [], build: ["registry", "css"] },
 };
 

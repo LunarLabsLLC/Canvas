@@ -25,10 +25,14 @@ const canvas = /^@lunarlabs\/canvas(-[a-z]+)?(?=\/|$)/;
 
 export async function readWorkspace(): Promise<Workspace> {
 	const manifests: Workspace["manifests"] = {};
-	for (const path of new Glob("packages/*/package.json").scanSync(root))
+	for (const path of new Glob(
+		"{packages/*,apps/playground}/package.json",
+	).scanSync(root))
 		manifests[path.split("/")[1] ?? ""] = await Bun.file(root + path).json();
 	const sources: Workspace["sources"] = {};
-	for (const path of new Glob("packages/*/**/*.{ts,tsx}").scanSync(root))
+	for (const path of new Glob(
+		"{packages/*,apps/playground}/**/*.{ts,tsx}",
+	).scanSync(root))
 		if (!/\/(node_modules|dist)\//.test(path))
 			sources[path] = await Bun.file(root + path).text();
 	return { manifests, sources };
@@ -48,7 +52,7 @@ function targetOf(path: string, specifier: string) {
 	if (named) return short(named);
 	if (!specifier.startsWith(".")) return;
 	const [area, name] = posix.join(posix.dirname(path), specifier).split("/");
-	if (area === "apps") return "apps";
+	if (area === "apps") return path.startsWith("apps/") ? name : "apps";
 	return area === "packages" ? name : undefined;
 }
 
@@ -56,8 +60,9 @@ export function violations({ manifests, sources }: Workspace): string[] {
 	const problems: string[] = [];
 	for (const [name, manifest] of Object.entries(manifests)) {
 		const rule = rules[name];
+		const directory = name === "playground" ? "apps" : "packages";
 		if (!rule) {
-			problems.push(`packages/${name} has no dependency rule`);
+			problems.push(`${directory}/${name} has no dependency rule`);
 			continue;
 		}
 		const listed = (...fields: (Record<string, string> | undefined)[]) =>
@@ -69,11 +74,11 @@ export function violations({ manifests, sources }: Workspace): string[] {
 		const runtime = listed(manifest.dependencies, manifest.peerDependencies);
 		if (runtime.join() !== [...rule.runtime].sort().join())
 			problems.push(
-				`packages/${name} depends on [${runtime}] at runtime, the rule says [${rule.runtime}]`,
+				`${directory}/${name} depends on [${runtime}] at runtime, the rule says [${rule.runtime}]`,
 			);
 		for (const target of listed(manifest.devDependencies))
 			if (!rule.build.includes(target))
-				problems.push(`packages/${name} must not build against ${target}`);
+				problems.push(`${directory}/${name} must not build against ${target}`);
 	}
 	for (const [path, source] of Object.entries(sources)) {
 		const [, name = "", folder] = path.split("/");

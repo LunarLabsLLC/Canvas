@@ -40,11 +40,11 @@ const entries = packages.flatMap(({ name, bin, exports }) => [
 	</table>
 	<ul>
 		<li>In <code>tokens</code>, <code>icons</code>, <code>themes</code> and <code>ui</code>, which ship their modules, <code>src</code> imports runtime dependencies only.</li>
-		<li>No package imports from <code>apps/</code>. Apps may use any package.</li>
+		<li>No package imports from <code>apps/</code>. Studio uses the website’s reference data and editors.</li>
 		<li><code>tokens</code> also reads <code>brand/palette.json</code> and <code>brand/typography.json</code>.</li>
 		<li>A new package needs a row before its tests pass.</li>
 	</ul>
-	<p>The website tests read every package manifest and every TypeScript import under <code>packages/</code>, and fail on anything outside this table. To run the check alone, from <code>apps/website</code>:</p>
+	<p>The website tests read every package manifest and every TypeScript import under <code>packages/</code> and <code>apps/playground/</code>, and fail on anything outside this table. To run the check alone, from <code>apps/website</code>:</p>
 	<Code code="bun scripts/architecture.ts" />
 
 	<h2 id="package-names">Package names</h2>

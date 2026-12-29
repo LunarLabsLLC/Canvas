@@ -12,6 +12,23 @@
         "typescript": "^7.1.2",
       },
     },
+    "apps/playground": {
+      "name": "@lunarlabs/canvas-playground",
+      "dependencies": {
+        "@lunarlabs/canvas-css": "workspace:*",
+        "@lunarlabs/canvas-icons": "workspace:*",
+        "@lunarlabs/canvas-motion": "workspace:*",
+        "@lunarlabs/canvas-themes": "workspace:*",
+        "@lunarlabs/canvas-tokens": "workspace:*",
+        "@lunarlabs/canvas-ui": "workspace:*",
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+      },
+      "devDependencies": {
+        "@types/react": "19.3.4",
+        "@types/react-dom": "19.3.0",
+      },
+    },
     "apps/website": {
       "name": "@lunarlabs/canvas-website",
       "dependencies": {
@@ -419,6 +436,8 @@
     "@lunarlabs/canvas-icons": ["@lunarlabs/canvas-icons@workspace:packages/icons"],
 
     "@lunarlabs/canvas-motion": ["@lunarlabs/canvas-motion@workspace:packages/motion"],
+
+    "@lunarlabs/canvas-playground": ["@lunarlabs/canvas-playground@workspace:apps/playground"],
 
     "@lunarlabs/canvas-registry": ["@lunarlabs/canvas-registry@workspace:packages/registry"],
 

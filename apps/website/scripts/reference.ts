@@ -1,5 +1,6 @@
 import { generateItems } from "../../../packages/registry/src/generate";
-import { buildReference, closure } from "./reference/build";
+import { studioComponents } from "../../playground/scripts/components";
+import { buildReference, closure, demoRoot } from "./reference/build";
 
 const registry = await generateItems();
 const byName = new Map(registry.map((item) => [item.name, item]));
@@ -36,6 +37,7 @@ await Bun.write(
 	JSON.stringify(blocks, null, "\t"),
 );
 const reference = await buildReference(undefined, registry);
+await studioComponents(reference, demoRoot);
 await Bun.write(
 	new URL("../src/generated/reference.json", import.meta.url),
 	`${JSON.stringify(reference, null, "\t")}\n`,
