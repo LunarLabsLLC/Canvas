@@ -1,0 +1,49 @@
+---
+import { clients, skills, tools } from "../../lib/ai";
+import { repository } from "../../lib/catalog";
+import Prose from "../contributing/Prose.astro";
+import Code from "../examples/Code.astro";
+import Inline from "./Inline.astro";
+
+const build = `git clone ${repository}.git
+cd Canvas
+bun install --frozen-lockfile --ignore-scripts
+bun run build`;
+---
+<Prose>
+	<h2 id="build">Build</h2>
+	<p>The MCP server and the skill come from the repository, because the packages aren’t on npm yet. You’ll need Git, Node.js 22.13 or later and Bun.</p>
+	<Code code={build} />
+	<p>In the steps below, replace <code>/path/to/Canvas</code> with the folder you cloned into.</p>
+
+	<h2 id="mcp-server">MCP server</h2>
+	<p>The server runs on your computer over stdio and works offline. It is read-only: it reads its own data file, and never writes files or runs commands.</p>
+	<table aria-label="Tools">
+		<thead><tr><th scope="col">Tool</th><th scope="col">What it returns</th></tr></thead>
+		<tbody>
+			{tools.map(({ name, returns }) => <tr><th scope="row"><code>{name}</code></th><td><Inline text={returns} /></td></tr>)}
+		</tbody>
+	</table>
+
+	<h2 id="clients">Clients</h2>
+	<p>Each setup was tested by connecting the client to the server, in the version shown.</p>
+	{clients.map(({ name, version, lang, steps, code }) => (
+		<h3>{name}</h3>
+		<p><Inline text={`${steps} Tested with ${version}.`} /></p>
+		<Code code={code} lang={lang} label={`Copy setup for ${name}`} />
+	))}
+
+	<h2 id="skill">Skill</h2>
+	<p>The <a class="cv-link" href={`${repository}/tree/main/skills/canvas`}>Canvas skill</a> teaches an agent to search the registry first, use the tokens, follow the accessibility rules and never invent figures or testimonials. Copy its folder into your project.</p>
+	{skills.map(({ clients, code }) => (
+		<h3>{clients}</h3>
+		<Code code={code} label={`Copy skill setup for ${clients}`} />
+	))}
+
+	<h2 id="markdown">Markdown</h2>
+	<ul>
+		<li><a class="cv-link" href="/llms.txt">/llms.txt</a> lists every docs page and block with a short description.</li>
+		<li><a class="cv-link" href="/llms-full.txt">/llms-full.txt</a> holds the text of all of them in one file.</li>
+		<li>Every docs page has a Markdown version. Replace the last slash of its address with <code>.md</code>, as in <a class="cv-link" href="/docs/react/dialog.md">/docs/react/dialog.md</a>.</li>
+	</ul>
+</Prose>

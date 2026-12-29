@@ -66,6 +66,13 @@ export const guides = [
 		description:
 			"Follow the system appearance, choose a built-in theme or create your own.",
 	},
+	{
+		title: "AI tools",
+		href: "/docs/ai/",
+		description:
+			"Connect a coding agent to the Canvas MCP server, install the skill or read the docs as Markdown.",
+		headings: ["Build", "MCP server", "Clients", "Skill", "Markdown"],
+	},
 ] as const;
 
 export const themeEditor = {

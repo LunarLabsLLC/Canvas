@@ -5,7 +5,7 @@ import Copy from "./Copy.astro";
 interface Props {
 	code: string;
 	label?: string;
-	lang?: "bash" | "css" | "html" | "ts" | "tsx";
+	lang?: "bash" | "css" | "html" | "json" | "ts" | "tsx";
 }
 const { code, label = "Copy code", lang = "bash" } = Astro.props;
 ---

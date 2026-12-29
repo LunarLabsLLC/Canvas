@@ -3,6 +3,7 @@ import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as themeTools from "@lunarlabs/canvas-themes";
 import { $, Glob } from "bun";
+import { skills } from "../../../apps/website/src/lib/ai";
 import root from "../../../package.json";
 import { cssSource } from "../../registry/src/sources/css";
 import { itemTypes } from "../src/data";
@@ -126,6 +127,13 @@ test("every command and token in the code blocks exists", () => {
 	const variables = blocks.match(/--cv-[\w-]+/g) ?? [];
 	expect(variables).not.toBeEmpty();
 	expect(variables.filter((name) => !owners.has(name))).toEqual([]);
+});
+
+test("the setup in the docs copies this skill", () => {
+	for (const { code } of skills)
+		expect(code).toContain(
+			`cp -r ${dirname(file).replace(folder, "/path/to/Canvas/")} `,
+		);
 });
 
 test.each([

@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Client } from "@modelcontextprotocol/client";
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
+import { clients } from "../../../apps/website/src/lib/ai";
 import manifest from "../package.json";
 import { build } from "../scripts/build";
 import { data, textsOf } from "./support";
@@ -48,6 +49,23 @@ test.each(["legacy", "auto"] as const)(
 		}
 		await client.close();
 		expect(await files()).toEqual(before);
+	},
+);
+
+test.each(clients)(
+	"the $name setup in the docs starts the server",
+	async ({ code, lang }) => {
+		const [command = "", ...args] =
+			lang === "json"
+				? (code.match(/(?<=")(node|\/[^"]+)(?=")/g) ?? [])
+				: code.slice(code.indexOf("node ")).split(" ");
+		expect(args).toEqual(["/path/to/Canvas/packages/mcp/dist/canvas-mcp.js"]);
+		const client = new Client({ name: "test", version: "1.0.0" });
+		await client.connect(
+			new StdioClientTransport({ command, args: [entry], cwd: folder }),
+		);
+		expect((await client.listTools()).tools).toHaveLength(5);
+		await client.close();
 	},
 );
 
