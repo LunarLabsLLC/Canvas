@@ -81,12 +81,15 @@ export function useCombobox({
 		items: shown,
 		values,
 		multiple,
-		startAtFirst: startAtFirst && query !== "",
+		searching: query !== "",
+		startAtFirst,
 		onPick,
 	});
 
 	const show = (reason: ComboboxReason, event: Event) => {
-		if (!locked) turn(true, reason, event);
+		if (locked) return;
+		list.highlight(undefined);
+		turn(true, reason, event);
 	};
 	const onKeyDown = (event: KeyboardEvent) => {
 		const { key, altKey, nativeEvent } = event;
@@ -103,10 +106,8 @@ export function useCombobox({
 		} else if (visible) list.move(event);
 		else if (!event.shiftKey && !event.ctrlKey && !event.metaKey) {
 			event.preventDefault();
-			const current = list.enabled.find(({ value }) => values.includes(value));
-			const edge = key === "ArrowUp" ? list.enabled.at(-1) : list.enabled[0];
-			list.highlight(current ?? edge);
 			show("trigger-press", nativeEvent);
+			list.start(key);
 		}
 	};
 

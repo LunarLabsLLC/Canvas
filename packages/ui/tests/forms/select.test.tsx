@@ -98,3 +98,39 @@ test("several values can be picked", async () => {
 		regions: ["Frankfurt", "Washington"],
 	});
 });
+
+test("the list starts on the choice again after the pointer leaves it", async () => {
+	const user = userEvent.setup();
+	render(<Select aria-label="Region" items={regions} defaultValue="lon" />);
+	const trigger = screen.getByRole("combobox");
+	const highlighted = () =>
+		document.querySelector("[data-highlighted]")?.textContent;
+	await user.click(trigger);
+	expect(highlighted()).toBe("London");
+	await user.hover(screen.getByRole("option", { name: "Washington" }));
+	expect(highlighted()).toBe("Washington");
+	await user.hover(trigger);
+	expect(highlighted()).toBeUndefined();
+	await user.keyboard("{ArrowDown}");
+	expect(highlighted()).toBe("London");
+});
+
+test("an empty list starts on the edge the arrow points from", async () => {
+	render(<Select aria-label="Region" items={regions} />);
+	const trigger = screen.getByRole("combobox");
+	const highlighted = () =>
+		document.querySelector("[data-highlighted]")?.textContent;
+	for (const [key, name] of [
+		["{ArrowDown}", "Frankfurt"],
+		["{ArrowUp}", "Washington"],
+	] as const) {
+		await userEvent.click(trigger);
+		expect(highlighted()).toBeUndefined();
+		await userEvent.keyboard(key);
+		expect(highlighted()).toBe(name);
+		await userEvent.keyboard("{Escape}");
+		await userEvent.keyboard(key);
+		expect(highlighted()).toBe(name);
+		await userEvent.keyboard("{Escape}");
+	}
+});

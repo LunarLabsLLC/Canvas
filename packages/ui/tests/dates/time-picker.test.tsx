@@ -91,3 +91,26 @@ test("times outside the limits or the step stay with their reason", async () => 
 	);
 	await expectAccessible();
 });
+
+test("the list starts on the chosen time however it was opened", async () => {
+	render(<TimePicker aria-label="Start" locale="en-US" defaultValue="14:30" />);
+	const highlighted = () =>
+		document.querySelector("[data-highlighted]")?.textContent;
+	const toggle = screen.getByRole("button", { name: "Show times" });
+	await userEvent.tab();
+	await userEvent.keyboard("{ArrowDown}");
+	expect(highlighted()).toBe("2:30 PM");
+	await userEvent.keyboard("{ArrowDown}{Enter}");
+	expect(input().value).toBe("3:00 PM");
+	for (const opener of [toggle, input()]) {
+		await userEvent.click(opener);
+		expect(highlighted()).toBeUndefined();
+		await userEvent.keyboard("{ArrowDown}");
+		expect(highlighted()).toBe("3:00 PM");
+		await userEvent.keyboard("{Escape}");
+	}
+	await userEvent.clear(input());
+	await userEvent.type(input(), "3:0");
+	await userEvent.keyboard("{ArrowDown}");
+	expect(highlighted()).toBe("3:00 AM");
+});

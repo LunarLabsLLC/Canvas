@@ -140,7 +140,6 @@ export function MultiSelect({
 			nativeEvent,
 		}: ChangeEvent<HTMLInputElement>) => {
 			setQuery(currentTarget.value);
-			list.highlight(undefined);
 			show("input-change", nativeEvent);
 			onInputValueChange?.(currentTarget.value, {
 				reason: "input-change",

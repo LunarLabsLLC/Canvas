@@ -83,6 +83,17 @@ test("arrows open the whole list on the chosen option and skip disabled ones", a
 	expect(field().getAttribute("aria-expanded")).toBe("false");
 });
 
+test("a click opens the list without a highlight and arrows start on the choice", async () => {
+	render(<Combobox aria-label="Region" items={regions} defaultValue="gru" />);
+	await userEvent.click(field());
+	expect(shown()).toHaveLength(5);
+	expect(highlighted()).toBeUndefined();
+	await userEvent.keyboard("{ArrowUp}");
+	expect(highlighted()).toBe("São Paulo");
+	await userEvent.keyboard("{ArrowUp}");
+	expect(highlighted()).toBe("London");
+});
+
 test("a strict value goes back to the last choice, or to nothing when emptied", async () => {
 	const change = mock();
 	render(

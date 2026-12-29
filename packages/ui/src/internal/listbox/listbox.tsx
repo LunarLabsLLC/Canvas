@@ -24,6 +24,7 @@ interface ListboxOptions extends Pick<RovingOptions, "loop"> {
 	items: ListItems;
 	values: readonly string[];
 	multiple?: boolean;
+	searching?: boolean;
 	startAtFirst?: boolean;
 	onPick(option: ListOption, event: Event): void;
 }
@@ -38,6 +39,7 @@ export function useListbox({
 	values,
 	multiple,
 	loop = true,
+	searching = false,
 	startAtFirst = false,
 	onPick,
 }: ListboxOptions) {
@@ -51,7 +53,10 @@ export function useListbox({
 	const enabled = options.filter((option) => !option.disabled);
 	const option =
 		enabled.find(({ value }) => value === highlighted) ??
-		(startAtFirst ? enabled[0] : undefined);
+		(searching && startAtFirst ? enabled[0] : undefined);
+	const chosen = searching
+		? undefined
+		: enabled.find(({ value }) => values.includes(value));
 	const active = option ? options.indexOf(option) : -1;
 
 	useLayoutEffect(() => {
@@ -71,6 +76,10 @@ export function useListbox({
 		setModality(by);
 		setHighlighted(next?.value);
 	};
+	const start = (key?: string) => {
+		const edge = key === "ArrowUp" ? enabled.at(-1) : enabled[0];
+		highlight(chosen ?? (key ? edge : undefined), key ? "keyboard" : "pointer");
+	};
 	const pick = (picked: ListOption | undefined, event: Event) => {
 		if (picked && !picked.disabled) onPick(picked, event);
 	};
@@ -89,13 +98,15 @@ export function useListbox({
 		option,
 		activeId: open && option ? `${id}-${active}` : undefined,
 		highlight,
+		start,
 		pick,
 		move: (event: KeyboardEvent) => {
 			const at = option ? enabled.indexOf(option) : -1;
 			const next = rovingIndex(event, at, enabled.length, { loop });
 			if (next === undefined) return;
 			event.preventDefault();
-			highlight(enabled[next]);
+			if (at < 0 && event.key.startsWith("Arrow")) start(event.key);
+			else highlight(enabled[next]);
 		},
 	};
 }

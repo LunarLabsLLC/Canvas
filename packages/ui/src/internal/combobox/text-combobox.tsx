@@ -133,7 +133,6 @@ export function TextCombobox({
 			nativeEvent: Event;
 		}) => {
 			write(currentTarget.value);
-			list.highlight(undefined);
 			show("input-change", nativeEvent);
 			onInputValueChange?.(currentTarget.value, {
 				reason: "input-change",

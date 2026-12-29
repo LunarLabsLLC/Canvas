@@ -149,14 +149,9 @@ export function Select<Multiple extends boolean | undefined = false>({
 
 	const options = optionsIn(items);
 	const shown = options.filter((option) => values.includes(option.value));
-	const show = (event: Event, last = false) => {
+	const show = (event: Event, key?: string) => {
 		if (readOnly) return;
-		const byKeyboard = event.type === "keydown";
-		const edge = last ? list.enabled.at(-1) : list.enabled[0];
-		list.highlight(
-			shown[0] ?? (byKeyboard ? edge : undefined),
-			byKeyboard ? "keyboard" : "pointer",
-		);
+		list.start(key);
 		turn(true, "trigger-press", event);
 	};
 	const onKeyDown = (event: KeyboardEvent) => {
@@ -179,7 +174,7 @@ export function Select<Multiple extends boolean | undefined = false>({
 		if (!open) {
 			if (!["ArrowDown", "ArrowUp", "Enter", " "].includes(key)) return;
 			event.preventDefault();
-			show(nativeEvent, key === "ArrowUp");
+			show(nativeEvent, key);
 			return;
 		}
 		if (key === "Tab") turn(false, "focus-out", nativeEvent);
