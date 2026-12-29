@@ -1,4 +1,4 @@
-import brand from "../../../../brand/typography.json";
+import brand from "../../../../brand/typography.json" with { type: "json" };
 
 const { family, size, lineHeight, weight, letterSpacing } = brand.font;
 
