@@ -1,4 +1,5 @@
 import { expect, type Locator, test } from "@playwright/test";
+import sharp from "sharp";
 
 const fill = (target: Locator) =>
 	target.evaluate((element) => {
@@ -26,5 +27,24 @@ for (const colorScheme of ["light", "dark"] as const)
 			);
 			expect(busy.backgroundColor).toBe(idle.backgroundColor);
 			expect(busy.color).toBe(idle.backgroundColor);
+		});
+
+		test("highlighted code lines keep readable text", async ({ page }) => {
+			const marked = page.locator("mark.cv-code-line[data-gutter]").first();
+			await marked.scrollIntoViewIfNeeded();
+			const box = await marked.boundingBox();
+			expect(box).not.toBeNull();
+			if (!box) return;
+			const inside = {
+				x: box.x + 2,
+				y: box.y + 2,
+				width: 200,
+				height: box.height - 4,
+			};
+			const { channels } = await sharp(await page.screenshot({ clip: inside }))
+				.greyscale()
+				.stats();
+			const [grey] = channels;
+			expect(grey && grey.max - grey.min).toBeGreaterThan(128);
 		});
 	});

@@ -222,6 +222,16 @@ del.cv-code-line::before {
 	mark.cv-code-line {
 		outline: 1px solid Highlight;
 		outline-offset: -1px;
+		background-color: Canvas;
+		color: CanvasText;
+	}
+
+	mark.cv-code-line > span {
+		-webkit-text-fill-color: CanvasText;
+	}
+
+	mark.cv-code-line[data-gutter]::before {
+		color: CanvasText;
 	}
 
 	.cv-code-actions > [aria-pressed="true"] {
