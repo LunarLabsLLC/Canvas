@@ -1,0 +1,9 @@
+{
+	"title": "Editorial pricing",
+	"description": "A publication’s sample membership rates presented as a short price list.",
+	"section": "pricing",
+	"html": true,
+	"accessibility": [
+		"Each email link identifies the requested edition. Replace the example mailbox before use."
+	]
+}

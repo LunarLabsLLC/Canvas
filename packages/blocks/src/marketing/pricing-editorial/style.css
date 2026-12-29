@@ -1,0 +1,31 @@
+.cb-pricing-editorial > .cb-sample {
+	margin-block: 16px 40px;
+}
+.cb-pricing-editorial li {
+	display: grid;
+	grid-template-columns: 1fr 2fr 1fr auto;
+	align-items: center;
+	gap: 24px;
+	padding-block: 28px;
+	border-top: 1px solid var(--cb-line);
+}
+.cb-pricing-editorial h3 {
+	font-size: var(--cv-text-2xl);
+}
+.cb-pricing-editorial strong {
+	font: 800 var(--cv-text-3xl) / 1 var(--cv-font-heading);
+	text-align: center;
+}
+@media (max-width: 760px) {
+	.cb-pricing-editorial li {
+		grid-template-columns: 1fr auto;
+		gap: 12px;
+	}
+	.cb-pricing-editorial strong {
+		grid-area: 1 / 2;
+	}
+	.cb-pricing-editorial li p,
+	.cb-pricing-editorial li a {
+		grid-column: 1 / -1;
+	}
+}
