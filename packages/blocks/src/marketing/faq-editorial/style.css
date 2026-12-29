@@ -1,0 +1,21 @@
+.cb-faq-editorial {
+	display: grid;
+	grid-template-columns: 2fr 3fr;
+	gap: 56px;
+}
+.cb-faq-editorial h2 {
+	max-width: 12ch;
+	margin-block-end: 24px;
+}
+.cb-faq-editorial details:last-child {
+	border-bottom: 1px solid var(--cb-line);
+}
+.cb-faq-editorial summary {
+	font-size: var(--cv-text-lg);
+}
+@media (max-width: 760px) {
+	.cb-faq-editorial {
+		grid-template-columns: 1fr;
+		gap: 32px;
+	}
+}

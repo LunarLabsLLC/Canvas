@@ -1,0 +1,7 @@
+{
+	"title": "Editorial FAQ",
+	"description": "A narrow column of expandable answers beside a large section title.",
+	"section": "faq",
+	"html": true,
+	"accessibility": ["Press Enter or Space on a question to reveal its answer."]
+}
