@@ -4,6 +4,30 @@ test.beforeEach(async ({ page }) => {
 	await page.goto("/");
 });
 
+test("the header keeps its controls in view with double-size text", async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 1280, height: 960 });
+	await page.addStyleTag({ content: "html { font-size: 200% }" });
+	await page.evaluate(() => document.fonts.ready);
+	const header = page.getByRole("banner");
+	const menu = header.getByRole("button", { name: "Navigation" });
+	for (const control of [
+		header.getByRole("link", { name: "Canvas home" }),
+		header.getByRole("button", { name: "Search" }),
+		header.getByLabel("Site theme"),
+		menu,
+	]) {
+		await expect(control).toBeVisible();
+		await expect(control).toBeInViewport({ ratio: 1 });
+	}
+	await menu.press("Enter");
+	const links = header.getByRole("navigation").getByRole("link");
+	await expect(links.first()).toBeFocused();
+	await page.keyboard.press("Escape");
+	await expect(menu).toBeFocused();
+});
+
 test("the add command installs from npm", async ({ page }) => {
 	await expect(
 		page.getByRole("button", { name: "Copy canvas add command" }),
