@@ -3,6 +3,7 @@ import { cx, type PartProps } from "../../lib/props.js";
 import { useFormEvent } from "../form/events.js";
 import { useFieldControl, useFieldGroup } from "../form/field.js";
 import { HiddenValues } from "../form/hidden-values.js";
+import { TextInput } from "../form/text.js";
 import { type Resolution, useTypedValue } from "../form/typed.js";
 import { useLabels } from "../listbox/labels.js";
 import type { ListOption } from "../listbox/options.js";
@@ -158,7 +159,7 @@ export function TextCombobox({
 				className={cx("cv-affix", className)}
 				style={style}
 			>
-				<input
+				<TextInput
 					{...mergeProps(own, props)}
 					{...field}
 					disabled={disabled}

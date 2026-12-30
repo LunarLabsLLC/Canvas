@@ -10,6 +10,7 @@ import {
 } from "react";
 import { useFormEvent } from "../internal/form/events.js";
 import { useFieldControl } from "../internal/form/field.js";
+import { TextInput } from "../internal/form/text.js";
 import { mergeProps, mergeRefs } from "../internal/render/render-element.js";
 import {
 	type ChangeHandler,
@@ -120,7 +121,7 @@ export function OTPInput({
 			style={style}
 			data-disabled={field.disabled ? "" : undefined}
 		>
-			<input {...mergeProps(own, props)} {...field} />
+			<TextInput {...mergeProps(own, props)} {...field} />
 			<div className="cv-otp-slots" aria-hidden="true">
 				{[...Array(length).keys()].map((index) => {
 					const active = index === at || (index >= start && index < end);

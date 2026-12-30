@@ -49,8 +49,8 @@ export default defineConfig({
 			dependencies: ["icons"],
 		},
 		{
-			name: "overlays-firefox",
-			testMatch: "reference/overlays.pw.ts",
+			name: "reference-firefox",
+			testMatch: ["reference/overlays.pw.ts", "reference/forms/*.pw.ts"],
 			fullyParallel: true,
 			use: { browserName: "firefox", launchOptions: {} },
 			dependencies: ["icons"],

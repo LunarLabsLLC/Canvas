@@ -7,6 +7,7 @@ import {
 } from "react";
 import type { PartProps } from "../../lib/props.js";
 import { useFormEvent } from "../form/events.js";
+import { TextInput } from "../form/text.js";
 import { type Resolution, useTypedValue } from "../form/typed.js";
 import { mergeProps, mergeRefs } from "../render/render-element.js";
 
@@ -66,7 +67,7 @@ export function DateInput({
 		onBlur: ({ nativeEvent }: FocusEvent) => typed.commit(nativeEvent),
 	};
 	return (
-		<input
+		<TextInput
 			{...mergeProps(own, props)}
 			type="text"
 			aria-invalid={typed.problem ? true : props["aria-invalid"]}

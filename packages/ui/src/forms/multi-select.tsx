@@ -16,6 +16,7 @@ import {
 import { useFormEvent } from "../internal/form/events.js";
 import { useFieldControl, useFieldGroup } from "../internal/form/field.js";
 import { HiddenValues } from "../internal/form/hidden-values.js";
+import { TextInput } from "../internal/form/text.js";
 import { Validator } from "../internal/form/validator.js";
 import { useLabels } from "../internal/listbox/labels.js";
 import { useOverlay } from "../internal/overlay/state.js";
@@ -165,7 +166,7 @@ export function MultiSelect({
 				style={style}
 			>
 				{tags.list}
-				<input
+				<TextInput
 					{...mergeProps(own, props)}
 					{...field}
 					form={form}

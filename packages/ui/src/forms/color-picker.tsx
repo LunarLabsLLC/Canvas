@@ -22,6 +22,7 @@ import {
 	useFieldGroup,
 } from "../internal/form/field.js";
 import { HiddenValues } from "../internal/form/hidden-values.js";
+import { TextInput } from "../internal/form/text.js";
 import { useTypedValue } from "../internal/form/typed.js";
 import {
 	type ChangeHandler,
@@ -237,7 +238,7 @@ export function ColorPicker({
 						disabled={disabled}
 						onValueChange={(next) => setShown(next as ColorFormat)}
 					/>
-					<input
+					<TextInput
 						ref={input}
 						type="text"
 						dir="ltr"

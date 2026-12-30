@@ -13,6 +13,7 @@ import { useFormEvent } from "../internal/form/events.js";
 import { useFieldControl } from "../internal/form/field.js";
 import { HiddenValues } from "../internal/form/hidden-values.js";
 import { useProblem } from "../internal/form/problem.js";
+import { TextInput } from "../internal/form/text.js";
 import { Validator } from "../internal/form/validator.js";
 import { mergeProps, mergeRefs } from "../internal/render/render-element.js";
 import { type ChangeHandler, useControlled } from "../internal/state/change.js";
@@ -148,7 +149,7 @@ export function TagsInput({
 				style={style}
 			>
 				{tags.list}
-				<input
+				<TextInput
 					{...mergeProps(own, props)}
 					{...field}
 					type="text"

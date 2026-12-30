@@ -168,10 +168,10 @@ jobs:
             projects: gallery studio-chromium themes
             shard: 3/3
           - browser: firefox
-            projects: studio-firefox themes-firefox overlays-firefox
+            projects: studio-firefox themes-firefox reference-firefox
             shard: 1/2
           - browser: firefox
-            projects: studio-firefox themes-firefox overlays-firefox
+            projects: studio-firefox themes-firefox reference-firefox
             shard: 2/2
           - browser: webkit
             projects: webkit

@@ -15,6 +15,7 @@ import {
 import { Skeleton } from "../foundations/skeleton.js";
 import { isRtl } from "../internal/focus/roving.js";
 import { focusables } from "../internal/focus/tabbable.js";
+import { TextInput } from "../internal/form/text.js";
 import type {
 	ColumnMenu,
 	ColumnMenuSpot,
@@ -609,7 +610,7 @@ export function DataGrid<Row>({
 									tabIndex={stopAt(1, index + shift) ? 0 : -1}
 								>
 									{column.filterable && (
-										<input
+										<TextInput
 											className="cv-data-grid-input"
 											tabIndex={-1}
 											aria-label={`${text.filter} ${column.header}`}
