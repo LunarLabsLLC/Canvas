@@ -8,8 +8,10 @@ import {
 import type { PartProps } from "../../lib/props.js";
 import { addLayer, dismissTop } from "../dismiss/layers.js";
 import { addModalHost } from "../dismiss/modal-host.js";
+import { openTextDialog } from "../focus/dialog.js";
 import {
 	type FinalFocus,
+	firstTarget,
 	focusedIn,
 	focusInside,
 	focusTrail,
@@ -66,6 +68,7 @@ export function ModalContent({
 	const { open, ids } = overlay;
 	const mounted = usePresence(open, dialog, backdrop);
 	const id = usePart(overlay, "content", ownId, mounted);
+	const ready = mounted && !!ids("content");
 	const latest = useLatest({ overlay, initialFocus, finalFocus, style });
 
 	useInsertionEffect(() => {
@@ -74,17 +77,28 @@ export function ModalContent({
 
 	useLayoutEffect(() => {
 		const [element, dim] = [dialog.current, backdrop.current];
-		if (!mounted || !element) return;
-		const { initialFocus, overlay, style } = latest.current;
+		if (!ready || !element) return;
+		const { initialFocus = "auto", overlay, style } = latest.current;
 		const focused = focusedIn(element);
-		if (!focused) trail.current = focusTrail();
+		const first =
+			modal &&
+			!focused &&
+			initialFocus === "auto" &&
+			firstTarget(element, overlay.opener.current);
+		const field =
+			first instanceof HTMLTextAreaElement ||
+			(first instanceof HTMLInputElement && first.selectionStart !== null)
+				? first
+				: null;
 		playEntrance(dim ? [element, dim] : [element], () => {
 			dim?.showPopover();
 			if (!modal) element.showPopover();
+			else if (field) openTextDialog(element, field);
 			else if (!element.open) element.showModal();
 			element.style.display = `${style?.display ?? ""}`;
 		});
-		focusInside(element, initialFocus, overlay.opener.current, focused);
+		if (!field)
+			focusInside(element, initialFocus, overlay.opener.current, focused);
 		const release = [trackKeyboard(element)];
 		if (modal) release.push(lockScroll(), addModalHost(element));
 		return () => {
@@ -95,7 +109,7 @@ export function ModalContent({
 			dim?.hidePopover();
 			handBackFocus(element, latest, held, trail.current);
 		};
-	}, [mounted, modal, latest]);
+	}, [ready, modal, latest]);
 
 	useLayoutEffect(() => {
 		if (!open || !dialog.current) return;

@@ -372,6 +372,8 @@ export const forms: Record<string, Docs> = {
 		parts: {
 			TagsInput: {
 				...tags,
+				getAddedMessage:
+					"Returns the announcement for the list of tags added in one action.",
 				validate:
 					"Returns a message to refuse a tag. The refused text stays in the field.",
 				separator: "Splits typed and pasted text into tags.",

@@ -156,16 +156,23 @@ export default function Studio() {
 				),
 		);
 	}, [commands]);
+	const shareRequest = useRef(0);
 	const share = async () => {
+		const current = ++shareRequest.current;
 		const url = new URL(location.pathname, location.origin);
 		url.hash = encoded;
 		history.replaceState(null, "", url);
+		let message = "Studio link copied.";
 		try {
 			await navigator.clipboard.writeText(url.href);
-			setNotice("Studio link copied.");
 		} catch {
-			setNotice("Clipboard unavailable. Copy the address from your browser.");
+			message = "Clipboard unavailable. Copy the address from your browser.";
 		}
+		if (current !== shareRequest.current) return;
+		if (notice !== message) return setNotice(message);
+		setNotice("");
+		await new Promise((resolve) => setTimeout(resolve, 100));
+		if (current === shareRequest.current) setNotice((next) => next || message);
 	};
 	useCommandShortcut(() => {
 		if (!exporting) setCommands(true);
@@ -351,7 +358,9 @@ export default function Studio() {
 				/>
 				<Source key={tool} {...source} />
 			</main>
-			<output className="notice">{notice}</output>
+			<output className="notice" aria-live="polite">
+				{notice}
+			</output>
 		</div>
 	);
 }

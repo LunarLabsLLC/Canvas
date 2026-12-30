@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { StrictMode, useRef, useState } from "react";
 import {
@@ -149,7 +149,7 @@ function Row({ open }: { open: boolean }) {
 
 test("focus returns when the whole overlay unmounts", async () => {
 	const { rerender } = render(<Row open />);
-	expect(focused()).toBe(screen.getByRole("textbox"));
+	await waitFor(() => expect(focused()).toBe(screen.getByRole("textbox")));
 	await act(async () => rerender(<Row open={false} />));
 	expect(focused()).toBe(button("Row"));
 });

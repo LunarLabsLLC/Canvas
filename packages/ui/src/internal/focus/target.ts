@@ -18,6 +18,12 @@ export const focusedIn = (root: HTMLElement) =>
 		? (document.activeElement as HTMLElement)
 		: undefined;
 
+export function firstTarget(root: HTMLElement, opener?: Event) {
+	return (opener as PointerEvent | undefined)?.pointerType === "touch"
+		? root
+		: tabbables(root)[0];
+}
+
 export function focusInside(
 	root: HTMLElement,
 	target: InitialFocus = "auto",
@@ -25,10 +31,9 @@ export function focusInside(
 	focused = focusedIn(root),
 ) {
 	if (target === "none") return;
-	const touched = (opener as PointerEvent | undefined)?.pointerType === "touch";
 	const element =
 		target === "auto"
-			? (focused ?? (touched ? root : tabbables(root)[0]))
+			? (focused ?? firstTarget(root, opener))
 			: target !== "content" && resolve(target, root);
 	(element || root).focus({ preventScroll: true });
 }

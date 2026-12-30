@@ -36,11 +36,34 @@ test("previews are live and the theme select restyles them", async ({
 	page,
 }) => {
 	await openLive(page, "/docs/react/dialog/");
-	await page.getByRole("button", { name: "Rename project" }).click();
+	const trigger = page.getByRole("button", { name: "Rename project" });
+	await trigger.focus();
+	const firstFocus = await page.evaluateHandle(() => {
+		const linked: string[] = [];
+		document.addEventListener(
+			"focusin",
+			({ target }) => {
+				const dialog = target instanceof Element && target.closest("dialog");
+				if (!dialog) return;
+				for (const name of ["aria-labelledby", "aria-describedby"]) {
+					const id = dialog.getAttribute(name);
+					if (id) linked.push(document.getElementById(id)?.textContent ?? "");
+				}
+			},
+			{ once: true },
+		);
+		return linked;
+	});
+	await trigger.press("Enter");
 	const dialog = page.getByRole("dialog", { name: "Rename project" });
-	await expect(dialog).toBeVisible();
+	await expect(dialog.getByRole("textbox", { name: "Name" })).toBeFocused();
+	expect(await firstFocus.jsonValue()).toEqual([
+		"Rename project",
+		"Everyone sees the new name.",
+	]);
 	await page.keyboard.press("Escape");
 	await expect(dialog).toBeHidden();
+	await expect(trigger).toBeFocused();
 	await page.getByRole("combobox", { name: "Preview theme" }).selectOption({
 		index: 1,
 	});
@@ -82,10 +105,37 @@ test("copy actions carry the source and the props", async ({
 
 test("search finds a React component by one of its parts", async ({ page }) => {
 	await page.goto("/docs/");
+	const search = page.getByRole("searchbox", { name: "Search Canvas" });
+	const trigger = page.getByRole("button", { name: /^Search/ }).first();
+	await page.evaluate(() => {
+		const dialog = document.querySelector("#search");
+		dialog?.addEventListener(
+			"focusin",
+			() => {
+				dialog.querySelector("button")?.focus();
+			},
+			{ once: true },
+		);
+	});
+	await trigger.press("Enter");
+	await page.evaluate(() => new Promise(requestAnimationFrame));
+	await expect(
+		page.getByRole("button", { name: "Close search" }),
+	).toBeFocused();
+	await page.keyboard.press("Escape");
+	await trigger.press("Enter");
+	await expect(search).toBeFocused();
+	await page.keyboard.press("Escape");
+	await expect(trigger).toBeFocused();
+	await trigger.press("Enter");
+	await expect(search).toBeFocused();
+	await page.keyboard.type("icons");
 	await page.keyboard.press("Control+k");
-	await page
-		.getByRole("searchbox", { name: "Search Canvas" })
-		.fill("react dialogactions");
+	await expect(trigger).toBeFocused();
+	await page.keyboard.press("Control+k");
+	await expect(search).toBeFocused();
+	await page.keyboard.type("react dialogactions");
+	await expect(search).toHaveValue("react dialogactions");
 	await page.keyboard.press("Enter");
 	await expect(page).toHaveURL(/\/docs\/react\/(alert-)?dialog\/$/);
 });

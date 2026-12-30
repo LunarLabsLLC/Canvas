@@ -3,6 +3,7 @@ import { expect, type Page, test } from "@playwright/test";
 import origins from "../../../../origins.json" with { type: "json" };
 import { catalog } from "../../../playground/src/config/catalog";
 import { violations } from "../accessibility/axe";
+import { allowClipboard } from "../clipboard";
 
 const button = (page: Page, name: string) =>
 	page.getByRole("button", { name, exact: true });
@@ -224,6 +225,27 @@ test("blocks hostile links, forged messages and same-origin access", async ({
 	await expect(frame(page).getByText("Publish")).toBeVisible();
 });
 
+test("announces a copied link without moving focus", async ({
+	page,
+	context,
+}) => {
+	await allowClipboard(context);
+	await open(page);
+	const share = button(page, "Share");
+	const notice = page.locator("output.notice");
+	await expect(notice).toHaveAttribute("aria-live", "polite");
+	await page.clock.install({ time: 0 });
+	await page.clock.pauseAt(1000);
+	await share.focus();
+	await share.press("Enter");
+	await expect(notice).toHaveText("Studio link copied.");
+	await share.press("Enter");
+	await expect(notice).toBeEmpty();
+	await page.clock.runFor(100);
+	await expect(notice).toHaveText("Studio link copied.");
+	await expect(share).toBeFocused();
+});
+
 test("reports clipboard and download failures", async ({ page }) => {
 	await page.addInitScript(() => {
 		Object.defineProperty(navigator, "clipboard", { value: undefined });
@@ -234,6 +256,9 @@ test("reports clipboard and download failures", async ({ page }) => {
 	await open(page);
 	await button(page, "Share").click();
 	await expect(page.getByText(/Copy the address/)).toBeVisible();
+	await expect(page.locator('output.notice[aria-live="polite"]')).toContainText(
+		"Copy the address",
+	);
 	await button(page, "Copy code").click();
 	await expect(page.getByText(/Could not copy/)).toHaveCount(1);
 	await button(page, "Export").click();
