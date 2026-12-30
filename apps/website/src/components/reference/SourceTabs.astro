@@ -27,7 +27,7 @@ const { tsx, html } = Astro.props;
 	import {wireDemos} from "../../lib/demos";
 
 	for (const tabs of document.querySelectorAll<HTMLElement>(".source-tabs"))
-		wireDemos(tabs.parentElement ?? tabs);
+		wireDemos(tabs);
 </script>
 <style>
 	.source-tabs {gap:12px;}

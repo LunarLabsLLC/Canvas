@@ -165,6 +165,6 @@ export function wireDemos(stage: HTMLElement) {
 		control.addEventListener("pointerdown", drag);
 		control.addEventListener("pointermove", drag);
 	}
-	for (const tabs of stage.querySelectorAll(".cv-tabs"))
-		new ResizeObserver(() => placeIndicator(tabs)).observe(tabs);
+	for (const { parentElement: tabs } of stage.querySelectorAll(".cv-tabs-list"))
+		if (tabs) new ResizeObserver(() => placeIndicator(tabs)).observe(tabs);
 }
