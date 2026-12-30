@@ -27,12 +27,17 @@ test("Enter, a separator and leaving the field each add a tag once", async () =>
 	);
 	expect(input().placeholder).toBe("Add a label");
 	await userEvent.type(input(), "api{Enter}");
+	expect(screen.getByText("api added").getAttribute("aria-live")).toBe(
+		"polite",
+	);
 	expect(change).toHaveBeenLastCalledWith(["api"], "input-commit");
 	expect(submit).not.toHaveBeenCalled();
 	await userEvent.type(input(), " web ,api,");
+	expect(screen.getByText("web added")).toBeDefined();
 	expect(tags()).toEqual(["api", "web"]);
 	await userEvent.type(input(), "ops");
 	await userEvent.tab();
+	expect(screen.getByText("ops added")).toBeDefined();
 	expect(tags()).toEqual(["api", "web", "ops"]);
 	expect(input().value).toBe("");
 	expect(submitted(formOf(input()))).toEqual({ label: ["api", "web", "ops"] });
@@ -53,9 +58,45 @@ test("a pasted list is split, and plain text pastes as usual", async () => {
 	await userEvent.paste("db-1\ndb-2, db-3;db-1\t");
 	expect(change).toHaveBeenCalledTimes(1);
 	expect(change).toHaveBeenLastCalledWith(["db-1", "db-2", "db-3"], "paste");
+	expect(screen.getByText("db-1, db-2, db-3 added")).toBeDefined();
 	await userEvent.paste("db-4");
 	expect(input().value).toBe("db-4");
 	expect(tags()).toHaveLength(3);
+});
+
+test("announces only accepted tags, once per commit", async () => {
+	render(
+		<TagsInput
+			aria-label="Labels"
+			defaultValue={["api"]}
+			getAddedMessage={(labels) => `Added: ${labels.join(" and ")}`}
+			validate={(tag) => (tag === "bad" ? "Invalid" : undefined)}
+			onValueChange={(next, details) => {
+				if (next.includes("cancel")) details.cancel();
+			}}
+		/>,
+	);
+	const region = document.querySelector('[aria-live="polite"]');
+	expect(region?.textContent).toBe("");
+	await userEvent.type(input(), "cancel{Enter}");
+	expect(region?.textContent).toBe("");
+	await userEvent.clear(input());
+	await userEvent.paste("api,web,bad,ops,web");
+	expect(region?.textContent).toBe("Added: web and ops");
+	expect(document.activeElement).toBe(input());
+});
+
+test("a controlled list only announces additions its owner accepts", async () => {
+	const { rerender } = render(<TagsInput aria-label="Labels" value={[]} />);
+	await userEvent.click(input());
+	await userEvent.paste("web,ops");
+	const region = document.querySelector('[aria-live="polite"]');
+	expect(region?.textContent).toBe("");
+	rerender(<TagsInput aria-label="Labels" value={["Web"]} />);
+	expect(region?.textContent).toBe("Web added");
+	rerender(<TagsInput aria-label="Labels" value={[]} />);
+	rerender(<TagsInput aria-label="Labels" value={["web"]} />);
+	expect(region?.textContent).toBe("Web added");
 });
 
 test("Backspace, Delete and the arrows reach and remove tags", async () => {
@@ -156,6 +197,7 @@ test("required needs a tag, and a reset restores the first ones", async () => {
 	await userEvent.type(input(), "api");
 	await act(async () => form.reset());
 	expect(tags()).toEqual(["web"]);
+	expect(document.querySelector('[aria-live="polite"]')?.textContent).toBe("");
 	expect(input().value).toBe("");
 });
 

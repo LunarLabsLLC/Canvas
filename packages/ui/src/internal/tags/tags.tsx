@@ -29,13 +29,13 @@ export function useTags({
 	getRemovedMessage = (label) => `${label} removed`,
 }: TagsOptions) {
 	const list = useRef<HTMLUListElement>(null);
-	const [removed, setRemoved] = useState("");
+	const [message, announce] = useState("");
 	const buttons = () => [...(list.current?.querySelectorAll("button") ?? [])];
 
 	const remove = (index: number, event: Event) => {
 		const tag = tags[index];
 		if (!tag || locked || !onRemove(tag.value, event)) return false;
-		setRemoved(getRemovedMessage(tag.label));
+		announce(getRemovedMessage(tag.label));
 		return true;
 	};
 	const onTagKeyDown = (event: KeyboardEvent<HTMLElement>) => {
@@ -61,6 +61,7 @@ export function useTags({
 	};
 
 	return {
+		announce,
 		onInputKeyDown: (event: KeyboardEvent<HTMLInputElement>) => {
 			const { value, selectionEnd } = event.currentTarget;
 			if (selectionEnd !== 0 || event.nativeEvent.isComposing) return;
@@ -105,7 +106,7 @@ export function useTags({
 						))}
 					</ul>
 				)}
-				<LiveRegion priority="polite">{removed}</LiveRegion>
+				<LiveRegion priority="polite">{message}</LiveRegion>
 			</>
 		),
 	};

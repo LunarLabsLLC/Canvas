@@ -30,6 +30,7 @@ export type TagsInputProps = Omit<
 		value?: string[];
 		defaultValue?: string[];
 		onValueChange?: ChangeHandler<string[], TagsReason>;
+		getAddedMessage?: (labels: readonly string[]) => string;
 		validate?: (tag: string, tags: readonly string[]) => string | undefined;
 		separator?: RegExp;
 	};
@@ -42,6 +43,7 @@ export function TagsInput({
 	onValueChange,
 	validate,
 	separator = /[,;\n\r\t]+/,
+	getAddedMessage = (labels) => `${labels.join(", ")} added`,
 	getRemoveLabel,
 	getRemovedMessage,
 	name: ownName,
@@ -61,6 +63,7 @@ export function TagsInput({
 		onValueChange,
 	);
 	const [typed, setTyped] = useState("");
+	const [beforeAdd, setBeforeAdd] = useState<string[]>();
 	const [problem, report] = useProblem(input);
 	const { name, disabled, ...field } = useFieldControl({
 		...props,
@@ -79,7 +82,14 @@ export function TagsInput({
 				event,
 			),
 	});
+	if (beforeAdd && value !== beforeAdd) {
+		setBeforeAdd(undefined);
+		const added = value.filter((tag) => !beforeAdd.includes(tag));
+		if (added.length) tags.announce(getAddedMessage(added));
+	}
 	useFormEvent("reset", input, (event) => {
+		setBeforeAdd(undefined);
+		tags.announce("");
 		setTyped("");
 		report("");
 		change(defaultValue, "reset", event);
@@ -102,8 +112,10 @@ export function TagsInput({
 			else next.push(tag);
 			message ||= reason ?? "";
 		}
-		if (next.length > value.length && !change(next, reason, event))
-			return setTyped(text);
+		if (next.length > value.length) {
+			if (!change(next, reason, event)) return setTyped(text);
+			setBeforeAdd(value);
+		}
 		setTyped(refused.join(text.match(separator)?.[0]));
 		report(message, aloud);
 	};
