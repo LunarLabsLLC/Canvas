@@ -16,4 +16,10 @@ test("read the next documentation topic on desktop and phone", async ({
 	);
 	await page.getByRole("tab", { name: "Get project" }).press("ArrowRight");
 	await expect(page.getByRole("tabpanel")).toContainText("POST /v1/projects");
+	await page.setViewportSize({ width: 320, height: 240 });
+	await page.keyboard.press("ArrowLeft");
+	await page.keyboard.press("ArrowRight");
+	const create = page.getByRole("tab", { name: "Create project" });
+	await expect(create).toBeFocused();
+	await expect(create).toBeInViewport({ ratio: 1 });
 });

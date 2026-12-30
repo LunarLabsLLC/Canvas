@@ -8,6 +8,7 @@ const items = "[role=menuitem], [role=option], [role=tab]";
 function selectTab(tab: HTMLElement) {
 	const tabs = tab.closest(".cv-tabs");
 	if (!tabs) return;
+	tab.scrollIntoView({ block: "nearest", inline: "nearest" });
 	for (const other of tabs.querySelectorAll<HTMLElement>("[role=tab]")) {
 		other.setAttribute("aria-selected", String(other === tab));
 		other.tabIndex = other === tab ? 0 : -1;

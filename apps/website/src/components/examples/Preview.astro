@@ -45,10 +45,14 @@ const browse = items.length > 1;
 	const picker = document.querySelectorAll<HTMLButtonElement>(".picker button");
 	const examples = document.querySelectorAll<HTMLElement>(".example");
 	picker.forEach((button, index) => {
+		const reveal = () => button.scrollIntoView({block:"nearest", inline:"nearest"});
+		button.onfocus = () => {
+			if (button.matches(":focus-visible")) reveal();
+		};
 		button.onclick = () => {
 			picker.forEach((item,i) => { item.setAttribute("aria-pressed",String(i === index)); });
 			examples.forEach((item,i) => { item.hidden = index !== i; });
-			button.scrollIntoView({block:"nearest", inline:"nearest"});
+			reveal();
 		};
 	});
 	for (const stage of stages) {
@@ -69,6 +73,7 @@ const browse = items.length > 1;
 	.picker {align-self:start; max-height:560px; overflow-y:auto; scrollbar-width:thin;}
 	.picker button {width:100%; justify-content:space-between; padding:0 12px; min-height:40px; border-radius:var(--cv-radius-md); font-size:var(--cv-text-sm); font-weight:500;}
 	.picker button:hover {background:var(--hover);}
+	.picker button:focus-visible {outline-offset:-2px;}
 	.picker button[aria-pressed=true] {background:var(--cv-color-selected); color:var(--accent); font-weight:600;}
 	.picker button[aria-pressed=false] :global(svg) {visibility:hidden;}
 	output {position:absolute; bottom:16px; font-size:var(--cv-text-sm); color:var(--muted);}
@@ -86,7 +91,7 @@ const browse = items.length > 1;
 	@media(max-width:800px) {
 		.browser {display:block;}
 		.picker {display:flex; max-height:none; gap:4px; overflow-x:auto; margin:0 -4px 8px; padding:4px; scrollbar-width:thin;}
-		.picker button {width:auto;}
+		.picker button {width:auto; scroll-margin-inline:4px;}
 		.picker button :global(svg) {display:none;}
 		.tools {margin-bottom:8px;}
 		.tools h2 {font-size:var(--cv-text-2xl);}
