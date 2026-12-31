@@ -9,7 +9,7 @@
 	{
 		"name": "activity-panel",
 		"category": "charts",
-		"tags": ["activity", "metrics", "notification", "server-panel"],
+		"tags": ["activity", "metrics", "server-panel"],
 		"aliases": ["activity-log", "monitoring"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
@@ -1332,7 +1332,7 @@
 	{
 		"name": "organization",
 		"category": "users",
-		"tags": ["company", "team", "workspace"],
+		"tags": ["company", "workspace"],
 		"aliases": ["org", "organisation"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},

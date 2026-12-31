@@ -6,6 +6,8 @@ import { search, suggestions } from "../../../src/lib/icons/search";
 test("search ranks names and combines aliases, tags and categories", () => {
 	expect(search("", "")).toHaveLength(manifest.length);
 	expect(search("cloud", "")[0]).toBe("cloud");
+	expect(search("notification", "")[0]).toBe("bell");
+	expect(search("team", "")[0]).toBe("users");
 	expect(search("ArRoW_left", "")[0]).toBe("arrow-left");
 	expect(search("srch", "")).toContain("search");
 	expect(search("serach", "")).toContain("search");
