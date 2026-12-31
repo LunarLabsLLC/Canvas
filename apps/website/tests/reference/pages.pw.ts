@@ -32,6 +32,25 @@ for (const { name, title, parts } of reference)
 		expect(errors).toEqual([]);
 	});
 
+test("phone documentation menus stay separate with double-size text", async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 320, height: 844 });
+	await openLive(page, "/docs/react/dialog/");
+	await page.addStyleTag({ content: "html { font-size: 200% }" });
+	await page.evaluate(() => document.fonts.ready);
+	const guides = page.getByRole("button", { name: "Documentation" });
+	const contents = page.getByRole("button", { name: "On this page" });
+	expect(
+		await contents.evaluate((node) => node.getBoundingClientRect().top),
+	).toBeGreaterThanOrEqual(
+		await guides.evaluate((node) => node.getBoundingClientRect().bottom),
+	);
+	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+		320,
+	);
+});
+
 test("previews are live and the theme select restyles them", async ({
 	page,
 }) => {
