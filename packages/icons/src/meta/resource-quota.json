@@ -1,0 +1,5 @@
+{
+	"category": "infrastructure",
+	"tags": ["capacity", "usage", "limit"],
+	"aliases": ["quota", "resource-limit"]
+}

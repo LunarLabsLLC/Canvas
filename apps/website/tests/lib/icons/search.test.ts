@@ -45,3 +45,17 @@ test("the server panel set is found by its tag and by each sidebar label", () =>
 	for (const [label, icon] of Object.entries(icons))
 		expect(search(label, ""), label).toContain(icon);
 });
+
+test("everyday hosting phrases find their icon", () => {
+	const icons = {
+		sandbox: "sandbox",
+		organization: "organization",
+		"snapshot restore": "backup-history",
+		"extend time": "clock-add",
+		"resource quota": "resource-quota",
+		"detach volume": "eject",
+		"open side panel": "panel-right-open",
+	} satisfies Record<string, IconName>;
+	for (const [query, icon] of Object.entries(icons))
+		expect(search(query, ""), query).toContain(icon);
+});

@@ -94,7 +94,7 @@
 		"name": "backup-history",
 		"category": "storage",
 		"tags": ["restore", "recovery", "history"],
-		"aliases": ["restore-point"],
+		"aliases": ["restore-point", "snapshot-restore"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -375,6 +375,13 @@
 		"category": "general",
 		"tags": ["time", "duration", "server-panel"],
 		"aliases": ["watch", "schedule"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "clock-add",
+		"category": "productivity",
+		"tags": ["time", "duration", "expiry"],
+		"aliases": ["extend-time", "clock-plus"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -717,7 +724,7 @@
 		"name": "eject",
 		"category": "storage",
 		"tags": ["unmount", "removable"],
-		"aliases": ["disconnect-drive"],
+		"aliases": ["disconnect-drive", "detach-volume"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -1323,6 +1330,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "organization",
+		"category": "users",
+		"tags": ["company", "team", "workspace"],
+		"aliases": ["org", "organisation"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "package",
 		"category": "development",
 		"tags": ["box", "distribution"],
@@ -1341,6 +1355,13 @@
 		"category": "settings",
 		"tags": ["sidebar", "layout", "navigation"],
 		"aliases": ["left-sidebar"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "panel-right-open",
+		"category": "settings",
+		"tags": ["sidebar", "expand", "drawer"],
+		"aliases": ["open-side-panel", "open-right-panel"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -1540,6 +1561,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "resource-quota",
+		"category": "infrastructure",
+		"tags": ["capacity", "usage", "limit"],
+		"aliases": ["quota", "resource-limit"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "rewind",
 		"category": "media",
 		"tags": ["playback", "speed"],
@@ -1579,6 +1607,13 @@
 		"category": "education",
 		"tags": ["distance", "length", "scale"],
 		"aliases": ["measure"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "sandbox",
+		"category": "virtualization",
+		"tags": ["isolation", "virtual-machine", "environment"],
+		"aliases": ["isolated-vm", "sandbox-vm"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{

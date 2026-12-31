@@ -1,0 +1,5 @@
+{
+	"category": "virtualization",
+	"tags": ["isolation", "virtual-machine", "environment"],
+	"aliases": ["isolated-vm", "sandbox-vm"]
+}
