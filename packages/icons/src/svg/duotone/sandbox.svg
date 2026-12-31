@@ -1,0 +1,5 @@
+<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round">
+  <path d="M5.25 8.25L12 12V19.5L5.25 15.75Z" fill="currentColor" stroke="none" opacity="0.24"/>
+  <path d="M2.25 7.5V4.5A2.25 2.25 0 0 1 4.5 2.25H7.5M16.5 2.25H19.5A2.25 2.25 0 0 1 21.75 4.5V7.5M21.75 16.5V19.5A2.25 2.25 0 0 1 19.5 21.75H16.5M7.5 21.75H4.5A2.25 2.25 0 0 1 2.25 19.5V16.5"/>
+  <path d="M12 4.5L18.75 8.25V15.75L12 19.5L5.25 15.75V8.25ZM5.25 8.25L12 12L18.75 8.25M12 12V19.5"/>
+</svg>

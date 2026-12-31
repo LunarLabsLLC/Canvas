@@ -1,5 +1,5 @@
 {
 	"category": "infrastructure",
-	"tags": ["cloud", "transfer"],
-	"aliases": ["backup"]
+	"tags": ["cloud", "transfer", "server-panel"],
+	"aliases": ["backup", "backups"]
 }

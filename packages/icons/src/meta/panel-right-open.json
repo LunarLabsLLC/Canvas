@@ -1,0 +1,5 @@
+{
+	"category": "settings",
+	"tags": ["sidebar", "expand", "drawer"],
+	"aliases": ["open-side-panel", "open-right-panel"]
+}

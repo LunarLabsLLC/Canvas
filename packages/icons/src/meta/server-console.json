@@ -1,0 +1,5 @@
+{
+	"category": "infrastructure",
+	"tags": ["console", "monitor", "dashboard", "server-panel"],
+	"aliases": ["control-panel", "server-status"]
+}

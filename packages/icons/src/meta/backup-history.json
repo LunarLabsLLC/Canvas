@@ -1,5 +1,5 @@
 {
 	"category": "storage",
 	"tags": ["restore", "recovery", "history"],
-	"aliases": ["restore-point"]
+	"aliases": ["restore-point", "snapshot-restore"]
 }
