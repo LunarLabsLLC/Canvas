@@ -7,6 +7,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "activity-panel",
+		"category": "charts",
+		"tags": ["activity", "metrics", "notification", "server-panel"],
+		"aliases": ["activity-log", "monitoring"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "announcement",
 		"category": "communication",
 		"tags": ["broadcast", "news", "notify"],
@@ -366,8 +373,8 @@
 	{
 		"name": "clock",
 		"category": "general",
-		"tags": ["time", "duration"],
-		"aliases": ["watch"],
+		"tags": ["time", "duration", "server-panel"],
+		"aliases": ["watch", "schedule"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -436,8 +443,8 @@
 	{
 		"name": "cloud-upload",
 		"category": "infrastructure",
-		"tags": ["cloud", "transfer"],
-		"aliases": ["backup"],
+		"tags": ["cloud", "transfer", "server-panel"],
+		"aliases": ["backup", "backups"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -590,7 +597,7 @@
 	{
 		"name": "database",
 		"category": "infrastructure",
-		"tags": ["data", "sql"],
+		"tags": ["data", "sql", "server-panel"],
 		"aliases": ["db"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
@@ -835,8 +842,8 @@
 	{
 		"name": "folder",
 		"category": "files",
-		"tags": ["directory", "collection"],
-		"aliases": ["directory"],
+		"tags": ["directory", "collection", "server-panel"],
+		"aliases": ["directory", "files"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -844,6 +851,13 @@
 		"category": "communication",
 		"tags": ["message", "redirect"],
 		"aliases": ["share-message"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "gamepad",
+		"category": "media",
+		"tags": ["gaming", "game", "controller", "server-panel"],
+		"aliases": ["software", "game-controller"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -998,6 +1012,13 @@
 		"category": "containers",
 		"tags": ["kubernetes", "traffic", "routing"],
 		"aliases": ["inbound"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "installer",
+		"category": "development",
+		"tags": ["download", "drive", "setup", "server-panel"],
+		"aliases": ["install", "package-installer"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -1278,6 +1299,13 @@
 		"category": "infrastructure",
 		"tags": ["nodes", "connection"],
 		"aliases": ["topology"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "network-plug",
+		"category": "networking",
+		"tags": ["network", "cable", "connection", "server-panel"],
+		"aliases": ["disconnect", "unplug"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -1617,6 +1645,13 @@
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
+		"name": "server-console",
+		"category": "infrastructure",
+		"tags": ["console", "monitor", "dashboard", "server-panel"],
+		"aliases": ["control-panel", "server-status"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
 		"name": "service",
 		"category": "containers",
 		"tags": ["kubernetes", "endpoint", "discovery"],
@@ -1633,7 +1668,7 @@
 	{
 		"name": "settings",
 		"category": "interfaces",
-		"tags": ["preferences", "configuration"],
+		"tags": ["preferences", "configuration", "server-panel"],
 		"aliases": ["gear"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
@@ -1747,6 +1782,13 @@
 		"category": "general",
 		"tags": ["rating", "favorite"],
 		"aliases": ["favourite"],
+		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
+	},
+	{
+		"name": "startup",
+		"category": "infrastructure",
+		"tags": ["boot", "configuration", "sliders", "server-panel"],
+		"aliases": ["launch-options", "startup-settings"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
 	{
@@ -1990,7 +2032,7 @@
 	{
 		"name": "users",
 		"category": "users",
-		"tags": ["group", "team"],
+		"tags": ["group", "team", "server-panel"],
 		"aliases": ["people"],
 		"styles": ["linear", "solid", "duotone", "rounded", "sharp"]
 	},
