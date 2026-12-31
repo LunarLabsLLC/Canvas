@@ -140,6 +140,21 @@ test("search finds a React component by one of its parts", async ({ page }) => {
 	await expect(page).toHaveURL(/\/docs\/react\/(alert-)?dialog\/$/);
 });
 
+test("tabbing through the CSS picker reveals the whole name", async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 320, height: 240 });
+	await page.goto("/components/");
+	const picker = page.locator(".picker button");
+	await picker.first().focus();
+	for (let index = 1; index <= 5; index++) {
+		await page.keyboard.press("Tab");
+		await expect(picker.nth(index)).toBeFocused();
+		await expect(picker.nth(index)).toBeInViewport({ ratio: 1 });
+	}
+	await expect(picker.first()).toHaveAttribute("aria-pressed", "true");
+});
+
 test("CSS previews keep their demos and theme select", async ({ page }) => {
 	await page.goto("/");
 	await page.getByRole("button", { name: "Save", exact: true }).first().click();

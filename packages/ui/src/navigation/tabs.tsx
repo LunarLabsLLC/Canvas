@@ -199,7 +199,9 @@ export function TabsTab({
 		"aria-disabled": disabled || undefined,
 		"aria-controls": selected ? partId(tabs.id, "panel", value) : undefined,
 		"data-value": value,
-		onFocus: ({ nativeEvent }: FocusEvent) => {
+		onFocus: ({ currentTarget, nativeEvent }: FocusEvent) => {
+			if (currentTarget.matches(":focus-visible"))
+				currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
 			tabs.setFocused(value);
 			if (!disabled && tabs.activation === "automatic")
 				tabs.select(value, "list-navigation", nativeEvent);

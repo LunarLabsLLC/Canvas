@@ -267,6 +267,27 @@ test("an invalid theme name is explained and not exported", async ({
 	).toBeVisible();
 });
 
+test("arrow keys reveal the entire focused format at narrow widths", async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 320, height: 240 });
+	await open(page);
+	const tabs = page.getByRole("tablist", { name: "Format" }).getByRole("tab");
+	await tabs.first().focus();
+	const count = await tabs.count();
+	for (const key of ["ArrowRight", "ArrowLeft"]) {
+		for (let i = 1; i < count; i++) {
+			await page.keyboard.press(key);
+			const tab = tabs.nth(key === "ArrowRight" ? i : count - i - 1);
+			await expect(tab).toBeFocused();
+			const width = await tab.evaluate(
+				(el) => el.getBoundingClientRect().width,
+			);
+			await expect(tab).toBeInViewport({ ratio: 1 - 0.5 / width });
+		}
+	}
+});
+
 test("a phone shows one preview at a time without sideways scrolling", async ({
 	page,
 }) => {
